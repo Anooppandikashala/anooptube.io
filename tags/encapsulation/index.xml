@@ -8,11 +8,11 @@
     <language>en-us</language>
     <lastBuildDate>Sat, 03 Dec 2022 14:52:58 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/encapsulation/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Abstraction &amp; Encapsulation</title>
-      <link>https://anooptube.in/blog/post10/</link>
+      <title>Abstraction and Encapsulation in C&#43;&#43;</title>
+      <link>https://anooptube.in/blog/cpp-abstraction-encapsulation/</link>
       <pubDate>Sat, 03 Dec 2022 14:52:58 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post10/</guid>
+      <guid>https://anooptube.in/blog/cpp-abstraction-encapsulation/</guid>
       <description>1. Abstraction Data Abstraction involves presenting only the essential details to the outside world, i.e., representing only the essential details inside the program, and hiding the other details.
 How to achieve Abstraction 1. By Header files. Example:
  Create a header file person.h  // person.h  #ifndef ANOOP_TUBE_PERSON_H #define ANOOP_TUBE_PERSON_H  #include&amp;lt;iostream&amp;gt; class Person { public: Person(std::string name_); std::string getName(); void setName(std::string name_); private: std::string name; }; #endif create a file person.</description>

@@ -9,37 +9,37 @@
     <lastBuildDate>Wed, 25 Nov 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/playlists/postgresql/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>PostgreSQL High Availability in 2026: Patroni, pgBouncer, and Replication Strategies</title>
-      <link>https://anooptube.in/blog/post75/</link>
+      <link>https://anooptube.in/blog/postgresql-high-availability-patroni-pgbouncer/</link>
       <pubDate>Wed, 25 Nov 2026 09:00:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post75/</guid>
+      <guid>https://anooptube.in/blog/postgresql-high-availability-patroni-pgbouncer/</guid>
       <description>The first time a primary Postgres database went down on my watch, I had a runbook, a pager alert, and eleven minutes of downtime while I manually promoted a replica and rewired connection strings by hand. That was fine for a side project. It is not fine for anything that makes money while it&amp;rsquo;s asleep. The gap between &amp;ldquo;we have a replica&amp;rdquo; and &amp;ldquo;we have high availability&amp;rdquo; is the entire subject of this post — and it&amp;rsquo;s a bigger gap than most teams realize until the primary actually falls over at 3 AM.</description>
     </item>
     
     <item>
       <title>PostgreSQL Indexing Strategies in 2026: B-tree vs GIN vs BRIN vs Hash</title>
-      <link>https://anooptube.in/blog/post71/</link>
+      <link>https://anooptube.in/blog/postgresql-indexing-btree-gin-brin-hash/</link>
       <pubDate>Sat, 21 Nov 2026 09:00:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post71/</guid>
+      <guid>https://anooptube.in/blog/postgresql-indexing-btree-gin-brin-hash/</guid>
       <description>I once inherited a Postgres table with 40 million rows and a query that took 11 seconds to return a handful of matches. There was an index on the column being filtered. The index was just the wrong type — a B-tree sitting on a JSONB column that needed a GIN index, doing sequential-scan-adjacent work because it couldn&amp;rsquo;t actually help with the containment query being run against it. Swapping the index type, not adding more indexes, took that query from 11 seconds to 40 milliseconds.</description>
     </item>
     
     <item>
       <title>PostgreSQL 18 and pgvector: Building AI-Native Applications on Postgres in 2026</title>
-      <link>https://anooptube.in/blog/post61/</link>
+      <link>https://anooptube.in/blog/postgresql-18-pgvector-ai/</link>
       <pubDate>Wed, 19 Aug 2026 09:45:08 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post61/</guid>
+      <guid>https://anooptube.in/blog/postgresql-18-pgvector-ai/</guid>
       <description>Every few months another vector database shows up with a slick landing page and a Series A. Meanwhile the database most of us already run in production quietly picked up everything it needed to do the same job. I spent the last couple of weeks moving a small RAG prototype off a dedicated vector store and onto plain PostgreSQL 18 with pgvector, mostly out of curiosity about whether it would actually hold up.</description>
     </item>
     
     <item>
       <title>PostgreSQL CRUD App with Python &amp; Neon</title>
-      <link>https://anooptube.in/blog/post43/</link>
+      <link>https://anooptube.in/blog/postgresql-crud-python-neon/</link>
       <pubDate>Mon, 29 Dec 2025 18:56:06 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post43/</guid>
+      <guid>https://anooptube.in/blog/postgresql-crud-python-neon/</guid>
       <description>In this session, we’ll build a clean, object-oriented PostgreSQL CRUD application using Python and Neon, a modern serverless PostgreSQL platform. The best part? No local PostgreSQL installation is required.
     Watch on YouTube    This article is perfect for:
  Python developers learning databases Backend beginners Developers preparing for interviews Anyone exploring cloud PostgreSQL with Neon   Why Neon PostgreSQL? Neon is a serverless, cloud-based PostgreSQL provider that removes the pain of local database setup.</description>

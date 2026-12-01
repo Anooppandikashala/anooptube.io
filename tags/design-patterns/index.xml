@@ -9,10 +9,10 @@
     <lastBuildDate>Tue, 01 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/design-patterns/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Hexagonal Architecture (Ports &amp; Adapters) Explained: When to Use It in 2026</title>
-      <link>https://anooptube.in/blog/post81/</link>
+      <link>https://anooptube.in/blog/hexagonal-architecture-ports-adapters/</link>
       <pubDate>Tue, 01 Dec 2026 09:00:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post81/</guid>
+      <guid>https://anooptube.in/blog/hexagonal-architecture-ports-adapters/</guid>
       <description>I inherited a codebase a few years back where every business rule was tangled directly into database calls and HTTP handlers — testing a pricing rule meant spinning up a real database, and swapping the payment provider meant touching code in a dozen unrelated files. Hexagonal architecture is the pattern that&amp;rsquo;s meant to prevent exactly that, and it keeps showing up in 2026 architecture roundups next to microservices and event-driven design for a reason.</description>
     </item>
     

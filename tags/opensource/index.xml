@@ -9,29 +9,29 @@
     <lastBuildDate>Tue, 18 Aug 2026 15:00:21 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/opensource/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>OpenClaw: The Open-Source Project That Exploded to 200K&#43; GitHub Stars in 2026</title>
-      <link>https://anooptube.in/blog/post57/</link>
+      <link>https://anooptube.in/blog/openclaw-open-source-ai/</link>
       <pubDate>Tue, 18 Aug 2026 15:00:21 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post57/</guid>
+      <guid>https://anooptube.in/blog/openclaw-open-source-ai/</guid>
       <description>I keep a mental list of repos I check &amp;ldquo;just in case something&amp;rsquo;s happening.&amp;rdquo; OpenClaw wasn&amp;rsquo;t on that list until late January, when it jumped from roughly 9,000 stars to over 60,000 in a matter of days. That kind of curve doesn&amp;rsquo;t happen by accident on GitHub — it happens when a project hits a nerve. Months later, it&amp;rsquo;s sitting past 210,000 stars, and it&amp;rsquo;s worth actually understanding what it is, why it took off, and whether &amp;ldquo;everyone&amp;rsquo;s starring it&amp;rdquo; is a good enough reason for you to install it.</description>
     </item>
     
     <item>
       <title>What I Shipped This Month Building Invoiso (v3.4.2)</title>
-      <link>https://anooptube.in/blog/post47/</link>
+      <link>https://anooptube.in/blog/invoiso-v3-4-2-release/</link>
       <pubDate>Tue, 31 Mar 2026 19:21:55 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post47/</guid>
+      <guid>https://anooptube.in/blog/invoiso-v3-4-2-release/</guid>
       <description>One of the best things about working on Invoiso, a free offline invoice and billing tool available for Windows and Linux operating systems, has been “building in public.” This month has been particularly fruitful as a mix of long-pending features, quality-of-life enhancements, and critical bug fixes were included.
 All Changes in v3.4.2 👇  🔗 GitHub · Website · Download   💡 The Focus This Month This release is all about:</description>
     </item>
     
     <item>
       <title>I Built a Free, Offline Invoice App with Flutter</title>
-      <link>https://anooptube.in/blog/post44/</link>
+      <link>https://anooptube.in/blog/invoiso-offline-flutter-invoice-app/</link>
       <pubDate>Fri, 13 Mar 2026 09:15:24 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post44/</guid>
+      <guid>https://anooptube.in/blog/invoiso-offline-flutter-invoice-app/</guid>
       <description>Every time I needed to invoice a client, I ran into the same wall: every decent invoice tool either locks your data in the cloud, wants a monthly subscription, or both. I just wanted something that works offline, keeps my data on my machine, and doesn&amp;rsquo;t cost me anything.
 So I built it.
 Invoiso  is a free, open-source desktop invoice app for Windows and Linux. No account. No internet. No recurring fee.</description>

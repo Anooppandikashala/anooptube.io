@@ -8,11 +8,11 @@
     <language>en-us</language>
     <lastBuildDate>Sat, 09 Sep 2023 14:20:20 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/const/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Constants (const)</title>
-      <link>https://anooptube.in/blog/post26/</link>
+      <title>const in C&#43;&#43;: Constant Variables and Constant Pointers</title>
+      <link>https://anooptube.in/blog/cpp-const-constants/</link>
       <pubDate>Sat, 09 Sep 2023 14:20:20 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post26/</guid>
+      <guid>https://anooptube.in/blog/cpp-const-constants/</guid>
       <description>In C++, the const keyword is used to declare a constant or to specify that a variable or function parameter should not be modified.
      Watch on YouTube     It can be applied to
  variables function parameters member functions member variables of classes  Here&amp;rsquo;s how const is used in various contexts:

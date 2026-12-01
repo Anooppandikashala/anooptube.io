@@ -8,11 +8,11 @@
     <language>en-us</language>
     <lastBuildDate>Sun, 03 Mar 2024 17:15:32 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/commands/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Mastering AWK in Linux</title>
-      <link>https://anooptube.in/blog/post31/</link>
+      <title>AWK Command in Linux: Beginner&#39;s Guide with Examples</title>
+      <link>https://anooptube.in/blog/linux-awk-command-guide/</link>
       <pubDate>Sun, 03 Mar 2024 17:15:32 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post31/</guid>
+      <guid>https://anooptube.in/blog/linux-awk-command-guide/</guid>
       <description>Awk is a powerful programming language and command-line utility in Unix and Unix-like operating systems, including Linux.
 It is primarily used for pattern scanning and processing.
      Watch on YouTube     Awk operates on text files and can process data line by line.
@@ -21,11 +21,11 @@ Basic Structure: The basic structure of an awk command is as follows:</descripti
     </item>
     
     <item>
-      <title>YouTube Thumbnail changes with Python</title>
-      <link>https://anooptube.in/blog/post29/</link>
+      <title>Automate YouTube Thumbnail Changes with Python</title>
+      <link>https://anooptube.in/blog/python-youtube-thumbnail-automation/</link>
       <pubDate>Tue, 20 Feb 2024 13:31:26 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post29/</guid>
+      <guid>https://anooptube.in/blog/python-youtube-thumbnail-automation/</guid>
       <description>YouTube thumbnails play a crucial role in attracting viewers and conveying the essence of your video.
 Regularly updating your video thumbnails can enhance the visual appeal of your channel and encourage more clicks.
 In this tutorial, we will explore how to automate YouTube thumbnail changes using a Python script.
@@ -33,11 +33,11 @@ In this tutorial, we will explore how to automate YouTube thumbnail changes usin
     </item>
     
     <item>
-      <title>Mastering Linux Commands</title>
-      <link>https://anooptube.in/blog/post28/</link>
+      <title>Essential Linux Commands for Beginners, Exams and Interviews</title>
+      <link>https://anooptube.in/blog/linux-commands-guide/</link>
       <pubDate>Mon, 12 Feb 2024 16:02:05 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post28/</guid>
+      <guid>https://anooptube.in/blog/linux-commands-guide/</guid>
       <description>Mastering Linux Commands: A Comprehensive Guide for Beginners Welcome to the world of Linux, where the command line is your gateway to a powerful and efficient operating system.
 In this blog post, we will delve into essential Linux commands that every user, especially beginners, should master.
 These commands form the foundation of navigating and manipulating the Linux file system, enabling you to become proficient in managing files and directories.

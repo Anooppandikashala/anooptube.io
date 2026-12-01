@@ -8,11 +8,11 @@
     <language>en-us</language>
     <lastBuildDate>Sat, 03 Dec 2022 12:49:20 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/header_file/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Create Header Files</title>
-      <link>https://anooptube.in/blog/post9/</link>
+      <title>How to Create Header Files in C&#43;&#43;</title>
+      <link>https://anooptube.in/blog/cpp-header-files/</link>
       <pubDate>Sat, 03 Dec 2022 12:49:20 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post9/</guid>
+      <guid>https://anooptube.in/blog/cpp-header-files/</guid>
       <description>A header file contains the declarations and definitions of functions and macros.
 Types:  System header files.  Example : iostream , vector, string ..etc.
 User defined header files.  How to use header files We use a special pre-processor directive called #include to use/include header files.

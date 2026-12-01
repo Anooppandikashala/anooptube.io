@@ -9,19 +9,19 @@
     <lastBuildDate>Mon, 16 Nov 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/rust/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Rust for Web Backends in 2026: Axum vs Actix vs Rocket</title>
-      <link>https://anooptube.in/blog/post66/</link>
+      <link>https://anooptube.in/blog/rust-web-frameworks-axum-actix-rocket/</link>
       <pubDate>Mon, 16 Nov 2026 09:00:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post66/</guid>
+      <guid>https://anooptube.in/blog/rust-web-frameworks-axum-actix-rocket/</guid>
       <description>I spent the last few months building three small but real backends — a webhook relay, an internal admin API, and a rate-limited proxy — each in a different Rust web framework, on purpose. Not a toy benchmark, actual services with auth, database pools, and traffic. The goal was simple: figure out which Rust web framework I&amp;rsquo;d actually reach for by default in 2026, and which ones only make sense in specific situations.</description>
     </item>
     
     <item>
       <title>C&#43;&#43; vs Rust vs Go in 2026: Which One Should You Actually Learn?</title>
-      <link>https://anooptube.in/blog/post49/</link>
+      <link>https://anooptube.in/blog/cpp-vs-rust-vs-go-2026/</link>
       <pubDate>Sat, 15 Aug 2026 19:48:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post49/</guid>
+      <guid>https://anooptube.in/blog/cpp-vs-rust-vs-go-2026/</guid>
       <description>Every few months someone asks me the same question: &amp;ldquo;should I learn Rust or just stick with C++?&amp;rdquo; Lately Go gets thrown into that question too. I&amp;rsquo;ve written a lot of C++, poked at Rust, and shipped small things in Go — so here&amp;rsquo;s my honest 2026 take, backed by what&amp;rsquo;s actually happening in the ecosystem right now, not vibes.
 Why this comparison actually matters in 2026 This isn&amp;rsquo;t an academic exercise.</description>
     </item>

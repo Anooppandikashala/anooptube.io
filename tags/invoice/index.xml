@@ -9,20 +9,20 @@
     <lastBuildDate>Tue, 31 Mar 2026 19:21:55 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/invoice/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>What I Shipped This Month Building Invoiso (v3.4.2)</title>
-      <link>https://anooptube.in/blog/post47/</link>
+      <link>https://anooptube.in/blog/invoiso-v3-4-2-release/</link>
       <pubDate>Tue, 31 Mar 2026 19:21:55 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post47/</guid>
+      <guid>https://anooptube.in/blog/invoiso-v3-4-2-release/</guid>
       <description>One of the best things about working on Invoiso, a free offline invoice and billing tool available for Windows and Linux operating systems, has been “building in public.” This month has been particularly fruitful as a mix of long-pending features, quality-of-life enhancements, and critical bug fixes were included.
 All Changes in v3.4.2 👇  🔗 GitHub · Website · Download   💡 The Focus This Month This release is all about:</description>
     </item>
     
     <item>
       <title>I Built an Android App Because Android Kept Deleting My Clipboard</title>
-      <link>https://anooptube.in/blog/post45/</link>
+      <link>https://anooptube.in/blog/copyduo-android-clipboard-manager/</link>
       <pubDate>Thu, 19 Mar 2026 10:38:42 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post45/</guid>
+      <guid>https://anooptube.in/blog/copyduo-android-clipboard-manager/</guid>
       <description>Here&amp;rsquo;s something that has happened to all of us.
 You copy a link. Then you copy someone&amp;rsquo;s phone number. You go to paste the link - and it&amp;rsquo;s gone. Replaced by the phone number. Android only remembers the last thing you copied. That&amp;rsquo;s it. One item. Always.
 I kept running into this. Copying a piece of text, copying something else on top of it, then needing the first thing back with no way to get it.</description>
@@ -30,10 +30,10 @@ I kept running into this. Copying a piece of text, copying something else on top
     
     <item>
       <title>I Built a Free, Offline Invoice App with Flutter</title>
-      <link>https://anooptube.in/blog/post44/</link>
+      <link>https://anooptube.in/blog/invoiso-offline-flutter-invoice-app/</link>
       <pubDate>Fri, 13 Mar 2026 09:15:24 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post44/</guid>
+      <guid>https://anooptube.in/blog/invoiso-offline-flutter-invoice-app/</guid>
       <description>Every time I needed to invoice a client, I ran into the same wall: every decent invoice tool either locks your data in the cloud, wants a monthly subscription, or both. I just wanted something that works offline, keeps my data on my machine, and doesn&amp;rsquo;t cost me anything.
 So I built it.
 Invoiso  is a free, open-source desktop invoice app for Windows and Linux. No account. No internet. No recurring fee.</description>

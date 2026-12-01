@@ -8,11 +8,11 @@
     <language>en-us</language>
     <lastBuildDate>Thu, 08 Feb 2024 21:49:14 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/todo/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>To-Do List App in Python</title>
-      <link>https://anooptube.in/blog/post27/</link>
+      <title>Build a To-Do List CLI App in Python</title>
+      <link>https://anooptube.in/blog/python-todo-list-cli-app/</link>
       <pubDate>Thu, 08 Feb 2024 21:49:14 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post27/</guid>
+      <guid>https://anooptube.in/blog/python-todo-list-cli-app/</guid>
       <description>Creating a Todo List Command Line Application in Python Prerequisites : Make sure you have Python installed on your system.
 In this tutorial, we will create a simple command-line Todo List application using Python. The application allows users to
  add tasks, list tasks, remove tasks, add labels to tasks, and clear all tasks.       Watch on YouTube     The tasks are stored in a text file for persistence.</description>

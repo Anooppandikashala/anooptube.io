@@ -8,11 +8,11 @@
     <language>en-us</language>
     <lastBuildDate>Tue, 26 Aug 2025 22:06:20 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/prototype/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Prototype Design Pattern</title>
-      <link>https://anooptube.in/blog/post40/</link>
+      <title>Prototype Design Pattern in C&#43;&#43;</title>
+      <link>https://anooptube.in/blog/cpp-prototype-design-pattern/</link>
       <pubDate>Tue, 26 Aug 2025 22:06:20 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post40/</guid>
+      <guid>https://anooptube.in/blog/cpp-prototype-design-pattern/</guid>
       <description>The Prototype Design Pattern is a creational design pattern that allows creating new objects by copying existing ones (prototypes). Instead of instantiating a new object directly, you clone an existing object, which can be more efficient in terms of performance and flexibility.
     Watch on YouTube    Why Use the Prototype Pattern?  Object Creation is Expensive: When creating a new object is costly in terms of resources (e.</description>
     </item>

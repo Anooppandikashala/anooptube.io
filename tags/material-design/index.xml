@@ -9,10 +9,10 @@
     <lastBuildDate>Thu, 26 Nov 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/material-design/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Android 16 in 2026: Predictive Back, Material 3 Expressive, and What&#39;s New for Developers</title>
-      <link>https://anooptube.in/blog/post76/</link>
+      <link>https://anooptube.in/blog/android-16-predictive-back-material-3-expressive/</link>
       <pubDate>Thu, 26 Nov 2026 09:00:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post76/</guid>
+      <guid>https://anooptube.in/blog/android-16-predictive-back-material-3-expressive/</guid>
       <description>I updated an old app last month and the first thing I noticed wasn&amp;rsquo;t a crash or a deprecated API — it was that the back gesture felt wrong. Swiping from the edge didn&amp;rsquo;t just pop the activity, it showed a live preview of the screen underneath before I&amp;rsquo;d even lifted my finger, and my app&amp;rsquo;s custom back handling completely ignored it. That&amp;rsquo;s Android 16&amp;rsquo;s predictive back doing exactly what it&amp;rsquo;s designed to do: exposing every app that never bothered to implement it properly.</description>
     </item>
     

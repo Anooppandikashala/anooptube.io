@@ -9,28 +9,28 @@
     <lastBuildDate>Tue, 17 Nov 2026 09:45:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/kotlin/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Kotlin Coroutines and Structured Concurrency in 2026: A Deep Dive for Android Developers</title>
-      <link>https://anooptube.in/blog/post67/</link>
+      <link>https://anooptube.in/blog/kotlin-coroutines-structured-concurrency/</link>
       <pubDate>Tue, 17 Nov 2026 09:45:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post67/</guid>
+      <guid>https://anooptube.in/blog/kotlin-coroutines-structured-concurrency/</guid>
       <description>I once spent an entire afternoon chasing a bug where a network call kept firing after the user had already backed out of the screen — the response would come back, try to update a ViewModel that no longer had an active observer, and quietly leak. The fix wasn&amp;rsquo;t a null check or a lifecycle callback. It was realizing I&amp;rsquo;d launched the coroutine in GlobalScope instead of viewModelScope, which meant nothing was ever going to cancel it.</description>
     </item>
     
     <item>
       <title>Kotlin Multiplatform in 2026: Sharing Code Between Android and iOS Without Compromise</title>
-      <link>https://anooptube.in/blog/post62/</link>
+      <link>https://anooptube.in/blog/kotlin-multiplatform-android-ios/</link>
       <pubDate>Wed, 19 Aug 2026 09:44:53 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post62/</guid>
+      <guid>https://anooptube.in/blog/kotlin-multiplatform-android-ios/</guid>
       <description>I&amp;rsquo;ve shipped the same login screen twice — once in Kotlin for Android, once in Swift for iOS — more times than I&amp;rsquo;d like to admit. Same validation rules, same API calls, same retry logic, written twice, tested twice, and inevitably drifting apart the moment one platform gets a bugfix the other doesn&amp;rsquo;t. Kotlin Multiplatform was supposed to fix that, and for a long time it felt like a promising side project more than a real answer.</description>
     </item>
     
     <item>
       <title>Jetpack Compose Goes Compose-First in 2026: What Android Developers Need to Know</title>
-      <link>https://anooptube.in/blog/post55/</link>
+      <link>https://anooptube.in/blog/jetpack-compose-first-2026/</link>
       <pubDate>Mon, 17 Aug 2026 15:00:04 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post55/</guid>
+      <guid>https://anooptube.in/blog/jetpack-compose-first-2026/</guid>
       <description>I spent last week migrating a legacy RecyclerView screen to Compose, and about halfway through I realized I wasn&amp;rsquo;t doing it because I felt like it anymore — I was doing it because Google just told the entire Android ecosystem that Views is no longer where new work happens. That&amp;rsquo;s a bigger deal than another Compose point release, so I want to walk through what actually changed at I/O 2026, what&amp;rsquo;s new in Compose 1.</description>
     </item>
     

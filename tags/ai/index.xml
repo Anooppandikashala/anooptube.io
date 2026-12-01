@@ -9,102 +9,102 @@
     <lastBuildDate>Sun, 29 Nov 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/ai/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Claude Opus 5 and Terminal AI Agents: What Changed for Coding in 2026</title>
-      <link>https://anooptube.in/blog/post79/</link>
+      <link>https://anooptube.in/blog/claude-opus-5-terminal-ai-agents/</link>
       <pubDate>Sun, 29 Nov 2026 09:00:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post79/</guid>
+      <guid>https://anooptube.in/blog/claude-opus-5-terminal-ai-agents/</guid>
       <description>I&amp;rsquo;ve been running Claude Code as my daily driver for over a year, and this month was the first time I noticed the tool itself change my workflow rather than just get incrementally better at autocomplete. Opus 5 shipped at half the price of the previous flagship, Claude Code picked up a built-in security scanner, and the whole terminal-agent category quietly matured from &amp;ldquo;impressive demo&amp;rdquo; to &amp;ldquo;thing I trust with a real refactor.</description>
     </item>
     
     <item>
       <title>Clean Architecture in the Age of AI-Generated Code: Why Structure Matters More Than Ever in 2026</title>
-      <link>https://anooptube.in/blog/post65/</link>
+      <link>https://anooptube.in/blog/clean-architecture-ai-generated-code/</link>
       <pubDate>Sat, 22 Aug 2026 16:10:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post65/</guid>
+      <guid>https://anooptube.in/blog/clean-architecture-ai-generated-code/</guid>
       <description>I used to think good architecture was a taste thing — something senior engineers cared about and everyone else tolerated. Then I started letting an AI agent write 70% of my code, and within two weeks I understood exactly why architecture existed in the first place. Not as a rulebook. As the only thing standing between &amp;ldquo;the agent shipped a working feature&amp;rdquo; and &amp;ldquo;the agent shipped a working feature that quietly wired the payment service directly into the UI layer.</description>
     </item>
     
     <item>
       <title>PostgreSQL 18 and pgvector: Building AI-Native Applications on Postgres in 2026</title>
-      <link>https://anooptube.in/blog/post61/</link>
+      <link>https://anooptube.in/blog/postgresql-18-pgvector-ai/</link>
       <pubDate>Wed, 19 Aug 2026 09:45:08 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post61/</guid>
+      <guid>https://anooptube.in/blog/postgresql-18-pgvector-ai/</guid>
       <description>Every few months another vector database shows up with a slick landing page and a Series A. Meanwhile the database most of us already run in production quietly picked up everything it needed to do the same job. I spent the last couple of weeks moving a small RAG prototype off a dedicated vector store and onto plain PostgreSQL 18 with pgvector, mostly out of curiosity about whether it would actually hold up.</description>
     </item>
     
     <item>
       <title>How to Run a Local LLM in 2026: Ollama, Hardware Requirements, and Picking the Right Model</title>
-      <link>https://anooptube.in/blog/post59/</link>
+      <link>https://anooptube.in/blog/run-local-llm-ollama/</link>
       <pubDate>Tue, 18 Aug 2026 15:00:45 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post59/</guid>
+      <guid>https://anooptube.in/blog/run-local-llm-ollama/</guid>
       <description>Every time I open a new tab it&amp;rsquo;s another SaaS wrapper around someone else&amp;rsquo;s API key. At some point I got tired of paying per-token for things I could run on hardware already sitting on my desk. So I spent a weekend actually setting up local LLMs properly — not just running one toy demo, but figuring out what hardware you actually need, which models are worth pulling, and where the real bottlenecks are.</description>
     </item>
     
     <item>
       <title>What Is MCP (Model Context Protocol) and Why It Became AI&#39;s Most Important Protocol in 2026</title>
-      <link>https://anooptube.in/blog/post58/</link>
+      <link>https://anooptube.in/blog/what-is-mcp-model-context-protocol/</link>
       <pubDate>Tue, 18 Aug 2026 15:00:34 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post58/</guid>
+      <guid>https://anooptube.in/blog/what-is-mcp-model-context-protocol/</guid>
       <description>Every AI product I use daily — Claude, ChatGPT, Gemini, Copilot, Cursor — quietly picked up support for the same protocol this year, and I kept running into it before I actually understood what it was. I&amp;rsquo;d see &amp;ldquo;MCP server&amp;rdquo; mentioned in a plugin&amp;rsquo;s README, or a coworker would say &amp;ldquo;just wire it up over MCP,&amp;rdquo; and I&amp;rsquo;d nod along without a clear mental model of what was actually happening under the hood.</description>
     </item>
     
     <item>
       <title>OpenClaw: The Open-Source Project That Exploded to 200K&#43; GitHub Stars in 2026</title>
-      <link>https://anooptube.in/blog/post57/</link>
+      <link>https://anooptube.in/blog/openclaw-open-source-ai/</link>
       <pubDate>Tue, 18 Aug 2026 15:00:21 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post57/</guid>
+      <guid>https://anooptube.in/blog/openclaw-open-source-ai/</guid>
       <description>I keep a mental list of repos I check &amp;ldquo;just in case something&amp;rsquo;s happening.&amp;rdquo; OpenClaw wasn&amp;rsquo;t on that list until late January, when it jumped from roughly 9,000 stars to over 60,000 in a matter of days. That kind of curve doesn&amp;rsquo;t happen by accident on GitHub — it happens when a project hits a nerve. Months later, it&amp;rsquo;s sitting past 210,000 stars, and it&amp;rsquo;s worth actually understanding what it is, why it took off, and whether &amp;ldquo;everyone&amp;rsquo;s starring it&amp;rdquo; is a good enough reason for you to install it.</description>
     </item>
     
     <item>
       <title>5 Agentic AI Design Patterns Every Developer Should Know in 2026</title>
-      <link>https://anooptube.in/blog/post56/</link>
+      <link>https://anooptube.in/blog/agentic-ai-design-patterns/</link>
       <pubDate>Mon, 17 Aug 2026 15:00:17 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post56/</guid>
+      <guid>https://anooptube.in/blog/agentic-ai-design-patterns/</guid>
       <description>Every &amp;ldquo;how to build an AI agent&amp;rdquo; tutorial teaches you one loop and stops there. Fine for a demo, useless the first time you&amp;rsquo;re staring at a real system that needs to decide between five different ways of wiring an LLM into a workflow. What I kept missing was the thing every other corner of software engineering already has: a catalog. Not &amp;ldquo;here&amp;rsquo;s how to build an agent&amp;rdquo; — here&amp;rsquo;s the menu of patterns, when each one earns its complexity, and what breaks when you pick the wrong one.</description>
     </item>
     
     <item>
       <title>Best AI Coding Assistants in 2026: Claude Code vs Cursor vs Kilo Code</title>
-      <link>https://anooptube.in/blog/post51/</link>
+      <link>https://anooptube.in/blog/best-ai-coding-assistants-2026/</link>
       <pubDate>Sun, 16 Aug 2026 13:11:18 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post51/</guid>
+      <guid>https://anooptube.in/blog/best-ai-coding-assistants-2026/</guid>
       <description>I&amp;rsquo;ve been rotating between three AI coding tools for the past few weeks, and every time someone asks me &amp;ldquo;which one should I use,&amp;rdquo; my answer starts with &amp;ldquo;depends what you&amp;rsquo;re actually trying to do&amp;rdquo; — because these three aren&amp;rsquo;t really competing for the same job anymore.
 That answer used to annoy people. They wanted a single winner. But after using all three on real projects — not demos, not toy repos, actual client work and my own side projects — I&amp;rsquo;ve come around to the idea that the &amp;ldquo;best AI coding assistant&amp;rdquo; question is the wrong question.</description>
     </item>
     
     <item>
       <title>What&#39;s New in Flutter 3.44 and Dart 3.12: Agentic Hot Reload and Genkit AI</title>
-      <link>https://anooptube.in/blog/post53/</link>
+      <link>https://anooptube.in/blog/flutter-3-44-dart-3-12-whats-new/</link>
       <pubDate>Sun, 16 Aug 2026 13:11:18 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post53/</guid>
+      <guid>https://anooptube.in/blog/flutter-3-44-dart-3-12-whats-new/</guid>
       <description>Flutter 3.44 has been out since May, and by the time I got around to actually upgrading a project, I realized I&amp;rsquo;d been ignoring the more interesting half of the release. It&amp;rsquo;s not just UI widgets anymore — it&amp;rsquo;s AI tooling baked straight into the framework. I spent a weekend actually using Agentic Hot Reload, wiring up a Genkit flow, and pointing an AI coding assistant at the new Dart and Flutter MCP Server.</description>
     </item>
     
     <item>
       <title>Build a Simple AI Agent in Python (No Framework Needed)</title>
-      <link>https://anooptube.in/blog/post50/</link>
+      <link>https://anooptube.in/blog/python-ai-agent-from-scratch/</link>
       <pubDate>Sat, 15 Aug 2026 19:48:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post50/</guid>
+      <guid>https://anooptube.in/blog/python-ai-agent-from-scratch/</guid>
       <description>Every &amp;ldquo;build an AI agent&amp;rdquo; tutorial I ran into lately starts with pip install langchain or pip install langgraph. Useful tools, but they hide the actual mechanism. Before reaching for a framework, I wanted to see the loop with my own eyes — so I built the smallest working agent I could, in plain Python.
 Turns out it&amp;rsquo;s not much code. The core loop fits in about 60 lines. This post walks through building that loop from scratch: what an agent actually is, what the ReAct pattern means in practice, the full working code, a real trace of it reasoning through a task, the ways it breaks, and when you should stop doing this yourself and reach for a framework.</description>
     </item>
     
     <item>
       <title>Vibe Coding Is Dead, Long Live Agentic Engineering</title>
-      <link>https://anooptube.in/blog/post48/</link>
+      <link>https://anooptube.in/blog/vibe-coding-agentic-engineering/</link>
       <pubDate>Sat, 15 Aug 2026 19:48:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post48/</guid>
+      <guid>https://anooptube.in/blog/vibe-coding-agentic-engineering/</guid>
       <description>Six months ago &amp;ldquo;vibe coding&amp;rdquo; meant typing a vague prompt and hoping the output compiled. I did it. It worked until it didn&amp;rsquo;t — the moment a codebase got past toy-project size, prompt-and-hope fell apart. What replaced it, quietly, wasn&amp;rsquo;t a better prompt. It was a different job description.
 The shift nobody announced I still write code every day. I just don&amp;rsquo;t type most of it anymore. The work moved up a level: instead of implementing a function, I write a spec for what the function needs to do, constraints it has to respect, and then I watch an agent build it.</description>
     </item>

@@ -9,10 +9,10 @@
     <lastBuildDate>Wed, 19 Aug 2026 09:45:08 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/pgvector/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>PostgreSQL 18 and pgvector: Building AI-Native Applications on Postgres in 2026</title>
-      <link>https://anooptube.in/blog/post61/</link>
+      <link>https://anooptube.in/blog/postgresql-18-pgvector-ai/</link>
       <pubDate>Wed, 19 Aug 2026 09:45:08 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post61/</guid>
+      <guid>https://anooptube.in/blog/postgresql-18-pgvector-ai/</guid>
       <description>Every few months another vector database shows up with a slick landing page and a Series A. Meanwhile the database most of us already run in production quietly picked up everything it needed to do the same job. I spent the last couple of weeks moving a small RAG prototype off a dedicated vector store and onto plain PostgreSQL 18 with pgvector, mostly out of curiosity about whether it would actually hold up.</description>
     </item>
     

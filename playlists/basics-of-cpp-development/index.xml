@@ -9,19 +9,19 @@
     <lastBuildDate>Tue, 01 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/playlists/basics-of-cpp-development/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Hexagonal Architecture (Ports &amp; Adapters) Explained: When to Use It in 2026</title>
-      <link>https://anooptube.in/blog/post81/</link>
+      <link>https://anooptube.in/blog/hexagonal-architecture-ports-adapters/</link>
       <pubDate>Tue, 01 Dec 2026 09:00:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post81/</guid>
+      <guid>https://anooptube.in/blog/hexagonal-architecture-ports-adapters/</guid>
       <description>I inherited a codebase a few years back where every business rule was tangled directly into database calls and HTTP handlers — testing a pricing rule meant spinning up a real database, and swapping the payment provider meant touching code in a dozen unrelated files. Hexagonal architecture is the pattern that&amp;rsquo;s meant to prevent exactly that, and it keeps showing up in 2026 architecture roundups next to microservices and event-driven design for a reason.</description>
     </item>
     
     <item>
       <title>Mastering std::list in C&#43;&#43;</title>
-      <link>https://anooptube.in/blog/post39/</link>
+      <link>https://anooptube.in/blog/cpp-std-list/</link>
       <pubDate>Mon, 11 Aug 2025 10:32:09 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post39/</guid>
+      <guid>https://anooptube.in/blog/cpp-std-list/</guid>
       <description>The std::list container in C++ is part of the Standard Template Library (STL) and implements a doubly linked list.
 It allows fast insertion and deletion anywhere in the sequence, but does not allow random access like vectors.
     Watch on YouTube    Key Characteristics  Doubly linked list implementation. Elements are not stored contiguously in memory. Fast insertion and deletion at any position — O(1) if the iterator is known.</description>
@@ -29,10 +29,10 @@ It allows fast insertion and deletion anywhere in the sequence, but does not all
     
     <item>
       <title>Mastering std::set in C&#43;&#43;</title>
-      <link>https://anooptube.in/blog/post38/</link>
+      <link>https://anooptube.in/blog/cpp-std-set/</link>
       <pubDate>Sun, 10 Aug 2025 10:17:49 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post38/</guid>
+      <guid>https://anooptube.in/blog/cpp-std-set/</guid>
       <description>The std::set container in C++ is part of the Standard Template Library (STL) and is used to store unique elements in a sorted order.
 It’s a powerful associative container when you need quick lookups, automatic sorting, and no duplicate values.
     Watch on YouTube    Key Characteristics  Stores only unique elements (duplicates are not allowed). Sorted order of elements (by default, ascending). Fast search, insertion, and deletion — average O(log n) complexity.</description>
@@ -40,10 +40,10 @@ It’s a powerful associative container when you need quick lookups, automatic s
     
     <item>
       <title>std::map in C&#43;&#43;</title>
-      <link>https://anooptube.in/blog/post37/</link>
+      <link>https://anooptube.in/blog/cpp-std-map/</link>
       <pubDate>Sat, 09 Aug 2025 18:14:55 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post37/</guid>
+      <guid>https://anooptube.in/blog/cpp-std-map/</guid>
       <description>When you need to store key-value pairs in C++ while maintaining the keys in sorted order, the STL’s std::map is your go-to container.
 It’s part of the associative containers family, using a balanced binary search tree (typically a Red-Black Tree ) under the hood.
     Watch on YouTube    1. Overview of std::map Key Features  Stores elements as key → value pairs Keys are unique (duplicates are not allowed) Automatically sorts keys in ascending order (custom comparators allowed) Logarithmic time complexity for insert, search, and delete Uses &amp;lt;map&amp;gt; header  Syntax:</description>
@@ -51,32 +51,32 @@ It’s part of the associative containers family, using a balanced binary search
     
     <item>
       <title>std::pair and std::tuple in C&#43;&#43;</title>
-      <link>https://anooptube.in/blog/post36/</link>
+      <link>https://anooptube.in/blog/cpp-std-pair-tuple/</link>
       <pubDate>Sat, 09 Aug 2025 10:35:10 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post36/</guid>
+      <guid>https://anooptube.in/blog/cpp-std-pair-tuple/</guid>
       <description>When working with C++, sometimes you need to group multiple values together without creating a full-fledged struct or class. That’s where std::pair and std::tuple come in.
 Both are part of the Standard Template Library (STL) and help store multiple elements in a single object — but they differ in flexibility and size.
 In this blog, we’ll explore their syntax, features, and practical examples so you can use them effectively in your C++ projects.</description>
     </item>
     
     <item>
-      <title>std::vector | Vector in C&#43;&#43;</title>
-      <link>https://anooptube.in/blog/post35/</link>
+      <title>std::vector in C&#43;&#43;: Complete Guide with Examples</title>
+      <link>https://anooptube.in/blog/cpp-std-vector/</link>
       <pubDate>Fri, 08 Aug 2025 20:22:41 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post35/</guid>
+      <guid>https://anooptube.in/blog/cpp-std-vector/</guid>
       <description>In C++, std::vector is a dynamic array provided by the Standard Template Library (STL). Unlike traditional arrays with fixed size, a vector can grow or shrink at runtime, making it one of the most widely used containers in modern C++ programming.
      Watch on YouTube     Key Points:   Stores elements contiguously in memory (like arrays).
   Automatically manages memory allocation.</description>
     </item>
     
     <item>
-      <title>Constants (const)</title>
-      <link>https://anooptube.in/blog/post26/</link>
+      <title>const in C&#43;&#43;: Constant Variables and Constant Pointers</title>
+      <link>https://anooptube.in/blog/cpp-const-constants/</link>
       <pubDate>Sat, 09 Sep 2023 14:20:20 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post26/</guid>
+      <guid>https://anooptube.in/blog/cpp-const-constants/</guid>
       <description>In C++, the const keyword is used to declare a constant or to specify that a variable or function parameter should not be modified.
      Watch on YouTube     It can be applied to
  variables function parameters member functions member variables of classes  Here&amp;rsquo;s how const is used in various contexts:
@@ -84,159 +84,159 @@ In this blog, we’ll explore their syntax, features, and practical examples so 
     </item>
     
     <item>
-      <title>C&#43;&#43; Reference (&amp;)</title>
-      <link>https://anooptube.in/blog/post25/</link>
+      <title>Reference and const Reference in C&#43;&#43;</title>
+      <link>https://anooptube.in/blog/cpp-reference-const-reference/</link>
       <pubDate>Sun, 27 Aug 2023 18:56:49 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post25/</guid>
+      <guid>https://anooptube.in/blog/cpp-reference-const-reference/</guid>
       <description>In C++, references are a way to create an alias for an existing variable. They provide an alternative name to access the same memory location as the original variable. References are often used for passing arguments to functions, especially to avoid making copies of large objects.
 There are two main types of references in C++:
  references (also known as lvalue references) const references.  1. Reference (&amp;amp;) Syntax: type &amp;amp;referenceName = existingVariable; A reference must be initialized when declared.</description>
     </item>
     
     <item>
-      <title>Recursion</title>
-      <link>https://anooptube.in/blog/post24/</link>
+      <title>Recursion in C&#43;&#43; with Examples</title>
+      <link>https://anooptube.in/blog/cpp-recursion/</link>
       <pubDate>Sat, 17 Jun 2023 22:06:52 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post24/</guid>
+      <guid>https://anooptube.in/blog/cpp-recursion/</guid>
       <description>Recursion is a programming concept where a function calls itself during its execution. In C++, recursion allows you to solve complex problems by breaking them down into smaller, simpler versions of the same problem.
 To implement recursion in C++, you typically define a function that calls itself until it reaches a base case, which is a condition that terminates the recursive calls.
 For Example, in order to print n numbers, the base concept is output the a given number and the condition is to print the number is less than or equal to the given limit say n.</description>
     </item>
     
     <item>
-      <title>Function Objects</title>
-      <link>https://anooptube.in/blog/post23/</link>
+      <title>Function Objects (Functors) in C&#43;&#43;</title>
+      <link>https://anooptube.in/blog/cpp-function-objects-functors/</link>
       <pubDate>Fri, 02 Jun 2023 21:48:13 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post23/</guid>
+      <guid>https://anooptube.in/blog/cpp-function-objects-functors/</guid>
       <description>In C++, a function can be treated as an object using function pointers or function objects (also known as functors). Function objects are objects that can be invoked like functions.
 They provide a way to encapsulate a function within an object, allowing it to be passed around, stored in data structures, or used in algorithms that require callable entities.
 A functions can be treated as first-class citizens, meaning they can be assigned to variables, passed as arguments to other functions, and returned from functions.</description>
     </item>
     
     <item>
-      <title>Friend Function</title>
-      <link>https://anooptube.in/blog/post22/</link>
+      <title>Friend Function in C&#43;&#43; with Examples</title>
+      <link>https://anooptube.in/blog/cpp-friend-function/</link>
       <pubDate>Mon, 24 Apr 2023 18:34:49 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post22/</guid>
+      <guid>https://anooptube.in/blog/cpp-friend-function/</guid>
       <description>In C++, classes have three access modifiers that determine the level of access to class members. These are: public, private, and protected.
 Private and protected members are accessible only within the class and its subclasses, whereas public members are accessible anywhere.
 Private members are declared with the private keyword in the class definition. Private members cannot be accessed outside of the class or its friend functions. This means that only the members of the class or its friend functions can access them.</description>
     </item>
     
     <item>
-      <title>Pure Virtual Functions</title>
-      <link>https://anooptube.in/blog/post21/</link>
+      <title>Pure Virtual Functions and Abstract Classes in C&#43;&#43;</title>
+      <link>https://anooptube.in/blog/cpp-pure-virtual-functions/</link>
       <pubDate>Thu, 20 Apr 2023 21:51:16 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post21/</guid>
+      <guid>https://anooptube.in/blog/cpp-pure-virtual-functions/</guid>
       <description>In C++, a pure virtual function is a virtual function that is declared in a base class but does not provide an implementation.
 Syntax: virtual return_type functionName(parameters) = 0; Where  = 0  at the end of the declaration indicates that the function is pure virtual.
 A class that contains one or more pure virtual functions is called an abstract class, and it cannot be instantiated (can not create an object for this class).</description>
     </item>
     
     <item>
-      <title>Virtual Functions</title>
-      <link>https://anooptube.in/blog/post20/</link>
+      <title>Virtual Functions in C&#43;&#43; with Examples</title>
+      <link>https://anooptube.in/blog/cpp-virtual-functions/</link>
       <pubDate>Thu, 20 Apr 2023 18:58:41 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post20/</guid>
+      <guid>https://anooptube.in/blog/cpp-virtual-functions/</guid>
       <description>In C++, a virtual function is a member function of a class that can be overridden in a derived class. When a virtual function is called on a derived class object, the function of the derived class is called instead of the function of the base class. This is known as dynamic binding or runtime polymorphism.
 Syntax: virtual return_type functionName() { //body of the function  return statement; } Suppose we have a base class named Shape and three derived classes named Circle and Rectangle and Triangle.</description>
     </item>
     
     <item>
-      <title>Arrow Operator</title>
-      <link>https://anooptube.in/blog/post17/</link>
+      <title>Arrow Operator (-&gt;) in C&#43;&#43; with Examples</title>
+      <link>https://anooptube.in/blog/cpp-arrow-operator/</link>
       <pubDate>Sat, 01 Apr 2023 19:50:04 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post17/</guid>
+      <guid>https://anooptube.in/blog/cpp-arrow-operator/</guid>
       <description>We can create a pointer variable for Complex data types such as struct and class. Also we can create a pointer for class and struct in stack and heap As similar as primitive data types.
 Syntax className *pointerName; pointerName = &amp;amp;classObjectName; Example struct Student { int mark; std::string name; }; int main(int argc, char const *argv[]) { Student s; s.mark = 10; s.name = &amp;#34;ANOOP&amp;#34;; Student *sPtr = &amp;amp;s; } Accessing data members using pointer: We can access data members of a struct/class pointer variable by using * operator with .</description>
     </item>
     
     <item>
-      <title>New and Delete Operators</title>
-      <link>https://anooptube.in/blog/post16/</link>
+      <title>new and delete Operators in C&#43;&#43;: Stack vs Heap Memory</title>
+      <link>https://anooptube.in/blog/cpp-new-delete-operators/</link>
       <pubDate>Wed, 29 Mar 2023 19:23:16 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post16/</guid>
+      <guid>https://anooptube.in/blog/cpp-new-delete-operators/</guid>
       <description>C++ allows us to create variables at runtime. The variable can be created in Stack memory or Heap memory.
 Memory Layout in C++ Stack Memory Functions are allocated stack memory every time they are called by the machine. Whenever a new local variable is declared, more stack memory is allocated to store the variable in that function.
 Stacks grow downward when such allocations are made. All local variables of this function become invalid after the function returns, since the stack memory of this function is deallocated.</description>
     </item>
     
     <item>
-      <title>Basics Of Pointers</title>
-      <link>https://anooptube.in/blog/post15/</link>
+      <title>Pointers in C&#43;&#43; for Beginners</title>
+      <link>https://anooptube.in/blog/cpp-pointers-basics/</link>
       <pubDate>Sat, 18 Mar 2023 19:41:47 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post15/</guid>
+      <guid>https://anooptube.in/blog/cpp-pointers-basics/</guid>
       <description>A pointer is a special type of variable that can hold the memory address of an another variable.
 Overview of C++ Pointers 1. Accessing address of a variable We can access the memory address of a variable by &amp;amp; symbol
 int x = 10; &amp;amp;x // gives the memory address  Example #include &amp;lt;iostream&amp;gt; int main() { int mark = 300; int age = 24; int salary = 17000; std::cout &amp;lt;&amp;lt; &amp;#34;Address of mark: &amp;#34;&amp;lt;&amp;lt; &amp;amp;mark &amp;lt;&amp;lt; std::endl; std::cout &amp;lt;&amp;lt; &amp;#34;Address of age: &amp;#34; &amp;lt;&amp;lt; &amp;amp;age &amp;lt;&amp;lt; std::endl; std::cout &amp;lt;&amp;lt; &amp;#34;Address of salary: &amp;#34; &amp;lt;&amp;lt; &amp;amp;salary &amp;lt;&amp;lt; std::endl; } 2.</description>
     </item>
     
     <item>
-      <title>Function Overriding</title>
-      <link>https://anooptube.in/blog/post14/</link>
+      <title>Function Overriding in C&#43;&#43; with Examples</title>
+      <link>https://anooptube.in/blog/cpp-function-overriding/</link>
       <pubDate>Wed, 15 Mar 2023 23:08:47 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post14/</guid>
+      <guid>https://anooptube.in/blog/cpp-function-overriding/</guid>
       <description>Our knowledge of inheritance begins with the fact that we can create derived classes from a base class, which is one of the core features of OOP. A derived class inherits the features of a base class.
 Assume that the same function is defined in both the derived class and the based class. When we call this function using the object of the derived class, the derived class&amp;rsquo;s function is executed.</description>
     </item>
     
     <item>
-      <title>Inheritance</title>
-      <link>https://anooptube.in/blog/post13/</link>
+      <title>Inheritance in C&#43;&#43; with Examples</title>
+      <link>https://anooptube.in/blog/cpp-inheritance/</link>
       <pubDate>Thu, 05 Jan 2023 15:50:10 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post13/</guid>
+      <guid>https://anooptube.in/blog/cpp-inheritance/</guid>
       <description>C++ supports inheritance as a key feature of Object Oriented Programming (OOP). It is a method for creating new classes (derived classes) from existing classes (base classes).
 Base class and Derived class A derived class inherits the features of a base class as well as its own features.
 Each shape has two properties, for example area and perimeter. And child classes should be able to access these properties, so we have given them the protected access specifier.</description>
     </item>
     
     <item>
-      <title>C v/s C&#43;&#43;</title>
-      <link>https://anooptube.in/blog/post12/</link>
+      <title>C vs C&#43;&#43;: 10 Key Differences Explained</title>
+      <link>https://anooptube.in/blog/c-vs-cpp-differences/</link>
       <pubDate>Mon, 26 Dec 2022 19:07:45 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post12/</guid>
+      <guid>https://anooptube.in/blog/c-vs-cpp-differences/</guid>
       <description>1. File Extension:  C - Files are saved with .c extension. C++ - Files are saved with .cpp extension.  2. Area of usage:  C - Embedded devices And system-level code. C++ - Gaming,networking and server-side applications.  3. Compatibility:  C - The C compiler isn’t able to execute the C++ code. C++ - C++ is a superset of C so C++ is able to run most C code.</description>
     </item>
     
     <item>
-      <title>C&#43;&#43; Input and Output Functions</title>
-      <link>https://anooptube.in/blog/post11/</link>
+      <title>Input and Output in C&#43;&#43;: cin and cout Explained</title>
+      <link>https://anooptube.in/blog/cpp-input-output-cin-cout/</link>
       <pubDate>Wed, 14 Dec 2022 19:36:41 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post11/</guid>
+      <guid>https://anooptube.in/blog/cpp-input-output-cin-cout/</guid>
       <description>1. Output Functions. The output functions display the results to the user.
 User ---/ Result/Output -- Syntax: #include &amp;lt;iostream&amp;gt; std::cout &amp;lt;&amp;lt; &amp;#34;message&amp;#34; ; std::cout &amp;lt;&amp;lt; variables; Example: #include &amp;lt;iostream&amp;gt; int main() { // print strings  std::cout &amp;lt;&amp;lt; &amp;#34;Welcome to #anooptube\n&amp;#34;; int age = 18; double salary = 12000.50; // print the variables  std::cout &amp;lt;&amp;lt; age &amp;lt;&amp;lt; std::endl; std::cout &amp;lt;&amp;lt; salary &amp;lt;&amp;lt; std::endl; // print two or more variables  std::cout &amp;lt;&amp;lt; &amp;#34;Your age is: &amp;#34; &amp;lt;&amp;lt; age &amp;lt;&amp;lt; &amp;#34; and salary is: &amp;#34; &amp;lt;&amp;lt; salary &amp;lt;&amp;lt; std::endl; return 0; } To print a new line, use std::endl or \n</description>
     </item>
     
     <item>
-      <title>Abstraction &amp; Encapsulation</title>
-      <link>https://anooptube.in/blog/post10/</link>
+      <title>Abstraction and Encapsulation in C&#43;&#43;</title>
+      <link>https://anooptube.in/blog/cpp-abstraction-encapsulation/</link>
       <pubDate>Sat, 03 Dec 2022 14:52:58 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post10/</guid>
+      <guid>https://anooptube.in/blog/cpp-abstraction-encapsulation/</guid>
       <description>1. Abstraction Data Abstraction involves presenting only the essential details to the outside world, i.e., representing only the essential details inside the program, and hiding the other details.
 How to achieve Abstraction 1. By Header files. Example:
  Create a header file person.h  // person.h  #ifndef ANOOP_TUBE_PERSON_H #define ANOOP_TUBE_PERSON_H  #include&amp;lt;iostream&amp;gt; class Person { public: Person(std::string name_); std::string getName(); void setName(std::string name_); private: std::string name; }; #endif create a file person.</description>
     </item>
     
     <item>
-      <title>Create Header Files</title>
-      <link>https://anooptube.in/blog/post9/</link>
+      <title>How to Create Header Files in C&#43;&#43;</title>
+      <link>https://anooptube.in/blog/cpp-header-files/</link>
       <pubDate>Sat, 03 Dec 2022 12:49:20 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post9/</guid>
+      <guid>https://anooptube.in/blog/cpp-header-files/</guid>
       <description>A header file contains the declarations and definitions of functions and macros.
 Types:  System header files.  Example : iostream , vector, string ..etc.
 User defined header files.  How to use header files We use a special pre-processor directive called #include to use/include header files.
@@ -244,11 +244,11 @@ Syntax for System header files: #include &amp;lt;header_file_name&amp;gt; Exampl
     </item>
     
     <item>
-      <title>How to create a namespace in C&#43;&#43;</title>
-      <link>https://anooptube.in/blog/post8/</link>
+      <title>How to Create a Namespace in C&#43;&#43; with Examples</title>
+      <link>https://anooptube.in/blog/cpp-namespace/</link>
       <pubDate>Wed, 30 Nov 2022 19:13:59 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post8/</guid>
+      <guid>https://anooptube.in/blog/cpp-namespace/</guid>
       <description>In C++ programming, a namespace is a collection of names or identifiers related to one another.
 Syntax: namespace namespace_name { // code here } Example: namespace anooptube_namespace { int getName() { std::cout &amp;lt;&amp;lt; &amp;#34;#anooptube&amp;#34; &amp;lt;&amp;lt; std::endl; } } How to create a arithmetic namespace Step-1:   Create a header file named  arithmetic.h 
   Add header guards.
@@ -256,51 +256,51 @@ Syntax: namespace namespace_name { // code here } Example: namespace anooptube_n
     </item>
     
     <item>
-      <title>String and Boolean</title>
-      <link>https://anooptube.in/blog/post6/</link>
+      <title>String and Boolean in C&#43;&#43;: bool, C-Style Strings and std::string</title>
+      <link>https://anooptube.in/blog/cpp-string-and-boolean/</link>
       <pubDate>Fri, 18 Nov 2022 22:51:46 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post6/</guid>
+      <guid>https://anooptube.in/blog/cpp-string-and-boolean/</guid>
       <description>1. Boolean  bool is a data type which can hold the values true or false.  Syntax: bool varName = value; Example: #include &amp;lt;iostream&amp;gt; int main() { bool varName1 = true; bool varName2 = false; std::cout &amp;lt;&amp;lt; varName1 &amp;lt;&amp;lt; std::endl; std::cout &amp;lt;&amp;lt; varName2 &amp;lt;&amp;lt; std::endl; int age; std::cout &amp;lt;&amp;lt; &amp;#34;Enter your age:&amp;#34;; std::cin &amp;gt;&amp;gt; age; bool isGreater18 = age &amp;gt;= 18; std::cout &amp;lt;&amp;lt; &amp;#34;isGreater18: &amp;#34; &amp;lt;&amp;lt; isGreater18; } Related videos: link 2.</description>
     </item>
     
     <item>
-      <title>Class and Objects in C&#43;&#43;</title>
-      <link>https://anooptube.in/blog/post5/</link>
+      <title>Class and Objects in C&#43;&#43; with Examples</title>
+      <link>https://anooptube.in/blog/cpp-class-and-objects/</link>
       <pubDate>Fri, 18 Nov 2022 22:45:30 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post5/</guid>
+      <guid>https://anooptube.in/blog/cpp-class-and-objects/</guid>
       <description>1. Class   A class is a template(prototype) for the object.
   class is collection of data and its functions/methods
   Related videos link --  --  -- Syntax: class ClassName { // body of class  access_specifier: // data  // methods / functions  }; Example: class Rectangle { public: // data members  double length; double width; // functions / methods  double getArea() { return length * width; } }; 2.</description>
     </item>
     
     <item>
-      <title>Constructor &amp; Destructor</title>
-      <link>https://anooptube.in/blog/post4/</link>
+      <title>Constructor and Destructor in C&#43;&#43; with Examples</title>
+      <link>https://anooptube.in/blog/cpp-constructor-destructor/</link>
       <pubDate>Fri, 18 Nov 2022 22:45:26 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post4/</guid>
+      <guid>https://anooptube.in/blog/cpp-constructor-destructor/</guid>
       <description>1. Constructor  A special type of member function. Constructor called automatically when an object is created. Constructor Name is same as Class Name. Constructor has no return type.  Related videos link Constructor Types  Default Constructor. Parameterized Constructor.  2. Destructor  A special type of member function. Destructor called automatically when an object is deleted. Destructor Name is same as Class Name. Destructor has no return type.  atOptions = { &#39;key&#39; : &#39;7bcf1a30bafb5e9c097af1c911fd1119&#39;, &#39;format&#39; : &#39;iframe&#39;, &#39;height&#39; : 250, &#39;width&#39; : 300, &#39;params&#39; : {} };   Example Program class Rectangle { public: // Default Constructor  Rectangle() { std::cout &amp;lt;&amp;lt; &amp;#34;Default Constructor called&amp;#34; &amp;lt;&amp;lt; std::endl; length = 0; width = 0; } // Parameterized Constructor  Rectangle(int len, int wid) { std::cout &amp;lt;&amp;lt; &amp;#34;Parameterized Constructor called&amp;#34; &amp;lt;&amp;lt; std::endl; length = len; width = wid; } // Destructor  ~Rectangle() { std::cout &amp;lt;&amp;lt; &amp;#34;Destructor called &amp;#34; &amp;lt;&amp;lt; std::endl; } // functions  double getArea() { return length * width; } // data members  double length; double width; }; int main() { // Program start here  Rectangle r1(20,20); // accessing the members  // dot operator &amp;#34;.</description>
     </item>
     
     <item>
-      <title>Operator Overloading</title>
-      <link>https://anooptube.in/blog/post3/</link>
+      <title>Operator Overloading in C&#43;&#43; with Examples</title>
+      <link>https://anooptube.in/blog/cpp-operator-overloading/</link>
       <pubDate>Fri, 18 Nov 2022 22:45:15 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post3/</guid>
+      <guid>https://anooptube.in/blog/cpp-operator-overloading/</guid>
       <description>A special function  operator  can be used to overload operators.
 Related videos  Part-1 - link  Part-2 - link   Syntax return_type operator operator_symbol(arguments) { //body  return value } where operator_symbol can be
 %, +, -, *, / , ++, --, !, ==, !=, &amp;gt;=, &amp;lt;= , &amp;amp;&amp;amp; , || , =, +=,*=, /=,-=, %= , [ ], &amp;amp;, |, &amp;lt;&amp;lt;, &amp;gt;&amp;gt;, ^, ~ 4 operators that cannot be overloaded in C++ 1.</description>
     </item>
     
     <item>
-      <title>Overloading in C&#43;&#43;</title>
-      <link>https://anooptube.in/blog/post2/</link>
+      <title>Function and Constructor Overloading in C&#43;&#43;</title>
+      <link>https://anooptube.in/blog/cpp-function-constructor-overloading/</link>
       <pubDate>Fri, 18 Nov 2022 20:04:52 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post2/</guid>
+      <guid>https://anooptube.in/blog/cpp-function-constructor-overloading/</guid>
       <description>Types Of Overloading   Constructor Overloading
   Function Overloading
   Related video link 1. Constructor Overloading   All constructors have same name but
@@ -309,11 +309,11 @@ Related videos  Part-1 - link  Part-2 - link   Syntax return_type operator opera
     </item>
     
     <item>
-      <title>Access Modifiers/Specifiers</title>
-      <link>https://anooptube.in/blog/post1/</link>
+      <title>Access Modifiers in C&#43;&#43;: public, private and protected</title>
+      <link>https://anooptube.in/blog/cpp-access-modifiers/</link>
       <pubDate>Thu, 17 Nov 2022 23:12:05 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post1/</guid>
+      <guid>https://anooptube.in/blog/cpp-access-modifiers/</guid>
       <description>Types Of Access Specifiers  Public Private Protected  Related videos link 1. Public public members can be access from any part of the program.
 class Rectangle { public: Rectangle() { length = 0; width = 0; } Rectangle(double l, double w) { length = l; width = w; } double getArea() { return length * width; } double length, width; }; int main(int argc, char const *argv[]) { Rectangle r1(10,20); std::cout &amp;lt;&amp;lt; &amp;#34;length :&amp;#34; &amp;lt;&amp;lt; r1.</description>
     </item>

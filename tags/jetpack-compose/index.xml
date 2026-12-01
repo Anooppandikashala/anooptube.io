@@ -9,10 +9,10 @@
     <lastBuildDate>Mon, 17 Aug 2026 15:00:04 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/jetpack-compose/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Jetpack Compose Goes Compose-First in 2026: What Android Developers Need to Know</title>
-      <link>https://anooptube.in/blog/post55/</link>
+      <link>https://anooptube.in/blog/jetpack-compose-first-2026/</link>
       <pubDate>Mon, 17 Aug 2026 15:00:04 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post55/</guid>
+      <guid>https://anooptube.in/blog/jetpack-compose-first-2026/</guid>
       <description>I spent last week migrating a legacy RecyclerView screen to Compose, and about halfway through I realized I wasn&amp;rsquo;t doing it because I felt like it anymore — I was doing it because Google just told the entire Android ecosystem that Views is no longer where new work happens. That&amp;rsquo;s a bigger deal than another Compose point release, so I want to walk through what actually changed at I/O 2026, what&amp;rsquo;s new in Compose 1.</description>
     </item>
     

@@ -1,0 +1,2206 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
+
+    <link rel="icon" href="https://anooptube.in/favicon.svg">
+    <link rel="canonical" href="https://anooptube.in/blog/ghost-hunter-javascript-game-part-2/" />
+
+    <title>Build a Ghost Hunter Game in JavaScript - Part 2 | #anooptube</title>
+
+    <script>
+     
+    try { if (localStorage.getItem('darkmode') !== 'light') document.documentElement.classList.add('dark'); }
+    catch (e) { document.documentElement.classList.add('dark'); }
+    </script><meta name="description" content="Build a Ghost Hunter browser game with HTML, CSS and JavaScript. Part 2: the full source code explained, with a playable online demo." /><meta name="author" content="ANOOP P" /><link rel="stylesheet" href="https://anooptube.in/css/styles.min.cbd5e7222b04ee6ec4b2adf221d658e42b8448faaeb693a28763b13501115360.css" integrity="sha256-y9XnIisE7m7Esq3yIdZY5CuESPqutpOih2OxNQERU2A=" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet" />
+
+    
+    
+
+    <meta property="og:title" content="Build a Ghost Hunter Game in JavaScript - Part 2" />
+<meta property="og:description" content="Build a Ghost Hunter browser game with HTML, CSS and JavaScript. Part 2: the full source code explained, with a playable online demo." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://anooptube.in/blog/ghost-hunter-javascript-game-part-2/" /><meta property="article:section" content="blog" />
+<meta property="article:published_time" content="2023-04-16T18:38:24+05:30" />
+<meta property="article:modified_time" content="2023-04-16T18:38:24+05:30" />
+
+
+
+
+    
+
+    
+    <meta property="og:image" content="https://anooptube.in/thumbs/game_development_2.webp" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="720" />
+    <meta property="og:image:alt" content="Build a Ghost Hunter Game in JavaScript - Part 2" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Build a Ghost Hunter Game in JavaScript - Part 2" />
+    <meta name="twitter:description" content="Build a Ghost Hunter browser game with HTML, CSS and JavaScript. Part 2: the full source code explained, with a playable online demo." />
+    <meta name="twitter:image" content="https://anooptube.in/thumbs/game_development_2.webp" />
+    <link rel="preload" as="image" href="/thumbs/game_development_2.webp" fetchpriority="high" />
+
+    
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    
+
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CT7Q0CNLC2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-CT7Q0CNLC2', { 'anonymize_ip': true });
+    </script>
+
+    
+    <script data-goatcounter="https://anooptube.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9749303862760552" crossorigin="anonymous"></script>
+
+    
+    <script>
+    (function () {
+      function scaleAd(container) {
+        var iframe = container.querySelector('iframe');
+        if (!iframe) return;
+        var adW = parseInt(iframe.getAttribute('width') || iframe.offsetWidth || 728, 10);
+        var adH = parseInt(iframe.getAttribute('height') || iframe.offsetHeight || 90, 10);
+        var cW = container.offsetWidth;
+        if (cW > 0 && cW < adW) {
+          var ratio = cW / adW;
+          iframe.style.transform = 'scale(' + ratio + ')';
+          iframe.style.transformOrigin = 'left top';
+          container.style.height = Math.ceil(adH * ratio) + 'px';
+        } else {
+          iframe.style.transform = '';
+          container.style.height = '';
+        }
+      }
+
+      function initAdScaling() {
+        var containers = document.querySelectorAll('.ad-container');
+        if (!containers.length) return;
+        var observer = new MutationObserver(function (mutations) {
+          mutations.forEach(function (m) {
+            m.addedNodes.forEach(function (node) {
+              if (node.nodeType === 1) {
+                var iframe = node.tagName === 'IFRAME' ? node : node.querySelector('iframe');
+                if (iframe) scaleAd(iframe.closest('.ad-container') || iframe.parentElement);
+              }
+            });
+          });
+        });
+        containers.forEach(function (c) {
+          observer.observe(c, { childList: true, subtree: true });
+        });
+        window.addEventListener('resize', function () {
+          containers.forEach(scaleAd);
+        }, { passive: true });
+      }
+
+      document.addEventListener('DOMContentLoaded', initAdScaling);
+    })();
+    </script>
+
+</head><body class="dark:bg-gray-800 dark:text-white relative flex flex-col min-h-screen"><div id="scroll-progress"></div>
+<header class="anooptube-sticky">
+    <div class="container flex max-w-6xl justify-between gap-4 flex-wrap px-6 py-4 mx-auto relative">
+        <a href="https://anooptube.in/" class="capitalize font-extrabold text-2xl flex items-center" aria-label="#anooptube home">
+            <img src="/logo.webp" alt="#anooptube" width="691" height="160" class="max-w-full anooptube-logo logo-light" />
+            <img src="/logo_dark.webp" alt="#anooptube" width="691" height="160" class="max-w-full anooptube-logo logo-dark" />
+        </a>
+
+        <button class="mobile-menu-button md:hidden" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                <line x1="4" y1="8" x2="20" y2="8" />
+                <line x1="4" y1="16" x2="20" y2="16" />
+            </svg>
+        </button>
+
+        <ul id="mobile-menu" class="mobile-menu absolute z-10 px-6 pb-6 md:p-0 top-full left-0 w-full md:w-auto md:relative hidden md:flex flex-col md:flex-row items-end md:items-center gap-4 lg:gap-7 bg-white dark:bg-gray-900">
+
+            
+            <li>
+                <a href="/"
+                  
+                  >
+                  Home
+                </a>
+            </li>
+            
+            <li>
+                <a href="/blog"
+                  
+                  >
+                  Blogs
+                </a>
+            </li>
+            
+            <li>
+                <a href="/page/about/"
+                  
+                  >
+                  About
+                </a>
+            </li>
+            
+            <li>
+                <a href="https://anooppandikashala.github.io/"
+                  target="_blank"
+                  rel="noopener">
+                  Portfolio
+                </a>
+            </li>
+            
+
+            
+
+
+            <li class="grid place-items-center">
+                <a href="/blog/?q=" class="header-search-btn" aria-label="Search articles">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><line x1="21" y1="21" x2="15" y2="15"/></svg>
+                    <span class="md:hidden">Search</span>
+                </a>
+            </li>
+            
+            <li class="grid place-items-center">
+                <button class="toggle-dark-mode cursor-pointer opacity-60 hover:opacity-100 transition-opacity bg-transparent border-0 p-0 leading-none" id="anooptube-dark-mode-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+                </button>
+            </li>
+            
+        </ul>
+    </div>
+</header>
+<main class="flex-1">   
+
+
+
+<div class="container px-4 md:px-6 mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-6">
+    <div class="col-span-3">
+
+        <article class="prose lg:prose-lg anooptube-bg mx-auto my-8 dark:prose-dark px-2 md:px-4"><nav class="post-breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <a href="/blog">Blog</a>
+    
+    
+    
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <a href="/playlists/game-development/">Game Development</a>
+    
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <span class="post-breadcrumbs-current" title="Build a Ghost Hunter Game in JavaScript - Part 2">Build a Ghost Hunter Game in JavaScript - Part 2</span>
+</nav>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://anooptube.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://anooptube.in/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Game Development",
+      "item": "https://anooptube.in/playlists/game-development/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Build a Ghost Hunter Game in JavaScript - Part 2",
+      "item": "https://anooptube.in/blog/ghost-hunter-javascript-game-part-2/"
+    }
+    
+  ]
+}
+</script>
+<h1 class="post-title">Build a Ghost Hunter Game in JavaScript - Part 2</h1>
+                <p class="post-lead">Build a Ghost Hunter browser game with HTML, CSS and JavaScript. Part 2: the full source code explained, with a playable online demo.</p>
+                
+                <div class="post-meta-strip">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <rect x="4" y="5" width="16" height="16" rx="2"/>
+                            <line x1="16" y1="3" x2="16" y2="7"/>
+                            <line x1="8" y1="3" x2="8" y2="7"/>
+                            <line x1="4" y1="11" x2="20" y2="11"/>
+                        </svg>
+                        
+  
+    April 16, 2023
+  
+
+
+                    </span>
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        12 min read
+                    </span>
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/>
+                            <path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/>
+                            <line x1="3" y1="6" x2="3" y2="19"/>
+                            <line x1="12" y1="6" x2="12" y2="19"/>
+                            <line x1="21" y1="6" x2="21" y2="19"/>
+                        </svg>
+                        2405 words
+                    </span>
+                    
+                    <span class="flex items-center gap-1" id="post-view-count" style="display:none!important">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="2"/>
+                            <path d="M22 12c-2.667 4.667-6 7-10 7s-7.333-2.333-10-7c2.667-4.667 6-7 10-7s7.333 2.333 10 7"/>
+                        </svg>
+                        <span id="post-view-count-text"></span>
+                    </span>
+                    <script>
+                    (window.requestIdleCallback || function(fn){ setTimeout(fn, 200); })(function () {
+                        fetch('https://anooptube.goatcounter.com/counter/' + encodeURIComponent(window.location.pathname) + '.json')
+                            .then(function (r) { return r.ok ? r.json() : null; })
+                            .then(function (d) {
+                                if (d && parseInt(d.count, 10) > 0) {
+                                    document.getElementById('post-view-count-text').textContent = d.count + ' views';
+                                    document.getElementById('post-view-count').style.removeProperty('display');
+                                }
+                            })
+                            .catch(function () {});
+                    });
+                    </script>
+                    
+                      
+                </div>
+                
+                
+                <figure class="post-hero">
+                    <img src="/thumbs/game_development_2.webp" alt="Build a Ghost Hunter Game in JavaScript - Part 2" fetchpriority="high" decoding="async" width="1280" height="720" />
+                </figure>
+                
+                <div id="ad-post-top" class="ad-container"></div>
+                <script>
+                window.addEventListener('load', function () {
+                    window.atOptions = {
+                        'key': '502480a173cea121c3fa59819e26fc88',
+                        'format': 'iframe',
+                        'height': 90,
+                        'width': 728,
+                        'params': {}
+                    };
+                    var s = document.createElement('script');
+                    s.type = 'text/javascript';
+                    s.src = '//www.highperformanceformat.com/502480a173cea121c3fa59819e26fc88/invoke.js';
+                    document.getElementById('ad-post-top').appendChild(s);
+                });
+                </script>
+
+  
+  
+  
+  
+    
+    
+
+    
+    
+    
+      
+    
+      
+        
+      
+    
+
+    <div class="series-nav" role="navigation" aria-label="Series navigation">
+      
+      <details class="series-nav-details" open>
+        <summary class="series-nav-summary">
+          <span class="series-nav-summary-left">
+            <svg class="series-nav-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+            <span class="series-nav-title">Game Development</span>
+          </span>
+          <span class="series-nav-badge">2 / 2</span>
+        </summary>
+
+        <ol class="series-nav-list">
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/ghost-hunter-javascript-game-part-1/" class="series-nav-link">
+                <span class="series-nav-num">1</span>
+                <span class="series-nav-name">Build a Ghost Hunter Game in JavaScript - Part 1</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item series-nav-item--active">
+              
+              <span class="series-nav-link series-nav-link--active" aria-current="page">
+                <span class="series-nav-num">2</span>
+                <span class="series-nav-name">Build a Ghost Hunter Game in JavaScript - Part 2</span>
+                <span class="series-nav-here">← here</span>
+              </span>
+              
+            </li>
+          
+        </ol>
+
+        <a href="https://anooptube.in/playlists/game-development/" class="series-nav-footer-link">
+          View all in "Game Development" →
+        </a>
+
+      </details>
+    </div>
+
+    <script>
+    (function () {
+      var details = document.querySelector('.series-nav-details');
+      if (!details) return;
+      function scrollActive() {
+        var active = details.querySelector('.series-nav-item--active');
+        var list   = details.querySelector('.series-nav-list');
+        if (!active || !list) return;
+        var itemTop    = active.offsetTop;
+        var listHeight = list.clientHeight;
+        list.scrollTop = itemTop - listHeight / 2 + active.clientHeight / 2;
+      }
+      if (details.open) {
+        scrollActive();
+      } else {
+        details.addEventListener('toggle', function () {
+          if (details.open) scrollActive();
+        }, { once: true });
+      }
+    })();
+    </script>
+  
+
+
+
+                <details class="toc-mobile lg:hidden">
+                    <summary>On this page</summary>
+                    <nav >
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#part-1-linkblogghost-hunter-javascript-game-part-1">Part-1 <a href="/blog/ghost-hunter-javascript-game-part-1/">link</a></a></li>
+      </ul>
+    </li>
+    <li><a href="#code-related-explanations">Code Related Explanations</a></li>
+    <li><a href="#ucodesu"><u>Codes:</u></a>
+      <ul>
+        <li><a href="#1-indexhtml-in-root-folder">1. index.html (in root folder)</a></li>
+        <li><a href="#2-stylescss-in-markcssmark-folder">2. styles.css (in <mark>css</mark> folder)</a></li>
+        <li><a href="#3-scriptsjs-in-markjsmark-folder">3. scripts.js (in <mark>js</mark> folder)</a></li>
+      </ul>
+    </li>
+    <li><a href="#online-link">Online Link</a></li>
+  </ul>
+</nav>
+                </details>
+                
+                <h3 id="part-1-linkblogghost-hunter-javascript-game-part-1">Part-1 <a href="/blog/ghost-hunter-javascript-game-part-1/">link</a>
+</h3>
+<h2 id="code-related-explanations">Code Related Explanations</h2>
+<ol>
+<li>
+<p>First we have to create a Project Directory <mark>TheGhostHunter</mark>.</p>
+</li>
+<li>
+<p>Create 3 directories (folders)</p>
+<ol>
+<li><mark>assets</mark>
+This folder for storing all resources like images, fonts etc.</li>
+<li><mark>css</mark>
+This folder for storing all stylesheets related with html files.</li>
+<li><mark>js</mark>
+This folder for storing all javascripts related with html files.</li>
+</ol>
+</li>
+<li>
+<p>Create a file called index.html in TheGhostHunter (called root directory for this project).</p>
+</li>
+</ol>
+<p><img src="/blogs-images/game/folder_structure_1.png" alt="Folder-Structure"></p>
+<p>For code editing you can use your favorite IDE. I am using Visual Studio Code.</p>
+<ol>
+<li>In assets folder create a folder <mark>images</mark>.</li>
+<li>Then create a 4 folders in images folder.
+<ol>
+<li>background</li>
+<li>characters</li>
+<li>icons</li>
+<li>typefaces</li>
+</ol>
+</li>
+</ol>
+<p><img src="/blogs-images/game/folder_structure_2.png" alt="Folder-Structure"></p>
+<ol start="3">
+<li>You can find the images here. <a href="https://drive.google.com/drive/folders/1-s7Q1fQMNEHQQ-tJNDS-DYVQPkRgl6lb?usp=share_link" target="_blank" rel="noopener">image_folder</a>
+</li>
+</ol>
+<h2 id="ucodesu"><u>Codes:</u></h2>
+<h3 id="1-indexhtml-in-root-folder">1. index.html (in root folder)</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-html" data-lang="html"><span style="color:#ff79c6">&lt;!doctype html&gt;</span>
+&lt;<span style="color:#ff79c6">html</span> <span style="color:#50fa7b">lang</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;en&#34;</span>&gt;
+&lt;<span style="color:#ff79c6">head</span>&gt;
+    &lt;<span style="color:#ff79c6">meta</span> <span style="color:#50fa7b">charset</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;utf-8&#34;</span>&gt;
+    &lt;<span style="color:#ff79c6">title</span>&gt;The Ghost Hunter Math Game&lt;/<span style="color:#ff79c6">title</span>&gt;
+    &lt;<span style="color:#ff79c6">meta</span> <span style="color:#50fa7b">name</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;description&#34;</span> <span style="color:#50fa7b">content</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;The Ghost Hunter Math Game&#34;</span>&gt;
+    &lt;<span style="color:#ff79c6">meta</span> <span style="color:#50fa7b">name</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;author&#34;</span> <span style="color:#50fa7b">content</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;anoop&#34;</span>&gt;
+    &lt;<span style="color:#ff79c6">link</span> <span style="color:#50fa7b">rel</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;stylesheet&#34;</span> <span style="color:#50fa7b">href</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;css/styles.css&#34;</span>&gt;
+&lt;/<span style="color:#ff79c6">head</span>&gt;
+
+&lt;<span style="color:#ff79c6">body</span>&gt;
+    &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_container&#34;</span>&gt;
+        &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">id</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;gameHeader&#34;</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_header&#34;</span>&gt;
+            &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_title&#34;</span>&gt;
+                <span style="color:#6272a4">&lt;!-- &lt;h1&gt;The Ghost Hunter&lt;/h1&gt; --&gt;</span>
+                &lt;<span style="color:#ff79c6">img</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_title_img&#34;</span> <span style="color:#50fa7b">src</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;./assets/images/typefaces/Group.png&#34;</span> <span style="color:#50fa7b">alt</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;player&#34;</span>&gt;
+            &lt;/<span style="color:#ff79c6">div</span>&gt;
+        &lt;/<span style="color:#ff79c6">div</span>&gt;
+        &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">id</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;gameHighScoreBody&#34;</span>&gt;
+            &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;overlay&#34;</span>&gt;
+                &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_highscore_title&#34;</span>&gt;
+                    &lt;<span style="color:#ff79c6">h1</span>&gt;
+                        HIGH SCORES
+                    &lt;/<span style="color:#ff79c6">h1</span>&gt;
+                &lt;/<span style="color:#ff79c6">div</span>&gt;
+                &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_highscore_list&#34;</span>&gt;
+                    &lt;<span style="color:#ff79c6">h1</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;highscore&#34;</span> <span style="color:#50fa7b">id</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;highscore_1&#34;</span>&gt;1. &lt;/<span style="color:#ff79c6">h1</span>&gt;
+                    &lt;<span style="color:#ff79c6">h1</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;highscore&#34;</span> <span style="color:#50fa7b">id</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;highscore_2&#34;</span>&gt;2. &lt;/<span style="color:#ff79c6">h1</span>&gt;
+                    &lt;<span style="color:#ff79c6">h1</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;highscore&#34;</span> <span style="color:#50fa7b">id</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;highscore_3&#34;</span>&gt;3. &lt;/<span style="color:#ff79c6">h1</span>&gt;
+                    &lt;<span style="color:#ff79c6">h1</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;highscore&#34;</span> <span style="color:#50fa7b">id</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;highscore_4&#34;</span>&gt;4. &lt;/<span style="color:#ff79c6">h1</span>&gt;
+                    &lt;<span style="color:#ff79c6">h1</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;highscore&#34;</span> <span style="color:#50fa7b">id</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;highscore_5&#34;</span>&gt;5. &lt;/<span style="color:#ff79c6">h1</span>&gt;
+                &lt;/<span style="color:#ff79c6">div</span>&gt;
+                &lt;<span style="color:#ff79c6">div</span>&gt;
+                    &lt;<span style="color:#ff79c6">button</span> <span style="color:#50fa7b">id</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;highScoreBackButton&#34;</span>&gt;Back&lt;/<span style="color:#ff79c6">button</span>&gt;
+                &lt;/<span style="color:#ff79c6">div</span>&gt;                
+            &lt;/<span style="color:#ff79c6">div</span>&gt;
+        &lt;/<span style="color:#ff79c6">div</span>&gt;
+        &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">id</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;gameBody&#34;</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_body&#34;</span>&gt;
+            &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;input_player_name&#34;</span>&gt;
+                &lt;<span style="color:#ff79c6">input</span> <span style="color:#50fa7b">id</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;userName&#34;</span> <span style="color:#50fa7b">type</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;text&#34;</span> <span style="color:#50fa7b">placeholder</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;Enter player name&#34;</span>&gt;
+            &lt;/<span style="color:#ff79c6">div</span>&gt;
+            &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;start_game&#34;</span>&gt;
+                &lt;<span style="color:#ff79c6">button</span> <span style="color:#50fa7b">id</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;startGame&#34;</span>&gt;START&lt;/<span style="color:#ff79c6">button</span>&gt;
+            &lt;/<span style="color:#ff79c6">div</span>&gt;
+            &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;view_rules&#34;</span>&gt;
+                &lt;<span style="color:#ff79c6">button</span> <span style="color:#50fa7b">id</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;viewRules&#34;</span>&gt;VIEW RULES&lt;/<span style="color:#ff79c6">button</span>&gt;
+            &lt;/<span style="color:#ff79c6">div</span>&gt;
+            &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;high_scores&#34;</span>&gt;
+                &lt;<span style="color:#ff79c6">button</span> <span style="color:#50fa7b">id</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;highScoes&#34;</span>&gt;HIGH SCORES&lt;/<span style="color:#ff79c6">button</span>&gt;
+            &lt;/<span style="color:#ff79c6">div</span>&gt;
+
+        &lt;/<span style="color:#ff79c6">div</span>&gt;
+        &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">id</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;gameLoader&#34;</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_loader&#34;</span>&gt;
+            &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_over_layer&#34;</span>&gt;
+                &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_over&#34;</span>&gt;
+                    &lt;<span style="color:#ff79c6">button</span> <span style="color:#50fa7b">id</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;gameOver&#34;</span>&gt;Game Over!&lt;/<span style="color:#ff79c6">button</span>&gt;
+                &lt;/<span style="color:#ff79c6">div</span>&gt;
+                &lt;<span style="color:#ff79c6">button</span> <span style="color:#50fa7b">id</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;backButton&#34;</span>&gt;Back&lt;/<span style="color:#ff79c6">button</span>&gt;
+            &lt;/<span style="color:#ff79c6">div</span>&gt;
+            &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_player_layer&#34;</span>&gt;
+                &lt;<span style="color:#ff79c6">img</span> <span style="color:#50fa7b">id</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;gamePlayer&#34;</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_player&#34;</span> <span style="color:#50fa7b">src</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;./assets/images/characters/player.png&#34;</span> <span style="color:#50fa7b">alt</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;player&#34;</span>&gt;
+                &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_answer&#34;</span>&gt;
+                    &lt;<span style="color:#ff79c6">h4</span> <span style="color:#50fa7b">id</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;gameAnswer&#34;</span>&gt;50&lt;/<span style="color:#ff79c6">h4</span>&gt;
+                &lt;/<span style="color:#ff79c6">div</span>&gt;
+                &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">id</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;laserBeam&#34;</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;laser-beam&#34;</span>&gt; &lt;/<span style="color:#ff79c6">div</span>&gt;
+            &lt;/<span style="color:#ff79c6">div</span>&gt;
+            &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_ghost_layer&#34;</span>&gt;
+                &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_loader_row_one&#34;</span>&gt;
+                    &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">id</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;gameGhost1&#34;</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_ghost&#34;</span>&gt;
+                        &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_ghost_image&#34;</span>&gt;
+                            &lt;<span style="color:#ff79c6">img</span> <span style="color:#50fa7b">src</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;./assets/images/characters/ghost.png&#34;</span> <span style="color:#50fa7b">alt</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;ghost&#34;</span>&gt;
+                        &lt;/<span style="color:#ff79c6">div</span>&gt;
+                        &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_ghost_question&#34;</span>&gt;
+                            &lt;<span style="color:#ff79c6">h4</span> <span style="color:#50fa7b">id</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_question_one&#34;</span>&gt;100 * 23 = ?&lt;/<span style="color:#ff79c6">h4</span>&gt;
+                        &lt;/<span style="color:#ff79c6">div</span>&gt;
+                    &lt;/<span style="color:#ff79c6">div</span>&gt;
+                &lt;/<span style="color:#ff79c6">div</span>&gt;
+                &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_loader_row_two&#34;</span>&gt;
+                    &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">id</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;gameGhost2&#34;</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_ghost&#34;</span>&gt;
+                        &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_ghost_image&#34;</span>&gt;
+                            &lt;<span style="color:#ff79c6">img</span> <span style="color:#50fa7b">src</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;./assets/images/characters/ghost.png&#34;</span> <span style="color:#50fa7b">alt</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;ghost&#34;</span>&gt;
+                        &lt;/<span style="color:#ff79c6">div</span>&gt;
+                        &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_ghost_question&#34;</span>&gt;
+                            &lt;<span style="color:#ff79c6">h4</span> <span style="color:#50fa7b">id</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_question_two&#34;</span>&gt;100 * 23 = ?&lt;/<span style="color:#ff79c6">h4</span>&gt;
+                        &lt;/<span style="color:#ff79c6">div</span>&gt;
+                    &lt;/<span style="color:#ff79c6">div</span>&gt;
+                &lt;/<span style="color:#ff79c6">div</span>&gt;
+                &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_loader_row_three&#34;</span>&gt;
+                    &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">id</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;gameGhost3&#34;</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_ghost&#34;</span>&gt;
+                        &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_ghost_image&#34;</span>&gt;
+                            &lt;<span style="color:#ff79c6">img</span> <span style="color:#50fa7b">src</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;./assets/images/characters/ghost.png&#34;</span> <span style="color:#50fa7b">alt</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;ghost&#34;</span>&gt;
+                        &lt;/<span style="color:#ff79c6">div</span>&gt;
+                        &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_ghost_question&#34;</span>&gt;
+                            &lt;<span style="color:#ff79c6">h4</span> <span style="color:#50fa7b">id</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_question_three&#34;</span>&gt;100 * 23 = ?&lt;/<span style="color:#ff79c6">h4</span>&gt;
+                        &lt;/<span style="color:#ff79c6">div</span>&gt;
+                    &lt;/<span style="color:#ff79c6">div</span>&gt;
+                &lt;/<span style="color:#ff79c6">div</span>&gt;
+                &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_loader_row_four&#34;</span>&gt;
+                    &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">id</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;gameGhost4&#34;</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_ghost&#34;</span>&gt;
+                        &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_ghost_image&#34;</span>&gt;
+                            &lt;<span style="color:#ff79c6">img</span> <span style="color:#50fa7b">src</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;./assets/images/characters/ghost.png&#34;</span> <span style="color:#50fa7b">alt</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;ghost&#34;</span>&gt;
+                        &lt;/<span style="color:#ff79c6">div</span>&gt;
+                        &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_ghost_question&#34;</span>&gt;
+                            &lt;<span style="color:#ff79c6">h4</span> <span style="color:#50fa7b">id</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_question_four&#34;</span>&gt;100 * 23 = ?&lt;/<span style="color:#ff79c6">h4</span>&gt;
+                        &lt;/<span style="color:#ff79c6">div</span>&gt;
+                    &lt;/<span style="color:#ff79c6">div</span>&gt;
+                &lt;/<span style="color:#ff79c6">div</span>&gt;
+                &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_loader_row_five&#34;</span>&gt;
+                    &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">id</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;gameGhost5&#34;</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_ghost&#34;</span>&gt;
+                        &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_ghost_image&#34;</span>&gt;
+                            &lt;<span style="color:#ff79c6">img</span> <span style="color:#50fa7b">src</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;./assets/images/characters/ghost.png&#34;</span> <span style="color:#50fa7b">alt</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;ghost&#34;</span>&gt;
+                        &lt;/<span style="color:#ff79c6">div</span>&gt;
+                        &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_ghost_question&#34;</span>&gt;
+                            &lt;<span style="color:#ff79c6">h4</span> <span style="color:#50fa7b">id</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_question_five&#34;</span>&gt;100 * 23 = ?&lt;/<span style="color:#ff79c6">h4</span>&gt;
+                        &lt;/<span style="color:#ff79c6">div</span>&gt;
+                    &lt;/<span style="color:#ff79c6">div</span>&gt;
+                &lt;/<span style="color:#ff79c6">div</span>&gt;
+            &lt;/<span style="color:#ff79c6">div</span>&gt;
+        &lt;/<span style="color:#ff79c6">div</span>&gt;
+        &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">id</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;gameFooter&#34;</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_footer&#34;</span>&gt;
+            &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_level&#34;</span>&gt;
+                &lt;<span style="color:#ff79c6">h1</span>&gt;Level : &lt;<span style="color:#ff79c6">span</span> <span style="color:#50fa7b">id</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;gameLevel&#34;</span>&gt;&lt;/<span style="color:#ff79c6">span</span>&gt;&lt;/<span style="color:#ff79c6">h1</span>&gt;
+            &lt;/<span style="color:#ff79c6">div</span>&gt;
+            &lt;<span style="color:#ff79c6">div</span> <span style="color:#50fa7b">class</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;game_rem_time&#34;</span>&gt;
+                &lt;<span style="color:#ff79c6">h1</span>&gt;Time Remaining : &lt;<span style="color:#ff79c6">span</span> <span style="color:#50fa7b">id</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;remTime&#34;</span>&gt;&lt;/<span style="color:#ff79c6">span</span>&gt;&lt;/<span style="color:#ff79c6">h1</span>&gt;
+            &lt;/<span style="color:#ff79c6">div</span>&gt;
+        &lt;/<span style="color:#ff79c6">div</span>&gt;
+    &lt;/<span style="color:#ff79c6">div</span>&gt;
+&lt;/<span style="color:#ff79c6">body</span>&gt;
+&lt;<span style="color:#ff79c6">script</span> <span style="color:#50fa7b">src</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;js/scripts.js&#34;</span>&gt;&lt;/<span style="color:#ff79c6">script</span>&gt;
+&lt;/<span style="color:#ff79c6">html</span>&gt;
+</code></pre></div><script type="text/javascript">
+	atOptions = {
+		'key' : '7bcf1a30bafb5e9c097af1c911fd1119',
+		'format' : 'iframe',
+		'height' : 250,
+		'width' : 300,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/7bcf1a30bafb5e9c097af1c911fd1119/invoke.js"></script>
+<h3 id="2-stylescss-in-markcssmark-folder">2. styles.css (in <mark>css</mark> folder)</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-css" data-lang="css">.<span style="color:#50fa7b">game_container</span> {
+    <span style="color:#ff79c6">background-image</span>: <span style="color:#8be9fd;font-style:italic">url</span>(<span style="color:#f1fa8c">&#34;../assets/images/background/bg.jpg&#34;</span>);
+    <span style="color:#ff79c6">background-size</span>: <span style="color:#ff79c6">cover</span>;
+    <span style="color:#ff79c6">height</span>: fit-content;
+    <span style="color:#ff79c6">width</span>: <span style="color:#bd93f9">100</span><span style="color:#8be9fd">%</span>;
+    <span style="color:#ff79c6">margin</span>: <span style="color:#bd93f9">0</span><span style="color:#8be9fd">%</span>;
+    <span style="color:#ff79c6">padding</span>: <span style="color:#bd93f9">0</span><span style="color:#8be9fd">%</span>;
+}
+
+.<span style="color:#50fa7b">game_header</span> {
+    <span style="color:#ff79c6">height</span>: <span style="color:#bd93f9">35</span><span style="color:#8be9fd">vh</span>;
+    <span style="color:#ff79c6">width</span>: <span style="color:#bd93f9">100</span><span style="color:#8be9fd">%</span>;
+    <span style="color:#ff79c6">display</span>: <span style="color:#ff79c6">flex</span>;
+    <span style="color:#ff79c6">align-items</span>: <span style="color:#ff79c6">center</span>;
+    <span style="color:#ff79c6">justify-content</span>: <span style="color:#ff79c6">center</span>;
+}
+
+.<span style="color:#50fa7b">game_title</span> {
+    <span style="color:#ff79c6">flex</span>: <span style="color:#bd93f9">9</span>;
+    <span style="color:#ff79c6">text-align</span>: <span style="color:#ff79c6">center</span>;
+    <span style="color:#ff79c6">margin-top</span>: <span style="color:#bd93f9">100</span><span style="color:#8be9fd">px</span>;
+}
+
+.<span style="color:#50fa7b">game_volume</span> {
+    <span style="color:#ff79c6">flex</span>: <span style="color:#bd93f9">1</span>;
+}
+
+.<span style="color:#50fa7b">game_title</span> <span style="color:#ff79c6">h1</span> {
+    <span style="color:#ff79c6">font-size</span>: <span style="color:#bd93f9">55</span><span style="color:#8be9fd">px</span>;
+    <span style="color:#ff79c6">color</span>: <span style="color:#ff79c6">white</span>;
+}
+
+.<span style="color:#50fa7b">game_highscore_title</span> <span style="color:#ff79c6">h1</span> {
+    <span style="color:#ff79c6">font-size</span>: <span style="color:#bd93f9">45</span><span style="color:#8be9fd">px</span>;
+    <span style="color:#ff79c6">color</span>: <span style="color:#ff79c6">white</span>;
+    <span style="color:#ff79c6">margin-top</span>: <span style="color:#bd93f9">0</span><span style="color:#8be9fd">%</span>;
+    <span style="color:#ff79c6">text-align</span>: <span style="color:#ff79c6">center</span>;
+    <span style="color:#ff79c6">padding-top</span>: <span style="color:#bd93f9">65</span><span style="color:#8be9fd">px</span>;
+}
+
+.<span style="color:#50fa7b">game_volume</span> <span style="color:#ff79c6">img</span> {
+    <span style="color:#ff79c6">height</span>: <span style="color:#bd93f9">60</span><span style="color:#8be9fd">px</span>;
+    <span style="color:#ff79c6">width</span>: <span style="color:#bd93f9">60</span><span style="color:#8be9fd">px</span>;
+}
+
+.<span style="color:#50fa7b">game_body</span> {
+    <span style="color:#ff79c6">height</span>: <span style="color:#bd93f9">67</span><span style="color:#8be9fd">vh</span>;
+    <span style="color:#ff79c6">display</span>: <span style="color:#ff79c6">block</span>;
+    <span style="color:#ff79c6">width</span>: <span style="color:#bd93f9">100</span><span style="color:#8be9fd">%</span>;
+    <span style="color:#ff79c6">text-align</span>: <span style="color:#ff79c6">center</span>;
+    <span style="color:#ff79c6">margin-top</span>: <span style="color:#bd93f9">70</span><span style="color:#8be9fd">px</span>;
+}
+
+#gameHighScoreBody {
+    <span style="color:#ff79c6">height</span>: <span style="color:#bd93f9">98</span><span style="color:#8be9fd">vh</span>;
+    <span style="color:#ff79c6">padding-top</span>: <span style="color:#bd93f9">13</span><span style="color:#8be9fd">%</span>;
+    <span style="color:#ff79c6">display</span>: <span style="color:#ff79c6">flex</span>;
+    <span style="color:#ff79c6">width</span>: <span style="color:#bd93f9">100</span><span style="color:#8be9fd">%</span>;
+    <span style="color:#ff79c6">text-align</span>: <span style="color:#ff79c6">center</span>;
+    <span style="color:#ff79c6">justify-content</span>: <span style="color:#ff79c6">center</span>;
+}
+
+.<span style="color:#50fa7b">input_player_name</span> <span style="color:#ff79c6">input</span> {
+    <span style="color:#ff79c6">text-align</span>: <span style="color:#ff79c6">center</span>;
+    <span style="color:#ff79c6">font-size</span>: <span style="color:#bd93f9">35</span><span style="color:#8be9fd">px</span>;
+    <span style="color:#ff79c6">height</span>: <span style="color:#bd93f9">40</span><span style="color:#8be9fd">px</span>;
+    <span style="color:#ff79c6">width</span>: <span style="color:#bd93f9">500</span><span style="color:#8be9fd">px</span>;
+}
+
+.<span style="color:#50fa7b">start_game</span> <span style="color:#ff79c6">button</span> {
+    <span style="color:#ff79c6">text-align</span>: <span style="color:#ff79c6">center</span>;
+    <span style="color:#ff79c6">font-size</span>: <span style="color:#bd93f9">35</span><span style="color:#8be9fd">px</span>;
+    <span style="color:#ff79c6">margin-top</span>: <span style="color:#bd93f9">25</span><span style="color:#8be9fd">px</span>;
+    <span style="color:#ff79c6">padding</span>: <span style="color:#bd93f9">10</span><span style="color:#8be9fd">px</span>;
+    <span style="color:#ff79c6">height</span>: fit-content;
+    <span style="color:#ff79c6">color</span>: <span style="color:#ff79c6">white</span>;
+    <span style="color:#ff79c6">font-weight</span>: <span style="color:#ff79c6">bolder</span>;
+    <span style="color:#ff79c6">background-color</span>: <span style="color:#8be9fd;font-style:italic">rgb</span>(<span style="color:#bd93f9">175</span>, <span style="color:#bd93f9">119</span>, <span style="color:#bd93f9">16</span>);
+    <span style="color:#ff79c6">width</span>: fit-content;
+}
+
+.<span style="color:#50fa7b">view_rules</span> <span style="color:#ff79c6">button</span> {
+    <span style="color:#ff79c6">text-align</span>: <span style="color:#ff79c6">center</span>;
+    <span style="color:#ff79c6">font-size</span>: <span style="color:#bd93f9">35</span><span style="color:#8be9fd">px</span>;
+    <span style="color:#ff79c6">margin-top</span>: <span style="color:#bd93f9">25</span><span style="color:#8be9fd">px</span>;
+    <span style="color:#ff79c6">padding</span>: <span style="color:#bd93f9">10</span><span style="color:#8be9fd">px</span>;
+    <span style="color:#ff79c6">height</span>: fit-content;
+    <span style="color:#ff79c6">color</span>: <span style="color:#ff79c6">white</span>;
+    <span style="color:#ff79c6">font-weight</span>: <span style="color:#ff79c6">bolder</span>;
+    <span style="color:#ff79c6">background-color</span>: <span style="color:#8be9fd;font-style:italic">rgb</span>(<span style="color:#bd93f9">175</span>, <span style="color:#bd93f9">119</span>, <span style="color:#bd93f9">16</span>);
+    <span style="color:#ff79c6">width</span>: fit-content;
+}
+
+.<span style="color:#50fa7b">high_scores</span> <span style="color:#ff79c6">button</span> {
+    <span style="color:#ff79c6">text-align</span>: <span style="color:#ff79c6">center</span>;
+    <span style="color:#ff79c6">font-size</span>: <span style="color:#bd93f9">35</span><span style="color:#8be9fd">px</span>;
+    <span style="color:#ff79c6">margin-top</span>: <span style="color:#bd93f9">25</span><span style="color:#8be9fd">px</span>;
+    <span style="color:#ff79c6">color</span>: <span style="color:#ff79c6">white</span>;
+    <span style="color:#ff79c6">font-weight</span>: <span style="color:#ff79c6">bolder</span>;
+    <span style="color:#ff79c6">background-color</span>: <span style="color:#8be9fd;font-style:italic">rgb</span>(<span style="color:#bd93f9">175</span>, <span style="color:#bd93f9">119</span>, <span style="color:#bd93f9">16</span>);
+    <span style="color:#ff79c6">padding</span>: <span style="color:#bd93f9">10</span><span style="color:#8be9fd">px</span>;
+    <span style="color:#ff79c6">height</span>: fit-content;
+    <span style="color:#ff79c6">width</span>: fit-content;
+}
+
+<span style="color:#6272a4">/* game loader  */</span>
+.<span style="color:#50fa7b">game_loader</span> {
+    <span style="color:#ff79c6">display</span>: <span style="color:#ff79c6">none</span>;
+    <span style="color:#ff79c6">height</span>: <span style="color:#bd93f9">91</span><span style="color:#8be9fd">vh</span>;
+    <span style="color:#ff79c6">margin-top</span>: <span style="color:#bd93f9">0</span><span style="color:#8be9fd">px</span>;
+    <span style="color:#ff79c6">color</span>: <span style="color:#ff79c6">white</span>;
+    <span style="color:#ff79c6">width</span>: <span style="color:#bd93f9">100</span><span style="color:#8be9fd">%</span>;
+    <span style="color:#ff79c6">text-align</span>: <span style="color:#ff79c6">center</span>;
+    <span style="color:#ff79c6">position</span>: <span style="color:#ff79c6">relative</span>;
+}
+
+.<span style="color:#50fa7b">game_ghost_layer</span><span style="color:#ff79c6">,</span>
+.<span style="color:#50fa7b">game_over_layer</span><span style="color:#ff79c6">,</span>
+.<span style="color:#50fa7b">game_player_layer</span> {
+    <span style="color:#ff79c6">width</span>: <span style="color:#bd93f9">100</span><span style="color:#8be9fd">%</span>;
+    <span style="color:#ff79c6">height</span>: <span style="color:#bd93f9">91</span><span style="color:#8be9fd">vh</span>;
+    <span style="color:#ff79c6">position</span>: <span style="color:#ff79c6">absolute</span>;
+}
+
+.<span style="color:#50fa7b">game_player_layer</span> {
+    <span style="color:#ff79c6">z-index</span>: <span style="color:#bd93f9">10</span>;
+    <span style="color:#ff79c6">text-align</span>: <span style="color:#ff79c6">right</span>;
+}
+
+.<span style="color:#50fa7b">game_loader_row_one</span> {
+    <span style="color:#ff79c6">margin</span>: <span style="color:#bd93f9">0</span><span style="color:#8be9fd">px</span> <span style="color:#ff79c6">auto</span>;
+    <span style="color:#ff79c6">width</span>: <span style="color:#bd93f9">100</span><span style="color:#8be9fd">%</span>;
+    <span style="color:#ff79c6">text-align</span>: <span style="color:#ff79c6">left</span>;
+    <span style="color:#ff79c6">display</span>: <span style="color:#ff79c6">inline-block</span>;
+    <span style="color:#6272a4">/* background-color: rgb(218, 113, 52, 0.459); */</span>
+    <span style="color:#ff79c6">height</span>: <span style="color:#bd93f9">18</span><span style="color:#8be9fd">vh</span>;
+}
+
+.<span style="color:#50fa7b">game_loader_row_two</span> {
+    <span style="color:#ff79c6">margin</span>: <span style="color:#bd93f9">0</span><span style="color:#8be9fd">px</span> <span style="color:#ff79c6">auto</span>;
+    <span style="color:#ff79c6">width</span>: <span style="color:#bd93f9">100</span><span style="color:#8be9fd">%</span>;
+    <span style="color:#ff79c6">display</span>: <span style="color:#ff79c6">inline-block</span>;
+    <span style="color:#6272a4">/* background-color: rgba(143, 72, 31, 0.459); */</span>
+    <span style="color:#ff79c6">height</span>: <span style="color:#bd93f9">18</span><span style="color:#8be9fd">vh</span>;
+}
+
+.<span style="color:#50fa7b">game_loader_row_three</span> {
+    <span style="color:#ff79c6">display</span>: <span style="color:#ff79c6">inline-block</span>;
+    <span style="color:#ff79c6">width</span>: <span style="color:#bd93f9">100</span><span style="color:#8be9fd">%</span>;
+    <span style="color:#ff79c6">display</span>: <span style="color:#ff79c6">inline-block</span>;
+    <span style="color:#6272a4">/* background-color: rgba(98, 47, 17, 0.459); */</span>
+    <span style="color:#ff79c6">height</span>: <span style="color:#bd93f9">18</span><span style="color:#8be9fd">vh</span>;
+}
+
+.<span style="color:#50fa7b">game_loader_row_four</span> {
+    <span style="color:#ff79c6">margin</span>: <span style="color:#bd93f9">0</span><span style="color:#8be9fd">px</span> <span style="color:#ff79c6">auto</span>;
+    <span style="color:#ff79c6">width</span>: <span style="color:#bd93f9">100</span><span style="color:#8be9fd">%</span>;
+    <span style="color:#ff79c6">display</span>: <span style="color:#ff79c6">inline-block</span>;
+    <span style="color:#6272a4">/* background-color: rgb(53, 24, 8, 0.459); */</span>
+    <span style="color:#ff79c6">height</span>: <span style="color:#bd93f9">18</span><span style="color:#8be9fd">vh</span>;
+}
+
+.<span style="color:#50fa7b">game_loader_row_five</span> {
+    <span style="color:#ff79c6">margin</span>: <span style="color:#bd93f9">0</span><span style="color:#8be9fd">px</span> <span style="color:#ff79c6">auto</span>;
+    <span style="color:#ff79c6">width</span>: <span style="color:#bd93f9">100</span><span style="color:#8be9fd">%</span>;
+    <span style="color:#ff79c6">display</span>: <span style="color:#ff79c6">inline-block</span>;
+    <span style="color:#6272a4">/* background-color: rgb(36, 14, 3, 0.459); */</span>
+    <span style="color:#ff79c6">height</span>: <span style="color:#bd93f9">18</span><span style="color:#8be9fd">vh</span>;
+}
+
+<span style="color:#6272a4">/* game_ghost */</span>
+.<span style="color:#50fa7b">game_ghost</span> {
+    <span style="color:#ff79c6">height</span>: <span style="color:#bd93f9">18</span><span style="color:#8be9fd">vh</span>;
+    <span style="color:#ff79c6">width</span>: fit-content;
+    <span style="color:#6272a4">/* margin-left: 50px; */</span>
+}
+
+.<span style="color:#50fa7b">game_ghost_image</span> <span style="color:#ff79c6">img</span> {
+    <span style="color:#ff79c6">margin-top</span>: <span style="color:#bd93f9">5</span><span style="color:#8be9fd">px</span>;
+    <span style="color:#ff79c6">display</span>: <span style="color:#ff79c6">inline-block</span>;
+    <span style="color:#ff79c6">text-align</span>: <span style="color:#ff79c6">center</span>;
+    <span style="color:#ff79c6">height</span>: <span style="color:#bd93f9">13</span><span style="color:#8be9fd">vh</span>;
+}
+
+.<span style="color:#50fa7b">game_ghost_question</span> {
+    <span style="color:#ff79c6">font-size</span>: <span style="color:#bd93f9">30</span><span style="color:#8be9fd">px</span>;
+    <span style="color:#ff79c6">margin-top</span>: <span style="color:#bd93f9">-50</span><span style="color:#8be9fd">px</span>;
+    <span style="color:#ff79c6">text-align</span>: <span style="color:#ff79c6">center</span>;
+    <span style="color:#ff79c6">display</span>: <span style="color:#ff79c6">inline-block</span>;
+    <span style="color:#ff79c6">height</span>: <span style="color:#bd93f9">6</span><span style="color:#8be9fd">vh</span>;
+}
+
+<span style="color:#6272a4">/* footer */</span>
+.<span style="color:#50fa7b">game_footer</span> {
+    <span style="color:#ff79c6">display</span>: <span style="color:#ff79c6">none</span>;
+    <span style="color:#ff79c6">flex-wrap</span>: <span style="color:#ff79c6">wrap</span>;
+    <span style="color:#ff79c6">background-color</span>: <span style="color:#8be9fd;font-style:italic">rgb</span>(<span style="color:#bd93f9">0</span>, <span style="color:#bd93f9">0</span>, <span style="color:#bd93f9">0</span>);
+    <span style="color:#ff79c6">height</span>: <span style="color:#bd93f9">8</span><span style="color:#8be9fd">vh</span>;
+    <span style="color:#ff79c6">color</span>: <span style="color:#ff79c6">white</span>;
+    <span style="color:#ff79c6">width</span>: <span style="color:#bd93f9">100</span><span style="color:#8be9fd">%</span>;
+    <span style="color:#ff79c6">text-align</span>: <span style="color:#ff79c6">center</span>;
+}
+
+.<span style="color:#50fa7b">game_level</span> {
+    <span style="color:#ff79c6">text-align</span>: <span style="color:#ff79c6">left</span>;
+    <span style="color:#ff79c6">flex</span>: <span style="color:#bd93f9">50</span><span style="color:#8be9fd">%</span>;
+}
+
+.<span style="color:#50fa7b">game_level</span> <span style="color:#ff79c6">h1</span> {
+    <span style="color:#ff79c6">margin-left</span>: <span style="color:#bd93f9">20</span><span style="color:#8be9fd">px</span>;
+}
+
+.<span style="color:#50fa7b">game_rem_time</span> {
+    <span style="color:#ff79c6">text-align</span>: <span style="color:#ff79c6">right</span>;
+    <span style="color:#ff79c6">flex</span>: <span style="color:#bd93f9">50</span><span style="color:#8be9fd">%</span>;
+}
+
+.<span style="color:#50fa7b">game_rem_time</span> <span style="color:#ff79c6">h1</span> {
+    <span style="color:#ff79c6">margin-right</span>: <span style="color:#bd93f9">20</span><span style="color:#8be9fd">px</span>;
+}
+
+<span style="color:#6272a4">/* player */</span>
+.<span style="color:#50fa7b">game_player</span> {
+    <span style="color:#ff79c6">height</span>: <span style="color:#bd93f9">13</span><span style="color:#8be9fd">vh</span>;
+}
+
+<span style="color:#6272a4">/* game answer */</span>
+.<span style="color:#50fa7b">game_answer</span> {
+    <span style="color:#ff79c6">font-size</span>: <span style="color:#bd93f9">30</span><span style="color:#8be9fd">px</span>;
+    <span style="color:#ff79c6">margin-top</span>: <span style="color:#bd93f9">-40</span><span style="color:#8be9fd">px</span>;
+    <span style="color:#ff79c6">padding-right</span>: <span style="color:#bd93f9">4</span><span style="color:#8be9fd">vh</span>;
+    <span style="color:#ff79c6">display</span>: <span style="color:#ff79c6">block</span>;
+    <span style="color:#ff79c6">height</span>: <span style="color:#bd93f9">6</span><span style="color:#8be9fd">vh</span>;
+    <span style="color:#ff79c6">text-align</span>: <span style="color:#ff79c6">right</span>;
+}
+
+<span style="color:#6272a4">/* laser-beam red */</span>
+.<span style="color:#50fa7b">laser-beam</span> {
+    <span style="color:#ff79c6">margin-top</span>: <span style="color:#bd93f9">-9</span><span style="color:#8be9fd">vh</span>;
+    <span style="color:#ff79c6">width</span>: <span style="color:#bd93f9">100</span><span style="color:#8be9fd">%</span>;
+    <span style="color:#ff79c6">height</span>: <span style="color:#bd93f9">10</span><span style="color:#8be9fd">px</span>;
+    <span style="color:#ff79c6">background</span>: <span style="color:#8be9fd;font-style:italic">rgba</span>(<span style="color:#bd93f9">240</span>, <span style="color:#bd93f9">9</span>, <span style="color:#bd93f9">9</span>, <span style="color:#bd93f9">0.6</span>);
+    <span style="color:#ff79c6">box-shadow</span>: <span style="color:#bd93f9">0</span><span style="color:#8be9fd">px</span> <span style="color:#bd93f9">0</span><span style="color:#8be9fd">px</span> <span style="color:#bd93f9">15</span><span style="color:#8be9fd">px</span> <span style="color:#bd93f9">0</span><span style="color:#8be9fd">px</span> <span style="color:#bd93f9">#ec1313</span>;
+}
+
+<span style="color:#6272a4">/* game over */</span>
+.<span style="color:#50fa7b">game_over_layer</span> {
+    <span style="color:#ff79c6">z-index</span>: <span style="color:#bd93f9">20</span>;
+    <span style="color:#ff79c6">text-align</span>: <span style="color:#ff79c6">center</span>;
+    <span style="color:#ff79c6">display</span>: <span style="color:#ff79c6">none</span>;
+}
+
+.<span style="color:#50fa7b">game_over</span> <span style="color:#ff79c6">button</span> {
+    <span style="color:#ff79c6">text-align</span>: <span style="color:#ff79c6">center</span>;
+    <span style="color:#ff79c6">font-size</span>: <span style="color:#bd93f9">45</span><span style="color:#8be9fd">px</span>;
+    <span style="color:#ff79c6">margin-top</span>: <span style="color:#bd93f9">15</span><span style="color:#8be9fd">%</span>;
+    <span style="color:#ff79c6">padding-left</span>: <span style="color:#bd93f9">25</span><span style="color:#8be9fd">%</span>;
+    <span style="color:#ff79c6">padding-right</span>: <span style="color:#bd93f9">25</span><span style="color:#8be9fd">%</span>;
+    <span style="color:#ff79c6">padding-top</span>: <span style="color:#bd93f9">5</span><span style="color:#8be9fd">%</span>;
+    <span style="color:#ff79c6">padding-bottom</span>: <span style="color:#bd93f9">5</span><span style="color:#8be9fd">%</span>;
+    pointer-events: <span style="color:#ff79c6">none</span>;
+    <span style="color:#ff79c6">height</span>: fit-content;
+    <span style="color:#ff79c6">color</span>: <span style="color:#ff79c6">white</span>;
+    <span style="color:#ff79c6">font-weight</span>: <span style="color:#ff79c6">bolder</span>;
+    <span style="color:#ff79c6">background-color</span>: <span style="color:#8be9fd;font-style:italic">rgba</span>(<span style="color:#bd93f9">175</span>, <span style="color:#bd93f9">119</span>, <span style="color:#bd93f9">16</span>, <span style="color:#bd93f9">0.808</span>);
+    <span style="color:#ff79c6">width</span>: fit-content;
+}
+
+#backButton {
+    <span style="color:#ff79c6">text-align</span>: <span style="color:#ff79c6">center</span>;
+    <span style="color:#ff79c6">font-size</span>: <span style="color:#bd93f9">45</span><span style="color:#8be9fd">px</span>;
+    <span style="color:#ff79c6">margin-top</span>: <span style="color:#bd93f9">25</span><span style="color:#8be9fd">px</span>;
+    <span style="color:#ff79c6">padding</span>: <span style="color:#bd93f9">10</span><span style="color:#8be9fd">px</span>;
+    <span style="color:#ff79c6">height</span>: fit-content;
+    <span style="color:#ff79c6">color</span>: <span style="color:#ff79c6">white</span>;
+    <span style="color:#ff79c6">font-weight</span>: <span style="color:#ff79c6">bolder</span>;
+    <span style="color:#ff79c6">background-color</span>: <span style="color:#8be9fd;font-style:italic">rgba</span>(<span style="color:#bd93f9">156</span>, <span style="color:#bd93f9">13</span>, <span style="color:#bd93f9">13</span>, <span style="color:#bd93f9">0.808</span>);
+    <span style="color:#ff79c6">width</span>: fit-content;
+}
+
+#highScoreBackButton {
+    <span style="color:#ff79c6">text-align</span>: <span style="color:#ff79c6">center</span>;
+    <span style="color:#ff79c6">font-size</span>: <span style="color:#bd93f9">45</span><span style="color:#8be9fd">px</span>;
+    <span style="color:#ff79c6">margin-top</span>: <span style="color:#bd93f9">25</span><span style="color:#8be9fd">px</span>;
+    <span style="color:#ff79c6">padding</span>: <span style="color:#bd93f9">10</span><span style="color:#8be9fd">px</span>;
+    <span style="color:#ff79c6">height</span>: fit-content;
+    <span style="color:#ff79c6">color</span>: <span style="color:#ff79c6">white</span>;
+    <span style="color:#ff79c6">font-weight</span>: <span style="color:#ff79c6">bolder</span>;
+    <span style="color:#ff79c6">background-color</span>: <span style="color:#8be9fd;font-style:italic">rgba</span>(<span style="color:#bd93f9">156</span>, <span style="color:#bd93f9">13</span>, <span style="color:#bd93f9">13</span>, <span style="color:#bd93f9">0.808</span>);
+    <span style="color:#ff79c6">width</span>: fit-content;
+}
+
+.<span style="color:#50fa7b">overlay</span> {
+    <span style="color:#ff79c6">padding</span>: <span style="color:#bd93f9">20</span><span style="color:#8be9fd">px</span>;
+    <span style="color:#ff79c6">height</span>: fit-content;
+    <span style="color:#ff79c6">background-color</span>: <span style="color:#8be9fd;font-style:italic">rgba</span>(<span style="color:#bd93f9">0</span>, <span style="color:#bd93f9">0</span>, <span style="color:#bd93f9">0</span>, <span style="color:#bd93f9">0.678</span>);
+}
+
+.<span style="color:#50fa7b">highscore</span> {
+    <span style="color:#ff79c6">color</span>: <span style="color:#ff79c6">azure</span>;
+}
+.<span style="color:#50fa7b">game_highscore_list</span>{
+    <span style="color:#ff79c6">text-align</span>: <span style="color:#ff79c6">start</span>;
+    <span style="color:#ff79c6">max-width</span>: fit-content;
+    <span style="color:#ff79c6">min-width</span>: <span style="color:#bd93f9">100</span><span style="color:#8be9fd">px</span>;
+    <span style="color:#ff79c6">display</span>: <span style="color:#ff79c6">inline-block</span>;
+}
+
+.<span style="color:#50fa7b">game_title_img</span> {
+    <span style="color:#ff79c6">height</span>: <span style="color:#bd93f9">38</span><span style="color:#8be9fd">vh</span>;
+}
+</code></pre></div><script type="text/javascript">
+	atOptions = {
+		'key' : '7bcf1a30bafb5e9c097af1c911fd1119',
+		'format' : 'iframe',
+		'height' : 250,
+		'width' : 300,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/7bcf1a30bafb5e9c097af1c911fd1119/invoke.js"></script>
+<h3 id="3-scriptsjs-in-markjsmark-folder">3. scripts.js (in <mark>js</mark> folder)</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-js" data-lang="js"><span style="color:#8be9fd;font-style:italic">let</span> playerPosition <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">Math</span>.floor(screen.height <span style="color:#ff79c6">/</span> <span style="color:#bd93f9">2</span>);
+<span style="color:#8be9fd;font-style:italic">let</span> gameLevel <span style="color:#ff79c6">=</span> <span style="color:#bd93f9">1</span>;
+<span style="color:#8be9fd;font-style:italic">let</span> isFirstTime <span style="color:#ff79c6">=</span> <span style="color:#bd93f9">1</span>;
+<span style="color:#8be9fd;font-style:italic">let</span> currentUser <span style="color:#ff79c6">=</span> <span style="color:#ff79c6">null</span>;
+<span style="color:#ff79c6">const</span> NO_OF_HIGH_SCORES <span style="color:#ff79c6">=</span> <span style="color:#bd93f9">5</span>;
+<span style="color:#ff79c6">const</span> HIGH_SCORES <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#39;highScores&#39;</span>;
+
+<span style="color:#ff79c6">class</span> Question {
+    constructor(number1, number2) {
+        <span style="color:#ff79c6">this</span>.number1 <span style="color:#ff79c6">=</span> number1;
+        <span style="color:#ff79c6">this</span>.number2 <span style="color:#ff79c6">=</span> number2;
+        <span style="color:#ff79c6">this</span>.answer <span style="color:#ff79c6">=</span> number1 <span style="color:#ff79c6">*</span> number2;
+    }
+
+    getQuestion() {
+        <span style="color:#ff79c6">return</span> <span style="color:#8be9fd;font-style:italic">String</span>(<span style="color:#ff79c6">this</span>.number1) <span style="color:#ff79c6">+</span> <span style="color:#f1fa8c">&#34; X &#34;</span> <span style="color:#ff79c6">+</span> <span style="color:#8be9fd;font-style:italic">String</span>(<span style="color:#ff79c6">this</span>.number2) <span style="color:#ff79c6">+</span> <span style="color:#f1fa8c">&#34; = ?&#34;</span>
+    }
+};
+
+<span style="color:#ff79c6">class</span> User {
+    constructor(name, highScore) {
+        <span style="color:#ff79c6">this</span>.name <span style="color:#ff79c6">=</span> name;
+        <span style="color:#ff79c6">this</span>.highScore <span style="color:#ff79c6">=</span> highScore;
+    }
+};
+
+<span style="color:#8be9fd;font-style:italic">function</span> clear(A) {
+    <span style="color:#ff79c6">if</span> (A <span style="color:#ff79c6">!=</span> <span style="color:#ff79c6">null</span>) {
+        <span style="color:#ff79c6">while</span> (A.length <span style="color:#ff79c6">&gt;</span> <span style="color:#bd93f9">0</span>) {
+            A.pop();
+        }
+    }
+}
+
+<span style="color:#ff79c6">const</span> questionList <span style="color:#ff79c6">=</span> <span style="color:#ff79c6">new</span> <span style="color:#8be9fd;font-style:italic">Array</span>();
+<span style="color:#ff79c6">const</span> ghostDivPostionList <span style="color:#ff79c6">=</span> <span style="color:#ff79c6">new</span> <span style="color:#8be9fd;font-style:italic">Array</span>();
+<span style="color:#ff79c6">const</span> ghostIdList <span style="color:#ff79c6">=</span> <span style="color:#ff79c6">new</span> <span style="color:#8be9fd;font-style:italic">Array</span>();
+<span style="color:#ff79c6">const</span> timerIdList <span style="color:#ff79c6">=</span> <span style="color:#ff79c6">new</span> <span style="color:#8be9fd;font-style:italic">Array</span>();
+<span style="color:#8be9fd;font-style:italic">let</span> userScoreMap <span style="color:#ff79c6">=</span> <span style="color:#ff79c6">new</span> Map();
+
+<span style="color:#8be9fd;font-style:italic">function</span> highScoreBackButtonPressed() {
+    <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gameHighScoreBody&#34;</span>).style.display <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#34;none&#34;</span>;
+    <span style="color:#8be9fd;font-style:italic">let</span> gameHeader <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gameHeader&#34;</span>);
+    <span style="color:#8be9fd;font-style:italic">let</span> gameBody <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gameBody&#34;</span>);
+    <span style="color:#8be9fd;font-style:italic">let</span> gameLoader <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gameLoader&#34;</span>);
+    <span style="color:#8be9fd;font-style:italic">let</span> gameFooter <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gameFooter&#34;</span>);
+    <span style="color:#8be9fd;font-style:italic">let</span> laserBeam <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#laserBeam&#34;</span>);
+
+    laserBeam.style.display <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#34;block&#34;</span>;
+    gameHeader.style.display <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#34;flex&#34;</span>;
+    gameBody.style.display <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#34;block&#34;</span>;
+    gameLoader.style.display <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#34;none&#34;</span>;
+    gameFooter.style.display <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#34;none&#34;</span>;
+}
+
+<span style="color:#8be9fd;font-style:italic">function</span> setHighScores() {
+    userScoreMap <span style="color:#ff79c6">=</span> getHighScoreFromLocalStorage();
+    console.log(userScoreMap);
+    <span style="color:#ff79c6">for</span> (<span style="color:#8be9fd;font-style:italic">let</span> key <span style="color:#ff79c6">of</span> userScoreMap.keys()) {
+        console.log(userScoreMap.get(key));
+    }
+    <span style="color:#ff79c6">const</span> mapSort1 <span style="color:#ff79c6">=</span> <span style="color:#ff79c6">new</span> Map([...userScoreMap.entries()].sort((a, b) =&gt; b[<span style="color:#bd93f9">1</span>] <span style="color:#ff79c6">-</span> a[<span style="color:#bd93f9">1</span>]));
+    console.log(mapSort1);
+
+    <span style="color:#ff79c6">const</span> userArray <span style="color:#ff79c6">=</span> <span style="color:#ff79c6">new</span> <span style="color:#8be9fd;font-style:italic">Array</span>();
+    <span style="color:#ff79c6">for</span> (<span style="color:#8be9fd;font-style:italic">let</span> key <span style="color:#ff79c6">of</span> mapSort1.keys()) {
+        userArray.push(<span style="color:#ff79c6">new</span> User(key, mapSort1.get(key)));
+        <span style="color:#ff79c6">if</span> (userArray.length <span style="color:#ff79c6">==</span> <span style="color:#bd93f9">5</span>) {
+            <span style="color:#ff79c6">break</span>;
+        }
+    }
+    <span style="color:#ff79c6">const</span> highscoreArray <span style="color:#ff79c6">=</span> <span style="color:#ff79c6">new</span> <span style="color:#8be9fd;font-style:italic">Array</span>();
+    highscoreArray.push(<span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#highscore_1&#34;</span>));
+    highscoreArray.push(<span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#highscore_2&#34;</span>));
+    highscoreArray.push(<span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#highscore_3&#34;</span>));
+    highscoreArray.push(<span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#highscore_4&#34;</span>));
+    highscoreArray.push(<span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#highscore_5&#34;</span>));
+
+    <span style="color:#ff79c6">for</span> (<span style="color:#8be9fd;font-style:italic">let</span> i <span style="color:#ff79c6">=</span> <span style="color:#bd93f9">0</span>; i <span style="color:#ff79c6">&lt;</span> userArray.length; i<span style="color:#ff79c6">++</span>) {
+        highscoreArray[i].innerHTML <span style="color:#ff79c6">=</span> (i <span style="color:#ff79c6">+</span> <span style="color:#bd93f9">1</span>) <span style="color:#ff79c6">+</span> <span style="color:#f1fa8c">&#34;. &amp;nbsp;&amp;nbsp;&#34;</span> <span style="color:#ff79c6">+</span> userArray[i].name <span style="color:#ff79c6">+</span> <span style="color:#f1fa8c">&#34; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &#34;</span> <span style="color:#ff79c6">+</span> <span style="color:#f1fa8c">&#34;Level &amp;nbsp;&amp;nbsp;&#34;</span> <span style="color:#ff79c6">+</span> userArray[i].highScore;
+    }
+}
+
+<span style="color:#8be9fd;font-style:italic">function</span> getHighscores() {
+    <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gameHighScoreBody&#34;</span>).style.display <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#34;block&#34;</span>;
+    <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#highScoreBackButton&#34;</span>).addEventListener(<span style="color:#f1fa8c">&#34;click&#34;</span>, highScoreBackButtonPressed);
+    <span style="color:#8be9fd;font-style:italic">let</span> gameHeader <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gameHeader&#34;</span>);
+    <span style="color:#8be9fd;font-style:italic">let</span> gameBody <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gameBody&#34;</span>);
+    <span style="color:#8be9fd;font-style:italic">let</span> gameLoader <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gameLoader&#34;</span>);
+    <span style="color:#8be9fd;font-style:italic">let</span> gameFooter <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gameFooter&#34;</span>);
+    <span style="color:#8be9fd;font-style:italic">let</span> laserBeam <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#laserBeam&#34;</span>);
+    <span style="color:#8be9fd;font-style:italic">let</span> game_over_layer <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;.game_over_layer&#34;</span>);
+
+    laserBeam.style.display <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#34;none&#34;</span>;
+    gameHeader.style.display <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#34;none&#34;</span>;
+    gameBody.style.display <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#34;none&#34;</span>;
+    gameLoader.style.display <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#34;none&#34;</span>;
+    gameFooter.style.display <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#34;none&#34;</span>;
+    game_over_layer.style.display <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#34;none&#34;</span>;
+
+    setHighScores();
+}
+
+<span style="color:#8be9fd;font-style:italic">function</span> fillGhostDivPostionList() {
+    clear(ghostDivPostionList);
+    <span style="color:#8be9fd;font-style:italic">let</span> game_loader_row_one <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;.game_loader_row_one&#34;</span>).getBoundingClientRect();
+    ghostDivPostionList.push(game_loader_row_one);
+
+    <span style="color:#8be9fd;font-style:italic">let</span> game_loader_row_two <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;.game_loader_row_two&#34;</span>).getBoundingClientRect();
+    ghostDivPostionList.push(game_loader_row_two);
+
+    <span style="color:#8be9fd;font-style:italic">let</span> game_loader_row_three <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;.game_loader_row_three&#34;</span>).getBoundingClientRect();
+    ghostDivPostionList.push(game_loader_row_three);
+
+    <span style="color:#8be9fd;font-style:italic">let</span> game_loader_row_four <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;.game_loader_row_four&#34;</span>).getBoundingClientRect();
+    ghostDivPostionList.push(game_loader_row_four);
+
+    <span style="color:#8be9fd;font-style:italic">let</span> game_loader_row_five <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;.game_loader_row_five&#34;</span>).getBoundingClientRect();
+    ghostDivPostionList.push(game_loader_row_five);
+}
+
+<span style="color:#8be9fd;font-style:italic">function</span> isAnswerContain(q) {
+    <span style="color:#ff79c6">for</span> (<span style="color:#8be9fd;font-style:italic">let</span> tq <span style="color:#ff79c6">of</span> questionList) {
+        <span style="color:#ff79c6">if</span> (tq.answer <span style="color:#ff79c6">==</span> q.answer) {
+            <span style="color:#ff79c6">return</span> <span style="color:#ff79c6">true</span>
+        }
+    }
+    <span style="color:#ff79c6">return</span> <span style="color:#ff79c6">false</span>;
+}
+
+<span style="color:#8be9fd;font-style:italic">function</span> getHighScoreFromLocalStorage() {
+    <span style="color:#ff79c6">const</span> highScores <span style="color:#ff79c6">=</span> JSON.parse(localStorage.getItem(HIGH_SCORES)) <span style="color:#ff79c6">==</span> <span style="color:#ff79c6">undefined</span> <span style="color:#ff79c6">?</span> [] <span style="color:#ff79c6">:</span> JSON.parse(localStorage.getItem(HIGH_SCORES));
+    userScoreMap.clear();
+    <span style="color:#ff79c6">for</span> (x <span style="color:#ff79c6">of</span> highScores) {
+        userScoreMap.set(x.name[<span style="color:#f1fa8c">&#34;0&#34;</span>], x.name[<span style="color:#f1fa8c">&#34;1&#34;</span>]);
+    }
+    <span style="color:#ff79c6">return</span> userScoreMap;
+}
+
+<span style="color:#8be9fd;font-style:italic">function</span> setHighScoreToLocalStorage(userScoreMap) {
+    <span style="color:#8be9fd;font-style:italic">let</span> ret <span style="color:#ff79c6">=</span> []
+    <span style="color:#ff79c6">for</span> (key <span style="color:#ff79c6">of</span> userScoreMap) {
+        <span style="color:#8be9fd;font-style:italic">let</span> score <span style="color:#ff79c6">=</span> userScoreMap.get(key);
+        <span style="color:#8be9fd;font-style:italic">let</span> name <span style="color:#ff79c6">=</span> key;
+        <span style="color:#ff79c6">const</span> newScore <span style="color:#ff79c6">=</span> { score, name };
+        ret.push(newScore);
+    }
+    ret.sort((a, b) =&gt; b.score  <span style="color:#ff79c6">-</span>  a.score);
+
+    <span style="color:#6272a4">// 3. Select new list
+</span><span style="color:#6272a4"></span>    ret.splice(NO_OF_HIGH_SCORES);
+
+    <span style="color:#6272a4">// 4. Save to local storage
+</span><span style="color:#6272a4"></span>    localStorage.setItem(HIGH_SCORES, JSON.stringify(ret));
+}
+
+<span style="color:#8be9fd;font-style:italic">function</span> addHighScore(user) {
+    console.log(<span style="color:#f1fa8c">&#34;in addHighScore&#34;</span>);
+
+    userScoreMap <span style="color:#ff79c6">=</span> getHighScoreFromLocalStorage();
+
+    <span style="color:#8be9fd;font-style:italic">let</span> highScore <span style="color:#ff79c6">=</span> userScoreMap.get(user.name);
+    console.log(highScore);
+    <span style="color:#ff79c6">if</span> (highScore <span style="color:#ff79c6">!=</span> <span style="color:#ff79c6">undefined</span> <span style="color:#ff79c6">&amp;&amp;</span> highScore <span style="color:#ff79c6">!=</span> <span style="color:#ff79c6">null</span>) {
+        <span style="color:#ff79c6">if</span> (user.highScore <span style="color:#ff79c6">&gt;</span> highScore) {
+            userScoreMap.set(user.name, user.highScore);
+            setHighScoreToLocalStorage(userScoreMap);
+        }
+        <span style="color:#ff79c6">return</span>;
+    }
+    console.log(user.name);
+    console.log(user.highScore);
+    userScoreMap.set(user.name, user.highScore);
+    setHighScoreToLocalStorage(userScoreMap);
+}
+
+<span style="color:#8be9fd;font-style:italic">function</span> isPlayerInGhostDiv(playerDiv, ghostDiv) {
+    <span style="color:#ff79c6">return</span> (ghostDiv.bottom <span style="color:#ff79c6">&gt;=</span> (playerDiv.bottom <span style="color:#ff79c6">-</span> <span style="color:#bd93f9">20</span>) <span style="color:#ff79c6">&amp;&amp;</span> ghostDiv.top <span style="color:#ff79c6">&lt;=</span> (playerDiv.bottom <span style="color:#ff79c6">-</span> <span style="color:#bd93f9">20</span>));
+}
+
+<span style="color:#8be9fd;font-style:italic">function</span> getGhostDivIndexForPlayer(gamePlayer) {
+    <span style="color:#8be9fd;font-style:italic">let</span> index <span style="color:#ff79c6">=</span> <span style="color:#bd93f9">0</span>;
+    console.log(<span style="color:#f1fa8c">&#34;gamePlayer bottom :&#34;</span> <span style="color:#ff79c6">+</span> gamePlayer.bottom <span style="color:#ff79c6">+</span> <span style="color:#f1fa8c">&#34; ; top :&#34;</span>, gamePlayer.top)
+    <span style="color:#ff79c6">for</span> (<span style="color:#8be9fd;font-style:italic">let</span> row <span style="color:#ff79c6">of</span> ghostDivPostionList) {
+        console.log(<span style="color:#f1fa8c">&#34;bottom :&#34;</span> <span style="color:#ff79c6">+</span> row.bottom <span style="color:#ff79c6">+</span> <span style="color:#f1fa8c">&#34; ; top :&#34;</span>, row.top)
+    }
+    <span style="color:#ff79c6">for</span> (<span style="color:#8be9fd;font-style:italic">let</span> row <span style="color:#ff79c6">of</span> ghostDivPostionList) {
+        <span style="color:#ff79c6">if</span> (isPlayerInGhostDiv(gamePlayer, row)) {
+            <span style="color:#ff79c6">return</span> index;
+        }
+        index<span style="color:#ff79c6">++</span>;
+    }
+    <span style="color:#ff79c6">return</span> <span style="color:#ff79c6">-</span><span style="color:#bd93f9">1</span>;
+}
+
+<span style="color:#8be9fd;font-style:italic">function</span> isCorrectAnswer() {
+    console.log(<span style="color:#f1fa8c">&#34;in isCorrectAnswer&#34;</span>);
+    <span style="color:#8be9fd;font-style:italic">let</span> gamePlayer <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gamePlayer&#34;</span>).getBoundingClientRect();
+    <span style="color:#8be9fd;font-style:italic">let</span> index <span style="color:#ff79c6">=</span> getGhostDivIndexForPlayer(gamePlayer);
+    console.log(<span style="color:#f1fa8c">&#34;Index : &#34;</span> <span style="color:#ff79c6">+</span> index);
+    <span style="color:#8be9fd;font-style:italic">let</span> answer <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">Math</span>.floor(<span style="color:#8be9fd;font-style:italic">Number</span>(<span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gameAnswer&#34;</span>).innerHTML));
+    console.log(<span style="color:#f1fa8c">&#34;answer : &#34;</span> <span style="color:#ff79c6">+</span> answer);
+    <span style="color:#ff79c6">if</span> (index <span style="color:#ff79c6">==</span> <span style="color:#ff79c6">-</span><span style="color:#bd93f9">1</span>) {
+        <span style="color:#ff79c6">return</span> <span style="color:#ff79c6">false</span>;
+    }
+    <span style="color:#ff79c6">if</span> (questionList[index].answer <span style="color:#ff79c6">==</span> answer) {
+        <span style="color:#ff79c6">return</span> <span style="color:#ff79c6">true</span>;
+    }
+    <span style="color:#ff79c6">return</span> <span style="color:#ff79c6">false</span>;
+}
+
+<span style="color:#8be9fd;font-style:italic">function</span> generateQuestion() {
+    <span style="color:#ff79c6">while</span> (<span style="color:#ff79c6">true</span>) {
+        <span style="color:#8be9fd;font-style:italic">let</span> num1 <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">Math</span>.floor(<span style="color:#8be9fd;font-style:italic">Math</span>.random() <span style="color:#ff79c6">*</span> <span style="color:#bd93f9">15</span>) <span style="color:#ff79c6">+</span> <span style="color:#bd93f9">1</span>;
+        <span style="color:#8be9fd;font-style:italic">let</span> num2 <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">Math</span>.floor(<span style="color:#8be9fd;font-style:italic">Math</span>.random() <span style="color:#ff79c6">*</span> <span style="color:#bd93f9">10</span>) <span style="color:#ff79c6">+</span> <span style="color:#bd93f9">1</span>;
+        <span style="color:#8be9fd;font-style:italic">let</span> q <span style="color:#ff79c6">=</span> <span style="color:#ff79c6">new</span> Question(num1, num2);
+
+        <span style="color:#ff79c6">if</span> (isAnswerContain(q)) {
+            <span style="color:#ff79c6">continue</span>;
+        } <span style="color:#ff79c6">else</span> {
+            questionList.push(q);
+            <span style="color:#ff79c6">break</span>;
+        }
+    }
+}
+
+<span style="color:#8be9fd;font-style:italic">function</span> resetGhostPosition() {
+    <span style="color:#8be9fd;font-style:italic">let</span> ghost1 <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gameGhost1&#34;</span>);
+    ghost1.style.marginLeft <span style="color:#ff79c6">=</span> <span style="color:#bd93f9">1</span> <span style="color:#ff79c6">+</span> <span style="color:#f1fa8c">&#34;px&#34;</span>;
+    <span style="color:#8be9fd;font-style:italic">let</span> ghost2 <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gameGhost2&#34;</span>);
+    ghost2.style.marginLeft <span style="color:#ff79c6">=</span> <span style="color:#bd93f9">1</span> <span style="color:#ff79c6">+</span> <span style="color:#f1fa8c">&#34;px&#34;</span>;
+    <span style="color:#8be9fd;font-style:italic">let</span> ghost3 <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gameGhost3&#34;</span>);
+    ghost3.style.marginLeft <span style="color:#ff79c6">=</span> <span style="color:#bd93f9">1</span> <span style="color:#ff79c6">+</span> <span style="color:#f1fa8c">&#34;px&#34;</span>;
+    <span style="color:#8be9fd;font-style:italic">let</span> ghost4 <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gameGhost4&#34;</span>);
+    ghost4.style.marginLeft <span style="color:#ff79c6">=</span> <span style="color:#bd93f9">1</span> <span style="color:#ff79c6">+</span> <span style="color:#f1fa8c">&#34;px&#34;</span>;
+    <span style="color:#8be9fd;font-style:italic">let</span> ghost5 <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gameGhost5&#34;</span>);
+    ghost5.style.marginLeft <span style="color:#ff79c6">=</span> <span style="color:#bd93f9">1</span> <span style="color:#ff79c6">+</span> <span style="color:#f1fa8c">&#34;px&#34;</span>;
+}
+
+<span style="color:#8be9fd;font-style:italic">function</span> gotoNextLevel() {
+    <span style="color:#ff79c6">if</span> (gameLevel <span style="color:#ff79c6">==</span> <span style="color:#bd93f9">5</span>) {
+        gameOver(<span style="color:#f1fa8c">&#34;You Win&#34;</span>);
+        <span style="color:#ff79c6">return</span>;
+    }
+    gameLevel<span style="color:#ff79c6">++</span>;
+    clearGhostIds();
+    <span style="color:#8be9fd;font-style:italic">let</span> gamePlayer <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gamePlayer&#34;</span>);
+    <span style="color:#ff79c6">const</span> boundaryWidth <span style="color:#ff79c6">=</span> gamePlayer.getBoundingClientRect().x <span style="color:#ff79c6">-</span> gamePlayer.getBoundingClientRect().width;
+    <span style="color:#8be9fd;font-style:italic">let</span> game_loader_row_five <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;.game_loader_row_five&#34;</span>);
+    <span style="color:#ff79c6">const</span> boundaryHeight <span style="color:#ff79c6">=</span> game_loader_row_five.getBoundingClientRect().y;
+    playGame(boundaryWidth, boundaryHeight);
+}
+
+<span style="color:#8be9fd;font-style:italic">function</span> resetCurrentLevel() {
+    resetQuestionsAndAnswer();
+}
+
+<span style="color:#8be9fd;font-style:italic">function</span> laserBeamAttack() {
+    <span style="color:#8be9fd;font-style:italic">let</span> laserBeam <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#laserBeam&#34;</span>);
+    laserBeam.style.display <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#34;block&#34;</span>;
+
+    setTimeout(<span style="color:#8be9fd;font-style:italic">function</span>() {
+        laserBeam.style.display <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#34;none&#34;</span>;
+        <span style="color:#ff79c6">if</span> (isCorrectAnswer()) {
+            alert(<span style="color:#f1fa8c">&#34;Correct Answer&#34;</span>);
+            gotoNextLevel()
+        } <span style="color:#ff79c6">else</span> {
+            alert(<span style="color:#f1fa8c">&#34;Wrong Answer&#34;</span>);
+            resetCurrentLevel()
+        }
+    }, <span style="color:#bd93f9">300</span>);
+}
+
+<span style="color:#8be9fd;font-style:italic">function</span> setGameLevel(value) {
+    <span style="color:#8be9fd;font-style:italic">let</span> gameLevel <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gameLevel&#34;</span>);
+    gameLevel.innerHTML <span style="color:#ff79c6">=</span> value;
+}
+
+<span style="color:#8be9fd;font-style:italic">function</span> setGameRemainngTime(timeValue) {
+    <span style="color:#8be9fd;font-style:italic">let</span> remTime <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#remTime&#34;</span>);
+    remTime.innerHTML <span style="color:#ff79c6">=</span> timeValue;
+}
+
+<span style="color:#8be9fd;font-style:italic">function</span> ghostMove(boundaryWidth, ghost, interval) {
+    <span style="color:#6272a4">// console.log(&#34;in ghostMove&#34;);
+</span><span style="color:#6272a4"></span>    <span style="color:#8be9fd;font-style:italic">let</span> id <span style="color:#ff79c6">=</span> <span style="color:#ff79c6">null</span>;
+    <span style="color:#8be9fd;font-style:italic">let</span> pos <span style="color:#ff79c6">=</span> <span style="color:#bd93f9">0</span>;
+    clearInterval(id);
+    id <span style="color:#ff79c6">=</span> setInterval(frame, interval);
+    ghostIdList.push(id);
+
+    <span style="color:#8be9fd;font-style:italic">function</span> frame() {
+        <span style="color:#6272a4">// console.log(&#34;in ghostMove frame&#34;);
+</span><span style="color:#6272a4"></span>        <span style="color:#ff79c6">if</span> (pos <span style="color:#ff79c6">&gt;=</span> boundaryWidth) {
+            clearInterval(id);
+            isFirstTime<span style="color:#ff79c6">++</span>;
+            <span style="color:#ff79c6">if</span> (isFirstTime <span style="color:#ff79c6">-</span> <span style="color:#bd93f9">1</span> <span style="color:#ff79c6">==</span> <span style="color:#bd93f9">1</span>) {
+                gameOver(<span style="color:#f1fa8c">&#34;You Lose, Game Over!&#34;</span>);
+            }
+
+        } <span style="color:#ff79c6">else</span> {
+            pos<span style="color:#ff79c6">++</span>;
+            ghost.style.marginLeft <span style="color:#ff79c6">=</span> pos <span style="color:#ff79c6">+</span> <span style="color:#f1fa8c">&#34;px&#34;</span>;
+        }
+    }
+}
+
+<span style="color:#8be9fd;font-style:italic">function</span> playerMove(boundaryHeight, direction) {
+    <span style="color:#6272a4">// console.log(&#34;in playerMove&#34;);
+</span><span style="color:#6272a4"></span>    <span style="color:#ff79c6">if</span> (playerPosition <span style="color:#ff79c6">&gt;=</span> boundaryHeight <span style="color:#ff79c6">||</span> playerPosition <span style="color:#ff79c6">&lt;=</span> <span style="color:#bd93f9">10</span>) {
+        <span style="color:#ff79c6">if</span> (playerPosition <span style="color:#ff79c6">&gt;=</span> boundaryHeight) {
+            playerPosition <span style="color:#ff79c6">-=</span> <span style="color:#bd93f9">5</span>;
+        } <span style="color:#ff79c6">else</span> {
+            playerPosition <span style="color:#ff79c6">+=</span> <span style="color:#bd93f9">5</span>;
+        }
+        <span style="color:#ff79c6">return</span>;
+    }
+    <span style="color:#ff79c6">if</span> (direction <span style="color:#ff79c6">==</span> <span style="color:#f1fa8c">&#34;up&#34;</span>) {
+        playerPosition <span style="color:#ff79c6">+=</span> <span style="color:#bd93f9">5</span>;
+    } <span style="color:#ff79c6">else</span> {
+        playerPosition <span style="color:#ff79c6">-=</span> <span style="color:#bd93f9">5</span>;
+    }
+    <span style="color:#8be9fd;font-style:italic">let</span> player <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gamePlayer&#34;</span>);
+    player.style.marginTop <span style="color:#ff79c6">=</span> playerPosition <span style="color:#ff79c6">+</span> <span style="color:#f1fa8c">&#34;px&#34;</span>;
+}
+
+<span style="color:#8be9fd;font-style:italic">function</span> resetGameTime() {
+    <span style="color:#6272a4">// console.log(&#34;in gameTime&#34;);
+</span><span style="color:#6272a4"></span>    <span style="color:#8be9fd;font-style:italic">let</span> id <span style="color:#ff79c6">=</span> <span style="color:#ff79c6">null</span>;
+    <span style="color:#8be9fd;font-style:italic">let</span> pos <span style="color:#ff79c6">=</span> <span style="color:#bd93f9">60</span>;
+    setGameRemainngTime(pos <span style="color:#ff79c6">+</span> <span style="color:#f1fa8c">&#34; Sec&#34;</span>);
+    clearInterval(id);
+    id <span style="color:#ff79c6">=</span> setInterval(frame, <span style="color:#bd93f9">1000</span>);
+    timerIdList.push(id);
+
+    <span style="color:#8be9fd;font-style:italic">function</span> frame() {
+        <span style="color:#6272a4">// console.log(&#34;in playerMove frame&#34;);
+</span><span style="color:#6272a4"></span>        <span style="color:#ff79c6">if</span> (pos <span style="color:#ff79c6">&lt;=</span> <span style="color:#bd93f9">0</span>) {
+            clearInterval(id);
+            gameOver(<span style="color:#f1fa8c">&#34;You Lose, Game Over!&#34;</span>)
+        } <span style="color:#ff79c6">else</span> {
+            pos<span style="color:#ff79c6">--</span>;
+            setGameRemainngTime(pos <span style="color:#ff79c6">+</span> <span style="color:#f1fa8c">&#34; Sec&#34;</span>);
+        }
+    }
+}
+
+<span style="color:#8be9fd;font-style:italic">function</span> getGhostVelocity() {
+    <span style="color:#8be9fd;font-style:italic">let</span> ret <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">Math</span>.floor(<span style="color:#8be9fd;font-style:italic">Math</span>.random() <span style="color:#ff79c6">*</span> <span style="color:#bd93f9">25</span>) <span style="color:#ff79c6">+</span> <span style="color:#bd93f9">10</span>;
+    <span style="color:#ff79c6">return</span> ret;
+}
+
+<span style="color:#8be9fd;font-style:italic">function</span> resetQuestionsAndAnswer() {
+    clear(questionList);
+    <span style="color:#ff79c6">for</span> (<span style="color:#8be9fd;font-style:italic">let</span> i <span style="color:#ff79c6">=</span> <span style="color:#bd93f9">0</span>; i <span style="color:#ff79c6">&lt;</span> <span style="color:#bd93f9">5</span>; i<span style="color:#ff79c6">++</span>) {
+        generateQuestion();
+    }
+    <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#game_question_one&#34;</span>).innerHTML <span style="color:#ff79c6">=</span> questionList[<span style="color:#bd93f9">0</span>].getQuestion();
+    <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#game_question_two&#34;</span>).innerHTML <span style="color:#ff79c6">=</span> questionList[<span style="color:#bd93f9">1</span>].getQuestion();
+    <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#game_question_three&#34;</span>).innerHTML <span style="color:#ff79c6">=</span> questionList[<span style="color:#bd93f9">2</span>].getQuestion();
+    <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#game_question_four&#34;</span>).innerHTML <span style="color:#ff79c6">=</span> questionList[<span style="color:#bd93f9">3</span>].getQuestion();
+    <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#game_question_five&#34;</span>).innerHTML <span style="color:#ff79c6">=</span> questionList[<span style="color:#bd93f9">4</span>].getQuestion();
+
+    <span style="color:#8be9fd;font-style:italic">let</span> index <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">Math</span>.floor(<span style="color:#8be9fd;font-style:italic">Math</span>.random() <span style="color:#ff79c6">*</span> <span style="color:#bd93f9">5</span>);
+    <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gameAnswer&#34;</span>).innerHTML <span style="color:#ff79c6">=</span> questionList[index].answer;
+
+}
+
+<span style="color:#8be9fd;font-style:italic">function</span> clearGhostIds() {
+    <span style="color:#ff79c6">for</span> (id <span style="color:#ff79c6">of</span> ghostIdList) {
+        <span style="color:#ff79c6">if</span> (id <span style="color:#ff79c6">!=</span> <span style="color:#ff79c6">null</span>) {
+            clearInterval(id);
+        }
+    }
+}
+
+<span style="color:#8be9fd;font-style:italic">function</span> clearTimerIds() {
+    <span style="color:#ff79c6">for</span> (id <span style="color:#ff79c6">of</span> timerIdList) {
+        <span style="color:#ff79c6">if</span> (id <span style="color:#ff79c6">!=</span> <span style="color:#ff79c6">null</span>) {
+            clearInterval(id);
+        }
+    }
+}
+
+<span style="color:#8be9fd;font-style:italic">function</span> stopGame() {
+    clearGhostIds();
+    clearTimerIds();
+    clear(ghostIdList);
+    clear(timerIdList);
+    clear(questionList);
+    clear(ghostDivPostionList);
+}
+
+<span style="color:#8be9fd;font-style:italic">function</span> gotoBack() {
+    <span style="color:#8be9fd;font-style:italic">let</span> gameHeader <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gameHeader&#34;</span>);
+    <span style="color:#8be9fd;font-style:italic">let</span> gameBody <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gameBody&#34;</span>);
+    <span style="color:#8be9fd;font-style:italic">let</span> gameLoader <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gameLoader&#34;</span>);
+    <span style="color:#8be9fd;font-style:italic">let</span> gameFooter <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gameFooter&#34;</span>);
+    <span style="color:#8be9fd;font-style:italic">let</span> laserBeam <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#laserBeam&#34;</span>);
+
+    laserBeam.style.display <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#34;block&#34;</span>;
+    gameHeader.style.display <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#34;flex&#34;</span>;
+    gameBody.style.display <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#34;block&#34;</span>;
+    gameLoader.style.display <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#34;none&#34;</span>;
+    gameFooter.style.display <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#34;none&#34;</span>;
+}
+
+
+<span style="color:#8be9fd;font-style:italic">function</span> gameOver(msg) {
+    currentUser.highScore <span style="color:#ff79c6">=</span> gameLevel;
+    addHighScore(currentUser);
+    <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;.game_over_layer&#34;</span>).style.display <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#34;block&#34;</span>;
+    <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gameOver&#34;</span>).innerHTML <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">String</span>(msg)
+    <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#backButton&#34;</span>).addEventListener(<span style="color:#f1fa8c">&#34;click&#34;</span>, gotoBack);
+    stopGame();
+}
+
+<span style="color:#8be9fd;font-style:italic">function</span> playGame(boundaryWidth, boundaryHeight) {
+    resetQuestionsAndAnswer();
+    setGameLevel(gameLevel);
+    resetGhostPosition();
+    <span style="color:#8be9fd;font-style:italic">let</span> ghost1 <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gameGhost1&#34;</span>);
+    <span style="color:#8be9fd;font-style:italic">let</span> ghost2 <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gameGhost2&#34;</span>);
+    <span style="color:#8be9fd;font-style:italic">let</span> ghost3 <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gameGhost3&#34;</span>);
+    <span style="color:#8be9fd;font-style:italic">let</span> ghost4 <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gameGhost4&#34;</span>);
+    <span style="color:#8be9fd;font-style:italic">let</span> ghost5 <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gameGhost5&#34;</span>);
+
+    ghostMove(boundaryWidth, ghost1, getGhostVelocity());
+    ghostMove(boundaryWidth, ghost2, getGhostVelocity());
+    ghostMove(boundaryWidth, ghost3, getGhostVelocity());
+    ghostMove(boundaryWidth, ghost4, getGhostVelocity());
+    ghostMove(boundaryWidth, ghost5, getGhostVelocity());
+
+    playerMove(boundaryHeight, <span style="color:#f1fa8c">&#34;up&#34;</span>);
+}
+
+<span style="color:#8be9fd;font-style:italic">function</span> playerMoveUp() {
+    <span style="color:#6272a4">// console.log(&#34;in playerMoveUp&#34;);
+</span><span style="color:#6272a4"></span>    <span style="color:#8be9fd;font-style:italic">let</span> game_loader_row_five <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;.game_loader_row_five&#34;</span>);
+    <span style="color:#ff79c6">const</span> boundaryHeight <span style="color:#ff79c6">=</span> game_loader_row_five.getBoundingClientRect().y;
+    playerMove(boundaryHeight, <span style="color:#f1fa8c">&#34;up&#34;</span>);
+}
+
+<span style="color:#8be9fd;font-style:italic">function</span> playerMoveDown() {
+    <span style="color:#6272a4">// console.log(&#34;in playerMoveDown&#34;);
+</span><span style="color:#6272a4"></span>    <span style="color:#8be9fd;font-style:italic">let</span> game_loader_row_five <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;.game_loader_row_five&#34;</span>);
+    <span style="color:#ff79c6">const</span> boundaryHeight <span style="color:#ff79c6">=</span> game_loader_row_five.getBoundingClientRect().y;
+    playerMove(boundaryHeight, <span style="color:#f1fa8c">&#34;down&#34;</span>);
+}
+
+<span style="color:#8be9fd;font-style:italic">function</span> onKeyPressed(e) {
+    <span style="color:#ff79c6">if</span> (<span style="color:#ff79c6">!</span>e) <span style="color:#8be9fd;font-style:italic">var</span> e <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">window</span>.event;
+    (e.keyCode) <span style="color:#ff79c6">?</span> key <span style="color:#ff79c6">=</span> e.keyCode<span style="color:#ff79c6">:</span> key <span style="color:#ff79c6">=</span> e.which;
+    <span style="color:#ff79c6">try</span> {
+        <span style="color:#ff79c6">switch</span> (key) {
+            <span style="color:#ff79c6">case</span> <span style="color:#bd93f9">32</span><span style="color:#ff79c6">:</span>
+                laserBeamAttack();
+                <span style="color:#ff79c6">break</span>; <span style="color:#6272a4">//left
+</span><span style="color:#6272a4"></span>            <span style="color:#ff79c6">case</span> <span style="color:#bd93f9">37</span><span style="color:#ff79c6">:</span>
+                <span style="color:#ff79c6">break</span>; <span style="color:#6272a4">//left
+</span><span style="color:#6272a4"></span>            <span style="color:#ff79c6">case</span> <span style="color:#bd93f9">38</span><span style="color:#ff79c6">:</span>
+                playerMoveDown();
+                <span style="color:#ff79c6">break</span>; <span style="color:#6272a4">//down
+</span><span style="color:#6272a4"></span>            <span style="color:#ff79c6">case</span> <span style="color:#bd93f9">39</span><span style="color:#ff79c6">:</span>
+                <span style="color:#ff79c6">break</span>; <span style="color:#6272a4">//right
+</span><span style="color:#6272a4"></span>            <span style="color:#ff79c6">case</span> <span style="color:#bd93f9">40</span><span style="color:#ff79c6">:</span>
+                playerMoveUp();
+                <span style="color:#ff79c6">break</span>; <span style="color:#6272a4">//up
+</span><span style="color:#6272a4"></span>        }
+    } <span style="color:#ff79c6">catch</span> (Exception) {}
+}
+
+<span style="color:#8be9fd;font-style:italic">function</span> gameStarted(name) {
+    console.log(name);
+    currentUser <span style="color:#ff79c6">=</span> <span style="color:#ff79c6">new</span> User(name, <span style="color:#bd93f9">0</span>);
+
+    <span style="color:#8be9fd;font-style:italic">let</span> gameHeader <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gameHeader&#34;</span>);
+    <span style="color:#8be9fd;font-style:italic">let</span> gameBody <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gameBody&#34;</span>);
+    <span style="color:#8be9fd;font-style:italic">let</span> gameLoader <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gameLoader&#34;</span>);
+    <span style="color:#8be9fd;font-style:italic">let</span> gameFooter <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gameFooter&#34;</span>);
+    <span style="color:#8be9fd;font-style:italic">let</span> laserBeam <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#laserBeam&#34;</span>);
+    <span style="color:#8be9fd;font-style:italic">let</span> game_over_layer <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;.game_over_layer&#34;</span>);
+
+    laserBeam.style.display <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#34;none&#34;</span>;
+    gameHeader.style.display <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#34;none&#34;</span>;
+    gameBody.style.display <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#34;none&#34;</span>;
+    gameLoader.style.display <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#34;block&#34;</span>;
+    gameFooter.style.display <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#34;flex&#34;</span>;
+    game_over_layer.style.display <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#34;none&#34;</span>;
+
+    <span style="color:#8be9fd;font-style:italic">let</span> gamePlayer <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gamePlayer&#34;</span>);
+    <span style="color:#8be9fd;font-style:italic">let</span> ghostImage <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;.game_ghost_image&#34;</span>);
+    <span style="color:#ff79c6">const</span> boundaryWidth <span style="color:#ff79c6">=</span> gamePlayer.getBoundingClientRect().x <span style="color:#ff79c6">-</span> gamePlayer.getBoundingClientRect().width;
+    <span style="color:#8be9fd;font-style:italic">let</span> game_loader_row_five <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;.game_loader_row_five&#34;</span>);
+    <span style="color:#ff79c6">const</span> boundaryHeight <span style="color:#ff79c6">=</span> game_loader_row_five.getBoundingClientRect().y;
+    <span style="color:#6272a4">// console.log(boundaryHeight);
+</span><span style="color:#6272a4"></span>    <span style="color:#8be9fd;font-style:italic">document</span>.addEventListener(<span style="color:#f1fa8c">&#39;keydown&#39;</span>, onKeyPressed);
+
+    fillGhostDivPostionList();
+    resetGameTime();
+
+    playGame(boundaryWidth, boundaryHeight);
+}
+
+<span style="color:#8be9fd;font-style:italic">function</span> startGame() {
+    gameLevel <span style="color:#ff79c6">=</span> <span style="color:#bd93f9">1</span>;
+    isFirstTime <span style="color:#ff79c6">=</span> <span style="color:#bd93f9">1</span>;
+    <span style="color:#8be9fd;font-style:italic">let</span> userName <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#userName&#34;</span>);
+    <span style="color:#ff79c6">if</span> (userName <span style="color:#ff79c6">!=</span> <span style="color:#ff79c6">null</span> <span style="color:#ff79c6">||</span> userName <span style="color:#ff79c6">!=</span> <span style="color:#ff79c6">undefined</span>) {
+        <span style="color:#8be9fd;font-style:italic">let</span> name <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">String</span>(userName.value);
+        <span style="color:#ff79c6">if</span> (name.length <span style="color:#ff79c6">==</span> <span style="color:#bd93f9">0</span>) {
+            name <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#34;System User&#34;</span>;
+        }
+        gameStarted(name);
+    } <span style="color:#ff79c6">else</span> {
+        gameStarted(<span style="color:#f1fa8c">&#34;System User&#34;</span>);
+    }
+}
+
+<span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#startGame&#34;</span>).addEventListener(<span style="color:#f1fa8c">&#34;click&#34;</span>, startGame);
+<span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#highScoes&#34;</span>).addEventListener(<span style="color:#f1fa8c">&#34;click&#34;</span>, getHighscores);
+<span style="color:#8be9fd;font-style:italic">document</span>.querySelector(<span style="color:#f1fa8c">&#34;#gameHighScoreBody&#34;</span>).style.display <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#34;none&#34;</span>;
+</code></pre></div><script type="text/javascript">
+	atOptions = {
+		'key' : '7bcf1a30bafb5e9c097af1c911fd1119',
+		'format' : 'iframe',
+		'height' : 250,
+		'width' : 300,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/7bcf1a30bafb5e9c097af1c911fd1119/invoke.js"></script>
+<h2 id="online-link">Online Link</h2>
+<p>You can play online <a href="https://anooppandikashala.github.io/MathGame/" target="_blank" rel="noopener">link</a>
+</p>
+<!-- ### Source Code :
+
+[Github](https://github.com/Anooppandikashala/MathGame) --><blockquote>
+</blockquote>
+<div class="post-share-strip">
+    <span class="post-share-label">Share</span>
+
+    
+    <button id="post-copy-btn" class="post-share-btn" onclick="postCopyLink(this)" title="Copy link to clipboard">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+            <path d="M10 13a5 5 0 0 0 7.54 .54l3 -3a5 5 0 0 0 -7.07 -7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0 -7.54 -.54l-3 3a5 5 0 0 0 7.07 7.07l1.71 -1.71"/>
+        </svg>
+        <span id="post-copy-label">Copy link</span>
+    </button>
+
+    
+    <a href="https://twitter.com/intent/tweet?text=Build&#43;a&#43;Ghost&#43;Hunter&#43;Game&#43;in&#43;JavaScript&#43;-&#43;Part&#43;2&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fghost-hunter-javascript-game-part-2%2F"
+       target="_blank" rel="noopener" class="post-share-btn" title="Share on X / Twitter">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        X / Twitter
+    </a>
+
+    
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fanooptube.in%2Fblog%2Fghost-hunter-javascript-game-part-2%2F"
+       target="_blank" rel="noopener" class="post-share-btn" title="Share on LinkedIn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        LinkedIn
+    </a>
+</div>
+
+<script>
+function postCopyLink(btn) {
+    navigator.clipboard.writeText(window.location.href).then(function () {
+        var label = document.getElementById('post-copy-label');
+        btn.classList.add('share-copied');
+        label.textContent = 'Copied!';
+        setTimeout(function () {
+            btn.classList.remove('share-copied');
+            label.textContent = 'Copy link';
+        }, 2000);
+    });
+}
+</script>
+
+
+
+    
+    
+    
+        
+        
+        
+        
+        
+        
+            
+            
+            
+                
+            
+        
+            
+            
+                
+            
+            
+        
+
+        
+        <div class="post-nav">
+
+            
+            <a href="/blog/ghost-hunter-javascript-game-part-1/" class="post-nav-link">
+                <span class="post-nav-label">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <line x1="19" y1="12" x2="5" y2="12"/>
+                        <polyline points="12 19 5 12 12 5"/>
+                    </svg>
+                    Previous
+                </span>
+                <span class="post-nav-playlist">Game Development</span>
+                <span class="post-nav-title">Build a Ghost Hunter Game in JavaScript - Part 1</span>
+            </a>
+            
+
+            
+
+        </div>
+        
+    
+
+</article>
+
+
+    </div>
+
+    
+    <div class="hidden lg:block lg:col-span-1">
+
+        
+        <div class="toc-widget">
+            <div class="toc-widget-header">
+                <span class="toc-widget-title anooptube-blogtitle-fontFamily-Michroma">Contents</span>
+                <div class="toc-widget-line"></div>
+            </div>
+            <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#part-1-linkblogghost-hunter-javascript-game-part-1">Part-1 <a href="/blog/ghost-hunter-javascript-game-part-1/">link</a></a></li>
+      </ul>
+    </li>
+    <li><a href="#code-related-explanations">Code Related Explanations</a></li>
+    <li><a href="#ucodesu"><u>Codes:</u></a>
+      <ul>
+        <li><a href="#1-indexhtml-in-root-folder">1. index.html (in root folder)</a></li>
+        <li><a href="#2-stylescss-in-markcssmark-folder">2. styles.css (in <mark>css</mark> folder)</a></li>
+        <li><a href="#3-scriptsjs-in-markjsmark-folder">3. scripts.js (in <mark>js</mark> folder)</a></li>
+      </ul>
+    </li>
+    <li><a href="#online-link">Online Link</a></li>
+  </ul>
+</nav>
+        </div>
+        
+
+        
+        
+                
+                
+
+<div class="recent-widget">
+
+    <div class="recent-widget-header">
+        <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
+        <div class="recent-widget-line"></div>
+    </div>
+    <a href="/blog/hexagonal-architecture-ports-adapters/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/hexagonal-architecture-2026.webp" alt="Hexagonal Architecture (Ports &amp; Adapters) Explained: When to Use It in 2026" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Hexagonal Architecture (Ports &amp; Adapters) Explained: When to Use It in 2026</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 1, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/serverless-webassembly-edge-functions/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/wasm-edge-functions-2026.webp" alt="Serverless and WebAssembly Edge Functions in 2026: A Practical Guide" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Serverless and WebAssembly Edge Functions in 2026: A Practical Guide</div>
+            <div class="recent-post-date">
+                
+  
+    Nov 30, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/claude-opus-5-terminal-ai-agents/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/claude-opus-5-agents-2026.webp" alt="Claude Opus 5 and Terminal AI Agents: What Changed for Coding in 2026" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Claude Opus 5 and Terminal AI Agents: What Changed for Coding in 2026</div>
+            <div class="recent-post-date">
+                
+  
+    Nov 29, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/zig-1-0-c-alternative/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/zig-1-0-2026.webp" alt="Zig 1.0 in 2026: The C Alternative Systems Programmers Are Embracing" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Zig 1.0 in 2026: The C Alternative Systems Programmers Are Embracing</div>
+            <div class="recent-post-date">
+                
+  
+    Nov 28, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/cqrs-event-sourcing/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/cqrs-event-sourcing.webp" alt="CQRS and Event Sourcing in 2026: When the Complexity Is Worth It" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">CQRS and Event Sourcing in 2026: When the Complexity Is Worth It</div>
+            <div class="recent-post-date">
+                
+  
+    Nov 27, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+
+</div>
+
+<div class="ad-container">
+<script type="text/javascript">
+    atOptions = {
+        'key' : '7bcf1a30bafb5e9c097af1c911fd1119',
+        'format' : 'iframe',
+        'height' : 250,
+        'width' : 300,
+        'params' : {}
+    };
+</script>
+<script async type="text/javascript" src="//www.highperformanceformat.com/7bcf1a30bafb5e9c097af1c911fd1119/invoke.js"></script>
+</div>
+
+            
+        
+
+    </div>
+
+</div>
+
+<script>
+(function () {
+    var tocLinks = document.querySelectorAll('.toc-widget #TableOfContents a');
+    if (!tocLinks.length) return;
+
+    var headings = [];
+    tocLinks.forEach(function (link) {
+        var id = decodeURIComponent(link.getAttribute('href').substring(1));
+        var el = document.getElementById(id);
+        if (el) headings.push({ el: el, link: link });
+    });
+    if (!headings.length) return;
+
+    var activeLink = null;
+    function setActive(link) {
+        if (activeLink === link) return;
+        if (activeLink) activeLink.classList.remove('toc-active');
+        activeLink = link;
+        if (activeLink) {
+            activeLink.classList.add('toc-active');
+            
+            var widget = document.querySelector('.toc-widget');
+            if (widget) {
+                var linkTop = activeLink.offsetTop;
+                var widgetScroll = widget.scrollTop;
+                var widgetHeight = widget.clientHeight;
+                if (linkTop < widgetScroll + 48 || linkTop > widgetScroll + widgetHeight - 48) {
+                    widget.scrollTo({ top: linkTop - widgetHeight / 2, behavior: 'smooth' });
+                }
+            }
+        }
+    }
+
+    
+    setActive(headings[0].link);
+
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                var found = headings.find(function (h) { return h.el === entry.target; });
+                if (found) setActive(found.link);
+            }
+        });
+    }, { rootMargin: '-64px 0px -55% 0px', threshold: 0 });
+
+    headings.forEach(function (h) { observer.observe(h.el); });
+})();
+</script>
+
+
+
+
+
+<div class="container px-4 md:px-6 mx-auto max-w-6xl py-10">
+
+    <div class="section-header mb-6">
+        <h2 class="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 anooptube-blogtitle-fontFamily-Michroma anooptube-letter-spacing-for-michroma whitespace-nowrap">Keep reading</h2>
+        <div class="section-header-line"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/ghost-hunter-javascript-game-part-1/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/game_development_1.webp" alt="Build a Ghost Hunter Game in JavaScript - Part 1" loading="lazy" decoding="async" width="1280" height="720" />
+        
+        <span class="card-date-badge">
+            
+  
+    Apr 14, 23
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/html/" class="card-tag">html</a>
+            
+            <a href="/tags/css/" class="card-tag">css</a>
+            
+            <a href="/tags/js/" class="card-tag">js</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/ghost-hunter-javascript-game-part-1/" class="card-content-link">
+            <h3 class="card-title">Build a Ghost Hunter Game in JavaScript - Part 1</h3>
+
+            
+            <div class="card-desc">Build a Ghost Hunter browser game with HTML, CSS and JavaScript. Part 1: game requirements, screens, gameplay mechanics and win/lose rules.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        4 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/modern-css-container-queries-has-cascade-layers/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/modern_css_2026.webp" alt="Modern CSS in 2026: Container Queries, :has(), and Cascade Layers" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Aug 17, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/css/" class="card-tag">css</a>
+            
+            <a href="/tags/html/" class="card-tag">html</a>
+            
+            <a href="/tags/webdev/" class="card-tag">webdev</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/modern-css-container-queries-has-cascade-layers/" class="card-content-link">
+            <h3 class="card-title">Modern CSS in 2026: Container Queries, :has(), and Cascade Layers</h3>
+
+            
+            <div class="card-desc">A practical guide to container queries, :has(), and cascade layers — the modern CSS features that let you delete the JS and build-tool workarounds you used to reach for.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        11 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+
+    </div>
+
+</div>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "inLanguage": "en-us",
+  "wordCount":  2405 ,
+  "keywords": "html, css, js, game",
+  "articleSection": "Game Development",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://anooptube.in/blog/ghost-hunter-javascript-game-part-2/"
+  },
+  "headline": "Build a Ghost Hunter Game in JavaScript - Part 2",
+  "description": "Build a Ghost Hunter browser game with HTML, CSS and JavaScript. Part 2: the full source code explained, with a playable online demo.",
+  "datePublished": "2023-04-16T18:38:24\u002b05:30",
+  "dateModified": "2023-04-16T18:38:24\u002b05:30",
+  "author": {
+    "@type": "Person",
+    "@id": "https://anooptube.in/#person",
+    "name": "ANOOP P",
+    "url": "https://anooptube.in/page/about/",
+    "sameAs": [
+      "https://www.youtube.com/anooptube",
+      "https://github.com/Anooppandikashala",
+      "https://www.linkedin.com/in/anooppandikashala/"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "#anooptube",
+    "url": "https://anooptube.in/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://anooptube.in/logo.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://anooptube.in/thumbs/game_development_2.webp",
+    "width":  1280 ,
+    "height":  720 
+  },
+  "url": "https://anooptube.in/blog/ghost-hunter-javascript-game-part-2/"
+}
+</script>
+
+
+
+
+    </main>
+<footer class="site-footer mt-12">
+    <div class="container mx-auto max-w-6xl px-6 pt-12 pb-8 grid gap-10 md:grid-cols-4">
+        <div class="md:col-span-2">
+            <a href="https://anooptube.in/" class="inline-block mb-3" aria-label="#anooptube home">
+                <img src="/logo.webp" alt="#anooptube" width="691" height="160" loading="lazy" class="footer-logo logo-light" />
+                <img src="/logo_dark.webp" alt="#anooptube" width="691" height="160" loading="lazy" class="footer-logo logo-dark" />
+            </a>
+            <p class="footer-blurb">Practical programming tutorials on C&#43;&#43;, Python, Flutter, Android, Linux, PostgreSQL, Rust and software design, with free video lessons on YouTube.</p>
+            <ul class="footer-social">
+                <li><a href="https://www.youtube.com/anooptube" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a></li>
+                <li><a href="https://github.com/Anooppandikashala" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a></li>
+                <li><a href="https://www.linkedin.com/in/anooppandikashala/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a></li>
+                <li><a href="https://www.instagram.com/anoop_p_krishnan/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+                <li><a href="https://anooppandikashala.github.io/anoop/" target="_blank" rel="noopener" aria-label="Portfolio"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></a></li>
+                <li><a href="https://www.buymeacoffee.com/anoopp" target="_blank" rel="noopener" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg></a></li>
+            </ul>
+        </div>
+        <nav aria-label="Topics">
+            <h2 class="footer-head">Topics</h2>
+            <ul class="footer-links">
+                
+                <li><a href="/playlists/basics-of-cpp-development/">Basics of CPP Development</a></li>
+                
+                <li><a href="/playlists/python/">Python</a></li>
+                
+                <li><a href="/playlists/linux/">Linux</a></li>
+                
+                <li><a href="/playlists/android/">Android</a></li>
+                
+                <li><a href="/playlists/flutter/">Flutter</a></li>
+                
+                <li><a href="/playlists/modern-cpp-and-systems-programming/">Modern CPP and Systems Programming</a></li>
+                
+                <li><a href="/playlists/postgresql/">PostgreSQL</a></li>
+                
+            </ul>
+        </nav>
+        <nav aria-label="Site">
+            <h2 class="footer-head">Site</h2>
+            <ul class="footer-links">
+                <li><a href="/blog/">All articles</a></li>
+                <li><a href="/tags/">Tags</a></li>
+                <li><a href="/page/about/#projects">Projects</a></li>
+                <li><a href="/page/about/">About</a></li>
+                <li><a href="https://anooptube.in/privacy/">Privacy Policy</a></li>
+                <li><a href="/index.xml">RSS feed</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="footer-bottom">
+        <div class="container mx-auto max-w-6xl px-6 py-5 text-sm">
+            Copyright © 2026 - #anooptube · All rights reserved
+        </div>
+    </div>
+</footer>
+
+<div class="search-ui absolute top-4 left-0 w-full h-full bg-white dark:bg-gray-800 hidden">
+  <div class="container max-w-3xl mx-auto p-12">
+    <div class="relative">
+      <div class="my-4 text-center text-2xl font-bold">Search</div>
+
+      <button class="p-2 absolute right-0 top-0 cursor-pointer close-search bg-transparent border-0" aria-label="Close search">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"
+          stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <label for="search-query" class="sr-only">Search posts</label>
+    <input id="search-query" type="search" class="py-2 px-3 w-full anooptube-corner-rad dark:text-black border dark:border-transparent"
+      placeholder="Enter search query" />
+
+    <div class="search-results text-lg font-medium my-4 hidden">Results</div>
+    <ul class="search-list my-2">
+
+    </ul>
+
+    <div class="no-results text-center my-8 hidden">
+      <div class="text-xl font-semibold mb-2">No results found</div>
+      <p class="font-light text-sm">Try adjusting your search query</p>
+    </div>
+  </div>
+</div>
+
+
+<span class="open-search" style="display:none" aria-hidden="true"></span>
+
+
+
+
+
+<script src="https://anooptube.in/js/scripts.min.js"></script>   
+<script>
+    
+    const darkmode = document.querySelector('.toggle-dark-mode');
+
+    const darkModeIcon = '<svg class="svg-icon" style="width: 1em; height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="M623.709091 46.545455C826.181818 97.745455 977.454545 283.927273 977.454545 505.018182 977.454545 765.672727 768 977.454545 512 977.454545 267.636364 977.454545 67.490909 786.618182 48.872727 542.254545c-2.327273-2.327273-2.327273-4.654545-2.327272-9.30909 0-16.290909 11.636364-27.927273 27.927272-27.927273 13.963636 0 23.272727 9.309091 27.927273 20.945454 51.2 123.345455 172.218182 209.454545 311.854545 209.454546 186.181818 0 337.454545-153.6 337.454546-344.436364 0-121.018182-60.509091-225.745455-153.6-288.581818-9.309091-4.654545-16.290909-16.290909-16.290909-25.6 0-16.290909 13.963636-30.254545 27.927273-30.254545h13.963636z"  /></svg>';
+    const lightModeIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"> <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <circle cx="12" cy="12" r="3" /> <line x1="12" y1="5" x2="12" y2="5.01" /> <line x1="17" y1="7" x2="17" y2="7.01" /> <line x1="19" y1="12" x2="19" y2="12.01" /> <line x1="17" y1="17" x2="17" y2="17.01" /> <line x1="12" y1="19" x2="12" y2="19.01" /> <line x1="7" y1="17" x2="7" y2="7.01" /> <line x1="5" y1="12" x2="5" y2="12.01" /> <line x1="7" y1="7" x2="7" y2="7.01" /> </svg>';
+
+    function syncDarkIcon() {
+        var btn = document.getElementById("anooptube-dark-mode-toggle");
+        var isDark = document.documentElement.classList.contains('dark');
+        btn.innerHTML = isDark ? lightModeIcon : darkModeIcon;
+        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    }
+
+    function toggleDarkMode() {
+        var isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('darkmode', isDark ? 'dark' : 'light'); } catch (e) {}
+        syncDarkIcon();
+    }
+    if (darkmode) {
+        darkmode.addEventListener('click', toggleDarkMode);
+        syncDarkIcon();
+    }
+
+    const highlights = document.querySelectorAll("div.highlight")
+
+    highlights.forEach(div => {
+        const copy = document.createElement("button")
+        copy.innerHTML = 'Copy'
+        copy.addEventListener("click", handleCopyClick)
+
+        const spanCopy = document.createElement("span")
+        spanCopy.innerHTML = 'Copied'
+        spanCopy.setAttribute("class", "custom-tooltip")
+
+        div.append(spanCopy)
+        div.append(copy)
+    });
+
+    const copyToClipboard = str => {
+        const el = document.createElement("textarea")
+        el.value = str
+        el.setAttribute("readonly", "")
+        el.style.position = "absolute"
+        el.style.left = "-9999px"
+        document.body.appendChild(el)
+        const selected =
+            document.getSelection().rangeCount > 0
+            ?
+            document.getSelection().getRangeAt(0)
+            :
+            false
+        el.select()
+        document.execCommand("copy")
+        document.body.removeChild(el)
+        if (selected) {
+            document.getSelection().removeAllRanges()
+            document.getSelection().addRange(selected)
+        }
+    }
+
+    function handleCopyClick(evt) {
+        const { children } = evt.target.parentElement
+        const { innerText } = Array.from(children)[0]
+        copyToClipboard(innerText)
+
+        const parent = evt.target.parentElement
+        var x = parent.getElementsByClassName('custom-tooltip')[0].style.display = 'block'
+        setTimeout(function() {
+            parent.getElementsByClassName('custom-tooltip')[0].style.display = "none";
+        }, 1000);
+    }
+</script>
+
+
+<script>
+    
+    (function () {
+        var bar = document.getElementById('scroll-progress');
+        if (!bar) return;
+        function update() {
+            var scrollTop = window.scrollY || document.documentElement.scrollTop;
+            var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            bar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+        }
+        var ticking = false;
+        window.addEventListener('scroll', function () {
+            if (!ticking) {
+                requestAnimationFrame(function () { update(); ticking = false; });
+                ticking = true;
+            }
+        }, { passive: true });
+        update();
+    })();
+</script>
+
+
+<script>
+    const mobileMenuButton = document.querySelector('.mobile-menu-button')
+    const mobileMenu = document.querySelector('.mobile-menu')
+
+    function toggleMenu() {
+        mobileMenu.classList.toggle('hidden');
+        mobileMenu.classList.toggle('flex');
+    }
+    if (mobileMenu && mobileMenuButton) {
+        mobileMenuButton.addEventListener('click', toggleMenu)
+    }
+</script>
+<button id="back-to-top" aria-label="Back to top">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
+    </button>
+    <script>
+    (function () {
+      var btn = document.getElementById('back-to-top');
+      window.addEventListener('scroll', function () {
+        btn.classList.toggle('back-to-top--visible', window.scrollY > 400);
+      }, { passive: true });
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+    </script>
+</body>
+
+</html>

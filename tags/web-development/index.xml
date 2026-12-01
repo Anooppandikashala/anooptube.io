@@ -9,10 +9,10 @@
     <lastBuildDate>Mon, 16 Nov 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/web-development/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Rust for Web Backends in 2026: Axum vs Actix vs Rocket</title>
-      <link>https://anooptube.in/blog/post66/</link>
+      <link>https://anooptube.in/blog/rust-web-frameworks-axum-actix-rocket/</link>
       <pubDate>Mon, 16 Nov 2026 09:00:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post66/</guid>
+      <guid>https://anooptube.in/blog/rust-web-frameworks-axum-actix-rocket/</guid>
       <description>I spent the last few months building three small but real backends — a webhook relay, an internal admin API, and a rate-limited proxy — each in a different Rust web framework, on purpose. Not a toy benchmark, actual services with auth, database pools, and traffic. The goal was simple: figure out which Rust web framework I&amp;rsquo;d actually reach for by default in 2026, and which ones only make sense in specific situations.</description>
     </item>
     

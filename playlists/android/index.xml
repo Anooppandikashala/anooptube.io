@@ -9,46 +9,46 @@
     <lastBuildDate>Thu, 26 Nov 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/playlists/android/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Android 16 in 2026: Predictive Back, Material 3 Expressive, and What&#39;s New for Developers</title>
-      <link>https://anooptube.in/blog/post76/</link>
+      <link>https://anooptube.in/blog/android-16-predictive-back-material-3-expressive/</link>
       <pubDate>Thu, 26 Nov 2026 09:00:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post76/</guid>
+      <guid>https://anooptube.in/blog/android-16-predictive-back-material-3-expressive/</guid>
       <description>I updated an old app last month and the first thing I noticed wasn&amp;rsquo;t a crash or a deprecated API — it was that the back gesture felt wrong. Swiping from the edge didn&amp;rsquo;t just pop the activity, it showed a live preview of the screen underneath before I&amp;rsquo;d even lifted my finger, and my app&amp;rsquo;s custom back handling completely ignored it. That&amp;rsquo;s Android 16&amp;rsquo;s predictive back doing exactly what it&amp;rsquo;s designed to do: exposing every app that never bothered to implement it properly.</description>
     </item>
     
     <item>
       <title>Kotlin Coroutines and Structured Concurrency in 2026: A Deep Dive for Android Developers</title>
-      <link>https://anooptube.in/blog/post67/</link>
+      <link>https://anooptube.in/blog/kotlin-coroutines-structured-concurrency/</link>
       <pubDate>Tue, 17 Nov 2026 09:45:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post67/</guid>
+      <guid>https://anooptube.in/blog/kotlin-coroutines-structured-concurrency/</guid>
       <description>I once spent an entire afternoon chasing a bug where a network call kept firing after the user had already backed out of the screen — the response would come back, try to update a ViewModel that no longer had an active observer, and quietly leak. The fix wasn&amp;rsquo;t a null check or a lifecycle callback. It was realizing I&amp;rsquo;d launched the coroutine in GlobalScope instead of viewModelScope, which meant nothing was ever going to cancel it.</description>
     </item>
     
     <item>
       <title>Kotlin Multiplatform in 2026: Sharing Code Between Android and iOS Without Compromise</title>
-      <link>https://anooptube.in/blog/post62/</link>
+      <link>https://anooptube.in/blog/kotlin-multiplatform-android-ios/</link>
       <pubDate>Wed, 19 Aug 2026 09:44:53 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post62/</guid>
+      <guid>https://anooptube.in/blog/kotlin-multiplatform-android-ios/</guid>
       <description>I&amp;rsquo;ve shipped the same login screen twice — once in Kotlin for Android, once in Swift for iOS — more times than I&amp;rsquo;d like to admit. Same validation rules, same API calls, same retry logic, written twice, tested twice, and inevitably drifting apart the moment one platform gets a bugfix the other doesn&amp;rsquo;t. Kotlin Multiplatform was supposed to fix that, and for a long time it felt like a promising side project more than a real answer.</description>
     </item>
     
     <item>
       <title>Jetpack Compose Goes Compose-First in 2026: What Android Developers Need to Know</title>
-      <link>https://anooptube.in/blog/post55/</link>
+      <link>https://anooptube.in/blog/jetpack-compose-first-2026/</link>
       <pubDate>Mon, 17 Aug 2026 15:00:04 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post55/</guid>
+      <guid>https://anooptube.in/blog/jetpack-compose-first-2026/</guid>
       <description>I spent last week migrating a legacy RecyclerView screen to Compose, and about halfway through I realized I wasn&amp;rsquo;t doing it because I felt like it anymore — I was doing it because Google just told the entire Android ecosystem that Views is no longer where new work happens. That&amp;rsquo;s a bigger deal than another Compose point release, so I want to walk through what actually changed at I/O 2026, what&amp;rsquo;s new in Compose 1.</description>
     </item>
     
     <item>
       <title>I built a free Android soundboard that works with an External keyboard</title>
-      <link>https://anooptube.in/blog/post46/</link>
+      <link>https://anooptube.in/blog/ctunes-android-soundboard-keyboard/</link>
       <pubDate>Wed, 25 Mar 2026 16:44:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post46/</guid>
+      <guid>https://anooptube.in/blog/ctunes-android-soundboard-keyboard/</guid>
       <description>A few months ago I needed a simple soundboard for a live session. I wanted to trigger audio clips from a Bluetooth keyboard connected to my Android phone - just press a key, hear the sound, instantly.
 Every app I found was either subscription-based, required an account, or didn&amp;rsquo;t support physical keyboards at all. So I built CTunes.
  What CTunes does CTunes maps keyboard keys (A-Z and 0-9) to audio files on your device.</description>
@@ -56,10 +56,10 @@ Every app I found was either subscription-based, required an account, or didn&am
     
     <item>
       <title>I Built an Android App Because Android Kept Deleting My Clipboard</title>
-      <link>https://anooptube.in/blog/post45/</link>
+      <link>https://anooptube.in/blog/copyduo-android-clipboard-manager/</link>
       <pubDate>Thu, 19 Mar 2026 10:38:42 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post45/</guid>
+      <guid>https://anooptube.in/blog/copyduo-android-clipboard-manager/</guid>
       <description>Here&amp;rsquo;s something that has happened to all of us.
 You copy a link. Then you copy someone&amp;rsquo;s phone number. You go to paste the link - and it&amp;rsquo;s gone. Replaced by the phone number. Android only remembers the last thing you copied. That&amp;rsquo;s it. One item. Always.
 I kept running into this. Copying a piece of text, copying something else on top of it, then needing the first thing back with no way to get it.</description>

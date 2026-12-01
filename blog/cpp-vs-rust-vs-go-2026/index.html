@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
+
+    <link rel="icon" href="https://anooptube.in/favicon.svg">
+    <link rel="canonical" href="https://anooptube.in/blog/cpp-vs-rust-vs-go-2026/" />
+
+    <title>C&#43;&#43; vs Rust vs Go in 2026: Which One Should You Actually Learn? | #anooptube</title>
+
+    <script>
+     
+    try { if (localStorage.getItem('darkmode') !== 'light') document.documentElement.classList.add('dark'); }
+    catch (e) { document.documentElement.classList.add('dark'); }
+    </script><meta name="description" content="C&#43;&#43; vs Rust vs Go in 2026 compared for performance, memory safety, and real use cases — which systems language is worth learning right now." />
+    <meta name="keywords" content="C&#43;&#43; vs Rust vs Go 2026, Rust vs Go benchmark 2026, C&#43;&#43; vs Rust comparison, Rust memory safety without garbage collector, TIOBE index C&#43;&#43; ranking 2026, Go for network layer Rust for compute-intensive core, systems programming language 2026, which language should I learn 2026, is Rust replacing C&#43;&#43;, is Go good for systems programming, Rust ownership and borrowing explained, C&#43;&#43; vs Rust performance benchmark, Go garbage collector latency, best systems programming language to learn, Rust vs C&#43;&#43; for embedded systems, Go vs Rust for backend services, memory safety without garbage collection, learning curve Rust vs C&#43;&#43; vs Go" />
+    <meta name="author" content="ANOOP P" /><link rel="stylesheet" href="https://anooptube.in/css/styles.min.cbd5e7222b04ee6ec4b2adf221d658e42b8448faaeb693a28763b13501115360.css" integrity="sha256-y9XnIisE7m7Esq3yIdZY5CuESPqutpOih2OxNQERU2A=" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet" />
+
+    
+    
+
+    <meta property="og:title" content="C&#43;&#43; vs Rust vs Go in 2026: Which One Should You Actually Learn?" />
+<meta property="og:description" content="C&#43;&#43; vs Rust vs Go in 2026 compared for performance, memory safety, and real use cases — which systems language is worth learning right now." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://anooptube.in/blog/cpp-vs-rust-vs-go-2026/" /><meta property="article:section" content="blog" />
+<meta property="article:published_time" content="2026-08-15T19:48:00+05:30" />
+<meta property="article:modified_time" content="2026-08-15T19:48:00+05:30" />
+
+
+
+
+    
+
+    
+    <meta property="og:image" content="https://anooptube.in/thumbs/cpp_rust_go.webp" />
+    <meta property="og:image:width" content="1536" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:alt" content="C&#43;&#43; vs Rust vs Go in 2026: Which One Should You Actually Learn?" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="C&#43;&#43; vs Rust vs Go in 2026: Which One Should You Actually Learn?" />
+    <meta name="twitter:description" content="C&#43;&#43; vs Rust vs Go in 2026 compared for performance, memory safety, and real use cases — which systems language is worth learning right now." />
+    <meta name="twitter:image" content="https://anooptube.in/thumbs/cpp_rust_go.webp" />
+    <link rel="preload" as="image" href="/thumbs/cpp_rust_go.webp" fetchpriority="high" />
+
+    
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    
+
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CT7Q0CNLC2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-CT7Q0CNLC2', { 'anonymize_ip': true });
+    </script>
+
+    
+    <script data-goatcounter="https://anooptube.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9749303862760552" crossorigin="anonymous"></script>
+
+    
+    <script>
+    (function () {
+      function scaleAd(container) {
+        var iframe = container.querySelector('iframe');
+        if (!iframe) return;
+        var adW = parseInt(iframe.getAttribute('width') || iframe.offsetWidth || 728, 10);
+        var adH = parseInt(iframe.getAttribute('height') || iframe.offsetHeight || 90, 10);
+        var cW = container.offsetWidth;
+        if (cW > 0 && cW < adW) {
+          var ratio = cW / adW;
+          iframe.style.transform = 'scale(' + ratio + ')';
+          iframe.style.transformOrigin = 'left top';
+          container.style.height = Math.ceil(adH * ratio) + 'px';
+        } else {
+          iframe.style.transform = '';
+          container.style.height = '';
+        }
+      }
+
+      function initAdScaling() {
+        var containers = document.querySelectorAll('.ad-container');
+        if (!containers.length) return;
+        var observer = new MutationObserver(function (mutations) {
+          mutations.forEach(function (m) {
+            m.addedNodes.forEach(function (node) {
+              if (node.nodeType === 1) {
+                var iframe = node.tagName === 'IFRAME' ? node : node.querySelector('iframe');
+                if (iframe) scaleAd(iframe.closest('.ad-container') || iframe.parentElement);
+              }
+            });
+          });
+        });
+        containers.forEach(function (c) {
+          observer.observe(c, { childList: true, subtree: true });
+        });
+        window.addEventListener('resize', function () {
+          containers.forEach(scaleAd);
+        }, { passive: true });
+      }
+
+      document.addEventListener('DOMContentLoaded', initAdScaling);
+    })();
+    </script>
+
+</head><body class="dark:bg-gray-800 dark:text-white relative flex flex-col min-h-screen"><div id="scroll-progress"></div>
+<header class="anooptube-sticky">
+    <div class="container flex max-w-6xl justify-between gap-4 flex-wrap px-6 py-4 mx-auto relative">
+        <a href="https://anooptube.in/" class="capitalize font-extrabold text-2xl flex items-center" aria-label="#anooptube home">
+            <img src="/logo.webp" alt="#anooptube" width="691" height="160" class="max-w-full anooptube-logo logo-light" />
+            <img src="/logo_dark.webp" alt="#anooptube" width="691" height="160" class="max-w-full anooptube-logo logo-dark" />
+        </a>
+
+        <button class="mobile-menu-button md:hidden" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                <line x1="4" y1="8" x2="20" y2="8" />
+                <line x1="4" y1="16" x2="20" y2="16" />
+            </svg>
+        </button>
+
+        <ul id="mobile-menu" class="mobile-menu absolute z-10 px-6 pb-6 md:p-0 top-full left-0 w-full md:w-auto md:relative hidden md:flex flex-col md:flex-row items-end md:items-center gap-4 lg:gap-7 bg-white dark:bg-gray-900">
+
+            
+            <li>
+                <a href="/"
+                  
+                  >
+                  Home
+                </a>
+            </li>
+            
+            <li>
+                <a href="/blog"
+                  
+                  >
+                  Blogs
+                </a>
+            </li>
+            
+            <li>
+                <a href="/page/about/"
+                  
+                  >
+                  About
+                </a>
+            </li>
+            
+            <li>
+                <a href="https://anooppandikashala.github.io/"
+                  target="_blank"
+                  rel="noopener">
+                  Portfolio
+                </a>
+            </li>
+            
+
+            
+
+
+            <li class="grid place-items-center">
+                <a href="/blog/?q=" class="header-search-btn" aria-label="Search articles">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><line x1="21" y1="21" x2="15" y2="15"/></svg>
+                    <span class="md:hidden">Search</span>
+                </a>
+            </li>
+            
+            <li class="grid place-items-center">
+                <button class="toggle-dark-mode cursor-pointer opacity-60 hover:opacity-100 transition-opacity bg-transparent border-0 p-0 leading-none" id="anooptube-dark-mode-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+                </button>
+            </li>
+            
+        </ul>
+    </div>
+</header>
+<main class="flex-1">   
+
+
+
+<div class="container px-4 md:px-6 mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-6">
+    <div class="col-span-3">
+
+        <article class="prose lg:prose-lg anooptube-bg mx-auto my-8 dark:prose-dark px-2 md:px-4"><nav class="post-breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <a href="/blog">Blog</a>
+    
+    
+    
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <a href="/playlists/modern-cpp-and-systems-programming/">Modern CPP and Systems Programming</a>
+    
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <span class="post-breadcrumbs-current" title="C&#43;&#43; vs Rust vs Go in 2026: Which One Should You Actually Learn?">C&#43;&#43; vs Rust vs Go in 2026: Which One Should You Actually Learn?</span>
+</nav>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://anooptube.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://anooptube.in/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Modern CPP and Systems Programming",
+      "item": "https://anooptube.in/playlists/modern-cpp-and-systems-programming/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "C++ vs Rust vs Go in 2026: Which One Should You Actually Learn?",
+      "item": "https://anooptube.in/blog/cpp-vs-rust-vs-go-2026/"
+    }
+    
+  ]
+}
+</script>
+<h1 class="post-title">C&#43;&#43; vs Rust vs Go in 2026: Which One Should You Actually Learn?</h1>
+                <p class="post-lead">C&#43;&#43; vs Rust vs Go in 2026 compared for performance, memory safety, and real use cases — which systems language is worth learning right now.</p>
+                
+                <div class="post-meta-strip">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <rect x="4" y="5" width="16" height="16" rx="2"/>
+                            <line x1="16" y1="3" x2="16" y2="7"/>
+                            <line x1="8" y1="3" x2="8" y2="7"/>
+                            <line x1="4" y1="11" x2="20" y2="11"/>
+                        </svg>
+                        
+  
+    August 15, 2026
+  
+
+
+                    </span>
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        10 min read
+                    </span>
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/>
+                            <path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/>
+                            <line x1="3" y1="6" x2="3" y2="19"/>
+                            <line x1="12" y1="6" x2="12" y2="19"/>
+                            <line x1="21" y1="6" x2="21" y2="19"/>
+                        </svg>
+                        2083 words
+                    </span>
+                    
+                    <span class="flex items-center gap-1" id="post-view-count" style="display:none!important">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="2"/>
+                            <path d="M22 12c-2.667 4.667-6 7-10 7s-7.333-2.333-10-7c2.667-4.667 6-7 10-7s7.333 2.333 10 7"/>
+                        </svg>
+                        <span id="post-view-count-text"></span>
+                    </span>
+                    <script>
+                    (window.requestIdleCallback || function(fn){ setTimeout(fn, 200); })(function () {
+                        fetch('https://anooptube.goatcounter.com/counter/' + encodeURIComponent(window.location.pathname) + '.json')
+                            .then(function (r) { return r.ok ? r.json() : null; })
+                            .then(function (d) {
+                                if (d && parseInt(d.count, 10) > 0) {
+                                    document.getElementById('post-view-count-text').textContent = d.count + ' views';
+                                    document.getElementById('post-view-count').style.removeProperty('display');
+                                }
+                            })
+                            .catch(function () {});
+                    });
+                    </script>
+                    
+                      
+                </div>
+                
+                
+                <figure class="post-hero">
+                    <img src="/thumbs/cpp_rust_go.webp" alt="C&#43;&#43; vs Rust vs Go in 2026: Which One Should You Actually Learn?" fetchpriority="high" decoding="async" width="1536" height="1024" />
+                </figure>
+                
+                <div id="ad-post-top" class="ad-container"></div>
+                <script>
+                window.addEventListener('load', function () {
+                    window.atOptions = {
+                        'key': '502480a173cea121c3fa59819e26fc88',
+                        'format': 'iframe',
+                        'height': 90,
+                        'width': 728,
+                        'params': {}
+                    };
+                    var s = document.createElement('script');
+                    s.type = 'text/javascript';
+                    s.src = '//www.highperformanceformat.com/502480a173cea121c3fa59819e26fc88/invoke.js';
+                    document.getElementById('ad-post-top').appendChild(s);
+                });
+                </script>
+
+  
+  
+  
+  
+    
+    
+
+    
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+
+    <div class="series-nav" role="navigation" aria-label="Series navigation">
+      
+      <details class="series-nav-details" open>
+        <summary class="series-nav-summary">
+          <span class="series-nav-summary-left">
+            <svg class="series-nav-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+            <span class="series-nav-title">Modern CPP and Systems Programming</span>
+          </span>
+          <span class="series-nav-badge">1 / 4</span>
+        </summary>
+
+        <ol class="series-nav-list">
+          
+            
+            <li class="series-nav-item series-nav-item--active">
+              
+              <span class="series-nav-link series-nav-link--active" aria-current="page">
+                <span class="series-nav-num">1</span>
+                <span class="series-nav-name">C&#43;&#43; vs Rust vs Go in 2026: Which One Should You Actually Learn?</span>
+                <span class="series-nav-here">← here</span>
+              </span>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp26-reflection-contracts/" class="series-nav-link">
+                <span class="series-nav-num">2</span>
+                <span class="series-nav-name">What&#39;s Coming in C&#43;&#43;26: Reflection, Contracts, and the Biggest Standard Update in Years</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/modern-cpp-smart-pointers-memory-management/" class="series-nav-link">
+                <span class="series-nav-num">3</span>
+                <span class="series-nav-name">Modern C&#43;&#43; Memory Management in 2026: unique_ptr, shared_ptr, and When You Still Need Raw Pointers</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/zig-1-0-c-alternative/" class="series-nav-link">
+                <span class="series-nav-num">4</span>
+                <span class="series-nav-name">Zig 1.0 in 2026: The C Alternative Systems Programmers Are Embracing</span>
+              </a>
+              
+            </li>
+          
+        </ol>
+
+        <a href="https://anooptube.in/playlists/modern-cpp-and-systems-programming/" class="series-nav-footer-link">
+          View all in "Modern CPP and Systems Programming" →
+        </a>
+
+      </details>
+    </div>
+
+    <script>
+    (function () {
+      var details = document.querySelector('.series-nav-details');
+      if (!details) return;
+      function scrollActive() {
+        var active = details.querySelector('.series-nav-item--active');
+        var list   = details.querySelector('.series-nav-list');
+        if (!active || !list) return;
+        var itemTop    = active.offsetTop;
+        var listHeight = list.clientHeight;
+        list.scrollTop = itemTop - listHeight / 2 + active.clientHeight / 2;
+      }
+      if (details.open) {
+        scrollActive();
+      } else {
+        details.addEventListener('toggle', function () {
+          if (details.open) scrollActive();
+        }, { once: true });
+      }
+    })();
+    </script>
+  
+
+
+
+                <details class="toc-mobile lg:hidden">
+                    <summary>On this page</summary>
+                    <nav >
+  <ul>
+    <li><a href="#why-this-comparison-actually-matters-in-2026">Why this comparison actually matters in 2026</a></li>
+    <li><a href="#c-in-2026-still-the-default-for-raw-control">C++ in 2026: still the default for raw control</a></li>
+    <li><a href="#rust-in-2026-memory-safety-without-giving-up-performance">Rust in 2026: memory safety without giving up performance</a></li>
+    <li><a href="#go-in-2026-simplicity-and-speed-of-shipping">Go in 2026: simplicity and speed of shipping</a></li>
+    <li><a href="#head-to-head-what-the-benchmarks-actually-say">Head-to-head: what the benchmarks actually say</a></li>
+    <li><a href="#the-decision-framework-which-language-for-which-job">The decision framework: which language for which job</a></li>
+    <li><a href="#common-misconceptions-worth-clearing-up">Common misconceptions worth clearing up</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#closing-thought">Closing thought</a></li>
+  </ul>
+</nav>
+                </details>
+                
+                <p>Every few months someone asks me the same question: &ldquo;should I learn Rust or just stick with C++?&rdquo; Lately Go gets thrown into that question too. I&rsquo;ve written a lot of C++, poked at Rust, and shipped small things in Go — so here&rsquo;s my honest 2026 take, backed by what&rsquo;s actually happening in the ecosystem right now, not vibes.</p>
+<h2 id="why-this-comparison-actually-matters-in-2026">Why this comparison actually matters in 2026</h2>
+<p>This isn&rsquo;t an academic exercise. Every year the &ldquo;systems programming language&rdquo; conversation gets louder, and every year half the internet declares C++ dead and the other half declares Rust a fad. Neither is true, and the data backs that up.</p>
+<p>C++ is still No. 3 on the TIOBE index this month, right behind Python and C. It&rsquo;s not going anywhere — every game engine, every embedded system, every latency-critical trading desk still runs on it. Rust entered the TIOBE top 10 for the first time in July and held No. 10 in August, rating climbing from 1.34% to 1.45%. Small number, but the trend line matters more than the position — it&rsquo;s the fastest a &ldquo;safety-first&rdquo; systems language has ever climbed that index.</p>
+<p>Go doesn&rsquo;t chase the same spot on that chart, and it doesn&rsquo;t need to — it won a different fight entirely: backend services, APIs, infra tooling. Kubernetes, Docker, Terraform, most of the modern cloud-native stack — that&rsquo;s Go&rsquo;s home turf, and it built it almost from scratch in a decade.</p>
+<p>So the real question in 2026 isn&rsquo;t &ldquo;which language wins.&rdquo; It&rsquo;s &ldquo;which one do I reach for, and why does it matter enough to spend six months getting good at it.&rdquo; That&rsquo;s what this post actually answers.</p>
+<p><img src="/blogs-images/cpp-rust-go-systems-programming-2026.webp" alt="C++ Rust and Go logos compared side by side for systems programming"></p>
+<h2 id="c-in-2026-still-the-default-for-raw-control">C++ in 2026: still the default for raw control</h2>
+<p>C++ gives you total control and zero mandatory runtime overhead. No garbage collector, no runtime checks unless you opt into them, direct access to memory layout, and four decades of compiler optimization work behind it. That&rsquo;s exactly why it still runs game engines (Unreal, most AAA studios), embedded firmware, HFT systems, and huge chunks of browser and OS internals — Chrome, most of Windows, large parts of Linux driver code, the works.</p>
+<p>The cost of that control is that memory management is entirely on you.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp"><span style="color:#8be9fd">int</span><span style="color:#ff79c6">*</span> data <span style="color:#ff79c6">=</span> <span style="color:#ff79c6">new</span> <span style="color:#8be9fd">int</span>[<span style="color:#bd93f9">100</span>];
+<span style="color:#6272a4">// ... forget to delete[] data; -&gt; leak, no compiler warning
+</span><span style="color:#6272a4">// or worse: another thread frees it first -&gt; use-after-free
+</span></code></pre></div><p>No compiler in the world will stop that leak from shipping. Modern C++ (C++20/23) gives you smart pointers, RAII, and static analyzers that catch a lot of this — but none of it is enforced by the language itself. Discipline and code review are still doing a huge share of the safety work in 2026, which is exactly why memory-safety CVEs in C++ codebases keep showing up in security audits at Google, Microsoft, and the NSA&rsquo;s own advisories.</p>
+<p><strong>Tooling and ecosystem:</strong> mature beyond anything else on this list — CMake, vcpkg, Conan, decades of libraries, every major IDE has first-class support. <strong>Learning curve:</strong> steep, and it doesn&rsquo;t flatten — undefined behavior, template metaprogramming, and manual memory management keep teaching you new ways to shoot yourself in the foot for years.</p>
+<h2 id="rust-in-2026-memory-safety-without-giving-up-performance">Rust in 2026: memory safety without giving up performance</h2>
+<p>Rust&rsquo;s whole pitch is that you shouldn&rsquo;t have to choose between &ldquo;fast&rdquo; and &ldquo;safe.&rdquo; The ownership and borrowing system is enforced entirely at compile time — there&rsquo;s no garbage collector, no runtime tax, just a stricter compiler that refuses to build code with dangling references, data races, or double frees.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-rust" data-lang="rust"><span style="color:#8be9fd;font-style:italic">let</span> data <span style="color:#ff79c6">=</span> vec![<span style="color:#bd93f9">0</span>; <span style="color:#bd93f9">100</span>];
+<span style="color:#6272a4">// dropped automatically when it goes out of scope — no manual free, no leak
+</span><span style="color:#6272a4">// try to use it from two threads without synchronization -&gt; compile error, not a 3am page
+</span></code></pre></div><p>That last line is the entire value proposition. The bug classes that cause the majority of C++ CVEs — use-after-free, buffer overflows, data races — are, for the most part, structurally impossible in safe Rust. You still have <code>unsafe</code> blocks for the rare case you need raw pointer access, but they&rsquo;re opt-in and grep-able, which means code review can actually focus attention where it&rsquo;s warranted.</p>
+<p>Real production use in 2026: parts of the Linux kernel now accept Rust drivers, Microsoft rewrote chunks of Windows low-level components in it, Discord&rsquo;s backend infra, AWS&rsquo;s Firecracker VMM, Cloudflare&rsquo;s edge networking, and Google now ships Rust in Android&rsquo;s low-level stack alongside C++. This isn&rsquo;t experimental anymore — it&rsquo;s production infrastructure at companies that cannot afford downtime.</p>
+<p><strong>Tooling and ecosystem:</strong> Cargo is genuinely one of the best package managers/build tools of any language, full stop — dependency resolution, testing, formatting, linting all built in. The library ecosystem (crates.io) has matured enormously but still has gaps compared to C++&rsquo;s forty-year head start. <strong>Learning curve:</strong> the borrow checker fights you hard for the first few months — that&rsquo;s not a bug, it&rsquo;s the entire point, but it does mean Rust takes longer to feel productive in than Go, and often longer than C++ for someone who already knows systems programming.</p>
+<h2 id="go-in-2026-simplicity-and-speed-of-shipping">Go in 2026: simplicity and speed of shipping</h2>
+<p>Go trades some raw performance for a garbage collector and deliberately minimal syntax. It was designed at Google specifically to solve a people problem — large teams, high turnover, needing new engineers productive fast on shared codebases. It succeeded at that better than almost any language ever has.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-go" data-lang="go">data <span style="color:#ff79c6">:=</span> <span style="color:#8be9fd;font-style:italic">make</span>([]<span style="color:#8be9fd">int</span>, <span style="color:#bd93f9">100</span>)
+<span style="color:#6272a4">// GC handles cleanup — you never think about it
+</span><span style="color:#6272a4">// data races on shared state are still possible -&gt; go run -race catches them, but only at runtime
+</span></code></pre></div><p>That last comment matters: Go is memory-safe in the sense that you can&rsquo;t corrupt memory or get a dangling pointer, but it does <em>not</em> prevent data races the way Rust&rsquo;s borrow checker does at compile time — the race detector is a runtime tool, not a compile-time guarantee. That&rsquo;s a meaningfully different safety model, and it&rsquo;s worth being precise about it instead of lumping Go and Rust together as &ldquo;both memory safe.&rdquo;</p>
+<p>Real production use: essentially the entire modern cloud-native stack — Kubernetes, Docker, Terraform, Prometheus, etcd — plus huge swaths of backend services at Uber, Twitch, Cloudflare (for control-plane tooling specifically, distinct from their Rust data-plane work), and Google&rsquo;s own internal infrastructure.</p>
+<p><strong>Tooling and ecosystem:</strong> <code>go build</code>, <code>go test</code>, <code>go fmt</code>, <code>go mod</code> — batteries included, minimal bikeshedding, fast compile times even on huge codebases. <strong>Learning curve:</strong> by far the easiest of the three. You can be reasonably productive in a week. The tradeoff is that Go&rsquo;s simplicity is also a ceiling — no generics-heavy abstractions (though generics did land), no manual memory control, and GC pauses that, while short, are non-zero and non-negotiable.</p>
+<p><img src="/blogs-images/rust-cpp-go-benchmark-comparison-2026.webp" alt="benchmark comparison chart of Rust C++ and Go performance for CPU bound workloads"></p>
+<h2 id="head-to-head-what-the-benchmarks-actually-say">Head-to-head: what the benchmarks actually say</h2>
+<p>I&rsquo;m not going to hand you fabricated precise numbers pretending to be a peer-reviewed paper — anyone doing that from memory is making it up. What I can tell you is the shape of the results that shows up consistently across independent benchmark suites (Techempower, language shootout-style comparisons, and internal engineering blog posts from companies that migrated production services):</p>
+<ul>
+<li><strong>C++ vs Rust on raw CPU-bound compute</strong> (parsers, codecs, numeric kernels): these two trade blows depending on workload and how aggressively the code is tuned. Rust&rsquo;s LLVM backend gets it into the same performance tier as well-written modern C++, generally within single-digit percentage points either way. The real difference isn&rsquo;t speed — it&rsquo;s that Rust removes an entire category of runtime bugs that in C++ depend purely on programmer discipline.</li>
+<li><strong>Rust vs Go on CPU-bound work</strong>: Rust pulls ahead consistently, often by a wide margin (multiples, not percentages) on tight loops, heavy allocation, and anything compute-bound rather than I/O-bound. This is almost entirely explained by Go&rsquo;s GC overhead and less aggressive inlining/optimization compared to LLVM.</li>
+<li><strong>Go vs the other two on I/O-bound, concurrent workloads</strong> (typical web services, API gateways): the gap shrinks dramatically or disappears. Once your bottleneck is the network or the database, the language&rsquo;s compute performance stops mattering, and Go&rsquo;s goroutine model plus low cognitive overhead wins on developer velocity.</li>
+<li><strong>Memory footprint</strong>: C++ and Rust both give you precise control and predictable low memory use. Go&rsquo;s GC needs headroom — production Go services typically run with noticeably higher baseline memory to give the collector room to work, which matters at container-density scale.</li>
+</ul>
+<p>The honest summary: <strong>Rust and C++ are in the same performance league; Go is in a different one for CPU-bound work, but frequently irrelevant for I/O-bound work.</strong></p>
+<h2 id="the-decision-framework-which-language-for-which-job">The decision framework: which language for which job</h2>
+<p>Rather than a single winner, here&rsquo;s how I&rsquo;d map real jobs to languages, because that&rsquo;s the actual decision most people are making:</p>
+<ul>
+<li><strong>Embedded / firmware / bare-metal</strong>: still overwhelmingly C++, with Rust rapidly gaining ground where the toolchain and hardware support exist (Rust&rsquo;s embedded-hal ecosystem is real but younger). If your target chip&rsquo;s SDK is C/C++ only, that decides it for you.</li>
+<li><strong>Network services / APIs / infra tooling</strong>: Go, almost by default. Fast to write, fast to onboard new engineers, more than fast enough once I/O dominates.</li>
+<li><strong>Performance-critical compute</strong> (game engines, codecs, physics, databases, compilers): Rust is the most defensible new choice in 2026; C++ remains completely valid if you already have the codebase, libraries, and team expertise.</li>
+<li><strong>Existing large C++ codebase</strong>: don&rsquo;t panic-rewrite. Rust interop via FFI at the edges (new modules, new services) is the realistic 2026 migration pattern — see what Android and parts of Windows are doing — not a big-bang rewrite.</li>
+<li><strong>Security-critical systems handling untrusted input</strong> (parsers, network-facing daemons, browser components): Rust&rsquo;s compile-time guarantees earn their keep hardest exactly here, which is why browser vendors and OS kernels are the ones adopting it fastest.</li>
+<li><strong>A team that needs to onboard junior engineers fast and ship this quarter</strong>: Go, without much debate.</li>
+</ul>
+<h2 id="common-misconceptions-worth-clearing-up">Common misconceptions worth clearing up</h2>
+<p><strong>&ldquo;Rust makes your code bug-free.&quot;</strong> No — it eliminates specific bug <em>classes</em> (memory safety, data races in safe code). Logic bugs, deadlocks (in some forms), and incorrect algorithms are entirely still possible. Memory safety isn&rsquo;t correctness.</p>
+<p><strong>&ldquo;C++ is legacy and dying.&quot;</strong> The TIOBE ranking alone disproves this — it&rsquo;s still #3 globally, and the amount of new C++ being written in game development, HFT, and embedded work in 2026 is not shrinking. &ldquo;Old&rdquo; and &ldquo;declining&rdquo; are not the same thing.</p>
+<p><strong>&ldquo;Go isn&rsquo;t a real systems language.&quot;</strong> Depends on your definition. Go was never designed to compete with C++/Rust for kernel-level or embedded work — no manual memory control, a mandatory runtime, GC pauses. But it&rsquo;s absolutely a systems language in the &ldquo;build the systems that run your infrastructure&rdquo; sense — just not the &ldquo;run without an OS&rdquo; sense.</p>
+<p><strong>&ldquo;You only need to know one of these.&quot;</strong> Increasingly false. Mixed codebases — Go for the network layer, Rust or C++ for the compute-intensive core — are now common enough that being fluent in at least two is a realistic expectation for senior systems roles.</p>
+<h2 id="faq">FAQ</h2>
+<p><strong>Is Rust replacing C++?</strong>
+Not wholesale, and probably never entirely. Rust is winning new projects and edge components in existing C++ systems (Linux kernel drivers, Windows components, Android internals), but the installed base of C++ — game engines, embedded firmware, decades of financial and scientific software — is too large and too stable to be &ldquo;replaced&rdquo; in any near-term sense. Think steady displacement at the margins, not a takeover.</p>
+<p><strong>Is Go good for systems programming?</strong>
+For network services, infrastructure tooling, and control-plane systems — yes, demonstrably, look at Kubernetes and Docker. For kernel-level, embedded, or hard-real-time systems — no, it was never built for that, and the GC and runtime rule it out.</p>
+<p><strong>Do I need to learn all three?</strong>
+No, but knowing the tradeoffs of all three well enough to read code in each is increasingly the baseline for senior systems and infra roles. Depth in one, working fluency in a second, is a realistic goal.</p>
+<p><strong>Which one should a beginner start with in 2026?</strong>
+If you&rsquo;re new to programming entirely, Go&rsquo;s simplicity makes it the gentlest on-ramp to real, production-shippable systems work. If you already know a lower-level language and want to go deeper into how memory actually works, learn C++ first, then Rust — the contrast is what makes Rust&rsquo;s ownership model click.</p>
+<h2 id="closing-thought">Closing thought</h2>
+<p>None of these languages are going away. The real skill in 2026 isn&rsquo;t picking a winner — it&rsquo;s knowing which one to reach for on a given problem, and being able to read at least two of the three well enough to work in a mixed codebase, because increasingly that&rsquo;s exactly what you&rsquo;ll be handed.</p>
+<div class="post-share-strip">
+    <span class="post-share-label">Share</span>
+
+    
+    <button id="post-copy-btn" class="post-share-btn" onclick="postCopyLink(this)" title="Copy link to clipboard">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+            <path d="M10 13a5 5 0 0 0 7.54 .54l3 -3a5 5 0 0 0 -7.07 -7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0 -7.54 -.54l-3 3a5 5 0 0 0 7.07 7.07l1.71 -1.71"/>
+        </svg>
+        <span id="post-copy-label">Copy link</span>
+    </button>
+
+    
+    <a href="https://twitter.com/intent/tweet?text=C%2B%2B&#43;vs&#43;Rust&#43;vs&#43;Go&#43;in&#43;2026%3A&#43;Which&#43;One&#43;Should&#43;You&#43;Actually&#43;Learn%3F&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fcpp-vs-rust-vs-go-2026%2F"
+       target="_blank" rel="noopener" class="post-share-btn" title="Share on X / Twitter">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        X / Twitter
+    </a>
+
+    
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fanooptube.in%2Fblog%2Fcpp-vs-rust-vs-go-2026%2F"
+       target="_blank" rel="noopener" class="post-share-btn" title="Share on LinkedIn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        LinkedIn
+    </a>
+</div>
+
+<script>
+function postCopyLink(btn) {
+    navigator.clipboard.writeText(window.location.href).then(function () {
+        var label = document.getElementById('post-copy-label');
+        btn.classList.add('share-copied');
+        label.textContent = 'Copied!';
+        setTimeout(function () {
+            btn.classList.remove('share-copied');
+            label.textContent = 'Copy link';
+        }, 2000);
+    });
+}
+</script>
+
+
+
+    
+    
+    
+        
+        
+        
+        
+        
+        
+            
+            
+                
+            
+            
+        
+            
+                
+            
+            
+            
+        
+            
+                
+            
+            
+            
+        
+            
+                
+            
+            
+            
+        
+
+        
+        <div class="post-nav">
+
+            
+            <div></div>
+            
+
+            
+            <a href="/blog/cpp26-reflection-contracts/" class="post-nav-link post-nav-next">
+                <span class="post-nav-label">
+                    Next
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </span>
+                <span class="post-nav-playlist">Modern CPP and Systems Programming</span>
+                <span class="post-nav-title">What&#39;s Coming in C&#43;&#43;26: Reflection, Contracts, and the Biggest Standard Update in Years</span>
+            </a>
+            
+
+        </div>
+        
+    
+
+</article>
+
+
+    </div>
+
+    
+    <div class="hidden lg:block lg:col-span-1">
+
+        
+        <div class="toc-widget">
+            <div class="toc-widget-header">
+                <span class="toc-widget-title anooptube-blogtitle-fontFamily-Michroma">Contents</span>
+                <div class="toc-widget-line"></div>
+            </div>
+            <nav id="TableOfContents">
+  <ul>
+    <li><a href="#why-this-comparison-actually-matters-in-2026">Why this comparison actually matters in 2026</a></li>
+    <li><a href="#c-in-2026-still-the-default-for-raw-control">C++ in 2026: still the default for raw control</a></li>
+    <li><a href="#rust-in-2026-memory-safety-without-giving-up-performance">Rust in 2026: memory safety without giving up performance</a></li>
+    <li><a href="#go-in-2026-simplicity-and-speed-of-shipping">Go in 2026: simplicity and speed of shipping</a></li>
+    <li><a href="#head-to-head-what-the-benchmarks-actually-say">Head-to-head: what the benchmarks actually say</a></li>
+    <li><a href="#the-decision-framework-which-language-for-which-job">The decision framework: which language for which job</a></li>
+    <li><a href="#common-misconceptions-worth-clearing-up">Common misconceptions worth clearing up</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#closing-thought">Closing thought</a></li>
+  </ul>
+</nav>
+        </div>
+        
+
+        
+        
+                
+                
+
+<div class="recent-widget">
+
+    <div class="recent-widget-header">
+        <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
+        <div class="recent-widget-line"></div>
+    </div>
+    <a href="/blog/hexagonal-architecture-ports-adapters/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/hexagonal-architecture-2026.webp" alt="Hexagonal Architecture (Ports &amp; Adapters) Explained: When to Use It in 2026" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Hexagonal Architecture (Ports &amp; Adapters) Explained: When to Use It in 2026</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 1, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/serverless-webassembly-edge-functions/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/wasm-edge-functions-2026.webp" alt="Serverless and WebAssembly Edge Functions in 2026: A Practical Guide" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Serverless and WebAssembly Edge Functions in 2026: A Practical Guide</div>
+            <div class="recent-post-date">
+                
+  
+    Nov 30, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/claude-opus-5-terminal-ai-agents/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/claude-opus-5-agents-2026.webp" alt="Claude Opus 5 and Terminal AI Agents: What Changed for Coding in 2026" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Claude Opus 5 and Terminal AI Agents: What Changed for Coding in 2026</div>
+            <div class="recent-post-date">
+                
+  
+    Nov 29, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/zig-1-0-c-alternative/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/zig-1-0-2026.webp" alt="Zig 1.0 in 2026: The C Alternative Systems Programmers Are Embracing" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Zig 1.0 in 2026: The C Alternative Systems Programmers Are Embracing</div>
+            <div class="recent-post-date">
+                
+  
+    Nov 28, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/cqrs-event-sourcing/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/cqrs-event-sourcing.webp" alt="CQRS and Event Sourcing in 2026: When the Complexity Is Worth It" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">CQRS and Event Sourcing in 2026: When the Complexity Is Worth It</div>
+            <div class="recent-post-date">
+                
+  
+    Nov 27, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+
+</div>
+
+<div class="ad-container">
+<script type="text/javascript">
+    atOptions = {
+        'key' : '7bcf1a30bafb5e9c097af1c911fd1119',
+        'format' : 'iframe',
+        'height' : 250,
+        'width' : 300,
+        'params' : {}
+    };
+</script>
+<script async type="text/javascript" src="//www.highperformanceformat.com/7bcf1a30bafb5e9c097af1c911fd1119/invoke.js"></script>
+</div>
+
+            
+        
+
+    </div>
+
+</div>
+
+<script>
+(function () {
+    var tocLinks = document.querySelectorAll('.toc-widget #TableOfContents a');
+    if (!tocLinks.length) return;
+
+    var headings = [];
+    tocLinks.forEach(function (link) {
+        var id = decodeURIComponent(link.getAttribute('href').substring(1));
+        var el = document.getElementById(id);
+        if (el) headings.push({ el: el, link: link });
+    });
+    if (!headings.length) return;
+
+    var activeLink = null;
+    function setActive(link) {
+        if (activeLink === link) return;
+        if (activeLink) activeLink.classList.remove('toc-active');
+        activeLink = link;
+        if (activeLink) {
+            activeLink.classList.add('toc-active');
+            
+            var widget = document.querySelector('.toc-widget');
+            if (widget) {
+                var linkTop = activeLink.offsetTop;
+                var widgetScroll = widget.scrollTop;
+                var widgetHeight = widget.clientHeight;
+                if (linkTop < widgetScroll + 48 || linkTop > widgetScroll + widgetHeight - 48) {
+                    widget.scrollTo({ top: linkTop - widgetHeight / 2, behavior: 'smooth' });
+                }
+            }
+        }
+    }
+
+    
+    setActive(headings[0].link);
+
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                var found = headings.find(function (h) { return h.el === entry.target; });
+                if (found) setActive(found.link);
+            }
+        });
+    }, { rootMargin: '-64px 0px -55% 0px', threshold: 0 });
+
+    headings.forEach(function (h) { observer.observe(h.el); });
+})();
+</script>
+
+
+
+
+
+<div class="container px-4 md:px-6 mx-auto max-w-6xl py-10">
+
+    <div class="section-header mb-6">
+        <h2 class="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 anooptube-blogtitle-fontFamily-Michroma anooptube-letter-spacing-for-michroma whitespace-nowrap">Keep reading</h2>
+        <div class="section-header-line"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/modern-cpp-smart-pointers-memory-management/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/cpp-memory-management.webp" alt="Modern C&#43;&#43; Memory Management in 2026: unique_ptr, shared_ptr, and When You Still Need Raw Pointers" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Nov 22, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/cpp/" class="card-tag">cpp</a>
+            
+            <a href="/tags/c&#43;&#43;/" class="card-tag">c&#43;&#43;</a>
+            
+            <a href="/tags/smart-pointers/" class="card-tag">smart-pointers</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/modern-cpp-smart-pointers-memory-management/" class="card-content-link">
+            <h3 class="card-title">Modern C&#43;&#43; Memory Management in 2026: unique_ptr, shared_ptr, and When You Still Need Raw Pointers</h3>
+
+            
+            <div class="card-desc">A practical 2026 guide to modern C&#43;&#43; memory management — unique_ptr, shared_ptr, weak_ptr, RAII, and move semantics, plus when raw pointers still make sense.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        11 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/cpp26-reflection-contracts/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/cpp26.webp" alt="What&#39;s Coming in C&#43;&#43;26: Reflection, Contracts, and the Biggest Standard Update in Years" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Aug 22, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/cpp/" class="card-tag">cpp</a>
+            
+            <a href="/tags/c&#43;&#43;/" class="card-tag">c&#43;&#43;</a>
+            
+            <a href="/tags/c&#43;&#43;26/" class="card-tag">c&#43;&#43;26</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/cpp26-reflection-contracts/" class="card-content-link">
+            <h3 class="card-title">What&#39;s Coming in C&#43;&#43;26: Reflection, Contracts, and the Biggest Standard Update in Years</h3>
+
+            
+            <div class="card-desc">C&#43;&#43;26 explained: static reflection, contracts (pre/post/contract_assert), #embed, pack indexing, and every major feature landing in the next C&#43;&#43; standard.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        10 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/rust-web-frameworks-axum-actix-rocket/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/rust-web-backends.webp" alt="Rust for Web Backends in 2026: Axum vs Actix vs Rocket" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Nov 16, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/rust/" class="card-tag">rust</a>
+            
+            <a href="/tags/web-development/" class="card-tag">web development</a>
+            
+            <a href="/tags/backend/" class="card-tag">backend</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/rust-web-frameworks-axum-actix-rocket/" class="card-content-link">
+            <h3 class="card-title">Rust for Web Backends in 2026: Axum vs Actix vs Rocket</h3>
+
+            
+            <div class="card-desc">Axum vs Actix-web vs Rocket compared for 2026 — performance, ergonomics, async runtime choices, and which Rust web framework to pick for your next backend.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        10 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/cpp-observer-design-pattern/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/observer_design_pattern.webp" alt="Observer Design Pattern in C&#43;&#43;" loading="lazy" decoding="async" width="1280" height="720" />
+        
+        <span class="card-date-badge">
+            
+  
+    Aug 29, 25
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/cpp/" class="card-tag">cpp</a>
+            
+            <a href="/tags/c&#43;&#43;/" class="card-tag">c&#43;&#43;</a>
+            
+            <a href="/tags/design-pattern/" class="card-tag">design pattern</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/cpp-observer-design-pattern/" class="card-content-link">
+            <h3 class="card-title">Observer Design Pattern in C&#43;&#43;</h3>
+
+            
+            <div class="card-desc">Observer Design Pattern in C&#43;&#43; Explained with Examples</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        5 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/cpp-adapter-design-pattern/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/adapter.webp" alt="Adapter Design Pattern in C&#43;&#43;" loading="lazy" decoding="async" width="1280" height="720" />
+        
+        <span class="card-date-badge">
+            
+  
+    Aug 26, 25
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/cpp/" class="card-tag">cpp</a>
+            
+            <a href="/tags/c&#43;&#43;/" class="card-tag">c&#43;&#43;</a>
+            
+            <a href="/tags/design-pattern/" class="card-tag">design pattern</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/cpp-adapter-design-pattern/" class="card-content-link">
+            <h3 class="card-title">Adapter Design Pattern in C&#43;&#43;</h3>
+
+            
+            <div class="card-desc">Adapter Design Pattern in C&#43;&#43; with Media Player Example</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        5 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/cpp-prototype-design-pattern/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/prototype.webp" alt="Prototype Design Pattern in C&#43;&#43;" loading="lazy" decoding="async" width="1280" height="720" />
+        
+        <span class="card-date-badge">
+            
+  
+    Aug 26, 25
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/cpp/" class="card-tag">cpp</a>
+            
+            <a href="/tags/c&#43;&#43;/" class="card-tag">c&#43;&#43;</a>
+            
+            <a href="/tags/design-pattern/" class="card-tag">design pattern</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/cpp-prototype-design-pattern/" class="card-content-link">
+            <h3 class="card-title">Prototype Design Pattern in C&#43;&#43;</h3>
+
+            
+            <div class="card-desc">Prototype Design Pattern in C&#43;&#43;: A Complete Guide with Examples</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        4 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+
+    </div>
+
+</div>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "inLanguage": "en-us",
+  "wordCount":  2083 ,
+  "keywords": "cpp, c++, rust, go, performance",
+  "articleSection": "Modern CPP and Systems Programming",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://anooptube.in/blog/cpp-vs-rust-vs-go-2026/"
+  },
+  "headline": "C++ vs Rust vs Go in 2026: Which One Should You Actually Learn?",
+  "description": "C++ vs Rust vs Go in 2026 compared for performance, memory safety, and real use cases — which systems language is worth learning right now.",
+  "datePublished": "2026-08-15T19:48:00\u002b05:30",
+  "dateModified": "2026-08-15T19:48:00\u002b05:30",
+  "author": {
+    "@type": "Person",
+    "@id": "https://anooptube.in/#person",
+    "name": "ANOOP P",
+    "url": "https://anooptube.in/page/about/",
+    "sameAs": [
+      "https://www.youtube.com/anooptube",
+      "https://github.com/Anooppandikashala",
+      "https://www.linkedin.com/in/anooppandikashala/"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "#anooptube",
+    "url": "https://anooptube.in/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://anooptube.in/logo.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://anooptube.in/thumbs/cpp_rust_go.webp",
+    "width":  1536 ,
+    "height":  1024 
+  },
+  "url": "https://anooptube.in/blog/cpp-vs-rust-vs-go-2026/"
+}
+</script>
+
+
+
+
+    </main>
+<footer class="site-footer mt-12">
+    <div class="container mx-auto max-w-6xl px-6 pt-12 pb-8 grid gap-10 md:grid-cols-4">
+        <div class="md:col-span-2">
+            <a href="https://anooptube.in/" class="inline-block mb-3" aria-label="#anooptube home">
+                <img src="/logo.webp" alt="#anooptube" width="691" height="160" loading="lazy" class="footer-logo logo-light" />
+                <img src="/logo_dark.webp" alt="#anooptube" width="691" height="160" loading="lazy" class="footer-logo logo-dark" />
+            </a>
+            <p class="footer-blurb">Practical programming tutorials on C&#43;&#43;, Python, Flutter, Android, Linux, PostgreSQL, Rust and software design, with free video lessons on YouTube.</p>
+            <ul class="footer-social">
+                <li><a href="https://www.youtube.com/anooptube" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a></li>
+                <li><a href="https://github.com/Anooppandikashala" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a></li>
+                <li><a href="https://www.linkedin.com/in/anooppandikashala/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a></li>
+                <li><a href="https://www.instagram.com/anoop_p_krishnan/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+                <li><a href="https://anooppandikashala.github.io/anoop/" target="_blank" rel="noopener" aria-label="Portfolio"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></a></li>
+                <li><a href="https://www.buymeacoffee.com/anoopp" target="_blank" rel="noopener" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg></a></li>
+            </ul>
+        </div>
+        <nav aria-label="Topics">
+            <h2 class="footer-head">Topics</h2>
+            <ul class="footer-links">
+                
+                <li><a href="/playlists/basics-of-cpp-development/">Basics of CPP Development</a></li>
+                
+                <li><a href="/playlists/python/">Python</a></li>
+                
+                <li><a href="/playlists/linux/">Linux</a></li>
+                
+                <li><a href="/playlists/android/">Android</a></li>
+                
+                <li><a href="/playlists/flutter/">Flutter</a></li>
+                
+                <li><a href="/playlists/modern-cpp-and-systems-programming/">Modern CPP and Systems Programming</a></li>
+                
+                <li><a href="/playlists/postgresql/">PostgreSQL</a></li>
+                
+            </ul>
+        </nav>
+        <nav aria-label="Site">
+            <h2 class="footer-head">Site</h2>
+            <ul class="footer-links">
+                <li><a href="/blog/">All articles</a></li>
+                <li><a href="/tags/">Tags</a></li>
+                <li><a href="/page/about/#projects">Projects</a></li>
+                <li><a href="/page/about/">About</a></li>
+                <li><a href="https://anooptube.in/privacy/">Privacy Policy</a></li>
+                <li><a href="/index.xml">RSS feed</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="footer-bottom">
+        <div class="container mx-auto max-w-6xl px-6 py-5 text-sm">
+            Copyright © 2026 - #anooptube · All rights reserved
+        </div>
+    </div>
+</footer>
+
+<div class="search-ui absolute top-4 left-0 w-full h-full bg-white dark:bg-gray-800 hidden">
+  <div class="container max-w-3xl mx-auto p-12">
+    <div class="relative">
+      <div class="my-4 text-center text-2xl font-bold">Search</div>
+
+      <button class="p-2 absolute right-0 top-0 cursor-pointer close-search bg-transparent border-0" aria-label="Close search">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"
+          stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <label for="search-query" class="sr-only">Search posts</label>
+    <input id="search-query" type="search" class="py-2 px-3 w-full anooptube-corner-rad dark:text-black border dark:border-transparent"
+      placeholder="Enter search query" />
+
+    <div class="search-results text-lg font-medium my-4 hidden">Results</div>
+    <ul class="search-list my-2">
+
+    </ul>
+
+    <div class="no-results text-center my-8 hidden">
+      <div class="text-xl font-semibold mb-2">No results found</div>
+      <p class="font-light text-sm">Try adjusting your search query</p>
+    </div>
+  </div>
+</div>
+
+
+<span class="open-search" style="display:none" aria-hidden="true"></span>
+
+
+
+
+
+<script src="https://anooptube.in/js/scripts.min.js"></script>   
+<script>
+    
+    const darkmode = document.querySelector('.toggle-dark-mode');
+
+    const darkModeIcon = '<svg class="svg-icon" style="width: 1em; height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="M623.709091 46.545455C826.181818 97.745455 977.454545 283.927273 977.454545 505.018182 977.454545 765.672727 768 977.454545 512 977.454545 267.636364 977.454545 67.490909 786.618182 48.872727 542.254545c-2.327273-2.327273-2.327273-4.654545-2.327272-9.30909 0-16.290909 11.636364-27.927273 27.927272-27.927273 13.963636 0 23.272727 9.309091 27.927273 20.945454 51.2 123.345455 172.218182 209.454545 311.854545 209.454546 186.181818 0 337.454545-153.6 337.454546-344.436364 0-121.018182-60.509091-225.745455-153.6-288.581818-9.309091-4.654545-16.290909-16.290909-16.290909-25.6 0-16.290909 13.963636-30.254545 27.927273-30.254545h13.963636z"  /></svg>';
+    const lightModeIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"> <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <circle cx="12" cy="12" r="3" /> <line x1="12" y1="5" x2="12" y2="5.01" /> <line x1="17" y1="7" x2="17" y2="7.01" /> <line x1="19" y1="12" x2="19" y2="12.01" /> <line x1="17" y1="17" x2="17" y2="17.01" /> <line x1="12" y1="19" x2="12" y2="19.01" /> <line x1="7" y1="17" x2="7" y2="7.01" /> <line x1="5" y1="12" x2="5" y2="12.01" /> <line x1="7" y1="7" x2="7" y2="7.01" /> </svg>';
+
+    function syncDarkIcon() {
+        var btn = document.getElementById("anooptube-dark-mode-toggle");
+        var isDark = document.documentElement.classList.contains('dark');
+        btn.innerHTML = isDark ? lightModeIcon : darkModeIcon;
+        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    }
+
+    function toggleDarkMode() {
+        var isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('darkmode', isDark ? 'dark' : 'light'); } catch (e) {}
+        syncDarkIcon();
+    }
+    if (darkmode) {
+        darkmode.addEventListener('click', toggleDarkMode);
+        syncDarkIcon();
+    }
+
+    const highlights = document.querySelectorAll("div.highlight")
+
+    highlights.forEach(div => {
+        const copy = document.createElement("button")
+        copy.innerHTML = 'Copy'
+        copy.addEventListener("click", handleCopyClick)
+
+        const spanCopy = document.createElement("span")
+        spanCopy.innerHTML = 'Copied'
+        spanCopy.setAttribute("class", "custom-tooltip")
+
+        div.append(spanCopy)
+        div.append(copy)
+    });
+
+    const copyToClipboard = str => {
+        const el = document.createElement("textarea")
+        el.value = str
+        el.setAttribute("readonly", "")
+        el.style.position = "absolute"
+        el.style.left = "-9999px"
+        document.body.appendChild(el)
+        const selected =
+            document.getSelection().rangeCount > 0
+            ?
+            document.getSelection().getRangeAt(0)
+            :
+            false
+        el.select()
+        document.execCommand("copy")
+        document.body.removeChild(el)
+        if (selected) {
+            document.getSelection().removeAllRanges()
+            document.getSelection().addRange(selected)
+        }
+    }
+
+    function handleCopyClick(evt) {
+        const { children } = evt.target.parentElement
+        const { innerText } = Array.from(children)[0]
+        copyToClipboard(innerText)
+
+        const parent = evt.target.parentElement
+        var x = parent.getElementsByClassName('custom-tooltip')[0].style.display = 'block'
+        setTimeout(function() {
+            parent.getElementsByClassName('custom-tooltip')[0].style.display = "none";
+        }, 1000);
+    }
+</script>
+
+
+<script>
+    
+    (function () {
+        var bar = document.getElementById('scroll-progress');
+        if (!bar) return;
+        function update() {
+            var scrollTop = window.scrollY || document.documentElement.scrollTop;
+            var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            bar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+        }
+        var ticking = false;
+        window.addEventListener('scroll', function () {
+            if (!ticking) {
+                requestAnimationFrame(function () { update(); ticking = false; });
+                ticking = true;
+            }
+        }, { passive: true });
+        update();
+    })();
+</script>
+
+
+<script>
+    const mobileMenuButton = document.querySelector('.mobile-menu-button')
+    const mobileMenu = document.querySelector('.mobile-menu')
+
+    function toggleMenu() {
+        mobileMenu.classList.toggle('hidden');
+        mobileMenu.classList.toggle('flex');
+    }
+    if (mobileMenu && mobileMenuButton) {
+        mobileMenuButton.addEventListener('click', toggleMenu)
+    }
+</script>
+<button id="back-to-top" aria-label="Back to top">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
+    </button>
+    <script>
+    (function () {
+      var btn = document.getElementById('back-to-top');
+      window.addEventListener('scroll', function () {
+        btn.classList.toggle('back-to-top--visible', window.scrollY > 400);
+      }, { passive: true });
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+    </script>
+</body>
+
+</html>

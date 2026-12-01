@@ -9,19 +9,19 @@
     <lastBuildDate>Mon, 23 Nov 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/programming/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Python asyncio in 2026: A Practical Guide to Async/Await</title>
-      <link>https://anooptube.in/blog/post73/</link>
+      <link>https://anooptube.in/blog/python-asyncio-guide/</link>
       <pubDate>Mon, 23 Nov 2026 09:00:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post73/</guid>
+      <guid>https://anooptube.in/blog/python-asyncio-guide/</guid>
       <description>I spent my first few weeks with asyncio writing code that looked async but ran exactly like synchronous code — one await at a time, zero concurrency gained, and no error telling me why. The syntax is deceptively simple; the mental model underneath it is not. This is the guide I wish I&amp;rsquo;d had: what the event loop actually does, how async/await really behaves, and the specific mistakes that make people give up on asyncio and reach for threads instead.</description>
     </item>
     
     <item>
       <title>Python 3.14: New Features Every Developer Should Know in 2026</title>
-      <link>https://anooptube.in/blog/post60/</link>
+      <link>https://anooptube.in/blog/python-3-14-new-features/</link>
       <pubDate>Wed, 19 Aug 2026 09:45:24 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post60/</guid>
+      <guid>https://anooptube.in/blog/python-3-14-new-features/</guid>
       <description>Every October brings a new CPython release and every October I skim the changelog, shrug, and move on — most releases are incremental. Python 3.14 is not one of those years. Between free-threaded Python losing its &amp;ldquo;experimental&amp;rdquo; label, a genuinely new string type, and subinterpreters finally becoming usable from plain Python code, this is the first release in a while where I actually rewrote some of my own code after reading the changelog.</description>
     </item>
     

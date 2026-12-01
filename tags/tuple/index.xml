@@ -9,10 +9,10 @@
     <lastBuildDate>Sat, 09 Aug 2025 10:35:10 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/tuple/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>std::pair and std::tuple in C&#43;&#43;</title>
-      <link>https://anooptube.in/blog/post36/</link>
+      <link>https://anooptube.in/blog/cpp-std-pair-tuple/</link>
       <pubDate>Sat, 09 Aug 2025 10:35:10 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post36/</guid>
+      <guid>https://anooptube.in/blog/cpp-std-pair-tuple/</guid>
       <description>When working with C++, sometimes you need to group multiple values together without creating a full-fledged struct or class. That’s where std::pair and std::tuple come in.
 Both are part of the Standard Template Library (STL) and help store multiple elements in a single object — but they differ in flexibility and size.
 In this blog, we’ll explore their syntax, features, and practical examples so you can use them effectively in your C++ projects.</description>

@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
+
+    <link rel="icon" href="https://anooptube.in/favicon.svg">
+    <link rel="canonical" href="https://anooptube.in/blog/hexagonal-architecture-ports-adapters/" />
+
+    <title>Hexagonal Architecture (Ports &amp; Adapters) Explained: When to Use It in 2026 | #anooptube</title>
+
+    <script>
+     
+    try { if (localStorage.getItem('darkmode') !== 'light') document.documentElement.classList.add('dark'); }
+    catch (e) { document.documentElement.classList.add('dark'); }
+    </script><meta name="description" content="Hexagonal architecture (ports and adapters) explained with a practical example — what problem it solves, how it differs from layered and clean architecture, and when it&#39;s actually worth the extra structure." />
+    <meta name="keywords" content="hexagonal architecture explained, ports and adapters pattern, hexagonal architecture example, hexagonal vs layered architecture, hexagonal vs clean architecture, when to use hexagonal architecture, ports and adapters tutorial, software architecture patterns 2026, testable architecture design, dependency inversion architecture pattern, hexagonal architecture java example, what is ports and adapters" />
+    <meta name="author" content="ANOOP P" /><link rel="stylesheet" href="https://anooptube.in/css/styles.min.cbd5e7222b04ee6ec4b2adf221d658e42b8448faaeb693a28763b13501115360.css" integrity="sha256-y9XnIisE7m7Esq3yIdZY5CuESPqutpOih2OxNQERU2A=" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet" />
+
+    
+    
+
+    <meta property="og:title" content="Hexagonal Architecture (Ports &amp; Adapters) Explained: When to Use It in 2026" />
+<meta property="og:description" content="Hexagonal architecture (ports and adapters) explained with a practical example — what problem it solves, how it differs from layered and clean architecture, and when it&#39;s actually worth the extra structure." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://anooptube.in/blog/hexagonal-architecture-ports-adapters/" /><meta property="article:section" content="blog" />
+<meta property="article:published_time" content="2026-12-01T09:00:00+05:30" />
+<meta property="article:modified_time" content="2026-12-01T09:00:00+05:30" />
+
+
+
+
+    
+
+    
+    <meta property="og:image" content="https://anooptube.in/thumbs/hexagonal-architecture-2026.webp" />
+    <meta property="og:image:width" content="1536" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:alt" content="Hexagonal Architecture (Ports &amp; Adapters) Explained: When to Use It in 2026" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hexagonal Architecture (Ports &amp; Adapters) Explained: When to Use It in 2026" />
+    <meta name="twitter:description" content="Hexagonal architecture (ports and adapters) explained with a practical example — what problem it solves, how it differs from layered and clean architecture, and when it&#39;s actually worth the extra structure." />
+    <meta name="twitter:image" content="https://anooptube.in/thumbs/hexagonal-architecture-2026.webp" />
+    <link rel="preload" as="image" href="/thumbs/hexagonal-architecture-2026.webp" fetchpriority="high" />
+
+    
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    
+
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CT7Q0CNLC2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-CT7Q0CNLC2', { 'anonymize_ip': true });
+    </script>
+
+    
+    <script data-goatcounter="https://anooptube.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9749303862760552" crossorigin="anonymous"></script>
+
+    
+    <script>
+    (function () {
+      function scaleAd(container) {
+        var iframe = container.querySelector('iframe');
+        if (!iframe) return;
+        var adW = parseInt(iframe.getAttribute('width') || iframe.offsetWidth || 728, 10);
+        var adH = parseInt(iframe.getAttribute('height') || iframe.offsetHeight || 90, 10);
+        var cW = container.offsetWidth;
+        if (cW > 0 && cW < adW) {
+          var ratio = cW / adW;
+          iframe.style.transform = 'scale(' + ratio + ')';
+          iframe.style.transformOrigin = 'left top';
+          container.style.height = Math.ceil(adH * ratio) + 'px';
+        } else {
+          iframe.style.transform = '';
+          container.style.height = '';
+        }
+      }
+
+      function initAdScaling() {
+        var containers = document.querySelectorAll('.ad-container');
+        if (!containers.length) return;
+        var observer = new MutationObserver(function (mutations) {
+          mutations.forEach(function (m) {
+            m.addedNodes.forEach(function (node) {
+              if (node.nodeType === 1) {
+                var iframe = node.tagName === 'IFRAME' ? node : node.querySelector('iframe');
+                if (iframe) scaleAd(iframe.closest('.ad-container') || iframe.parentElement);
+              }
+            });
+          });
+        });
+        containers.forEach(function (c) {
+          observer.observe(c, { childList: true, subtree: true });
+        });
+        window.addEventListener('resize', function () {
+          containers.forEach(scaleAd);
+        }, { passive: true });
+      }
+
+      document.addEventListener('DOMContentLoaded', initAdScaling);
+    })();
+    </script>
+
+</head><body class="dark:bg-gray-800 dark:text-white relative flex flex-col min-h-screen"><div id="scroll-progress"></div>
+<header class="anooptube-sticky">
+    <div class="container flex max-w-6xl justify-between gap-4 flex-wrap px-6 py-4 mx-auto relative">
+        <a href="https://anooptube.in/" class="capitalize font-extrabold text-2xl flex items-center" aria-label="#anooptube home">
+            <img src="/logo.webp" alt="#anooptube" width="691" height="160" class="max-w-full anooptube-logo logo-light" />
+            <img src="/logo_dark.webp" alt="#anooptube" width="691" height="160" class="max-w-full anooptube-logo logo-dark" />
+        </a>
+
+        <button class="mobile-menu-button md:hidden" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                <line x1="4" y1="8" x2="20" y2="8" />
+                <line x1="4" y1="16" x2="20" y2="16" />
+            </svg>
+        </button>
+
+        <ul id="mobile-menu" class="mobile-menu absolute z-10 px-6 pb-6 md:p-0 top-full left-0 w-full md:w-auto md:relative hidden md:flex flex-col md:flex-row items-end md:items-center gap-4 lg:gap-7 bg-white dark:bg-gray-900">
+
+            
+            <li>
+                <a href="/"
+                  
+                  >
+                  Home
+                </a>
+            </li>
+            
+            <li>
+                <a href="/blog"
+                  
+                  >
+                  Blogs
+                </a>
+            </li>
+            
+            <li>
+                <a href="/page/about/"
+                  
+                  >
+                  About
+                </a>
+            </li>
+            
+            <li>
+                <a href="https://anooppandikashala.github.io/"
+                  target="_blank"
+                  rel="noopener">
+                  Portfolio
+                </a>
+            </li>
+            
+
+            
+
+
+            <li class="grid place-items-center">
+                <a href="/blog/?q=" class="header-search-btn" aria-label="Search articles">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><line x1="21" y1="21" x2="15" y2="15"/></svg>
+                    <span class="md:hidden">Search</span>
+                </a>
+            </li>
+            
+            <li class="grid place-items-center">
+                <button class="toggle-dark-mode cursor-pointer opacity-60 hover:opacity-100 transition-opacity bg-transparent border-0 p-0 leading-none" id="anooptube-dark-mode-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+                </button>
+            </li>
+            
+        </ul>
+    </div>
+</header>
+<main class="flex-1">   
+
+
+
+<div class="container px-4 md:px-6 mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-6">
+    <div class="col-span-3">
+
+        <article class="prose lg:prose-lg anooptube-bg mx-auto my-8 dark:prose-dark px-2 md:px-4"><nav class="post-breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <a href="/blog">Blog</a>
+    
+    
+    
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <a href="/playlists/basics-of-cpp-development/">Basics of CPP Development</a>
+    
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <span class="post-breadcrumbs-current" title="Hexagonal Architecture (Ports &amp; Adapters) Explained: When to Use It in 2026">Hexagonal Architecture (Ports &amp; Adapters) Explained: When to Use It in 2026</span>
+</nav>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://anooptube.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://anooptube.in/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Basics of CPP Development",
+      "item": "https://anooptube.in/playlists/basics-of-cpp-development/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Hexagonal Architecture (Ports \u0026 Adapters) Explained: When to Use It in 2026",
+      "item": "https://anooptube.in/blog/hexagonal-architecture-ports-adapters/"
+    }
+    
+  ]
+}
+</script>
+<h1 class="post-title">Hexagonal Architecture (Ports &amp; Adapters) Explained: When to Use It in 2026</h1>
+                <p class="post-lead">Hexagonal architecture (ports and adapters) explained with a practical example — what problem it solves, how it differs from layered and clean architecture, and when it&#39;s actually worth the extra structure.</p>
+                
+                <div class="post-meta-strip">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <rect x="4" y="5" width="16" height="16" rx="2"/>
+                            <line x1="16" y1="3" x2="16" y2="7"/>
+                            <line x1="8" y1="3" x2="8" y2="7"/>
+                            <line x1="4" y1="11" x2="20" y2="11"/>
+                        </svg>
+                        
+  
+    December 1, 2026
+  
+
+
+                    </span>
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        8 min read
+                    </span>
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/>
+                            <path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/>
+                            <line x1="3" y1="6" x2="3" y2="19"/>
+                            <line x1="12" y1="6" x2="12" y2="19"/>
+                            <line x1="21" y1="6" x2="21" y2="19"/>
+                        </svg>
+                        1669 words
+                    </span>
+                    
+                    <span class="flex items-center gap-1" id="post-view-count" style="display:none!important">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="2"/>
+                            <path d="M22 12c-2.667 4.667-6 7-10 7s-7.333-2.333-10-7c2.667-4.667 6-7 10-7s7.333 2.333 10 7"/>
+                        </svg>
+                        <span id="post-view-count-text"></span>
+                    </span>
+                    <script>
+                    (window.requestIdleCallback || function(fn){ setTimeout(fn, 200); })(function () {
+                        fetch('https://anooptube.goatcounter.com/counter/' + encodeURIComponent(window.location.pathname) + '.json')
+                            .then(function (r) { return r.ok ? r.json() : null; })
+                            .then(function (d) {
+                                if (d && parseInt(d.count, 10) > 0) {
+                                    document.getElementById('post-view-count-text').textContent = d.count + ' views';
+                                    document.getElementById('post-view-count').style.removeProperty('display');
+                                }
+                            })
+                            .catch(function () {});
+                    });
+                    </script>
+                    
+                      
+                </div>
+                
+                
+                <figure class="post-hero">
+                    <img src="/thumbs/hexagonal-architecture-2026.webp" alt="Hexagonal Architecture (Ports &amp; Adapters) Explained: When to Use It in 2026" fetchpriority="high" decoding="async" width="1536" height="1024" />
+                </figure>
+                
+                <div id="ad-post-top" class="ad-container"></div>
+                <script>
+                window.addEventListener('load', function () {
+                    window.atOptions = {
+                        'key': '502480a173cea121c3fa59819e26fc88',
+                        'format': 'iframe',
+                        'height': 90,
+                        'width': 728,
+                        'params': {}
+                    };
+                    var s = document.createElement('script');
+                    s.type = 'text/javascript';
+                    s.src = '//www.highperformanceformat.com/502480a173cea121c3fa59819e26fc88/invoke.js';
+                    document.getElementById('ad-post-top').appendChild(s);
+                });
+                </script>
+
+  
+  
+  
+  
+    
+    
+
+    
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+        
+      
+    
+
+    <div class="series-nav" role="navigation" aria-label="Series navigation">
+      
+      <details class="series-nav-details" >
+        <summary class="series-nav-summary">
+          <span class="series-nav-summary-left">
+            <svg class="series-nav-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+            <span class="series-nav-title">Basics of CPP Development</span>
+          </span>
+          <span class="series-nav-badge">29 / 29</span>
+        </summary>
+
+        <ol class="series-nav-list">
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp-access-modifiers/" class="series-nav-link">
+                <span class="series-nav-num">1</span>
+                <span class="series-nav-name">Access Modifiers in C&#43;&#43;: public, private and protected</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp-function-constructor-overloading/" class="series-nav-link">
+                <span class="series-nav-num">2</span>
+                <span class="series-nav-name">Function and Constructor Overloading in C&#43;&#43;</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp-operator-overloading/" class="series-nav-link">
+                <span class="series-nav-num">3</span>
+                <span class="series-nav-name">Operator Overloading in C&#43;&#43; with Examples</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp-constructor-destructor/" class="series-nav-link">
+                <span class="series-nav-num">4</span>
+                <span class="series-nav-name">Constructor and Destructor in C&#43;&#43; with Examples</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp-class-and-objects/" class="series-nav-link">
+                <span class="series-nav-num">5</span>
+                <span class="series-nav-name">Class and Objects in C&#43;&#43; with Examples</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp-string-and-boolean/" class="series-nav-link">
+                <span class="series-nav-num">6</span>
+                <span class="series-nav-name">String and Boolean in C&#43;&#43;: bool, C-Style Strings and std::string</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp-namespace/" class="series-nav-link">
+                <span class="series-nav-num">7</span>
+                <span class="series-nav-name">How to Create a Namespace in C&#43;&#43; with Examples</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp-header-files/" class="series-nav-link">
+                <span class="series-nav-num">8</span>
+                <span class="series-nav-name">How to Create Header Files in C&#43;&#43;</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp-abstraction-encapsulation/" class="series-nav-link">
+                <span class="series-nav-num">9</span>
+                <span class="series-nav-name">Abstraction and Encapsulation in C&#43;&#43;</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp-input-output-cin-cout/" class="series-nav-link">
+                <span class="series-nav-num">10</span>
+                <span class="series-nav-name">Input and Output in C&#43;&#43;: cin and cout Explained</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/c-vs-cpp-differences/" class="series-nav-link">
+                <span class="series-nav-num">11</span>
+                <span class="series-nav-name">C vs C&#43;&#43;: 10 Key Differences Explained</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp-inheritance/" class="series-nav-link">
+                <span class="series-nav-num">12</span>
+                <span class="series-nav-name">Inheritance in C&#43;&#43; with Examples</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp-function-overriding/" class="series-nav-link">
+                <span class="series-nav-num">13</span>
+                <span class="series-nav-name">Function Overriding in C&#43;&#43; with Examples</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp-pointers-basics/" class="series-nav-link">
+                <span class="series-nav-num">14</span>
+                <span class="series-nav-name">Pointers in C&#43;&#43; for Beginners</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp-new-delete-operators/" class="series-nav-link">
+                <span class="series-nav-num">15</span>
+                <span class="series-nav-name">new and delete Operators in C&#43;&#43;: Stack vs Heap Memory</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp-arrow-operator/" class="series-nav-link">
+                <span class="series-nav-num">16</span>
+                <span class="series-nav-name">Arrow Operator (-&gt;) in C&#43;&#43; with Examples</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp-virtual-functions/" class="series-nav-link">
+                <span class="series-nav-num">17</span>
+                <span class="series-nav-name">Virtual Functions in C&#43;&#43; with Examples</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp-pure-virtual-functions/" class="series-nav-link">
+                <span class="series-nav-num">18</span>
+                <span class="series-nav-name">Pure Virtual Functions and Abstract Classes in C&#43;&#43;</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp-friend-function/" class="series-nav-link">
+                <span class="series-nav-num">19</span>
+                <span class="series-nav-name">Friend Function in C&#43;&#43; with Examples</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp-function-objects-functors/" class="series-nav-link">
+                <span class="series-nav-num">20</span>
+                <span class="series-nav-name">Function Objects (Functors) in C&#43;&#43;</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp-recursion/" class="series-nav-link">
+                <span class="series-nav-num">21</span>
+                <span class="series-nav-name">Recursion in C&#43;&#43; with Examples</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp-reference-const-reference/" class="series-nav-link">
+                <span class="series-nav-num">22</span>
+                <span class="series-nav-name">Reference and const Reference in C&#43;&#43;</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp-const-constants/" class="series-nav-link">
+                <span class="series-nav-num">23</span>
+                <span class="series-nav-name">const in C&#43;&#43;: Constant Variables and Constant Pointers</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp-std-vector/" class="series-nav-link">
+                <span class="series-nav-num">24</span>
+                <span class="series-nav-name">std::vector in C&#43;&#43;: Complete Guide with Examples</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp-std-pair-tuple/" class="series-nav-link">
+                <span class="series-nav-num">25</span>
+                <span class="series-nav-name">std::pair and std::tuple in C&#43;&#43;</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp-std-map/" class="series-nav-link">
+                <span class="series-nav-num">26</span>
+                <span class="series-nav-name">std::map in C&#43;&#43;</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp-std-set/" class="series-nav-link">
+                <span class="series-nav-num">27</span>
+                <span class="series-nav-name">Mastering std::set in C&#43;&#43;</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp-std-list/" class="series-nav-link">
+                <span class="series-nav-num">28</span>
+                <span class="series-nav-name">Mastering std::list in C&#43;&#43;</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item series-nav-item--active">
+              
+              <span class="series-nav-link series-nav-link--active" aria-current="page">
+                <span class="series-nav-num">29</span>
+                <span class="series-nav-name">Hexagonal Architecture (Ports &amp; Adapters) Explained: When to Use It in 2026</span>
+                <span class="series-nav-here">← here</span>
+              </span>
+              
+            </li>
+          
+        </ol>
+
+        <a href="https://anooptube.in/playlists/basics-of-cpp-development/" class="series-nav-footer-link">
+          View all in "Basics of CPP Development" →
+        </a>
+
+      </details>
+    </div>
+
+    <script>
+    (function () {
+      var details = document.querySelector('.series-nav-details');
+      if (!details) return;
+      function scrollActive() {
+        var active = details.querySelector('.series-nav-item--active');
+        var list   = details.querySelector('.series-nav-list');
+        if (!active || !list) return;
+        var itemTop    = active.offsetTop;
+        var listHeight = list.clientHeight;
+        list.scrollTop = itemTop - listHeight / 2 + active.clientHeight / 2;
+      }
+      if (details.open) {
+        scrollActive();
+      } else {
+        details.addEventListener('toggle', function () {
+          if (details.open) scrollActive();
+        }, { once: true });
+      }
+    })();
+    </script>
+  
+
+
+
+                <details class="toc-mobile lg:hidden">
+                    <summary>On this page</summary>
+                    <nav >
+  <ul>
+    <li><a href="#the-problem-hexagonal-architecture-solves">The Problem Hexagonal Architecture Solves</a></li>
+    <li><a href="#ports-and-adapters-the-core-vocabulary">Ports and Adapters: The Core Vocabulary</a></li>
+    <li><a href="#a-worked-example">A Worked Example</a></li>
+    <li><a href="#driving-vs-driven-ports-the-distinction-people-skip">Driving vs Driven Ports: The Distinction People Skip</a></li>
+    <li><a href="#hexagonal-vs-layered-vs-clean-architecture">Hexagonal vs Layered vs Clean Architecture</a></li>
+    <li><a href="#when-hexagonal-architecture-is-worth-it">When Hexagonal Architecture Is Worth It</a></li>
+    <li><a href="#when-its-overkill">When It&rsquo;s Overkill</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#closing-thought">Closing thought</a></li>
+  </ul>
+</nav>
+                </details>
+                
+                <p>I inherited a codebase a few years back where every business rule was tangled directly into database calls and HTTP handlers — testing a pricing rule meant spinning up a real database, and swapping the payment provider meant touching code in a dozen unrelated files. Hexagonal architecture is the pattern that&rsquo;s meant to prevent exactly that, and it keeps showing up in 2026 architecture roundups next to microservices and event-driven design for a reason. Here&rsquo;s what it actually is, stripped of the diagram jargon.</p>
+<h2 id="the-problem-hexagonal-architecture-solves">The Problem Hexagonal Architecture Solves</h2>
+<p>Most codebases start clean and then slowly let infrastructure leak into business logic. A function that calculates a discount starts innocently, then someone adds a database lookup inline, then a logging call tied to a specific vendor&rsquo;s SDK, then an HTTP status code check because the caller happens to be a REST handler. Two years later, that &ldquo;discount calculation&rdquo; can&rsquo;t run without a live database connection, can&rsquo;t be unit tested without mocking three unrelated libraries, and can&rsquo;t be reused if you add a CLI tool or a message-queue consumer that needs the same logic.</p>
+<p>Hexagonal architecture — coined by Alistair Cockburn in 2005 as &ldquo;ports and adapters&rdquo; — addresses this with one rule: <strong>your business logic should never depend on infrastructure code, only on interfaces it defines itself.</strong> Everything external — databases, web frameworks, message queues, third-party APIs — becomes a plug-in behind an interface, not a hardwired dependency.</p>
+<p><img src="/blogs-images/hexagonal-architecture-ports-adapters-diagram.webp" alt="Hexagonal architecture ports and adapters diagram showing core domain isolated from infrastructure"></p>
+<h2 id="ports-and-adapters-the-core-vocabulary">Ports and Adapters: The Core Vocabulary</h2>
+<p>The name comes from the shape people draw it in — a hexagon (arbitrary shape, just &ldquo;more than two sides&rdquo; to signal &ldquo;many possible external connections&rdquo;) with the business logic in the center and connections poking out to the world.</p>
+<ul>
+<li><strong>The core (or domain)</strong> — your actual business logic. No imports from a web framework, no SQL, no HTTP library. It only knows about its own types and the interfaces it defines.</li>
+<li><strong>Ports</strong> — interfaces defined <em>by the core</em>, describing what it needs from the outside world or what it offers to the outside world. A port is just a contract — an interface or abstract class — owned by the domain layer.</li>
+<li><strong>Adapters</strong> — concrete implementations of ports that talk to actual infrastructure. A <code>PostgresOrderRepository</code> adapter implements an <code>OrderRepository</code> port. A <code>StripePaymentAdapter</code> implements a <code>PaymentGateway</code> port.</li>
+</ul>
+<p>The critical detail that trips people up: <strong>ports are defined by the core, not by the infrastructure.</strong> The database doesn&rsquo;t dictate the interface the business logic uses — the business logic dictates what shape of interface it needs, and the database adapter conforms to that shape. This is dependency inversion applied structurally across the whole codebase, not just within one class.</p>
+<h2 id="a-worked-example">A Worked Example</h2>
+<p>Here&rsquo;s the discount-calculation problem from the intro, restructured hexagonally in Python:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#6272a4"># --- core/ports.py — interfaces owned by the domain ---</span>
+<span style="color:#ff79c6">from</span> abc <span style="color:#ff79c6">import</span> ABC, abstractmethod
+<span style="color:#ff79c6">from</span> dataclasses <span style="color:#ff79c6">import</span> dataclass
+
+@dataclass
+<span style="color:#ff79c6">class</span> <span style="color:#50fa7b">Order</span>:
+    <span style="color:#8be9fd;font-style:italic">id</span>: <span style="color:#8be9fd;font-style:italic">str</span>
+    total: <span style="color:#8be9fd;font-style:italic">float</span>
+    customer_id: <span style="color:#8be9fd;font-style:italic">str</span>
+
+<span style="color:#ff79c6">class</span> <span style="color:#50fa7b">OrderRepository</span>(ABC):
+    @abstractmethod
+    <span style="color:#ff79c6">def</span> <span style="color:#50fa7b">get</span>(self, order_id: <span style="color:#8be9fd;font-style:italic">str</span>) <span style="color:#ff79c6">-&gt;</span> Order: <span style="color:#ff79c6">...</span>
+
+<span style="color:#ff79c6">class</span> <span style="color:#50fa7b">DiscountRule</span>(ABC):
+    @abstractmethod
+    <span style="color:#ff79c6">def</span> <span style="color:#50fa7b">apply</span>(self, order: Order) <span style="color:#ff79c6">-&gt;</span> <span style="color:#8be9fd;font-style:italic">float</span>: <span style="color:#ff79c6">...</span>
+
+
+<span style="color:#6272a4"># --- core/service.py — pure business logic, zero infrastructure imports ---</span>
+<span style="color:#ff79c6">class</span> <span style="color:#50fa7b">PricingService</span>:
+    <span style="color:#ff79c6">def</span> __init__(self, orders: OrderRepository, discount: DiscountRule):
+        self<span style="color:#ff79c6">.</span>orders <span style="color:#ff79c6">=</span> orders
+        self<span style="color:#ff79c6">.</span>discount <span style="color:#ff79c6">=</span> discount
+
+    <span style="color:#ff79c6">def</span> <span style="color:#50fa7b">final_price</span>(self, order_id: <span style="color:#8be9fd;font-style:italic">str</span>) <span style="color:#ff79c6">-&gt;</span> <span style="color:#8be9fd;font-style:italic">float</span>:
+        order <span style="color:#ff79c6">=</span> self<span style="color:#ff79c6">.</span>orders<span style="color:#ff79c6">.</span>get(order_id)
+        <span style="color:#ff79c6">return</span> order<span style="color:#ff79c6">.</span>total <span style="color:#ff79c6">-</span> self<span style="color:#ff79c6">.</span>discount<span style="color:#ff79c6">.</span>apply(order)
+
+
+<span style="color:#6272a4"># --- adapters/postgres_repo.py — infrastructure, implements the port ---</span>
+<span style="color:#ff79c6">class</span> <span style="color:#50fa7b">PostgresOrderRepository</span>(OrderRepository):
+    <span style="color:#ff79c6">def</span> __init__(self, db_connection):
+        self<span style="color:#ff79c6">.</span>db <span style="color:#ff79c6">=</span> db_connection
+
+    <span style="color:#ff79c6">def</span> <span style="color:#50fa7b">get</span>(self, order_id: <span style="color:#8be9fd;font-style:italic">str</span>) <span style="color:#ff79c6">-&gt;</span> Order:
+        row <span style="color:#ff79c6">=</span> self<span style="color:#ff79c6">.</span>db<span style="color:#ff79c6">.</span>execute(<span style="color:#f1fa8c">&#34;SELECT * FROM orders WHERE id = </span><span style="color:#f1fa8c">%s</span><span style="color:#f1fa8c">&#34;</span>, (order_id,))
+        <span style="color:#ff79c6">return</span> Order(<span style="color:#8be9fd;font-style:italic">id</span><span style="color:#ff79c6">=</span>row[<span style="color:#f1fa8c">&#34;id&#34;</span>], total<span style="color:#ff79c6">=</span>row[<span style="color:#f1fa8c">&#34;total&#34;</span>], customer_id<span style="color:#ff79c6">=</span>row[<span style="color:#f1fa8c">&#34;customer_id&#34;</span>])
+
+
+<span style="color:#6272a4"># --- adapters/loyalty_discount.py — another swappable implementation ---</span>
+<span style="color:#ff79c6">class</span> <span style="color:#50fa7b">LoyaltyDiscount</span>(DiscountRule):
+    <span style="color:#ff79c6">def</span> <span style="color:#50fa7b">apply</span>(self, order: Order) <span style="color:#ff79c6">-&gt;</span> <span style="color:#8be9fd;font-style:italic">float</span>:
+        <span style="color:#ff79c6">return</span> order<span style="color:#ff79c6">.</span>total <span style="color:#ff79c6">*</span> <span style="color:#bd93f9">0.1</span> <span style="color:#ff79c6">if</span> is_loyal_customer(order<span style="color:#ff79c6">.</span>customer_id) <span style="color:#ff79c6">else</span> <span style="color:#bd93f9">0</span>
+</code></pre></div><p><code>PricingService</code> never imports <code>psycopg2</code>, never imports anything Postgres-specific, and doesn&rsquo;t know or care whether <code>DiscountRule</code> is loyalty-based, seasonal, or a flat coupon. Testing it means passing in fakes:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#ff79c6">class</span> <span style="color:#50fa7b">FakeOrderRepository</span>(OrderRepository):
+    <span style="color:#ff79c6">def</span> <span style="color:#50fa7b">get</span>(self, order_id: <span style="color:#8be9fd;font-style:italic">str</span>) <span style="color:#ff79c6">-&gt;</span> Order:
+        <span style="color:#ff79c6">return</span> Order(<span style="color:#8be9fd;font-style:italic">id</span><span style="color:#ff79c6">=</span>order_id, total<span style="color:#ff79c6">=</span><span style="color:#bd93f9">100.0</span>, customer_id<span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;c1&#34;</span>)
+
+<span style="color:#ff79c6">class</span> <span style="color:#50fa7b">FlatDiscount</span>(DiscountRule):
+    <span style="color:#ff79c6">def</span> <span style="color:#50fa7b">apply</span>(self, order: Order) <span style="color:#ff79c6">-&gt;</span> <span style="color:#8be9fd;font-style:italic">float</span>:
+        <span style="color:#ff79c6">return</span> <span style="color:#bd93f9">10.0</span>
+
+<span style="color:#ff79c6">def</span> <span style="color:#50fa7b">test_final_price</span>():
+    service <span style="color:#ff79c6">=</span> PricingService(FakeOrderRepository(), FlatDiscount())
+    <span style="color:#ff79c6">assert</span> service<span style="color:#ff79c6">.</span>final_price(<span style="color:#f1fa8c">&#34;o1&#34;</span>) <span style="color:#ff79c6">==</span> <span style="color:#bd93f9">90.0</span>
+</code></pre></div><p>No database, no mocking framework, no network call — a unit test that runs in milliseconds and tests exactly one thing: the pricing math. Swapping Postgres for MongoDB, or Stripe for a different payment provider, means writing a new adapter class — the core service code doesn&rsquo;t change at all.</p>
+<p><img src="/blogs-images/hexagonal-architecture-testing-fake-adapters.webp" alt="Hexagonal architecture testable core business logic with fake adapters example"></p>
+<h2 id="driving-vs-driven-ports-the-distinction-people-skip">Driving vs Driven Ports: The Distinction People Skip</h2>
+<p>Ports come in two flavors, and conflating them is the most common source of confusion when people first read about this pattern:</p>
+<ul>
+<li><strong>Driving ports (primary/inbound)</strong> — how the outside world calls <em>into</em> your core. An HTTP controller or CLI command is an adapter that drives the <code>PricingService</code> by calling <code>final_price()</code>. The port here is the service&rsquo;s own public interface.</li>
+<li><strong>Driven ports (secondary/outbound)</strong> — what the core calls <em>out</em> to. <code>OrderRepository</code> and <code>DiscountRule</code> above are driven ports — the core defines them and something external implements them.</li>
+</ul>
+<p>Visually, driving adapters sit on the &ldquo;left&rdquo; of the hexagon (things that trigger your logic — a REST API, a message consumer, a scheduled job), and driven adapters sit on the &ldquo;right&rdquo; (things your logic depends on — a database, an external API, a cache). Both sides follow the same rule: the core defines the interface, the outside world adapts to it.</p>
+<h2 id="hexagonal-vs-layered-vs-clean-architecture">Hexagonal vs Layered vs Clean Architecture</h2>
+<p>These three get used almost interchangeably in casual conversation, and the confusion is understandable — they share the same underlying goal (isolate business logic from infrastructure) but structure the isolation differently.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Layered Architecture</th>
+<th>Clean Architecture</th>
+<th>Hexagonal Architecture</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Structure</td>
+<td>Strict horizontal layers (UI → business → data)</td>
+<td>Concentric circles, dependencies point inward</td>
+<td>A core with symmetric ports on all sides</td>
+</tr>
+<tr>
+<td>Direction of dependency</td>
+<td>Typically top-down, layers know the layer below</td>
+<td>Strict inward-only, outer circles depend on inner</td>
+<td>Core has zero outward dependencies; everything depends on it</td>
+</tr>
+<tr>
+<td>UI and DB treatment</td>
+<td>Often distinct layers, sometimes coupled to each other</td>
+<td>Both treated as &ldquo;outer&rdquo; details, equally replaceable</td>
+<td>Both treated as adapters, equally replaceable</td>
+</tr>
+<tr>
+<td>Primary weakness</td>
+<td>Layers often leak — business logic ends up calling data layer directly</td>
+<td>Can feel over-engineered for simple CRUD apps</td>
+<td>Same criticism, plus &ldquo;port&rdquo; vocabulary has a learning curve</td>
+</tr>
+</tbody>
+</table>
+<p>The honest summary: Clean Architecture and Hexagonal Architecture are close enough in practice that many teams use the terms interchangeably — both insist the domain is dependency-free and infrastructure is swappable. Hexagonal&rsquo;s specific contribution is the ports/adapters vocabulary and the visual &ldquo;everything is a plug-in&rdquo; framing, treating a UI and a database as symmetric concerns instead of Clean Architecture&rsquo;s more explicit concentric-ring hierarchy. Layered architecture is the older, looser ancestor of both — it aims for separation but doesn&rsquo;t enforce the dependency direction as strictly, which is exactly how business logic ends up calling the data layer directly in practice.</p>
+<h2 id="when-hexagonal-architecture-is-worth-it">When Hexagonal Architecture Is Worth It</h2>
+<ul>
+<li><strong>Business logic that outlives any single delivery mechanism</strong> — a pricing engine, an underwriting rule set, a matching algorithm — code you expect to call from a REST API today and a gRPC service or batch job later.</li>
+<li><strong>Codebases where infrastructure changes are likely</strong> — swapping databases, adding a second payment provider, migrating a message queue — because the adapter boundary absorbs the churn instead of the whole codebase.</li>
+<li><strong>Teams that value fast, dependency-free unit tests</strong> over integration-test-everything — the pattern makes &ldquo;test the core with fakes&rdquo; the natural default rather than an afterthought.</li>
+<li><strong>Domains complex enough to deserve isolation</strong> — non-trivial business rules where getting the logic right matters more than getting the plumbing done fast.</li>
+</ul>
+<h2 id="when-its-overkill">When It&rsquo;s Overkill</h2>
+<ul>
+<li><strong>Simple CRUD apps</strong> where the &ldquo;business logic&rdquo; really is just &ldquo;save this row and return it&rdquo; — wrapping that in ports and adapters adds files and indirection with no real payoff.</li>
+<li><strong>Small scripts or short-lived tools</strong> where the infrastructure never changes and testability isn&rsquo;t a priority.</li>
+<li><strong>Teams unfamiliar with dependency inversion</strong> — introducing ports/adapters cold, without buy-in, tends to produce interfaces with exactly one implementation forever, which is pure overhead with none of the benefit.</li>
+</ul>
+<p>The pattern earns its keep specifically when business rules are valuable enough to protect and infrastructure is volatile enough to swap. Absent both, it&rsquo;s structure for structure&rsquo;s sake.</p>
+<h2 id="faq">FAQ</h2>
+<p><strong>Is hexagonal architecture the same as clean architecture?</strong>
+They&rsquo;re closely related and often used interchangeably in practice — both isolate business logic behind interfaces and keep infrastructure swappable. Hexagonal&rsquo;s distinct contribution is the ports/adapters vocabulary and treating all external concerns (UI, database, third-party APIs) as symmetric plug-ins rather than an explicit ring hierarchy.</p>
+<p><strong>Do I need a specific framework to use hexagonal architecture?</strong>
+No — it&rsquo;s a structural discipline, not a library. Any language with interfaces or abstract classes (Python&rsquo;s ABCs, Java interfaces, TypeScript interfaces, Go interfaces) can express ports and adapters.</p>
+<p><strong>What&rsquo;s the difference between a driving port and a driven port?</strong>
+A driving port is how the outside world calls into your core (e.g., a service&rsquo;s public method, triggered by an HTTP controller adapter). A driven port is what your core calls out to (e.g., a repository interface, implemented by a database adapter).</p>
+<p><strong>Does hexagonal architecture slow down initial development?</strong>
+Usually yes, slightly — defining ports and writing adapter implementations is more upfront structure than calling a database client directly. The payoff comes later, in testability and in how cheaply you can swap infrastructure without touching business logic.</p>
+<p><strong>Can hexagonal architecture work with microservices?</strong>
+Yes — they solve different problems at different scales. Each microservice can internally be structured hexagonally, keeping its own business logic isolated from its own infrastructure, independent of how services communicate with each other.</p>
+<h2 id="closing-thought">Closing thought</h2>
+<p>The value of hexagonal architecture isn&rsquo;t the hexagon diagram or the specific vocabulary — it&rsquo;s the discipline of asking, for every piece of business logic you write, &ldquo;does this actually need to know about the database, or could it just declare what it needs and let something else provide it?&rdquo; Answer that question consistently enough across a codebase, and you get a system where testing is fast, swapping infrastructure is a local change, and the business rules that actually matter aren&rsquo;t buried three layers deep in a database driver&rsquo;s error-handling code.</p>
+<div class="post-share-strip">
+    <span class="post-share-label">Share</span>
+
+    
+    <button id="post-copy-btn" class="post-share-btn" onclick="postCopyLink(this)" title="Copy link to clipboard">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+            <path d="M10 13a5 5 0 0 0 7.54 .54l3 -3a5 5 0 0 0 -7.07 -7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0 -7.54 -.54l-3 3a5 5 0 0 0 7.07 7.07l1.71 -1.71"/>
+        </svg>
+        <span id="post-copy-label">Copy link</span>
+    </button>
+
+    
+    <a href="https://twitter.com/intent/tweet?text=Hexagonal&#43;Architecture&#43;%28Ports&#43;%26&#43;Adapters%29&#43;Explained%3A&#43;When&#43;to&#43;Use&#43;It&#43;in&#43;2026&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fhexagonal-architecture-ports-adapters%2F"
+       target="_blank" rel="noopener" class="post-share-btn" title="Share on X / Twitter">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        X / Twitter
+    </a>
+
+    
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fanooptube.in%2Fblog%2Fhexagonal-architecture-ports-adapters%2F"
+       target="_blank" rel="noopener" class="post-share-btn" title="Share on LinkedIn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        LinkedIn
+    </a>
+</div>
+
+<script>
+function postCopyLink(btn) {
+    navigator.clipboard.writeText(window.location.href).then(function () {
+        var label = document.getElementById('post-copy-label');
+        btn.classList.add('share-copied');
+        label.textContent = 'Copied!';
+        setTimeout(function () {
+            btn.classList.remove('share-copied');
+            label.textContent = 'Copy link';
+        }, 2000);
+    });
+}
+</script>
+
+
+
+    
+    
+    
+        
+        
+        
+        
+        
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+                
+            
+            
+        
+
+        
+        <div class="post-nav">
+
+            
+            <a href="/blog/cpp-std-list/" class="post-nav-link">
+                <span class="post-nav-label">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <line x1="19" y1="12" x2="5" y2="12"/>
+                        <polyline points="12 19 5 12 12 5"/>
+                    </svg>
+                    Previous
+                </span>
+                <span class="post-nav-playlist">Basics of CPP Development</span>
+                <span class="post-nav-title">Mastering std::list in C&#43;&#43;</span>
+            </a>
+            
+
+            
+
+        </div>
+        
+    
+
+</article>
+
+
+    </div>
+
+    
+    <div class="hidden lg:block lg:col-span-1">
+
+        
+        <div class="toc-widget">
+            <div class="toc-widget-header">
+                <span class="toc-widget-title anooptube-blogtitle-fontFamily-Michroma">Contents</span>
+                <div class="toc-widget-line"></div>
+            </div>
+            <nav id="TableOfContents">
+  <ul>
+    <li><a href="#the-problem-hexagonal-architecture-solves">The Problem Hexagonal Architecture Solves</a></li>
+    <li><a href="#ports-and-adapters-the-core-vocabulary">Ports and Adapters: The Core Vocabulary</a></li>
+    <li><a href="#a-worked-example">A Worked Example</a></li>
+    <li><a href="#driving-vs-driven-ports-the-distinction-people-skip">Driving vs Driven Ports: The Distinction People Skip</a></li>
+    <li><a href="#hexagonal-vs-layered-vs-clean-architecture">Hexagonal vs Layered vs Clean Architecture</a></li>
+    <li><a href="#when-hexagonal-architecture-is-worth-it">When Hexagonal Architecture Is Worth It</a></li>
+    <li><a href="#when-its-overkill">When It&rsquo;s Overkill</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#closing-thought">Closing thought</a></li>
+  </ul>
+</nav>
+        </div>
+        
+
+        
+        
+                
+                
+
+<div class="recent-widget">
+
+    <div class="recent-widget-header">
+        <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
+        <div class="recent-widget-line"></div>
+    </div>
+    <a href="/blog/hexagonal-architecture-ports-adapters/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/hexagonal-architecture-2026.webp" alt="Hexagonal Architecture (Ports &amp; Adapters) Explained: When to Use It in 2026" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Hexagonal Architecture (Ports &amp; Adapters) Explained: When to Use It in 2026</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 1, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/serverless-webassembly-edge-functions/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/wasm-edge-functions-2026.webp" alt="Serverless and WebAssembly Edge Functions in 2026: A Practical Guide" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Serverless and WebAssembly Edge Functions in 2026: A Practical Guide</div>
+            <div class="recent-post-date">
+                
+  
+    Nov 30, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/claude-opus-5-terminal-ai-agents/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/claude-opus-5-agents-2026.webp" alt="Claude Opus 5 and Terminal AI Agents: What Changed for Coding in 2026" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Claude Opus 5 and Terminal AI Agents: What Changed for Coding in 2026</div>
+            <div class="recent-post-date">
+                
+  
+    Nov 29, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/zig-1-0-c-alternative/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/zig-1-0-2026.webp" alt="Zig 1.0 in 2026: The C Alternative Systems Programmers Are Embracing" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Zig 1.0 in 2026: The C Alternative Systems Programmers Are Embracing</div>
+            <div class="recent-post-date">
+                
+  
+    Nov 28, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/cqrs-event-sourcing/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/cqrs-event-sourcing.webp" alt="CQRS and Event Sourcing in 2026: When the Complexity Is Worth It" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">CQRS and Event Sourcing in 2026: When the Complexity Is Worth It</div>
+            <div class="recent-post-date">
+                
+  
+    Nov 27, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+
+</div>
+
+<div class="ad-container">
+<script type="text/javascript">
+    atOptions = {
+        'key' : '7bcf1a30bafb5e9c097af1c911fd1119',
+        'format' : 'iframe',
+        'height' : 250,
+        'width' : 300,
+        'params' : {}
+    };
+</script>
+<script async type="text/javascript" src="//www.highperformanceformat.com/7bcf1a30bafb5e9c097af1c911fd1119/invoke.js"></script>
+</div>
+
+            
+        
+
+    </div>
+
+</div>
+
+<script>
+(function () {
+    var tocLinks = document.querySelectorAll('.toc-widget #TableOfContents a');
+    if (!tocLinks.length) return;
+
+    var headings = [];
+    tocLinks.forEach(function (link) {
+        var id = decodeURIComponent(link.getAttribute('href').substring(1));
+        var el = document.getElementById(id);
+        if (el) headings.push({ el: el, link: link });
+    });
+    if (!headings.length) return;
+
+    var activeLink = null;
+    function setActive(link) {
+        if (activeLink === link) return;
+        if (activeLink) activeLink.classList.remove('toc-active');
+        activeLink = link;
+        if (activeLink) {
+            activeLink.classList.add('toc-active');
+            
+            var widget = document.querySelector('.toc-widget');
+            if (widget) {
+                var linkTop = activeLink.offsetTop;
+                var widgetScroll = widget.scrollTop;
+                var widgetHeight = widget.clientHeight;
+                if (linkTop < widgetScroll + 48 || linkTop > widgetScroll + widgetHeight - 48) {
+                    widget.scrollTo({ top: linkTop - widgetHeight / 2, behavior: 'smooth' });
+                }
+            }
+        }
+    }
+
+    
+    setActive(headings[0].link);
+
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                var found = headings.find(function (h) { return h.el === entry.target; });
+                if (found) setActive(found.link);
+            }
+        });
+    }, { rootMargin: '-64px 0px -55% 0px', threshold: 0 });
+
+    headings.forEach(function (h) { observer.observe(h.el); });
+})();
+</script>
+
+
+
+
+
+<div class="container px-4 md:px-6 mx-auto max-w-6xl py-10">
+
+    <div class="section-header mb-6">
+        <h2 class="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 anooptube-blogtitle-fontFamily-Michroma anooptube-letter-spacing-for-michroma whitespace-nowrap">Keep reading</h2>
+        <div class="section-header-line"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/cqrs-event-sourcing/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/cqrs-event-sourcing.webp" alt="CQRS and Event Sourcing in 2026: When the Complexity Is Worth It" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Nov 27, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/architecture/" class="card-tag">architecture</a>
+            
+            <a href="/tags/cqrs/" class="card-tag">cqrs</a>
+            
+            <a href="/tags/event-sourcing/" class="card-tag">event sourcing</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/cqrs-event-sourcing/" class="card-content-link">
+            <h3 class="card-title">CQRS and Event Sourcing in 2026: When the Complexity Is Worth It</h3>
+
+            
+            <div class="card-desc">CQRS and event sourcing in 2026 explained with real use cases and pitfalls — a practical guide to when splitting reads from writes and replaying events actually pays off.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        11 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/microservices-vs-modular-monolith/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/microservices-vs-monolith.webp" alt="Microservices vs Modular Monolith in 2026: Which Architecture Actually Wins" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Nov 18, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/architecture/" class="card-tag">architecture</a>
+            
+            <a href="/tags/microservices/" class="card-tag">microservices</a>
+            
+            <a href="/tags/monolith/" class="card-tag">monolith</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/microservices-vs-modular-monolith/" class="card-content-link">
+            <h3 class="card-title">Microservices vs Modular Monolith in 2026: Which Architecture Actually Wins</h3>
+
+            
+            <div class="card-desc">Microservices vs modular monolith in 2026 — a practical breakdown of team size, deployment complexity, and the distributed systems tax, with real guidance on when each architecture wins.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        9 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/clean-architecture-ai-generated-code/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/clean-arch-ai.webp" alt="Clean Architecture in the Age of AI-Generated Code: Why Structure Matters More Than Ever in 2026" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Aug 22, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/ai/" class="card-tag">ai</a>
+            
+            <a href="/tags/agentic-coding/" class="card-tag">agentic-coding</a>
+            
+            <a href="/tags/architecture/" class="card-tag">architecture</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/clean-architecture-ai-generated-code/" class="card-content-link">
+            <h3 class="card-title">Clean Architecture in the Age of AI-Generated Code: Why Structure Matters More Than Ever in 2026</h3>
+
+            
+            <div class="card-desc">Why clean architecture, clear boundaries, and testability matter more, not less, when Claude Code and Cursor are writing large chunks of your codebase in 2026.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        10 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/cpp-std-list/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/std_list.webp" alt="Mastering std::list in C&#43;&#43;" loading="lazy" decoding="async" width="1280" height="720" />
+        
+        <span class="card-date-badge">
+            
+  
+    Aug 11, 25
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/cpp/" class="card-tag">cpp</a>
+            
+            <a href="/tags/c&#43;&#43;/" class="card-tag">c&#43;&#43;</a>
+            
+            <a href="/tags/list/" class="card-tag">list</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/cpp-std-list/" class="card-content-link">
+            <h3 class="card-title">Mastering std::list in C&#43;&#43;</h3>
+
+            
+            <div class="card-desc">A complete guide to std::list in C&#43;&#43; with detailed examples, functionalities, and performance notes.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        3 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/cpp-std-set/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/std_set.webp" alt="Mastering std::set in C&#43;&#43;" loading="lazy" decoding="async" width="1280" height="720" />
+        
+        <span class="card-date-badge">
+            
+  
+    Aug 10, 25
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/cpp/" class="card-tag">cpp</a>
+            
+            <a href="/tags/c&#43;&#43;/" class="card-tag">c&#43;&#43;</a>
+            
+            <a href="/tags/set/" class="card-tag">set</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/cpp-std-set/" class="card-content-link">
+            <h3 class="card-title">Mastering std::set in C&#43;&#43;</h3>
+
+            
+            <div class="card-desc">A complete guide to std::set in C&#43;&#43; with detailed examples, functionalities, and performance notes.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        5 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/cpp-std-map/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/std_map.webp" alt="std::map in C&#43;&#43;" loading="lazy" decoding="async" width="1280" height="720" />
+        
+        <span class="card-date-badge">
+            
+  
+    Aug 9, 25
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/cpp/" class="card-tag">cpp</a>
+            
+            <a href="/tags/c&#43;&#43;/" class="card-tag">c&#43;&#43;</a>
+            
+            <a href="/tags/map/" class="card-tag">map</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/cpp-std-map/" class="card-content-link">
+            <h3 class="card-title">std::map in C&#43;&#43;</h3>
+
+            
+            <div class="card-desc">Mastering std::map in C&#43;&#43; – Complete Guide with Examples</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        3 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+
+    </div>
+
+</div>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "inLanguage": "en-us",
+  "wordCount":  1669 ,
+  "keywords": "design patterns, architecture, hexagonal architecture, software design",
+  "articleSection": "Basics of CPP Development",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://anooptube.in/blog/hexagonal-architecture-ports-adapters/"
+  },
+  "headline": "Hexagonal Architecture (Ports \u0026 Adapters) Explained: When to Use It in 2026",
+  "description": "Hexagonal architecture (ports and adapters) explained with a practical example — what problem it solves, how it differs from layered and clean architecture, and when it's actually worth the extra structure.",
+  "datePublished": "2026-12-01T09:00:00\u002b05:30",
+  "dateModified": "2026-12-01T09:00:00\u002b05:30",
+  "author": {
+    "@type": "Person",
+    "@id": "https://anooptube.in/#person",
+    "name": "ANOOP P",
+    "url": "https://anooptube.in/page/about/",
+    "sameAs": [
+      "https://www.youtube.com/anooptube",
+      "https://github.com/Anooppandikashala",
+      "https://www.linkedin.com/in/anooppandikashala/"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "#anooptube",
+    "url": "https://anooptube.in/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://anooptube.in/logo.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://anooptube.in/thumbs/hexagonal-architecture-2026.webp",
+    "width":  1536 ,
+    "height":  1024 
+  },
+  "url": "https://anooptube.in/blog/hexagonal-architecture-ports-adapters/"
+}
+</script>
+
+
+
+
+    </main>
+<footer class="site-footer mt-12">
+    <div class="container mx-auto max-w-6xl px-6 pt-12 pb-8 grid gap-10 md:grid-cols-4">
+        <div class="md:col-span-2">
+            <a href="https://anooptube.in/" class="inline-block mb-3" aria-label="#anooptube home">
+                <img src="/logo.webp" alt="#anooptube" width="691" height="160" loading="lazy" class="footer-logo logo-light" />
+                <img src="/logo_dark.webp" alt="#anooptube" width="691" height="160" loading="lazy" class="footer-logo logo-dark" />
+            </a>
+            <p class="footer-blurb">Practical programming tutorials on C&#43;&#43;, Python, Flutter, Android, Linux, PostgreSQL, Rust and software design, with free video lessons on YouTube.</p>
+            <ul class="footer-social">
+                <li><a href="https://www.youtube.com/anooptube" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a></li>
+                <li><a href="https://github.com/Anooppandikashala" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a></li>
+                <li><a href="https://www.linkedin.com/in/anooppandikashala/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a></li>
+                <li><a href="https://www.instagram.com/anoop_p_krishnan/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+                <li><a href="https://anooppandikashala.github.io/anoop/" target="_blank" rel="noopener" aria-label="Portfolio"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></a></li>
+                <li><a href="https://www.buymeacoffee.com/anoopp" target="_blank" rel="noopener" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg></a></li>
+            </ul>
+        </div>
+        <nav aria-label="Topics">
+            <h2 class="footer-head">Topics</h2>
+            <ul class="footer-links">
+                
+                <li><a href="/playlists/basics-of-cpp-development/">Basics of CPP Development</a></li>
+                
+                <li><a href="/playlists/python/">Python</a></li>
+                
+                <li><a href="/playlists/linux/">Linux</a></li>
+                
+                <li><a href="/playlists/android/">Android</a></li>
+                
+                <li><a href="/playlists/flutter/">Flutter</a></li>
+                
+                <li><a href="/playlists/modern-cpp-and-systems-programming/">Modern CPP and Systems Programming</a></li>
+                
+                <li><a href="/playlists/postgresql/">PostgreSQL</a></li>
+                
+            </ul>
+        </nav>
+        <nav aria-label="Site">
+            <h2 class="footer-head">Site</h2>
+            <ul class="footer-links">
+                <li><a href="/blog/">All articles</a></li>
+                <li><a href="/tags/">Tags</a></li>
+                <li><a href="/page/about/#projects">Projects</a></li>
+                <li><a href="/page/about/">About</a></li>
+                <li><a href="https://anooptube.in/privacy/">Privacy Policy</a></li>
+                <li><a href="/index.xml">RSS feed</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="footer-bottom">
+        <div class="container mx-auto max-w-6xl px-6 py-5 text-sm">
+            Copyright © 2026 - #anooptube · All rights reserved
+        </div>
+    </div>
+</footer>
+
+<div class="search-ui absolute top-4 left-0 w-full h-full bg-white dark:bg-gray-800 hidden">
+  <div class="container max-w-3xl mx-auto p-12">
+    <div class="relative">
+      <div class="my-4 text-center text-2xl font-bold">Search</div>
+
+      <button class="p-2 absolute right-0 top-0 cursor-pointer close-search bg-transparent border-0" aria-label="Close search">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"
+          stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <label for="search-query" class="sr-only">Search posts</label>
+    <input id="search-query" type="search" class="py-2 px-3 w-full anooptube-corner-rad dark:text-black border dark:border-transparent"
+      placeholder="Enter search query" />
+
+    <div class="search-results text-lg font-medium my-4 hidden">Results</div>
+    <ul class="search-list my-2">
+
+    </ul>
+
+    <div class="no-results text-center my-8 hidden">
+      <div class="text-xl font-semibold mb-2">No results found</div>
+      <p class="font-light text-sm">Try adjusting your search query</p>
+    </div>
+  </div>
+</div>
+
+
+<span class="open-search" style="display:none" aria-hidden="true"></span>
+
+
+
+
+
+<script src="https://anooptube.in/js/scripts.min.js"></script>   
+<script>
+    
+    const darkmode = document.querySelector('.toggle-dark-mode');
+
+    const darkModeIcon = '<svg class="svg-icon" style="width: 1em; height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="M623.709091 46.545455C826.181818 97.745455 977.454545 283.927273 977.454545 505.018182 977.454545 765.672727 768 977.454545 512 977.454545 267.636364 977.454545 67.490909 786.618182 48.872727 542.254545c-2.327273-2.327273-2.327273-4.654545-2.327272-9.30909 0-16.290909 11.636364-27.927273 27.927272-27.927273 13.963636 0 23.272727 9.309091 27.927273 20.945454 51.2 123.345455 172.218182 209.454545 311.854545 209.454546 186.181818 0 337.454545-153.6 337.454546-344.436364 0-121.018182-60.509091-225.745455-153.6-288.581818-9.309091-4.654545-16.290909-16.290909-16.290909-25.6 0-16.290909 13.963636-30.254545 27.927273-30.254545h13.963636z"  /></svg>';
+    const lightModeIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"> <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <circle cx="12" cy="12" r="3" /> <line x1="12" y1="5" x2="12" y2="5.01" /> <line x1="17" y1="7" x2="17" y2="7.01" /> <line x1="19" y1="12" x2="19" y2="12.01" /> <line x1="17" y1="17" x2="17" y2="17.01" /> <line x1="12" y1="19" x2="12" y2="19.01" /> <line x1="7" y1="17" x2="7" y2="7.01" /> <line x1="5" y1="12" x2="5" y2="12.01" /> <line x1="7" y1="7" x2="7" y2="7.01" /> </svg>';
+
+    function syncDarkIcon() {
+        var btn = document.getElementById("anooptube-dark-mode-toggle");
+        var isDark = document.documentElement.classList.contains('dark');
+        btn.innerHTML = isDark ? lightModeIcon : darkModeIcon;
+        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    }
+
+    function toggleDarkMode() {
+        var isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('darkmode', isDark ? 'dark' : 'light'); } catch (e) {}
+        syncDarkIcon();
+    }
+    if (darkmode) {
+        darkmode.addEventListener('click', toggleDarkMode);
+        syncDarkIcon();
+    }
+
+    const highlights = document.querySelectorAll("div.highlight")
+
+    highlights.forEach(div => {
+        const copy = document.createElement("button")
+        copy.innerHTML = 'Copy'
+        copy.addEventListener("click", handleCopyClick)
+
+        const spanCopy = document.createElement("span")
+        spanCopy.innerHTML = 'Copied'
+        spanCopy.setAttribute("class", "custom-tooltip")
+
+        div.append(spanCopy)
+        div.append(copy)
+    });
+
+    const copyToClipboard = str => {
+        const el = document.createElement("textarea")
+        el.value = str
+        el.setAttribute("readonly", "")
+        el.style.position = "absolute"
+        el.style.left = "-9999px"
+        document.body.appendChild(el)
+        const selected =
+            document.getSelection().rangeCount > 0
+            ?
+            document.getSelection().getRangeAt(0)
+            :
+            false
+        el.select()
+        document.execCommand("copy")
+        document.body.removeChild(el)
+        if (selected) {
+            document.getSelection().removeAllRanges()
+            document.getSelection().addRange(selected)
+        }
+    }
+
+    function handleCopyClick(evt) {
+        const { children } = evt.target.parentElement
+        const { innerText } = Array.from(children)[0]
+        copyToClipboard(innerText)
+
+        const parent = evt.target.parentElement
+        var x = parent.getElementsByClassName('custom-tooltip')[0].style.display = 'block'
+        setTimeout(function() {
+            parent.getElementsByClassName('custom-tooltip')[0].style.display = "none";
+        }, 1000);
+    }
+</script>
+
+
+<script>
+    
+    (function () {
+        var bar = document.getElementById('scroll-progress');
+        if (!bar) return;
+        function update() {
+            var scrollTop = window.scrollY || document.documentElement.scrollTop;
+            var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            bar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+        }
+        var ticking = false;
+        window.addEventListener('scroll', function () {
+            if (!ticking) {
+                requestAnimationFrame(function () { update(); ticking = false; });
+                ticking = true;
+            }
+        }, { passive: true });
+        update();
+    })();
+</script>
+
+
+<script>
+    const mobileMenuButton = document.querySelector('.mobile-menu-button')
+    const mobileMenu = document.querySelector('.mobile-menu')
+
+    function toggleMenu() {
+        mobileMenu.classList.toggle('hidden');
+        mobileMenu.classList.toggle('flex');
+    }
+    if (mobileMenu && mobileMenuButton) {
+        mobileMenuButton.addEventListener('click', toggleMenu)
+    }
+</script>
+<button id="back-to-top" aria-label="Back to top">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
+    </button>
+    <script>
+    (function () {
+      var btn = document.getElementById('back-to-top');
+      window.addEventListener('scroll', function () {
+        btn.classList.toggle('back-to-top--visible', window.scrollY > 400);
+      }, { passive: true });
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+    </script>
+</body>
+
+</html>

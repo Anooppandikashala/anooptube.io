@@ -9,19 +9,19 @@
     <lastBuildDate>Sat, 28 Nov 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/c/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Zig 1.0 in 2026: The C Alternative Systems Programmers Are Embracing</title>
-      <link>https://anooptube.in/blog/post78/</link>
+      <link>https://anooptube.in/blog/zig-1-0-c-alternative/</link>
       <pubDate>Sat, 28 Nov 2026 09:00:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post78/</guid>
+      <guid>https://anooptube.in/blog/zig-1-0-c-alternative/</guid>
       <description>I&amp;rsquo;ve spent two decades writing C++, and every few years something shows up promising to be &amp;ldquo;the thing that fixes C.&amp;rdquo; Most of them quietly disappear. Zig didn&amp;rsquo;t — it just hit 1.0 in 2026, locked its core language guarantees, and jumped from TIOBE rank 61 to 42 in a single year. That kind of momentum made me actually sit down and read the language instead of skimming another &amp;ldquo;new C alternative&amp;rdquo; headline.</description>
     </item>
     
     <item>
-      <title>C v/s C&#43;&#43;</title>
-      <link>https://anooptube.in/blog/post12/</link>
+      <title>C vs C&#43;&#43;: 10 Key Differences Explained</title>
+      <link>https://anooptube.in/blog/c-vs-cpp-differences/</link>
       <pubDate>Mon, 26 Dec 2022 19:07:45 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post12/</guid>
+      <guid>https://anooptube.in/blog/c-vs-cpp-differences/</guid>
       <description>1. File Extension:  C - Files are saved with .c extension. C++ - Files are saved with .cpp extension.  2. Area of usage:  C - Embedded devices And system-level code. C++ - Gaming,networking and server-side applications.  3. Compatibility:  C - The C compiler isn’t able to execute the C++ code. C++ - C++ is a superset of C so C++ is able to run most C code.</description>
     </item>
     

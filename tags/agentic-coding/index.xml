@@ -9,29 +9,29 @@
     <lastBuildDate>Sat, 22 Aug 2026 16:10:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/agentic-coding/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Clean Architecture in the Age of AI-Generated Code: Why Structure Matters More Than Ever in 2026</title>
-      <link>https://anooptube.in/blog/post65/</link>
+      <link>https://anooptube.in/blog/clean-architecture-ai-generated-code/</link>
       <pubDate>Sat, 22 Aug 2026 16:10:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post65/</guid>
+      <guid>https://anooptube.in/blog/clean-architecture-ai-generated-code/</guid>
       <description>I used to think good architecture was a taste thing — something senior engineers cared about and everyone else tolerated. Then I started letting an AI agent write 70% of my code, and within two weeks I understood exactly why architecture existed in the first place. Not as a rulebook. As the only thing standing between &amp;ldquo;the agent shipped a working feature&amp;rdquo; and &amp;ldquo;the agent shipped a working feature that quietly wired the payment service directly into the UI layer.</description>
     </item>
     
     <item>
       <title>Best AI Coding Assistants in 2026: Claude Code vs Cursor vs Kilo Code</title>
-      <link>https://anooptube.in/blog/post51/</link>
+      <link>https://anooptube.in/blog/best-ai-coding-assistants-2026/</link>
       <pubDate>Sun, 16 Aug 2026 13:11:18 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post51/</guid>
+      <guid>https://anooptube.in/blog/best-ai-coding-assistants-2026/</guid>
       <description>I&amp;rsquo;ve been rotating between three AI coding tools for the past few weeks, and every time someone asks me &amp;ldquo;which one should I use,&amp;rdquo; my answer starts with &amp;ldquo;depends what you&amp;rsquo;re actually trying to do&amp;rdquo; — because these three aren&amp;rsquo;t really competing for the same job anymore.
 That answer used to annoy people. They wanted a single winner. But after using all three on real projects — not demos, not toy repos, actual client work and my own side projects — I&amp;rsquo;ve come around to the idea that the &amp;ldquo;best AI coding assistant&amp;rdquo; question is the wrong question.</description>
     </item>
     
     <item>
       <title>Vibe Coding Is Dead, Long Live Agentic Engineering</title>
-      <link>https://anooptube.in/blog/post48/</link>
+      <link>https://anooptube.in/blog/vibe-coding-agentic-engineering/</link>
       <pubDate>Sat, 15 Aug 2026 19:48:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post48/</guid>
+      <guid>https://anooptube.in/blog/vibe-coding-agentic-engineering/</guid>
       <description>Six months ago &amp;ldquo;vibe coding&amp;rdquo; meant typing a vague prompt and hoping the output compiled. I did it. It worked until it didn&amp;rsquo;t — the moment a codebase got past toy-project size, prompt-and-hope fell apart. What replaced it, quietly, wasn&amp;rsquo;t a better prompt. It was a different job description.
 The shift nobody announced I still write code every day. I just don&amp;rsquo;t type most of it anymore. The work moved up a level: instead of implementing a function, I write a spec for what the function needs to do, constraints it has to respect, and then I watch an agent build it.</description>
     </item>

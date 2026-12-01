@@ -9,29 +9,29 @@
     <lastBuildDate>Mon, 17 Aug 2026 15:00:17 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/agent/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>5 Agentic AI Design Patterns Every Developer Should Know in 2026</title>
-      <link>https://anooptube.in/blog/post56/</link>
+      <link>https://anooptube.in/blog/agentic-ai-design-patterns/</link>
       <pubDate>Mon, 17 Aug 2026 15:00:17 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post56/</guid>
+      <guid>https://anooptube.in/blog/agentic-ai-design-patterns/</guid>
       <description>Every &amp;ldquo;how to build an AI agent&amp;rdquo; tutorial teaches you one loop and stops there. Fine for a demo, useless the first time you&amp;rsquo;re staring at a real system that needs to decide between five different ways of wiring an LLM into a workflow. What I kept missing was the thing every other corner of software engineering already has: a catalog. Not &amp;ldquo;here&amp;rsquo;s how to build an agent&amp;rdquo; — here&amp;rsquo;s the menu of patterns, when each one earns its complexity, and what breaks when you pick the wrong one.</description>
     </item>
     
     <item>
       <title>Best AI Coding Assistants in 2026: Claude Code vs Cursor vs Kilo Code</title>
-      <link>https://anooptube.in/blog/post51/</link>
+      <link>https://anooptube.in/blog/best-ai-coding-assistants-2026/</link>
       <pubDate>Sun, 16 Aug 2026 13:11:18 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post51/</guid>
+      <guid>https://anooptube.in/blog/best-ai-coding-assistants-2026/</guid>
       <description>I&amp;rsquo;ve been rotating between three AI coding tools for the past few weeks, and every time someone asks me &amp;ldquo;which one should I use,&amp;rdquo; my answer starts with &amp;ldquo;depends what you&amp;rsquo;re actually trying to do&amp;rdquo; — because these three aren&amp;rsquo;t really competing for the same job anymore.
 That answer used to annoy people. They wanted a single winner. But after using all three on real projects — not demos, not toy repos, actual client work and my own side projects — I&amp;rsquo;ve come around to the idea that the &amp;ldquo;best AI coding assistant&amp;rdquo; question is the wrong question.</description>
     </item>
     
     <item>
       <title>Build a Simple AI Agent in Python (No Framework Needed)</title>
-      <link>https://anooptube.in/blog/post50/</link>
+      <link>https://anooptube.in/blog/python-ai-agent-from-scratch/</link>
       <pubDate>Sat, 15 Aug 2026 19:48:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post50/</guid>
+      <guid>https://anooptube.in/blog/python-ai-agent-from-scratch/</guid>
       <description>Every &amp;ldquo;build an AI agent&amp;rdquo; tutorial I ran into lately starts with pip install langchain or pip install langgraph. Useful tools, but they hide the actual mechanism. Before reaching for a framework, I wanted to see the loop with my own eyes — so I built the smallest working agent I could, in plain Python.
 Turns out it&amp;rsquo;s not much code. The core loop fits in about 60 lines. This post walks through building that loop from scratch: what an agent actually is, what the ReAct pattern means in practice, the full working code, a real trace of it reasoning through a task, the ways it breaks, and when you should stop doing this yourself and reach for a framework.</description>
     </item>

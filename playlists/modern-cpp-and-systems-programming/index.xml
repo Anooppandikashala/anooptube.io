@@ -9,37 +9,37 @@
     <lastBuildDate>Sat, 28 Nov 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/playlists/modern-cpp-and-systems-programming/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Zig 1.0 in 2026: The C Alternative Systems Programmers Are Embracing</title>
-      <link>https://anooptube.in/blog/post78/</link>
+      <link>https://anooptube.in/blog/zig-1-0-c-alternative/</link>
       <pubDate>Sat, 28 Nov 2026 09:00:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post78/</guid>
+      <guid>https://anooptube.in/blog/zig-1-0-c-alternative/</guid>
       <description>I&amp;rsquo;ve spent two decades writing C++, and every few years something shows up promising to be &amp;ldquo;the thing that fixes C.&amp;rdquo; Most of them quietly disappear. Zig didn&amp;rsquo;t — it just hit 1.0 in 2026, locked its core language guarantees, and jumped from TIOBE rank 61 to 42 in a single year. That kind of momentum made me actually sit down and read the language instead of skimming another &amp;ldquo;new C alternative&amp;rdquo; headline.</description>
     </item>
     
     <item>
       <title>Modern C&#43;&#43; Memory Management in 2026: unique_ptr, shared_ptr, and When You Still Need Raw Pointers</title>
-      <link>https://anooptube.in/blog/post72/</link>
+      <link>https://anooptube.in/blog/modern-cpp-smart-pointers-memory-management/</link>
       <pubDate>Sun, 22 Nov 2026 09:00:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post72/</guid>
+      <guid>https://anooptube.in/blog/modern-cpp-smart-pointers-memory-management/</guid>
       <description>I still see pull requests in 2026 with a raw new sitting in a constructor and no matching delete anywhere in sight. Nobody&amp;rsquo;s being careless — the codebase just grew organically and smart pointers never made it into the house style. So here&amp;rsquo;s the practical version of &amp;ldquo;modern C++ memory management&amp;rdquo; I wish someone had handed me years ago: not a language-lawyer tour of the standard, just what to reach for, when, and why the alternative bites you eventually.</description>
     </item>
     
     <item>
       <title>What&#39;s Coming in C&#43;&#43;26: Reflection, Contracts, and the Biggest Standard Update in Years</title>
-      <link>https://anooptube.in/blog/post63/</link>
+      <link>https://anooptube.in/blog/cpp26-reflection-contracts/</link>
       <pubDate>Sat, 22 Aug 2026 15:45:50 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post63/</guid>
+      <guid>https://anooptube.in/blog/cpp26-reflection-contracts/</guid>
       <description>Every C++ standard since C++11 has been &amp;ldquo;the incremental one&amp;rdquo; — C++17 tidied things up, C++20 gave us concepts and coroutines, C++23 was mostly cleanup. C++26 is different. Two features landing in it — static reflection and contracts — have been on the wishlist since before C++11 shipped, and they&amp;rsquo;re finally real. I went through the accepted papers and current compiler support to figure out what actually changes for people writing C++ day to day, not just what sounds impressive on a slide.</description>
     </item>
     
     <item>
       <title>C&#43;&#43; vs Rust vs Go in 2026: Which One Should You Actually Learn?</title>
-      <link>https://anooptube.in/blog/post49/</link>
+      <link>https://anooptube.in/blog/cpp-vs-rust-vs-go-2026/</link>
       <pubDate>Sat, 15 Aug 2026 19:48:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post49/</guid>
+      <guid>https://anooptube.in/blog/cpp-vs-rust-vs-go-2026/</guid>
       <description>Every few months someone asks me the same question: &amp;ldquo;should I learn Rust or just stick with C++?&amp;rdquo; Lately Go gets thrown into that question too. I&amp;rsquo;ve written a lot of C++, poked at Rust, and shipped small things in Go — so here&amp;rsquo;s my honest 2026 take, backed by what&amp;rsquo;s actually happening in the ecosystem right now, not vibes.
 Why this comparison actually matters in 2026 This isn&amp;rsquo;t an academic exercise.</description>
     </item>

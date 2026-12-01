@@ -9,330 +9,330 @@
     <lastBuildDate>Tue, 01 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/blog/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Hexagonal Architecture (Ports &amp; Adapters) Explained: When to Use It in 2026</title>
-      <link>https://anooptube.in/blog/post81/</link>
+      <link>https://anooptube.in/blog/hexagonal-architecture-ports-adapters/</link>
       <pubDate>Tue, 01 Dec 2026 09:00:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post81/</guid>
+      <guid>https://anooptube.in/blog/hexagonal-architecture-ports-adapters/</guid>
       <description>I inherited a codebase a few years back where every business rule was tangled directly into database calls and HTTP handlers — testing a pricing rule meant spinning up a real database, and swapping the payment provider meant touching code in a dozen unrelated files. Hexagonal architecture is the pattern that&amp;rsquo;s meant to prevent exactly that, and it keeps showing up in 2026 architecture roundups next to microservices and event-driven design for a reason.</description>
     </item>
     
     <item>
       <title>Serverless and WebAssembly Edge Functions in 2026: A Practical Guide</title>
-      <link>https://anooptube.in/blog/post80/</link>
+      <link>https://anooptube.in/blog/serverless-webassembly-edge-functions/</link>
       <pubDate>Mon, 30 Nov 2026 09:00:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post80/</guid>
+      <guid>https://anooptube.in/blog/serverless-webassembly-edge-functions/</guid>
       <description>I moved a latency-sensitive API endpoint to an edge function last month mostly out of curiosity, and the cold-start numbers surprised me enough that I dug into why. Traditional serverless functions on major clouds still carry cold starts measured in hundreds of milliseconds to seconds when a container has to spin up from nothing. The WebAssembly version of the same function started in single-digit milliseconds. That gap is why &amp;ldquo;serverless plus WASM at the edge&amp;rdquo; has become one of the more concretely useful architecture trends of 2026, not just a slide in a conference talk.</description>
     </item>
     
     <item>
       <title>Claude Opus 5 and Terminal AI Agents: What Changed for Coding in 2026</title>
-      <link>https://anooptube.in/blog/post79/</link>
+      <link>https://anooptube.in/blog/claude-opus-5-terminal-ai-agents/</link>
       <pubDate>Sun, 29 Nov 2026 09:00:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post79/</guid>
+      <guid>https://anooptube.in/blog/claude-opus-5-terminal-ai-agents/</guid>
       <description>I&amp;rsquo;ve been running Claude Code as my daily driver for over a year, and this month was the first time I noticed the tool itself change my workflow rather than just get incrementally better at autocomplete. Opus 5 shipped at half the price of the previous flagship, Claude Code picked up a built-in security scanner, and the whole terminal-agent category quietly matured from &amp;ldquo;impressive demo&amp;rdquo; to &amp;ldquo;thing I trust with a real refactor.</description>
     </item>
     
     <item>
       <title>Zig 1.0 in 2026: The C Alternative Systems Programmers Are Embracing</title>
-      <link>https://anooptube.in/blog/post78/</link>
+      <link>https://anooptube.in/blog/zig-1-0-c-alternative/</link>
       <pubDate>Sat, 28 Nov 2026 09:00:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post78/</guid>
+      <guid>https://anooptube.in/blog/zig-1-0-c-alternative/</guid>
       <description>I&amp;rsquo;ve spent two decades writing C++, and every few years something shows up promising to be &amp;ldquo;the thing that fixes C.&amp;rdquo; Most of them quietly disappear. Zig didn&amp;rsquo;t — it just hit 1.0 in 2026, locked its core language guarantees, and jumped from TIOBE rank 61 to 42 in a single year. That kind of momentum made me actually sit down and read the language instead of skimming another &amp;ldquo;new C alternative&amp;rdquo; headline.</description>
     </item>
     
     <item>
       <title>CQRS and Event Sourcing in 2026: When the Complexity Is Worth It</title>
-      <link>https://anooptube.in/blog/post77/</link>
+      <link>https://anooptube.in/blog/cqrs-event-sourcing/</link>
       <pubDate>Fri, 27 Nov 2026 09:00:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post77/</guid>
+      <guid>https://anooptube.in/blog/cqrs-event-sourcing/</guid>
       <description>I inherited a codebase once where a single updateOrder() method had grown to 400 lines because every team kept bolting new side effects onto the write path — inventory checks, loyalty points, fraud scoring, email triggers, analytics events, all crammed into one transaction that took 30 seconds to run and rolled back if any single piece failed. The fix wasn&amp;rsquo;t a bigger refactor. It was CQRS and event sourcing, applied to exactly one bounded context, not the whole system.</description>
     </item>
     
     <item>
       <title>Android 16 in 2026: Predictive Back, Material 3 Expressive, and What&#39;s New for Developers</title>
-      <link>https://anooptube.in/blog/post76/</link>
+      <link>https://anooptube.in/blog/android-16-predictive-back-material-3-expressive/</link>
       <pubDate>Thu, 26 Nov 2026 09:00:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post76/</guid>
+      <guid>https://anooptube.in/blog/android-16-predictive-back-material-3-expressive/</guid>
       <description>I updated an old app last month and the first thing I noticed wasn&amp;rsquo;t a crash or a deprecated API — it was that the back gesture felt wrong. Swiping from the edge didn&amp;rsquo;t just pop the activity, it showed a live preview of the screen underneath before I&amp;rsquo;d even lifted my finger, and my app&amp;rsquo;s custom back handling completely ignored it. That&amp;rsquo;s Android 16&amp;rsquo;s predictive back doing exactly what it&amp;rsquo;s designed to do: exposing every app that never bothered to implement it properly.</description>
     </item>
     
     <item>
       <title>PostgreSQL High Availability in 2026: Patroni, pgBouncer, and Replication Strategies</title>
-      <link>https://anooptube.in/blog/post75/</link>
+      <link>https://anooptube.in/blog/postgresql-high-availability-patroni-pgbouncer/</link>
       <pubDate>Wed, 25 Nov 2026 09:00:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post75/</guid>
+      <guid>https://anooptube.in/blog/postgresql-high-availability-patroni-pgbouncer/</guid>
       <description>The first time a primary Postgres database went down on my watch, I had a runbook, a pager alert, and eleven minutes of downtime while I manually promoted a replica and rewired connection strings by hand. That was fine for a side project. It is not fine for anything that makes money while it&amp;rsquo;s asleep. The gap between &amp;ldquo;we have a replica&amp;rdquo; and &amp;ldquo;we have high availability&amp;rdquo; is the entire subject of this post — and it&amp;rsquo;s a bigger gap than most teams realize until the primary actually falls over at 3 AM.</description>
     </item>
     
     <item>
       <title>tmux vs Zellij: Modern Terminal Multiplexers for Linux in 2026</title>
-      <link>https://anooptube.in/blog/post74/</link>
+      <link>https://anooptube.in/blog/tmux-vs-zellij/</link>
       <pubDate>Tue, 24 Nov 2026 09:00:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post74/</guid>
+      <guid>https://anooptube.in/blog/tmux-vs-zellij/</guid>
       <description>I lost an eight-pane debugging session to a flaky VPN drop for the third time in a month, and that&amp;rsquo;s what finally got me to sit down and seriously compare tmux against Zellij instead of just grumbling and reattaching. I&amp;rsquo;ve run tmux for over a decade — muscle memory, a .tmux.conf I&amp;rsquo;ve been dragging between machines since 2014, plugins I half-remember installing. Zellij kept showing up in &amp;ldquo;modern CLI tools&amp;rdquo; roundups, so I spent two weeks running it as my daily driver instead of tmux, on the same servers, for the same work.</description>
     </item>
     
     <item>
       <title>Python asyncio in 2026: A Practical Guide to Async/Await</title>
-      <link>https://anooptube.in/blog/post73/</link>
+      <link>https://anooptube.in/blog/python-asyncio-guide/</link>
       <pubDate>Mon, 23 Nov 2026 09:00:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post73/</guid>
+      <guid>https://anooptube.in/blog/python-asyncio-guide/</guid>
       <description>I spent my first few weeks with asyncio writing code that looked async but ran exactly like synchronous code — one await at a time, zero concurrency gained, and no error telling me why. The syntax is deceptively simple; the mental model underneath it is not. This is the guide I wish I&amp;rsquo;d had: what the event loop actually does, how async/await really behaves, and the specific mistakes that make people give up on asyncio and reach for threads instead.</description>
     </item>
     
     <item>
       <title>Modern C&#43;&#43; Memory Management in 2026: unique_ptr, shared_ptr, and When You Still Need Raw Pointers</title>
-      <link>https://anooptube.in/blog/post72/</link>
+      <link>https://anooptube.in/blog/modern-cpp-smart-pointers-memory-management/</link>
       <pubDate>Sun, 22 Nov 2026 09:00:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post72/</guid>
+      <guid>https://anooptube.in/blog/modern-cpp-smart-pointers-memory-management/</guid>
       <description>I still see pull requests in 2026 with a raw new sitting in a constructor and no matching delete anywhere in sight. Nobody&amp;rsquo;s being careless — the codebase just grew organically and smart pointers never made it into the house style. So here&amp;rsquo;s the practical version of &amp;ldquo;modern C++ memory management&amp;rdquo; I wish someone had handed me years ago: not a language-lawyer tour of the standard, just what to reach for, when, and why the alternative bites you eventually.</description>
     </item>
     
     <item>
       <title>PostgreSQL Indexing Strategies in 2026: B-tree vs GIN vs BRIN vs Hash</title>
-      <link>https://anooptube.in/blog/post71/</link>
+      <link>https://anooptube.in/blog/postgresql-indexing-btree-gin-brin-hash/</link>
       <pubDate>Sat, 21 Nov 2026 09:00:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post71/</guid>
+      <guid>https://anooptube.in/blog/postgresql-indexing-btree-gin-brin-hash/</guid>
       <description>I once inherited a Postgres table with 40 million rows and a query that took 11 seconds to return a handful of matches. There was an index on the column being filtered. The index was just the wrong type — a B-tree sitting on a JSONB column that needed a GIN index, doing sequential-scan-adjacent work because it couldn&amp;rsquo;t actually help with the containment query being run against it. Swapping the index type, not adding more indexes, took that query from 11 seconds to 40 milliseconds.</description>
     </item>
     
     <item>
       <title>Flutter State Management in 2026: Riverpod vs Bloc vs Signals</title>
-      <link>https://anooptube.in/blog/post70/</link>
+      <link>https://anooptube.in/blog/flutter-state-management-riverpod-bloc-signals/</link>
       <pubDate>Fri, 20 Nov 2026 09:00:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post70/</guid>
+      <guid>https://anooptube.in/blog/flutter-state-management-riverpod-bloc-signals/</guid>
       <description>Every new Flutter project starts the same way: you get the widgets on screen, everything&amp;rsquo;s a StatefulWidget with a setState call, and it works fine — until it doesn&amp;rsquo;t. Two screens need the same data. A form needs to survive a rebuild. Someone on the team asks &amp;ldquo;how do we test this?&amp;rdquo; and you realize setState was never going to scale past a todo app. That&amp;rsquo;s the point where you have to actually pick a state management approach, and in 2026 the honest answer isn&amp;rsquo;t &amp;ldquo;just use Provider&amp;rdquo; anymore.</description>
     </item>
     
     <item>
       <title>Podman and Rootless Containers in 2026: The Docker Alternative Sysadmins Are Switching To</title>
-      <link>https://anooptube.in/blog/post69/</link>
+      <link>https://anooptube.in/blog/podman-rootless-containers/</link>
       <pubDate>Thu, 19 Nov 2026 09:00:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post69/</guid>
+      <guid>https://anooptube.in/blog/podman-rootless-containers/</guid>
       <description>I spent an afternoon last month explaining to a junior sysadmin why the docker group on our build server was effectively equivalent to passwordless root. He didn&amp;rsquo;t believe me until I showed him the one-liner: add a user to docker, mount / into a container, chroot in, done — full host access, no sudo required, no audit trail pointing at anything except &amp;ldquo;ran a container.&amp;rdquo; That conversation is what finally pushed our team off Docker and onto Podman across every server we don&amp;rsquo;t strictly need Docker Desktop&amp;rsquo;s GUI for.</description>
     </item>
     
     <item>
       <title>Microservices vs Modular Monolith in 2026: Which Architecture Actually Wins</title>
-      <link>https://anooptube.in/blog/post68/</link>
+      <link>https://anooptube.in/blog/microservices-vs-modular-monolith/</link>
       <pubDate>Wed, 18 Nov 2026 09:00:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post68/</guid>
+      <guid>https://anooptube.in/blog/microservices-vs-modular-monolith/</guid>
       <description>I&amp;rsquo;ve shipped both. A 40-service microservices platform that took three teams a full quarter just to get a single feature through staging, and a modular monolith that a five-person team deploys twelve times a day without anyone sweating. The difference wasn&amp;rsquo;t the code quality of either team. It was that one architecture matched the org that built it, and the other was chosen because a conference talk made it sound inevitable.</description>
     </item>
     
     <item>
       <title>Kotlin Coroutines and Structured Concurrency in 2026: A Deep Dive for Android Developers</title>
-      <link>https://anooptube.in/blog/post67/</link>
+      <link>https://anooptube.in/blog/kotlin-coroutines-structured-concurrency/</link>
       <pubDate>Tue, 17 Nov 2026 09:45:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post67/</guid>
+      <guid>https://anooptube.in/blog/kotlin-coroutines-structured-concurrency/</guid>
       <description>I once spent an entire afternoon chasing a bug where a network call kept firing after the user had already backed out of the screen — the response would come back, try to update a ViewModel that no longer had an active observer, and quietly leak. The fix wasn&amp;rsquo;t a null check or a lifecycle callback. It was realizing I&amp;rsquo;d launched the coroutine in GlobalScope instead of viewModelScope, which meant nothing was ever going to cancel it.</description>
     </item>
     
     <item>
       <title>Rust for Web Backends in 2026: Axum vs Actix vs Rocket</title>
-      <link>https://anooptube.in/blog/post66/</link>
+      <link>https://anooptube.in/blog/rust-web-frameworks-axum-actix-rocket/</link>
       <pubDate>Mon, 16 Nov 2026 09:00:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post66/</guid>
+      <guid>https://anooptube.in/blog/rust-web-frameworks-axum-actix-rocket/</guid>
       <description>I spent the last few months building three small but real backends — a webhook relay, an internal admin API, and a rate-limited proxy — each in a different Rust web framework, on purpose. Not a toy benchmark, actual services with auth, database pools, and traffic. The goal was simple: figure out which Rust web framework I&amp;rsquo;d actually reach for by default in 2026, and which ones only make sense in specific situations.</description>
     </item>
     
     <item>
       <title>Clean Architecture in the Age of AI-Generated Code: Why Structure Matters More Than Ever in 2026</title>
-      <link>https://anooptube.in/blog/post65/</link>
+      <link>https://anooptube.in/blog/clean-architecture-ai-generated-code/</link>
       <pubDate>Sat, 22 Aug 2026 16:10:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post65/</guid>
+      <guid>https://anooptube.in/blog/clean-architecture-ai-generated-code/</guid>
       <description>I used to think good architecture was a taste thing — something senior engineers cared about and everyone else tolerated. Then I started letting an AI agent write 70% of my code, and within two weeks I understood exactly why architecture existed in the first place. Not as a rulebook. As the only thing standing between &amp;ldquo;the agent shipped a working feature&amp;rdquo; and &amp;ldquo;the agent shipped a working feature that quietly wired the payment service directly into the UI layer.</description>
     </item>
     
     <item>
       <title>What&#39;s Coming in C&#43;&#43;26: Reflection, Contracts, and the Biggest Standard Update in Years</title>
-      <link>https://anooptube.in/blog/post63/</link>
+      <link>https://anooptube.in/blog/cpp26-reflection-contracts/</link>
       <pubDate>Sat, 22 Aug 2026 15:45:50 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post63/</guid>
+      <guid>https://anooptube.in/blog/cpp26-reflection-contracts/</guid>
       <description>Every C++ standard since C++11 has been &amp;ldquo;the incremental one&amp;rdquo; — C++17 tidied things up, C++20 gave us concepts and coroutines, C++23 was mostly cleanup. C++26 is different. Two features landing in it — static reflection and contracts — have been on the wishlist since before C++11 shipped, and they&amp;rsquo;re finally real. I went through the accepted papers and current compiler support to figure out what actually changes for people writing C++ day to day, not just what sounds impressive on a slide.</description>
     </item>
     
     <item>
       <title>eBPF in 2026: The Linux Superpower Every Backend Developer Should Understand</title>
-      <link>https://anooptube.in/blog/post64/</link>
+      <link>https://anooptube.in/blog/ebpf-linux-guide/</link>
       <pubDate>Sat, 22 Aug 2026 15:45:26 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post64/</guid>
+      <guid>https://anooptube.in/blog/ebpf-linux-guide/</guid>
       <description>A few months back I had a Node service that was randomly stalling for a couple hundred milliseconds every few minutes. No exceptions, no error logs, nothing in the APM dashboard worth screenshotting. Application-level tracing was useless because the problem wasn&amp;rsquo;t in the application — it was somewhere between the syscall layer and the disk. The tool that actually cracked it open wasn&amp;rsquo;t a new logging library or a fancier metrics agent.</description>
     </item>
     
     <item>
       <title>Python 3.14: New Features Every Developer Should Know in 2026</title>
-      <link>https://anooptube.in/blog/post60/</link>
+      <link>https://anooptube.in/blog/python-3-14-new-features/</link>
       <pubDate>Wed, 19 Aug 2026 09:45:24 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post60/</guid>
+      <guid>https://anooptube.in/blog/python-3-14-new-features/</guid>
       <description>Every October brings a new CPython release and every October I skim the changelog, shrug, and move on — most releases are incremental. Python 3.14 is not one of those years. Between free-threaded Python losing its &amp;ldquo;experimental&amp;rdquo; label, a genuinely new string type, and subinterpreters finally becoming usable from plain Python code, this is the first release in a while where I actually rewrote some of my own code after reading the changelog.</description>
     </item>
     
     <item>
       <title>PostgreSQL 18 and pgvector: Building AI-Native Applications on Postgres in 2026</title>
-      <link>https://anooptube.in/blog/post61/</link>
+      <link>https://anooptube.in/blog/postgresql-18-pgvector-ai/</link>
       <pubDate>Wed, 19 Aug 2026 09:45:08 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post61/</guid>
+      <guid>https://anooptube.in/blog/postgresql-18-pgvector-ai/</guid>
       <description>Every few months another vector database shows up with a slick landing page and a Series A. Meanwhile the database most of us already run in production quietly picked up everything it needed to do the same job. I spent the last couple of weeks moving a small RAG prototype off a dedicated vector store and onto plain PostgreSQL 18 with pgvector, mostly out of curiosity about whether it would actually hold up.</description>
     </item>
     
     <item>
       <title>Kotlin Multiplatform in 2026: Sharing Code Between Android and iOS Without Compromise</title>
-      <link>https://anooptube.in/blog/post62/</link>
+      <link>https://anooptube.in/blog/kotlin-multiplatform-android-ios/</link>
       <pubDate>Wed, 19 Aug 2026 09:44:53 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post62/</guid>
+      <guid>https://anooptube.in/blog/kotlin-multiplatform-android-ios/</guid>
       <description>I&amp;rsquo;ve shipped the same login screen twice — once in Kotlin for Android, once in Swift for iOS — more times than I&amp;rsquo;d like to admit. Same validation rules, same API calls, same retry logic, written twice, tested twice, and inevitably drifting apart the moment one platform gets a bugfix the other doesn&amp;rsquo;t. Kotlin Multiplatform was supposed to fix that, and for a long time it felt like a promising side project more than a real answer.</description>
     </item>
     
     <item>
       <title>How to Run a Local LLM in 2026: Ollama, Hardware Requirements, and Picking the Right Model</title>
-      <link>https://anooptube.in/blog/post59/</link>
+      <link>https://anooptube.in/blog/run-local-llm-ollama/</link>
       <pubDate>Tue, 18 Aug 2026 15:00:45 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post59/</guid>
+      <guid>https://anooptube.in/blog/run-local-llm-ollama/</guid>
       <description>Every time I open a new tab it&amp;rsquo;s another SaaS wrapper around someone else&amp;rsquo;s API key. At some point I got tired of paying per-token for things I could run on hardware already sitting on my desk. So I spent a weekend actually setting up local LLMs properly — not just running one toy demo, but figuring out what hardware you actually need, which models are worth pulling, and where the real bottlenecks are.</description>
     </item>
     
     <item>
       <title>What Is MCP (Model Context Protocol) and Why It Became AI&#39;s Most Important Protocol in 2026</title>
-      <link>https://anooptube.in/blog/post58/</link>
+      <link>https://anooptube.in/blog/what-is-mcp-model-context-protocol/</link>
       <pubDate>Tue, 18 Aug 2026 15:00:34 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post58/</guid>
+      <guid>https://anooptube.in/blog/what-is-mcp-model-context-protocol/</guid>
       <description>Every AI product I use daily — Claude, ChatGPT, Gemini, Copilot, Cursor — quietly picked up support for the same protocol this year, and I kept running into it before I actually understood what it was. I&amp;rsquo;d see &amp;ldquo;MCP server&amp;rdquo; mentioned in a plugin&amp;rsquo;s README, or a coworker would say &amp;ldquo;just wire it up over MCP,&amp;rdquo; and I&amp;rsquo;d nod along without a clear mental model of what was actually happening under the hood.</description>
     </item>
     
     <item>
       <title>OpenClaw: The Open-Source Project That Exploded to 200K&#43; GitHub Stars in 2026</title>
-      <link>https://anooptube.in/blog/post57/</link>
+      <link>https://anooptube.in/blog/openclaw-open-source-ai/</link>
       <pubDate>Tue, 18 Aug 2026 15:00:21 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post57/</guid>
+      <guid>https://anooptube.in/blog/openclaw-open-source-ai/</guid>
       <description>I keep a mental list of repos I check &amp;ldquo;just in case something&amp;rsquo;s happening.&amp;rdquo; OpenClaw wasn&amp;rsquo;t on that list until late January, when it jumped from roughly 9,000 stars to over 60,000 in a matter of days. That kind of curve doesn&amp;rsquo;t happen by accident on GitHub — it happens when a project hits a nerve. Months later, it&amp;rsquo;s sitting past 210,000 stars, and it&amp;rsquo;s worth actually understanding what it is, why it took off, and whether &amp;ldquo;everyone&amp;rsquo;s starring it&amp;rdquo; is a good enough reason for you to install it.</description>
     </item>
     
     <item>
       <title>5 Agentic AI Design Patterns Every Developer Should Know in 2026</title>
-      <link>https://anooptube.in/blog/post56/</link>
+      <link>https://anooptube.in/blog/agentic-ai-design-patterns/</link>
       <pubDate>Mon, 17 Aug 2026 15:00:17 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post56/</guid>
+      <guid>https://anooptube.in/blog/agentic-ai-design-patterns/</guid>
       <description>Every &amp;ldquo;how to build an AI agent&amp;rdquo; tutorial teaches you one loop and stops there. Fine for a demo, useless the first time you&amp;rsquo;re staring at a real system that needs to decide between five different ways of wiring an LLM into a workflow. What I kept missing was the thing every other corner of software engineering already has: a catalog. Not &amp;ldquo;here&amp;rsquo;s how to build an agent&amp;rdquo; — here&amp;rsquo;s the menu of patterns, when each one earns its complexity, and what breaks when you pick the wrong one.</description>
     </item>
     
     <item>
       <title>Jetpack Compose Goes Compose-First in 2026: What Android Developers Need to Know</title>
-      <link>https://anooptube.in/blog/post55/</link>
+      <link>https://anooptube.in/blog/jetpack-compose-first-2026/</link>
       <pubDate>Mon, 17 Aug 2026 15:00:04 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post55/</guid>
+      <guid>https://anooptube.in/blog/jetpack-compose-first-2026/</guid>
       <description>I spent last week migrating a legacy RecyclerView screen to Compose, and about halfway through I realized I wasn&amp;rsquo;t doing it because I felt like it anymore — I was doing it because Google just told the entire Android ecosystem that Views is no longer where new work happens. That&amp;rsquo;s a bigger deal than another Compose point release, so I want to walk through what actually changed at I/O 2026, what&amp;rsquo;s new in Compose 1.</description>
     </item>
     
     <item>
       <title>Modern CSS in 2026: Container Queries, :has(), and Cascade Layers</title>
-      <link>https://anooptube.in/blog/post54/</link>
+      <link>https://anooptube.in/blog/modern-css-container-queries-has-cascade-layers/</link>
       <pubDate>Mon, 17 Aug 2026 14:59:57 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post54/</guid>
+      <guid>https://anooptube.in/blog/modern-css-container-queries-has-cascade-layers/</guid>
       <description>I spent a chunk of last week ripping JavaScript out of a component library. Not because it was buggy — because it didn&amp;rsquo;t need to exist anymore. A resize observer that toggled a class based on container width, a form validation script that just added an &amp;ldquo;invalid&amp;rdquo; class to a parent div, a PostCSS plugin that faked layer-like ordering — all three jobs are now native CSS. This post is a walkthrough of the three features that made that possible: container queries, :has(), and cascade layers, plus native nesting and scroll-driven animations along the way, with real code for each.</description>
     </item>
     
     <item>
       <title>Best AI Coding Assistants in 2026: Claude Code vs Cursor vs Kilo Code</title>
-      <link>https://anooptube.in/blog/post51/</link>
+      <link>https://anooptube.in/blog/best-ai-coding-assistants-2026/</link>
       <pubDate>Sun, 16 Aug 2026 13:11:18 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post51/</guid>
+      <guid>https://anooptube.in/blog/best-ai-coding-assistants-2026/</guid>
       <description>I&amp;rsquo;ve been rotating between three AI coding tools for the past few weeks, and every time someone asks me &amp;ldquo;which one should I use,&amp;rdquo; my answer starts with &amp;ldquo;depends what you&amp;rsquo;re actually trying to do&amp;rdquo; — because these three aren&amp;rsquo;t really competing for the same job anymore.
 That answer used to annoy people. They wanted a single winner. But after using all three on real projects — not demos, not toy repos, actual client work and my own side projects — I&amp;rsquo;ve come around to the idea that the &amp;ldquo;best AI coding assistant&amp;rdquo; question is the wrong question.</description>
     </item>
     
     <item>
       <title>Linux Kernel 7.0 Didn&#39;t Halve PostgreSQL Throughput — Here&#39;s What Actually Happened</title>
-      <link>https://anooptube.in/blog/post52/</link>
+      <link>https://anooptube.in/blog/linux-kernel-7-postgresql-performance/</link>
       <pubDate>Sun, 16 Aug 2026 13:11:18 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post52/</guid>
+      <guid>https://anooptube.in/blog/linux-kernel-7-postgresql-performance/</guid>
       <description>A headline went around a few weeks ago claiming Linux Kernel 7.0 &amp;ldquo;halved PostgreSQL throughput.&amp;rdquo; If you run any kind of production database on Linux, that&amp;rsquo;s the kind of sentence that ruins your afternoon. I dug into it because I was about to upgrade a few boxes myself, and the real story is a lot less scary than the headline. It&amp;rsquo;s also a much better story if you actually care about where Linux is heading, because the headline buried the genuinely interesting part — stable Rust support landing in the kernel — under a benchmark scare that mostly wasn&amp;rsquo;t about the kernel at all.</description>
     </item>
     
     <item>
       <title>What&#39;s New in Flutter 3.44 and Dart 3.12: Agentic Hot Reload and Genkit AI</title>
-      <link>https://anooptube.in/blog/post53/</link>
+      <link>https://anooptube.in/blog/flutter-3-44-dart-3-12-whats-new/</link>
       <pubDate>Sun, 16 Aug 2026 13:11:18 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post53/</guid>
+      <guid>https://anooptube.in/blog/flutter-3-44-dart-3-12-whats-new/</guid>
       <description>Flutter 3.44 has been out since May, and by the time I got around to actually upgrading a project, I realized I&amp;rsquo;d been ignoring the more interesting half of the release. It&amp;rsquo;s not just UI widgets anymore — it&amp;rsquo;s AI tooling baked straight into the framework. I spent a weekend actually using Agentic Hot Reload, wiring up a Genkit flow, and pointing an AI coding assistant at the new Dart and Flutter MCP Server.</description>
     </item>
     
     <item>
       <title>Build a Simple AI Agent in Python (No Framework Needed)</title>
-      <link>https://anooptube.in/blog/post50/</link>
+      <link>https://anooptube.in/blog/python-ai-agent-from-scratch/</link>
       <pubDate>Sat, 15 Aug 2026 19:48:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post50/</guid>
+      <guid>https://anooptube.in/blog/python-ai-agent-from-scratch/</guid>
       <description>Every &amp;ldquo;build an AI agent&amp;rdquo; tutorial I ran into lately starts with pip install langchain or pip install langgraph. Useful tools, but they hide the actual mechanism. Before reaching for a framework, I wanted to see the loop with my own eyes — so I built the smallest working agent I could, in plain Python.
 Turns out it&amp;rsquo;s not much code. The core loop fits in about 60 lines. This post walks through building that loop from scratch: what an agent actually is, what the ReAct pattern means in practice, the full working code, a real trace of it reasoning through a task, the ways it breaks, and when you should stop doing this yourself and reach for a framework.</description>
     </item>
     
     <item>
       <title>C&#43;&#43; vs Rust vs Go in 2026: Which One Should You Actually Learn?</title>
-      <link>https://anooptube.in/blog/post49/</link>
+      <link>https://anooptube.in/blog/cpp-vs-rust-vs-go-2026/</link>
       <pubDate>Sat, 15 Aug 2026 19:48:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post49/</guid>
+      <guid>https://anooptube.in/blog/cpp-vs-rust-vs-go-2026/</guid>
       <description>Every few months someone asks me the same question: &amp;ldquo;should I learn Rust or just stick with C++?&amp;rdquo; Lately Go gets thrown into that question too. I&amp;rsquo;ve written a lot of C++, poked at Rust, and shipped small things in Go — so here&amp;rsquo;s my honest 2026 take, backed by what&amp;rsquo;s actually happening in the ecosystem right now, not vibes.
 Why this comparison actually matters in 2026 This isn&amp;rsquo;t an academic exercise.</description>
     </item>
     
     <item>
       <title>Vibe Coding Is Dead, Long Live Agentic Engineering</title>
-      <link>https://anooptube.in/blog/post48/</link>
+      <link>https://anooptube.in/blog/vibe-coding-agentic-engineering/</link>
       <pubDate>Sat, 15 Aug 2026 19:48:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post48/</guid>
+      <guid>https://anooptube.in/blog/vibe-coding-agentic-engineering/</guid>
       <description>Six months ago &amp;ldquo;vibe coding&amp;rdquo; meant typing a vague prompt and hoping the output compiled. I did it. It worked until it didn&amp;rsquo;t — the moment a codebase got past toy-project size, prompt-and-hope fell apart. What replaced it, quietly, wasn&amp;rsquo;t a better prompt. It was a different job description.
 The shift nobody announced I still write code every day. I just don&amp;rsquo;t type most of it anymore. The work moved up a level: instead of implementing a function, I write a spec for what the function needs to do, constraints it has to respect, and then I watch an agent build it.</description>
     </item>
     
     <item>
       <title>What I Shipped This Month Building Invoiso (v3.4.2)</title>
-      <link>https://anooptube.in/blog/post47/</link>
+      <link>https://anooptube.in/blog/invoiso-v3-4-2-release/</link>
       <pubDate>Tue, 31 Mar 2026 19:21:55 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post47/</guid>
+      <guid>https://anooptube.in/blog/invoiso-v3-4-2-release/</guid>
       <description>One of the best things about working on Invoiso, a free offline invoice and billing tool available for Windows and Linux operating systems, has been “building in public.” This month has been particularly fruitful as a mix of long-pending features, quality-of-life enhancements, and critical bug fixes were included.
 All Changes in v3.4.2 👇  🔗 GitHub · Website · Download   💡 The Focus This Month This release is all about:</description>
     </item>
     
     <item>
       <title>I built a free Android soundboard that works with an External keyboard</title>
-      <link>https://anooptube.in/blog/post46/</link>
+      <link>https://anooptube.in/blog/ctunes-android-soundboard-keyboard/</link>
       <pubDate>Wed, 25 Mar 2026 16:44:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post46/</guid>
+      <guid>https://anooptube.in/blog/ctunes-android-soundboard-keyboard/</guid>
       <description>A few months ago I needed a simple soundboard for a live session. I wanted to trigger audio clips from a Bluetooth keyboard connected to my Android phone - just press a key, hear the sound, instantly.
 Every app I found was either subscription-based, required an account, or didn&amp;rsquo;t support physical keyboards at all. So I built CTunes.
  What CTunes does CTunes maps keyboard keys (A-Z and 0-9) to audio files on your device.</description>
@@ -340,10 +340,10 @@ Every app I found was either subscription-based, required an account, or didn&am
     
     <item>
       <title>I Built an Android App Because Android Kept Deleting My Clipboard</title>
-      <link>https://anooptube.in/blog/post45/</link>
+      <link>https://anooptube.in/blog/copyduo-android-clipboard-manager/</link>
       <pubDate>Thu, 19 Mar 2026 10:38:42 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post45/</guid>
+      <guid>https://anooptube.in/blog/copyduo-android-clipboard-manager/</guid>
       <description>Here&amp;rsquo;s something that has happened to all of us.
 You copy a link. Then you copy someone&amp;rsquo;s phone number. You go to paste the link - and it&amp;rsquo;s gone. Replaced by the phone number. Android only remembers the last thing you copied. That&amp;rsquo;s it. One item. Always.
 I kept running into this. Copying a piece of text, copying something else on top of it, then needing the first thing back with no way to get it.</description>
@@ -351,10 +351,10 @@ I kept running into this. Copying a piece of text, copying something else on top
     
     <item>
       <title>I Built a Free, Offline Invoice App with Flutter</title>
-      <link>https://anooptube.in/blog/post44/</link>
+      <link>https://anooptube.in/blog/invoiso-offline-flutter-invoice-app/</link>
       <pubDate>Fri, 13 Mar 2026 09:15:24 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post44/</guid>
+      <guid>https://anooptube.in/blog/invoiso-offline-flutter-invoice-app/</guid>
       <description>Every time I needed to invoice a client, I ran into the same wall: every decent invoice tool either locks your data in the cloud, wants a monthly subscription, or both. I just wanted something that works offline, keeps my data on my machine, and doesn&amp;rsquo;t cost me anything.
 So I built it.
 Invoiso  is a free, open-source desktop invoice app for Windows and Linux. No account. No internet. No recurring fee.</description>
@@ -362,52 +362,52 @@ Invoiso  is a free, open-source desktop invoice app for Windows and Linux. No ac
     
     <item>
       <title>PostgreSQL CRUD App with Python &amp; Neon</title>
-      <link>https://anooptube.in/blog/post43/</link>
+      <link>https://anooptube.in/blog/postgresql-crud-python-neon/</link>
       <pubDate>Mon, 29 Dec 2025 18:56:06 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post43/</guid>
+      <guid>https://anooptube.in/blog/postgresql-crud-python-neon/</guid>
       <description>In this session, we’ll build a clean, object-oriented PostgreSQL CRUD application using Python and Neon, a modern serverless PostgreSQL platform. The best part? No local PostgreSQL installation is required.
     Watch on YouTube    This article is perfect for:
  Python developers learning databases Backend beginners Developers preparing for interviews Anyone exploring cloud PostgreSQL with Neon   Why Neon PostgreSQL? Neon is a serverless, cloud-based PostgreSQL provider that removes the pain of local database setup.</description>
     </item>
     
     <item>
-      <title>Observer Design Pattern</title>
-      <link>https://anooptube.in/blog/post42/</link>
+      <title>Observer Design Pattern in C&#43;&#43;</title>
+      <link>https://anooptube.in/blog/cpp-observer-design-pattern/</link>
       <pubDate>Fri, 29 Aug 2025 09:35:43 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post42/</guid>
+      <guid>https://anooptube.in/blog/cpp-observer-design-pattern/</guid>
       <description>The Observer Design Pattern is one of the most widely used behavioral patterns in software design. It defines a one-to-many dependency between objects, so that when one object (called the Subject) changes its state, all of its dependents (called Observers) are notified automatically.
     Watch on YouTube    This pattern is extremely useful when you want to build loosely coupled systems where multiple parts of the application need to react to changes without being tightly bound together.</description>
     </item>
     
     <item>
-      <title>Adapter Design Pattern</title>
-      <link>https://anooptube.in/blog/post41/</link>
+      <title>Adapter Design Pattern in C&#43;&#43;</title>
+      <link>https://anooptube.in/blog/cpp-adapter-design-pattern/</link>
       <pubDate>Tue, 26 Aug 2025 22:15:04 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post41/</guid>
+      <guid>https://anooptube.in/blog/cpp-adapter-design-pattern/</guid>
       <description>In software development, we often face situations where we need to integrate existing code with new code. However, the interfaces may not always match. Instead of rewriting existing code, we can use the Adapter Design Pattern to bridge the gap.
 The Adapter Pattern acts as a bridge between two incompatible interfaces. It allows a class with a specific interface to be used with another class expecting a different interface.
     Watch on YouTube    Real-Life Analogy Think of a power adapter.</description>
     </item>
     
     <item>
-      <title>Prototype Design Pattern</title>
-      <link>https://anooptube.in/blog/post40/</link>
+      <title>Prototype Design Pattern in C&#43;&#43;</title>
+      <link>https://anooptube.in/blog/cpp-prototype-design-pattern/</link>
       <pubDate>Tue, 26 Aug 2025 22:06:20 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post40/</guid>
+      <guid>https://anooptube.in/blog/cpp-prototype-design-pattern/</guid>
       <description>The Prototype Design Pattern is a creational design pattern that allows creating new objects by copying existing ones (prototypes). Instead of instantiating a new object directly, you clone an existing object, which can be more efficient in terms of performance and flexibility.
     Watch on YouTube    Why Use the Prototype Pattern?  Object Creation is Expensive: When creating a new object is costly in terms of resources (e.</description>
     </item>
     
     <item>
       <title>Mastering std::list in C&#43;&#43;</title>
-      <link>https://anooptube.in/blog/post39/</link>
+      <link>https://anooptube.in/blog/cpp-std-list/</link>
       <pubDate>Mon, 11 Aug 2025 10:32:09 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post39/</guid>
+      <guid>https://anooptube.in/blog/cpp-std-list/</guid>
       <description>The std::list container in C++ is part of the Standard Template Library (STL) and implements a doubly linked list.
 It allows fast insertion and deletion anywhere in the sequence, but does not allow random access like vectors.
     Watch on YouTube    Key Characteristics  Doubly linked list implementation. Elements are not stored contiguously in memory. Fast insertion and deletion at any position — O(1) if the iterator is known.</description>
@@ -415,10 +415,10 @@ It allows fast insertion and deletion anywhere in the sequence, but does not all
     
     <item>
       <title>Mastering std::set in C&#43;&#43;</title>
-      <link>https://anooptube.in/blog/post38/</link>
+      <link>https://anooptube.in/blog/cpp-std-set/</link>
       <pubDate>Sun, 10 Aug 2025 10:17:49 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post38/</guid>
+      <guid>https://anooptube.in/blog/cpp-std-set/</guid>
       <description>The std::set container in C++ is part of the Standard Template Library (STL) and is used to store unique elements in a sorted order.
 It’s a powerful associative container when you need quick lookups, automatic sorting, and no duplicate values.
     Watch on YouTube    Key Characteristics  Stores only unique elements (duplicates are not allowed). Sorted order of elements (by default, ascending). Fast search, insertion, and deletion — average O(log n) complexity.</description>
@@ -426,10 +426,10 @@ It’s a powerful associative container when you need quick lookups, automatic s
     
     <item>
       <title>std::map in C&#43;&#43;</title>
-      <link>https://anooptube.in/blog/post37/</link>
+      <link>https://anooptube.in/blog/cpp-std-map/</link>
       <pubDate>Sat, 09 Aug 2025 18:14:55 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post37/</guid>
+      <guid>https://anooptube.in/blog/cpp-std-map/</guid>
       <description>When you need to store key-value pairs in C++ while maintaining the keys in sorted order, the STL’s std::map is your go-to container.
 It’s part of the associative containers family, using a balanced binary search tree (typically a Red-Black Tree ) under the hood.
     Watch on YouTube    1. Overview of std::map Key Features  Stores elements as key → value pairs Keys are unique (duplicates are not allowed) Automatically sorts keys in ascending order (custom comparators allowed) Logarithmic time complexity for insert, search, and delete Uses &amp;lt;map&amp;gt; header  Syntax:</description>
@@ -437,21 +437,21 @@ It’s part of the associative containers family, using a balanced binary search
     
     <item>
       <title>std::pair and std::tuple in C&#43;&#43;</title>
-      <link>https://anooptube.in/blog/post36/</link>
+      <link>https://anooptube.in/blog/cpp-std-pair-tuple/</link>
       <pubDate>Sat, 09 Aug 2025 10:35:10 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post36/</guid>
+      <guid>https://anooptube.in/blog/cpp-std-pair-tuple/</guid>
       <description>When working with C++, sometimes you need to group multiple values together without creating a full-fledged struct or class. That’s where std::pair and std::tuple come in.
 Both are part of the Standard Template Library (STL) and help store multiple elements in a single object — but they differ in flexibility and size.
 In this blog, we’ll explore their syntax, features, and practical examples so you can use them effectively in your C++ projects.</description>
     </item>
     
     <item>
-      <title>std::vector | Vector in C&#43;&#43;</title>
-      <link>https://anooptube.in/blog/post35/</link>
+      <title>std::vector in C&#43;&#43;: Complete Guide with Examples</title>
+      <link>https://anooptube.in/blog/cpp-std-vector/</link>
       <pubDate>Fri, 08 Aug 2025 20:22:41 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post35/</guid>
+      <guid>https://anooptube.in/blog/cpp-std-vector/</guid>
       <description>In C++, std::vector is a dynamic array provided by the Standard Template Library (STL). Unlike traditional arrays with fixed size, a vector can grow or shrink at runtime, making it one of the most widely used containers in modern C++ programming.
      Watch on YouTube     Key Points:   Stores elements contiguously in memory (like arrays).
   Automatically manages memory allocation.</description>
@@ -459,32 +459,32 @@ In this blog, we’ll explore their syntax, features, and practical examples so 
     
     <item>
       <title>Understanding Stateless and Stateful Widgets in Flutter</title>
-      <link>https://anooptube.in/blog/post34/</link>
+      <link>https://anooptube.in/blog/flutter-stateless-vs-stateful-widgets/</link>
       <pubDate>Mon, 20 Jan 2025 16:34:48 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post34/</guid>
+      <guid>https://anooptube.in/blog/flutter-stateless-vs-stateful-widgets/</guid>
       <description>Flutter, Google&amp;rsquo;s UI toolkit, enables developers to build natively compiled applications for mobile, web, and desktop from a single codebase.
 At the heart of Flutter&amp;rsquo;s UI framework are widgets, which form the building blocks of any application. In this article, we will explore two fundamental types of widgets in Flutter:
  Stateless Widgets Stateful Widgets.       Watch on YouTube     What Are Widgets in Flutter?</description>
     </item>
     
     <item>
-      <title>Build Your First Mobile-App in Flutter</title>
-      <link>https://anooptube.in/blog/post33/</link>
+      <title>Build Your First Flutter App: Login and Home Page</title>
+      <link>https://anooptube.in/blog/flutter-first-app-login-page/</link>
       <pubDate>Mon, 13 Jan 2025 21:16:51 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post33/</guid>
+      <guid>https://anooptube.in/blog/flutter-first-app-login-page/</guid>
       <description>What is Flutter? Flutter is a UI toolkit that is open-source and created by Google, enabling developers to build natively compiled applications for various platforms using a single codebase.
 It supports building apps for:
  Mobile: Android and iOS Web: Modern browsers Desktop: Windows, macOS, and Linux Embedded Devices       Watch on YouTube     Key Features of Flutter  Single Codebase: Write one codebase for all platforms.</description>
     </item>
     
     <item>
-      <title>You should know these 5 Powerful functions in Python!</title>
-      <link>https://anooptube.in/blog/post32/</link>
+      <title>5 Powerful Python Functions: enumerate, zip, filter, map and lambda</title>
+      <link>https://anooptube.in/blog/python-enumerate-zip-filter-map-lambda/</link>
       <pubDate>Sun, 10 Mar 2024 22:01:01 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post32/</guid>
+      <guid>https://anooptube.in/blog/python-enumerate-zip-filter-map-lambda/</guid>
       <description>Welcome to our comprehensive guide on mastering essential Python functions that every developer should know.
 Whether you&amp;rsquo;re just starting your programming journey or looking to enhance your skills, these fundamental functions are key to becoming a proficient Python coder.
 Let&amp;rsquo;s dive into each function and explore real-world examples to solidify your understanding.
@@ -492,11 +492,11 @@ Let&amp;rsquo;s dive into each function and explore real-world examples to solid
     </item>
     
     <item>
-      <title>Mastering AWK in Linux</title>
-      <link>https://anooptube.in/blog/post31/</link>
+      <title>AWK Command in Linux: Beginner&#39;s Guide with Examples</title>
+      <link>https://anooptube.in/blog/linux-awk-command-guide/</link>
       <pubDate>Sun, 03 Mar 2024 17:15:32 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post31/</guid>
+      <guid>https://anooptube.in/blog/linux-awk-command-guide/</guid>
       <description>Awk is a powerful programming language and command-line utility in Unix and Unix-like operating systems, including Linux.
 It is primarily used for pattern scanning and processing.
      Watch on YouTube     Awk operates on text files and can process data line by line.
@@ -505,22 +505,22 @@ Basic Structure: The basic structure of an awk command is as follows:</descripti
     </item>
     
     <item>
-      <title>Install Python-3 on Ubuntu and PyCharm Community Edition</title>
-      <link>https://anooptube.in/blog/post30/</link>
+      <title>Install Python 3 and PyCharm Community Edition on Ubuntu</title>
+      <link>https://anooptube.in/blog/install-python3-pycharm-ubuntu/</link>
       <pubDate>Tue, 20 Feb 2024 17:42:17 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post30/</guid>
+      <guid>https://anooptube.in/blog/install-python3-pycharm-ubuntu/</guid>
       <description>https://doruffleton.com/4/7118622 Python is a versatile and widely-used programming language, and Ubuntu is one of the most popular Linux distributions.
 In this blog post, we will walk you through the process of
  Installing Python 3 on Ubuntu Setting up PyCharm Community Edition, a powerful Python IDE.       Watch on YouTube     Part 1: Installing Python 3 on Ubuntu Step 1: Update Package Lists Before installing Python 3, it&amp;rsquo;s a good practice to update the package lists to ensure you get the latest information.</description>
     </item>
     
     <item>
-      <title>YouTube Thumbnail changes with Python</title>
-      <link>https://anooptube.in/blog/post29/</link>
+      <title>Automate YouTube Thumbnail Changes with Python</title>
+      <link>https://anooptube.in/blog/python-youtube-thumbnail-automation/</link>
       <pubDate>Tue, 20 Feb 2024 13:31:26 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post29/</guid>
+      <guid>https://anooptube.in/blog/python-youtube-thumbnail-automation/</guid>
       <description>YouTube thumbnails play a crucial role in attracting viewers and conveying the essence of your video.
 Regularly updating your video thumbnails can enhance the visual appeal of your channel and encourage more clicks.
 In this tutorial, we will explore how to automate YouTube thumbnail changes using a Python script.
@@ -528,11 +528,11 @@ In this tutorial, we will explore how to automate YouTube thumbnail changes usin
     </item>
     
     <item>
-      <title>Mastering Linux Commands</title>
-      <link>https://anooptube.in/blog/post28/</link>
+      <title>Essential Linux Commands for Beginners, Exams and Interviews</title>
+      <link>https://anooptube.in/blog/linux-commands-guide/</link>
       <pubDate>Mon, 12 Feb 2024 16:02:05 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post28/</guid>
+      <guid>https://anooptube.in/blog/linux-commands-guide/</guid>
       <description>Mastering Linux Commands: A Comprehensive Guide for Beginners Welcome to the world of Linux, where the command line is your gateway to a powerful and efficient operating system.
 In this blog post, we will delve into essential Linux commands that every user, especially beginners, should master.
 These commands form the foundation of navigating and manipulating the Linux file system, enabling you to become proficient in managing files and directories.
@@ -540,22 +540,22 @@ These commands form the foundation of navigating and manipulating the Linux file
     </item>
     
     <item>
-      <title>To-Do List App in Python</title>
-      <link>https://anooptube.in/blog/post27/</link>
+      <title>Build a To-Do List CLI App in Python</title>
+      <link>https://anooptube.in/blog/python-todo-list-cli-app/</link>
       <pubDate>Thu, 08 Feb 2024 21:49:14 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post27/</guid>
+      <guid>https://anooptube.in/blog/python-todo-list-cli-app/</guid>
       <description>Creating a Todo List Command Line Application in Python Prerequisites : Make sure you have Python installed on your system.
 In this tutorial, we will create a simple command-line Todo List application using Python. The application allows users to
  add tasks, list tasks, remove tasks, add labels to tasks, and clear all tasks.       Watch on YouTube     The tasks are stored in a text file for persistence.</description>
     </item>
     
     <item>
-      <title>Constants (const)</title>
-      <link>https://anooptube.in/blog/post26/</link>
+      <title>const in C&#43;&#43;: Constant Variables and Constant Pointers</title>
+      <link>https://anooptube.in/blog/cpp-const-constants/</link>
       <pubDate>Sat, 09 Sep 2023 14:20:20 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post26/</guid>
+      <guid>https://anooptube.in/blog/cpp-const-constants/</guid>
       <description>In C++, the const keyword is used to declare a constant or to specify that a variable or function parameter should not be modified.
      Watch on YouTube     It can be applied to
  variables function parameters member functions member variables of classes  Here&amp;rsquo;s how const is used in various contexts:
@@ -563,179 +563,179 @@ In this tutorial, we will create a simple command-line Todo List application usi
     </item>
     
     <item>
-      <title>C&#43;&#43; Reference (&amp;)</title>
-      <link>https://anooptube.in/blog/post25/</link>
+      <title>Reference and const Reference in C&#43;&#43;</title>
+      <link>https://anooptube.in/blog/cpp-reference-const-reference/</link>
       <pubDate>Sun, 27 Aug 2023 18:56:49 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post25/</guid>
+      <guid>https://anooptube.in/blog/cpp-reference-const-reference/</guid>
       <description>In C++, references are a way to create an alias for an existing variable. They provide an alternative name to access the same memory location as the original variable. References are often used for passing arguments to functions, especially to avoid making copies of large objects.
 There are two main types of references in C++:
  references (also known as lvalue references) const references.  1. Reference (&amp;amp;) Syntax: type &amp;amp;referenceName = existingVariable; A reference must be initialized when declared.</description>
     </item>
     
     <item>
-      <title>Recursion</title>
-      <link>https://anooptube.in/blog/post24/</link>
+      <title>Recursion in C&#43;&#43; with Examples</title>
+      <link>https://anooptube.in/blog/cpp-recursion/</link>
       <pubDate>Sat, 17 Jun 2023 22:06:52 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post24/</guid>
+      <guid>https://anooptube.in/blog/cpp-recursion/</guid>
       <description>Recursion is a programming concept where a function calls itself during its execution. In C++, recursion allows you to solve complex problems by breaking them down into smaller, simpler versions of the same problem.
 To implement recursion in C++, you typically define a function that calls itself until it reaches a base case, which is a condition that terminates the recursive calls.
 For Example, in order to print n numbers, the base concept is output the a given number and the condition is to print the number is less than or equal to the given limit say n.</description>
     </item>
     
     <item>
-      <title>Function Objects</title>
-      <link>https://anooptube.in/blog/post23/</link>
+      <title>Function Objects (Functors) in C&#43;&#43;</title>
+      <link>https://anooptube.in/blog/cpp-function-objects-functors/</link>
       <pubDate>Fri, 02 Jun 2023 21:48:13 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post23/</guid>
+      <guid>https://anooptube.in/blog/cpp-function-objects-functors/</guid>
       <description>In C++, a function can be treated as an object using function pointers or function objects (also known as functors). Function objects are objects that can be invoked like functions.
 They provide a way to encapsulate a function within an object, allowing it to be passed around, stored in data structures, or used in algorithms that require callable entities.
 A functions can be treated as first-class citizens, meaning they can be assigned to variables, passed as arguments to other functions, and returned from functions.</description>
     </item>
     
     <item>
-      <title>Friend Function</title>
-      <link>https://anooptube.in/blog/post22/</link>
+      <title>Friend Function in C&#43;&#43; with Examples</title>
+      <link>https://anooptube.in/blog/cpp-friend-function/</link>
       <pubDate>Mon, 24 Apr 2023 18:34:49 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post22/</guid>
+      <guid>https://anooptube.in/blog/cpp-friend-function/</guid>
       <description>In C++, classes have three access modifiers that determine the level of access to class members. These are: public, private, and protected.
 Private and protected members are accessible only within the class and its subclasses, whereas public members are accessible anywhere.
 Private members are declared with the private keyword in the class definition. Private members cannot be accessed outside of the class or its friend functions. This means that only the members of the class or its friend functions can access them.</description>
     </item>
     
     <item>
-      <title>Pure Virtual Functions</title>
-      <link>https://anooptube.in/blog/post21/</link>
+      <title>Pure Virtual Functions and Abstract Classes in C&#43;&#43;</title>
+      <link>https://anooptube.in/blog/cpp-pure-virtual-functions/</link>
       <pubDate>Thu, 20 Apr 2023 21:51:16 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post21/</guid>
+      <guid>https://anooptube.in/blog/cpp-pure-virtual-functions/</guid>
       <description>In C++, a pure virtual function is a virtual function that is declared in a base class but does not provide an implementation.
 Syntax: virtual return_type functionName(parameters) = 0; Where  = 0  at the end of the declaration indicates that the function is pure virtual.
 A class that contains one or more pure virtual functions is called an abstract class, and it cannot be instantiated (can not create an object for this class).</description>
     </item>
     
     <item>
-      <title>Virtual Functions</title>
-      <link>https://anooptube.in/blog/post20/</link>
+      <title>Virtual Functions in C&#43;&#43; with Examples</title>
+      <link>https://anooptube.in/blog/cpp-virtual-functions/</link>
       <pubDate>Thu, 20 Apr 2023 18:58:41 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post20/</guid>
+      <guid>https://anooptube.in/blog/cpp-virtual-functions/</guid>
       <description>In C++, a virtual function is a member function of a class that can be overridden in a derived class. When a virtual function is called on a derived class object, the function of the derived class is called instead of the function of the base class. This is known as dynamic binding or runtime polymorphism.
 Syntax: virtual return_type functionName() { //body of the function  return statement; } Suppose we have a base class named Shape and three derived classes named Circle and Rectangle and Triangle.</description>
     </item>
     
     <item>
-      <title>Ghost Hunter Game - Part-2</title>
-      <link>https://anooptube.in/blog/post19/</link>
+      <title>Build a Ghost Hunter Game in JavaScript - Part 2</title>
+      <link>https://anooptube.in/blog/ghost-hunter-javascript-game-part-2/</link>
       <pubDate>Sun, 16 Apr 2023 18:38:24 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post19/</guid>
+      <guid>https://anooptube.in/blog/ghost-hunter-javascript-game-part-2/</guid>
       <description>Part-1 link  Code Related Explanations   First we have to create a Project Directory TheGhostHunter.
   Create 3 directories (folders)
  assets This folder for storing all resources like images, fonts etc. css This folder for storing all stylesheets related with html files. js This folder for storing all javascripts related with html files.    Create a file called index.html in TheGhostHunter (called root directory for this project).</description>
     </item>
     
     <item>
-      <title>Ghost Hunter Game - Part-1</title>
-      <link>https://anooptube.in/blog/post18/</link>
+      <title>Build a Ghost Hunter Game in JavaScript - Part 1</title>
+      <link>https://anooptube.in/blog/ghost-hunter-javascript-game-part-1/</link>
       <pubDate>Fri, 14 Apr 2023 21:38:33 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post18/</guid>
+      <guid>https://anooptube.in/blog/ghost-hunter-javascript-game-part-1/</guid>
       <description>This math game is called &amp;ldquo;The Ghost Hunter&amp;rdquo;. In this game, a ghost appears with a math problem that has two numbers and an operation, such as &amp;ldquo;7 + 3&amp;rdquo;. The player then needs to match the correct answer with a witch who is holding a sign with the answer, such as &amp;ldquo;10&amp;rdquo;. The player needs to match the ghost with the correct witch holding the correct answer as quickly as possible to score points.</description>
     </item>
     
     <item>
-      <title>Arrow Operator</title>
-      <link>https://anooptube.in/blog/post17/</link>
+      <title>Arrow Operator (-&gt;) in C&#43;&#43; with Examples</title>
+      <link>https://anooptube.in/blog/cpp-arrow-operator/</link>
       <pubDate>Sat, 01 Apr 2023 19:50:04 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post17/</guid>
+      <guid>https://anooptube.in/blog/cpp-arrow-operator/</guid>
       <description>We can create a pointer variable for Complex data types such as struct and class. Also we can create a pointer for class and struct in stack and heap As similar as primitive data types.
 Syntax className *pointerName; pointerName = &amp;amp;classObjectName; Example struct Student { int mark; std::string name; }; int main(int argc, char const *argv[]) { Student s; s.mark = 10; s.name = &amp;#34;ANOOP&amp;#34;; Student *sPtr = &amp;amp;s; } Accessing data members using pointer: We can access data members of a struct/class pointer variable by using * operator with .</description>
     </item>
     
     <item>
-      <title>New and Delete Operators</title>
-      <link>https://anooptube.in/blog/post16/</link>
+      <title>new and delete Operators in C&#43;&#43;: Stack vs Heap Memory</title>
+      <link>https://anooptube.in/blog/cpp-new-delete-operators/</link>
       <pubDate>Wed, 29 Mar 2023 19:23:16 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post16/</guid>
+      <guid>https://anooptube.in/blog/cpp-new-delete-operators/</guid>
       <description>C++ allows us to create variables at runtime. The variable can be created in Stack memory or Heap memory.
 Memory Layout in C++ Stack Memory Functions are allocated stack memory every time they are called by the machine. Whenever a new local variable is declared, more stack memory is allocated to store the variable in that function.
 Stacks grow downward when such allocations are made. All local variables of this function become invalid after the function returns, since the stack memory of this function is deallocated.</description>
     </item>
     
     <item>
-      <title>Basics Of Pointers</title>
-      <link>https://anooptube.in/blog/post15/</link>
+      <title>Pointers in C&#43;&#43; for Beginners</title>
+      <link>https://anooptube.in/blog/cpp-pointers-basics/</link>
       <pubDate>Sat, 18 Mar 2023 19:41:47 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post15/</guid>
+      <guid>https://anooptube.in/blog/cpp-pointers-basics/</guid>
       <description>A pointer is a special type of variable that can hold the memory address of an another variable.
 Overview of C++ Pointers 1. Accessing address of a variable We can access the memory address of a variable by &amp;amp; symbol
 int x = 10; &amp;amp;x // gives the memory address  Example #include &amp;lt;iostream&amp;gt; int main() { int mark = 300; int age = 24; int salary = 17000; std::cout &amp;lt;&amp;lt; &amp;#34;Address of mark: &amp;#34;&amp;lt;&amp;lt; &amp;amp;mark &amp;lt;&amp;lt; std::endl; std::cout &amp;lt;&amp;lt; &amp;#34;Address of age: &amp;#34; &amp;lt;&amp;lt; &amp;amp;age &amp;lt;&amp;lt; std::endl; std::cout &amp;lt;&amp;lt; &amp;#34;Address of salary: &amp;#34; &amp;lt;&amp;lt; &amp;amp;salary &amp;lt;&amp;lt; std::endl; } 2.</description>
     </item>
     
     <item>
-      <title>Function Overriding</title>
-      <link>https://anooptube.in/blog/post14/</link>
+      <title>Function Overriding in C&#43;&#43; with Examples</title>
+      <link>https://anooptube.in/blog/cpp-function-overriding/</link>
       <pubDate>Wed, 15 Mar 2023 23:08:47 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post14/</guid>
+      <guid>https://anooptube.in/blog/cpp-function-overriding/</guid>
       <description>Our knowledge of inheritance begins with the fact that we can create derived classes from a base class, which is one of the core features of OOP. A derived class inherits the features of a base class.
 Assume that the same function is defined in both the derived class and the based class. When we call this function using the object of the derived class, the derived class&amp;rsquo;s function is executed.</description>
     </item>
     
     <item>
-      <title>Inheritance</title>
-      <link>https://anooptube.in/blog/post13/</link>
+      <title>Inheritance in C&#43;&#43; with Examples</title>
+      <link>https://anooptube.in/blog/cpp-inheritance/</link>
       <pubDate>Thu, 05 Jan 2023 15:50:10 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post13/</guid>
+      <guid>https://anooptube.in/blog/cpp-inheritance/</guid>
       <description>C++ supports inheritance as a key feature of Object Oriented Programming (OOP). It is a method for creating new classes (derived classes) from existing classes (base classes).
 Base class and Derived class A derived class inherits the features of a base class as well as its own features.
 Each shape has two properties, for example area and perimeter. And child classes should be able to access these properties, so we have given them the protected access specifier.</description>
     </item>
     
     <item>
-      <title>C v/s C&#43;&#43;</title>
-      <link>https://anooptube.in/blog/post12/</link>
+      <title>C vs C&#43;&#43;: 10 Key Differences Explained</title>
+      <link>https://anooptube.in/blog/c-vs-cpp-differences/</link>
       <pubDate>Mon, 26 Dec 2022 19:07:45 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post12/</guid>
+      <guid>https://anooptube.in/blog/c-vs-cpp-differences/</guid>
       <description>1. File Extension:  C - Files are saved with .c extension. C++ - Files are saved with .cpp extension.  2. Area of usage:  C - Embedded devices And system-level code. C++ - Gaming,networking and server-side applications.  3. Compatibility:  C - The C compiler isn’t able to execute the C++ code. C++ - C++ is a superset of C so C++ is able to run most C code.</description>
     </item>
     
     <item>
-      <title>C&#43;&#43; Input and Output Functions</title>
-      <link>https://anooptube.in/blog/post11/</link>
+      <title>Input and Output in C&#43;&#43;: cin and cout Explained</title>
+      <link>https://anooptube.in/blog/cpp-input-output-cin-cout/</link>
       <pubDate>Wed, 14 Dec 2022 19:36:41 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post11/</guid>
+      <guid>https://anooptube.in/blog/cpp-input-output-cin-cout/</guid>
       <description>1. Output Functions. The output functions display the results to the user.
 User ---/ Result/Output -- Syntax: #include &amp;lt;iostream&amp;gt; std::cout &amp;lt;&amp;lt; &amp;#34;message&amp;#34; ; std::cout &amp;lt;&amp;lt; variables; Example: #include &amp;lt;iostream&amp;gt; int main() { // print strings  std::cout &amp;lt;&amp;lt; &amp;#34;Welcome to #anooptube\n&amp;#34;; int age = 18; double salary = 12000.50; // print the variables  std::cout &amp;lt;&amp;lt; age &amp;lt;&amp;lt; std::endl; std::cout &amp;lt;&amp;lt; salary &amp;lt;&amp;lt; std::endl; // print two or more variables  std::cout &amp;lt;&amp;lt; &amp;#34;Your age is: &amp;#34; &amp;lt;&amp;lt; age &amp;lt;&amp;lt; &amp;#34; and salary is: &amp;#34; &amp;lt;&amp;lt; salary &amp;lt;&amp;lt; std::endl; return 0; } To print a new line, use std::endl or \n</description>
     </item>
     
     <item>
-      <title>Abstraction &amp; Encapsulation</title>
-      <link>https://anooptube.in/blog/post10/</link>
+      <title>Abstraction and Encapsulation in C&#43;&#43;</title>
+      <link>https://anooptube.in/blog/cpp-abstraction-encapsulation/</link>
       <pubDate>Sat, 03 Dec 2022 14:52:58 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post10/</guid>
+      <guid>https://anooptube.in/blog/cpp-abstraction-encapsulation/</guid>
       <description>1. Abstraction Data Abstraction involves presenting only the essential details to the outside world, i.e., representing only the essential details inside the program, and hiding the other details.
 How to achieve Abstraction 1. By Header files. Example:
  Create a header file person.h  // person.h  #ifndef ANOOP_TUBE_PERSON_H #define ANOOP_TUBE_PERSON_H  #include&amp;lt;iostream&amp;gt; class Person { public: Person(std::string name_); std::string getName(); void setName(std::string name_); private: std::string name; }; #endif create a file person.</description>
     </item>
     
     <item>
-      <title>Create Header Files</title>
-      <link>https://anooptube.in/blog/post9/</link>
+      <title>How to Create Header Files in C&#43;&#43;</title>
+      <link>https://anooptube.in/blog/cpp-header-files/</link>
       <pubDate>Sat, 03 Dec 2022 12:49:20 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post9/</guid>
+      <guid>https://anooptube.in/blog/cpp-header-files/</guid>
       <description>A header file contains the declarations and definitions of functions and macros.
 Types:  System header files.  Example : iostream , vector, string ..etc.
 User defined header files.  How to use header files We use a special pre-processor directive called #include to use/include header files.
@@ -743,11 +743,11 @@ Syntax for System header files: #include &amp;lt;header_file_name&amp;gt; Exampl
     </item>
     
     <item>
-      <title>How to create a namespace in C&#43;&#43;</title>
-      <link>https://anooptube.in/blog/post8/</link>
+      <title>How to Create a Namespace in C&#43;&#43; with Examples</title>
+      <link>https://anooptube.in/blog/cpp-namespace/</link>
       <pubDate>Wed, 30 Nov 2022 19:13:59 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post8/</guid>
+      <guid>https://anooptube.in/blog/cpp-namespace/</guid>
       <description>In C++ programming, a namespace is a collection of names or identifiers related to one another.
 Syntax: namespace namespace_name { // code here } Example: namespace anooptube_namespace { int getName() { std::cout &amp;lt;&amp;lt; &amp;#34;#anooptube&amp;#34; &amp;lt;&amp;lt; std::endl; } } How to create a arithmetic namespace Step-1:   Create a header file named  arithmetic.h 
   Add header guards.
@@ -755,51 +755,51 @@ Syntax: namespace namespace_name { // code here } Example: namespace anooptube_n
     </item>
     
     <item>
-      <title>String and Boolean</title>
-      <link>https://anooptube.in/blog/post6/</link>
+      <title>String and Boolean in C&#43;&#43;: bool, C-Style Strings and std::string</title>
+      <link>https://anooptube.in/blog/cpp-string-and-boolean/</link>
       <pubDate>Fri, 18 Nov 2022 22:51:46 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post6/</guid>
+      <guid>https://anooptube.in/blog/cpp-string-and-boolean/</guid>
       <description>1. Boolean  bool is a data type which can hold the values true or false.  Syntax: bool varName = value; Example: #include &amp;lt;iostream&amp;gt; int main() { bool varName1 = true; bool varName2 = false; std::cout &amp;lt;&amp;lt; varName1 &amp;lt;&amp;lt; std::endl; std::cout &amp;lt;&amp;lt; varName2 &amp;lt;&amp;lt; std::endl; int age; std::cout &amp;lt;&amp;lt; &amp;#34;Enter your age:&amp;#34;; std::cin &amp;gt;&amp;gt; age; bool isGreater18 = age &amp;gt;= 18; std::cout &amp;lt;&amp;lt; &amp;#34;isGreater18: &amp;#34; &amp;lt;&amp;lt; isGreater18; } Related videos: link 2.</description>
     </item>
     
     <item>
-      <title>Class and Objects in C&#43;&#43;</title>
-      <link>https://anooptube.in/blog/post5/</link>
+      <title>Class and Objects in C&#43;&#43; with Examples</title>
+      <link>https://anooptube.in/blog/cpp-class-and-objects/</link>
       <pubDate>Fri, 18 Nov 2022 22:45:30 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post5/</guid>
+      <guid>https://anooptube.in/blog/cpp-class-and-objects/</guid>
       <description>1. Class   A class is a template(prototype) for the object.
   class is collection of data and its functions/methods
   Related videos link --  --  -- Syntax: class ClassName { // body of class  access_specifier: // data  // methods / functions  }; Example: class Rectangle { public: // data members  double length; double width; // functions / methods  double getArea() { return length * width; } }; 2.</description>
     </item>
     
     <item>
-      <title>Constructor &amp; Destructor</title>
-      <link>https://anooptube.in/blog/post4/</link>
+      <title>Constructor and Destructor in C&#43;&#43; with Examples</title>
+      <link>https://anooptube.in/blog/cpp-constructor-destructor/</link>
       <pubDate>Fri, 18 Nov 2022 22:45:26 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post4/</guid>
+      <guid>https://anooptube.in/blog/cpp-constructor-destructor/</guid>
       <description>1. Constructor  A special type of member function. Constructor called automatically when an object is created. Constructor Name is same as Class Name. Constructor has no return type.  Related videos link Constructor Types  Default Constructor. Parameterized Constructor.  2. Destructor  A special type of member function. Destructor called automatically when an object is deleted. Destructor Name is same as Class Name. Destructor has no return type.  atOptions = { &#39;key&#39; : &#39;7bcf1a30bafb5e9c097af1c911fd1119&#39;, &#39;format&#39; : &#39;iframe&#39;, &#39;height&#39; : 250, &#39;width&#39; : 300, &#39;params&#39; : {} };   Example Program class Rectangle { public: // Default Constructor  Rectangle() { std::cout &amp;lt;&amp;lt; &amp;#34;Default Constructor called&amp;#34; &amp;lt;&amp;lt; std::endl; length = 0; width = 0; } // Parameterized Constructor  Rectangle(int len, int wid) { std::cout &amp;lt;&amp;lt; &amp;#34;Parameterized Constructor called&amp;#34; &amp;lt;&amp;lt; std::endl; length = len; width = wid; } // Destructor  ~Rectangle() { std::cout &amp;lt;&amp;lt; &amp;#34;Destructor called &amp;#34; &amp;lt;&amp;lt; std::endl; } // functions  double getArea() { return length * width; } // data members  double length; double width; }; int main() { // Program start here  Rectangle r1(20,20); // accessing the members  // dot operator &amp;#34;.</description>
     </item>
     
     <item>
-      <title>Operator Overloading</title>
-      <link>https://anooptube.in/blog/post3/</link>
+      <title>Operator Overloading in C&#43;&#43; with Examples</title>
+      <link>https://anooptube.in/blog/cpp-operator-overloading/</link>
       <pubDate>Fri, 18 Nov 2022 22:45:15 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post3/</guid>
+      <guid>https://anooptube.in/blog/cpp-operator-overloading/</guid>
       <description>A special function  operator  can be used to overload operators.
 Related videos  Part-1 - link  Part-2 - link   Syntax return_type operator operator_symbol(arguments) { //body  return value } where operator_symbol can be
 %, +, -, *, / , ++, --, !, ==, !=, &amp;gt;=, &amp;lt;= , &amp;amp;&amp;amp; , || , =, +=,*=, /=,-=, %= , [ ], &amp;amp;, |, &amp;lt;&amp;lt;, &amp;gt;&amp;gt;, ^, ~ 4 operators that cannot be overloaded in C++ 1.</description>
     </item>
     
     <item>
-      <title>Overloading in C&#43;&#43;</title>
-      <link>https://anooptube.in/blog/post2/</link>
+      <title>Function and Constructor Overloading in C&#43;&#43;</title>
+      <link>https://anooptube.in/blog/cpp-function-constructor-overloading/</link>
       <pubDate>Fri, 18 Nov 2022 20:04:52 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post2/</guid>
+      <guid>https://anooptube.in/blog/cpp-function-constructor-overloading/</guid>
       <description>Types Of Overloading   Constructor Overloading
   Function Overloading
   Related video link 1. Constructor Overloading   All constructors have same name but
@@ -808,11 +808,11 @@ Related videos  Part-1 - link  Part-2 - link   Syntax return_type operator opera
     </item>
     
     <item>
-      <title>Access Modifiers/Specifiers</title>
-      <link>https://anooptube.in/blog/post1/</link>
+      <title>Access Modifiers in C&#43;&#43;: public, private and protected</title>
+      <link>https://anooptube.in/blog/cpp-access-modifiers/</link>
       <pubDate>Thu, 17 Nov 2022 23:12:05 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post1/</guid>
+      <guid>https://anooptube.in/blog/cpp-access-modifiers/</guid>
       <description>Types Of Access Specifiers  Public Private Protected  Related videos link 1. Public public members can be access from any part of the program.
 class Rectangle { public: Rectangle() { length = 0; width = 0; } Rectangle(double l, double w) { length = l; width = w; } double getArea() { return length * width; } double length, width; }; int main(int argc, char const *argv[]) { Rectangle r1(10,20); std::cout &amp;lt;&amp;lt; &amp;#34;length :&amp;#34; &amp;lt;&amp;lt; r1.</description>
     </item>

@@ -8,11 +8,11 @@
     <language>en-us</language>
     <lastBuildDate>Fri, 29 Aug 2025 09:35:43 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/observer/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Observer Design Pattern</title>
-      <link>https://anooptube.in/blog/post42/</link>
+      <title>Observer Design Pattern in C&#43;&#43;</title>
+      <link>https://anooptube.in/blog/cpp-observer-design-pattern/</link>
       <pubDate>Fri, 29 Aug 2025 09:35:43 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post42/</guid>
+      <guid>https://anooptube.in/blog/cpp-observer-design-pattern/</guid>
       <description>The Observer Design Pattern is one of the most widely used behavioral patterns in software design. It defines a one-to-many dependency between objects, so that when one object (called the Subject) changes its state, all of its dependents (called Observers) are notified automatically.
     Watch on YouTube    This pattern is extremely useful when you want to build loosely coupled systems where multiple parts of the application need to react to changes without being tightly bound together.</description>
     </item>

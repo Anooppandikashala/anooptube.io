@@ -9,10 +9,10 @@
     <lastBuildDate>Mon, 11 Aug 2025 10:32:09 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/stdlist/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Mastering std::list in C&#43;&#43;</title>
-      <link>https://anooptube.in/blog/post39/</link>
+      <link>https://anooptube.in/blog/cpp-std-list/</link>
       <pubDate>Mon, 11 Aug 2025 10:32:09 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post39/</guid>
+      <guid>https://anooptube.in/blog/cpp-std-list/</guid>
       <description>The std::list container in C++ is part of the Standard Template Library (STL) and implements a doubly linked list.
 It allows fast insertion and deletion anywhere in the sequence, but does not allow random access like vectors.
     Watch on YouTube    Key Characteristics  Doubly linked list implementation. Elements are not stored contiguously in memory. Fast insertion and deletion at any position — O(1) if the iterator is known.</description>

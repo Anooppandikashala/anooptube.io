@@ -9,10 +9,10 @@
     <lastBuildDate>Fri, 27 Nov 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/cqrs/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>CQRS and Event Sourcing in 2026: When the Complexity Is Worth It</title>
-      <link>https://anooptube.in/blog/post77/</link>
+      <link>https://anooptube.in/blog/cqrs-event-sourcing/</link>
       <pubDate>Fri, 27 Nov 2026 09:00:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post77/</guid>
+      <guid>https://anooptube.in/blog/cqrs-event-sourcing/</guid>
       <description>I inherited a codebase once where a single updateOrder() method had grown to 400 lines because every team kept bolting new side effects onto the write path — inventory checks, loyalty points, fraud scoring, email triggers, analytics events, all crammed into one transaction that took 30 seconds to run and rolled back if any single piece failed. The fix wasn&amp;rsquo;t a bigger refactor. It was CQRS and event sourcing, applied to exactly one bounded context, not the whole system.</description>
     </item>
     

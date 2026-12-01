@@ -9,55 +9,55 @@
     <lastBuildDate>Tue, 24 Nov 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/playlists/linux/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>tmux vs Zellij: Modern Terminal Multiplexers for Linux in 2026</title>
-      <link>https://anooptube.in/blog/post74/</link>
+      <link>https://anooptube.in/blog/tmux-vs-zellij/</link>
       <pubDate>Tue, 24 Nov 2026 09:00:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post74/</guid>
+      <guid>https://anooptube.in/blog/tmux-vs-zellij/</guid>
       <description>I lost an eight-pane debugging session to a flaky VPN drop for the third time in a month, and that&amp;rsquo;s what finally got me to sit down and seriously compare tmux against Zellij instead of just grumbling and reattaching. I&amp;rsquo;ve run tmux for over a decade — muscle memory, a .tmux.conf I&amp;rsquo;ve been dragging between machines since 2014, plugins I half-remember installing. Zellij kept showing up in &amp;ldquo;modern CLI tools&amp;rdquo; roundups, so I spent two weeks running it as my daily driver instead of tmux, on the same servers, for the same work.</description>
     </item>
     
     <item>
       <title>Podman and Rootless Containers in 2026: The Docker Alternative Sysadmins Are Switching To</title>
-      <link>https://anooptube.in/blog/post69/</link>
+      <link>https://anooptube.in/blog/podman-rootless-containers/</link>
       <pubDate>Thu, 19 Nov 2026 09:00:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post69/</guid>
+      <guid>https://anooptube.in/blog/podman-rootless-containers/</guid>
       <description>I spent an afternoon last month explaining to a junior sysadmin why the docker group on our build server was effectively equivalent to passwordless root. He didn&amp;rsquo;t believe me until I showed him the one-liner: add a user to docker, mount / into a container, chroot in, done — full host access, no sudo required, no audit trail pointing at anything except &amp;ldquo;ran a container.&amp;rdquo; That conversation is what finally pushed our team off Docker and onto Podman across every server we don&amp;rsquo;t strictly need Docker Desktop&amp;rsquo;s GUI for.</description>
     </item>
     
     <item>
       <title>eBPF in 2026: The Linux Superpower Every Backend Developer Should Understand</title>
-      <link>https://anooptube.in/blog/post64/</link>
+      <link>https://anooptube.in/blog/ebpf-linux-guide/</link>
       <pubDate>Sat, 22 Aug 2026 15:45:26 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post64/</guid>
+      <guid>https://anooptube.in/blog/ebpf-linux-guide/</guid>
       <description>A few months back I had a Node service that was randomly stalling for a couple hundred milliseconds every few minutes. No exceptions, no error logs, nothing in the APM dashboard worth screenshotting. Application-level tracing was useless because the problem wasn&amp;rsquo;t in the application — it was somewhere between the syscall layer and the disk. The tool that actually cracked it open wasn&amp;rsquo;t a new logging library or a fancier metrics agent.</description>
     </item>
     
     <item>
       <title>How to Run a Local LLM in 2026: Ollama, Hardware Requirements, and Picking the Right Model</title>
-      <link>https://anooptube.in/blog/post59/</link>
+      <link>https://anooptube.in/blog/run-local-llm-ollama/</link>
       <pubDate>Tue, 18 Aug 2026 15:00:45 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post59/</guid>
+      <guid>https://anooptube.in/blog/run-local-llm-ollama/</guid>
       <description>Every time I open a new tab it&amp;rsquo;s another SaaS wrapper around someone else&amp;rsquo;s API key. At some point I got tired of paying per-token for things I could run on hardware already sitting on my desk. So I spent a weekend actually setting up local LLMs properly — not just running one toy demo, but figuring out what hardware you actually need, which models are worth pulling, and where the real bottlenecks are.</description>
     </item>
     
     <item>
       <title>Linux Kernel 7.0 Didn&#39;t Halve PostgreSQL Throughput — Here&#39;s What Actually Happened</title>
-      <link>https://anooptube.in/blog/post52/</link>
+      <link>https://anooptube.in/blog/linux-kernel-7-postgresql-performance/</link>
       <pubDate>Sun, 16 Aug 2026 13:11:18 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post52/</guid>
+      <guid>https://anooptube.in/blog/linux-kernel-7-postgresql-performance/</guid>
       <description>A headline went around a few weeks ago claiming Linux Kernel 7.0 &amp;ldquo;halved PostgreSQL throughput.&amp;rdquo; If you run any kind of production database on Linux, that&amp;rsquo;s the kind of sentence that ruins your afternoon. I dug into it because I was about to upgrade a few boxes myself, and the real story is a lot less scary than the headline. It&amp;rsquo;s also a much better story if you actually care about where Linux is heading, because the headline buried the genuinely interesting part — stable Rust support landing in the kernel — under a benchmark scare that mostly wasn&amp;rsquo;t about the kernel at all.</description>
     </item>
     
     <item>
-      <title>Mastering AWK in Linux</title>
-      <link>https://anooptube.in/blog/post31/</link>
+      <title>AWK Command in Linux: Beginner&#39;s Guide with Examples</title>
+      <link>https://anooptube.in/blog/linux-awk-command-guide/</link>
       <pubDate>Sun, 03 Mar 2024 17:15:32 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post31/</guid>
+      <guid>https://anooptube.in/blog/linux-awk-command-guide/</guid>
       <description>Awk is a powerful programming language and command-line utility in Unix and Unix-like operating systems, including Linux.
 It is primarily used for pattern scanning and processing.
      Watch on YouTube     Awk operates on text files and can process data line by line.
@@ -66,11 +66,11 @@ Basic Structure: The basic structure of an awk command is as follows:</descripti
     </item>
     
     <item>
-      <title>Mastering Linux Commands</title>
-      <link>https://anooptube.in/blog/post28/</link>
+      <title>Essential Linux Commands for Beginners, Exams and Interviews</title>
+      <link>https://anooptube.in/blog/linux-commands-guide/</link>
       <pubDate>Mon, 12 Feb 2024 16:02:05 +0530</pubDate>
       
-      <guid>https://anooptube.in/blog/post28/</guid>
+      <guid>https://anooptube.in/blog/linux-commands-guide/</guid>
       <description>Mastering Linux Commands: A Comprehensive Guide for Beginners Welcome to the world of Linux, where the command line is your gateway to a powerful and efficient operating system.
 In this blog post, we will delve into essential Linux commands that every user, especially beginners, should master.
 These commands form the foundation of navigating and manipulating the Linux file system, enabling you to become proficient in managing files and directories.
