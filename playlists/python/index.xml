@@ -6,7 +6,16 @@
     <description>Recent content in Python on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Mon, 23 Nov 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/playlists/python/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 29 Nov 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/playlists/python/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Claude Opus 5 and Terminal AI Agents: What Changed for Coding in 2026</title>
+      <link>https://anooptube.in/blog/post79/</link>
+      <pubDate>Sun, 29 Nov 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/post79/</guid>
+      <description>I&amp;rsquo;ve been running Claude Code as my daily driver for over a year, and this month was the first time I noticed the tool itself change my workflow rather than just get incrementally better at autocomplete. Opus 5 shipped at half the price of the previous flagship, Claude Code picked up a built-in security scanner, and the whole terminal-agent category quietly matured from &amp;ldquo;impressive demo&amp;rdquo; to &amp;ldquo;thing I trust with a real refactor.</description>
+    </item>
+    
     <item>
       <title>Python asyncio in 2026: A Practical Guide to Async/Await</title>
       <link>https://anooptube.in/blog/post73/</link>

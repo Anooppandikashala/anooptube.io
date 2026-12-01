@@ -2,11 +2,67 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://anooptube.in/</loc>
-    <lastmod>2026-11-25T09:00:00+05:30</lastmod>
+    <lastmod>2026-12-01T09:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/</loc>
-    <lastmod>2026-11-25T09:00:00+05:30</lastmod>
+    <lastmod>2026-12-01T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/playlists/basics-of-cpp-development/</loc>
+    <lastmod>2026-12-01T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/blog/post81/</loc>
+    <lastmod>2026-12-01T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/</loc>
+    <lastmod>2026-12-01T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/blog/post80/</loc>
+    <lastmod>2026-11-30T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/ai/</loc>
+    <lastmod>2026-11-29T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/blog/post79/</loc>
+    <lastmod>2026-11-29T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/playlists/python/</loc>
+    <lastmod>2026-11-29T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/cpp/</loc>
+    <lastmod>2026-11-28T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/playlists/modern-cpp-and-systems-programming/</loc>
+    <lastmod>2026-11-28T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/blog/post78/</loc>
+    <lastmod>2026-11-28T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/blog/post77/</loc>
+    <lastmod>2026-11-27T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/playlists/android/</loc>
+    <lastmod>2026-11-26T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/android/</loc>
+    <lastmod>2026-11-26T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/blog/post76/</loc>
+    <lastmod>2026-11-26T09:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/playlists/postgresql/</loc>
@@ -18,10 +74,6 @@
   </url>
   <url>
     <loc>https://anooptube.in/blog/post75/</loc>
-    <lastmod>2026-11-25T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/</loc>
     <lastmod>2026-11-25T09:00:00+05:30</lastmod>
   </url>
   <url>
@@ -37,10 +89,6 @@
     <lastmod>2026-11-24T09:00:00+05:30</lastmod>
   </url>
   <url>
-    <loc>https://anooptube.in/playlists/python/</loc>
-    <lastmod>2026-11-23T09:00:00+05:30</lastmod>
-  </url>
-  <url>
     <loc>https://anooptube.in/tags/python/</loc>
     <lastmod>2026-11-23T09:00:00+05:30</lastmod>
   </url>
@@ -53,15 +101,7 @@
     <lastmod>2026-11-22T09:00:00+05:30</lastmod>
   </url>
   <url>
-    <loc>https://anooptube.in/tags/cpp/</loc>
-    <lastmod>2026-11-22T09:00:00+05:30</lastmod>
-  </url>
-  <url>
     <loc>https://anooptube.in/blog/post72/</loc>
-    <lastmod>2026-11-22T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/playlists/modern-cpp-and-systems-programming/</loc>
     <lastmod>2026-11-22T09:00:00+05:30</lastmod>
   </url>
   <url>
@@ -93,24 +133,12 @@
     <lastmod>2026-11-18T09:00:00+05:30</lastmod>
   </url>
   <url>
-    <loc>https://anooptube.in/playlists/android/</loc>
-    <lastmod>2026-11-17T09:45:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/android/</loc>
-    <lastmod>2026-11-17T09:45:00+05:30</lastmod>
-  </url>
-  <url>
     <loc>https://anooptube.in/blog/post67/</loc>
     <lastmod>2026-11-17T09:45:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/post66/</loc>
     <lastmod>2026-11-16T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/ai/</loc>
-    <lastmod>2026-08-22T16:10:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/post65/</loc>
@@ -227,10 +255,6 @@
   <url>
     <loc>https://anooptube.in/blog/post40/</loc>
     <lastmod>2025-08-26T22:06:20+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/playlists/basics-of-cpp-development/</loc>
-    <lastmod>2025-08-11T10:32:09+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/post39/</loc>

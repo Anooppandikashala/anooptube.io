@@ -6,7 +6,61 @@
     <description>Recent content in All Articles on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Wed, 25 Nov 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/blog/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Tue, 01 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/blog/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Hexagonal Architecture (Ports &amp; Adapters) Explained: When to Use It in 2026</title>
+      <link>https://anooptube.in/blog/post81/</link>
+      <pubDate>Tue, 01 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/post81/</guid>
+      <description>I inherited a codebase a few years back where every business rule was tangled directly into database calls and HTTP handlers — testing a pricing rule meant spinning up a real database, and swapping the payment provider meant touching code in a dozen unrelated files. Hexagonal architecture is the pattern that&amp;rsquo;s meant to prevent exactly that, and it keeps showing up in 2026 architecture roundups next to microservices and event-driven design for a reason.</description>
+    </item>
+    
+    <item>
+      <title>Serverless and WebAssembly Edge Functions in 2026: A Practical Guide</title>
+      <link>https://anooptube.in/blog/post80/</link>
+      <pubDate>Mon, 30 Nov 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/post80/</guid>
+      <description>I moved a latency-sensitive API endpoint to an edge function last month mostly out of curiosity, and the cold-start numbers surprised me enough that I dug into why. Traditional serverless functions on major clouds still carry cold starts measured in hundreds of milliseconds to seconds when a container has to spin up from nothing. The WebAssembly version of the same function started in single-digit milliseconds. That gap is why &amp;ldquo;serverless plus WASM at the edge&amp;rdquo; has become one of the more concretely useful architecture trends of 2026, not just a slide in a conference talk.</description>
+    </item>
+    
+    <item>
+      <title>Claude Opus 5 and Terminal AI Agents: What Changed for Coding in 2026</title>
+      <link>https://anooptube.in/blog/post79/</link>
+      <pubDate>Sun, 29 Nov 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/post79/</guid>
+      <description>I&amp;rsquo;ve been running Claude Code as my daily driver for over a year, and this month was the first time I noticed the tool itself change my workflow rather than just get incrementally better at autocomplete. Opus 5 shipped at half the price of the previous flagship, Claude Code picked up a built-in security scanner, and the whole terminal-agent category quietly matured from &amp;ldquo;impressive demo&amp;rdquo; to &amp;ldquo;thing I trust with a real refactor.</description>
+    </item>
+    
+    <item>
+      <title>Zig 1.0 in 2026: The C Alternative Systems Programmers Are Embracing</title>
+      <link>https://anooptube.in/blog/post78/</link>
+      <pubDate>Sat, 28 Nov 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/post78/</guid>
+      <description>I&amp;rsquo;ve spent two decades writing C++, and every few years something shows up promising to be &amp;ldquo;the thing that fixes C.&amp;rdquo; Most of them quietly disappear. Zig didn&amp;rsquo;t — it just hit 1.0 in 2026, locked its core language guarantees, and jumped from TIOBE rank 61 to 42 in a single year. That kind of momentum made me actually sit down and read the language instead of skimming another &amp;ldquo;new C alternative&amp;rdquo; headline.</description>
+    </item>
+    
+    <item>
+      <title>CQRS and Event Sourcing in 2026: When the Complexity Is Worth It</title>
+      <link>https://anooptube.in/blog/post77/</link>
+      <pubDate>Fri, 27 Nov 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/post77/</guid>
+      <description>I inherited a codebase once where a single updateOrder() method had grown to 400 lines because every team kept bolting new side effects onto the write path — inventory checks, loyalty points, fraud scoring, email triggers, analytics events, all crammed into one transaction that took 30 seconds to run and rolled back if any single piece failed. The fix wasn&amp;rsquo;t a bigger refactor. It was CQRS and event sourcing, applied to exactly one bounded context, not the whole system.</description>
+    </item>
+    
+    <item>
+      <title>Android 16 in 2026: Predictive Back, Material 3 Expressive, and What&#39;s New for Developers</title>
+      <link>https://anooptube.in/blog/post76/</link>
+      <pubDate>Thu, 26 Nov 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/post76/</guid>
+      <description>I updated an old app last month and the first thing I noticed wasn&amp;rsquo;t a crash or a deprecated API — it was that the back gesture felt wrong. Swiping from the edge didn&amp;rsquo;t just pop the activity, it showed a live preview of the screen underneath before I&amp;rsquo;d even lifted my finger, and my app&amp;rsquo;s custom back handling completely ignored it. That&amp;rsquo;s Android 16&amp;rsquo;s predictive back doing exactly what it&amp;rsquo;s designed to do: exposing every app that never bothered to implement it properly.</description>
+    </item>
+    
     <item>
       <title>PostgreSQL High Availability in 2026: Patroni, pgBouncer, and Replication Strategies</title>
       <link>https://anooptube.in/blog/post75/</link>

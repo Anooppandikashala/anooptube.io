@@ -6,7 +6,25 @@
     <description>Recent content in architecture on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Wed, 18 Nov 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/architecture/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Tue, 01 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/architecture/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Hexagonal Architecture (Ports &amp; Adapters) Explained: When to Use It in 2026</title>
+      <link>https://anooptube.in/blog/post81/</link>
+      <pubDate>Tue, 01 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/post81/</guid>
+      <description>I inherited a codebase a few years back where every business rule was tangled directly into database calls and HTTP handlers — testing a pricing rule meant spinning up a real database, and swapping the payment provider meant touching code in a dozen unrelated files. Hexagonal architecture is the pattern that&amp;rsquo;s meant to prevent exactly that, and it keeps showing up in 2026 architecture roundups next to microservices and event-driven design for a reason.</description>
+    </item>
+    
+    <item>
+      <title>CQRS and Event Sourcing in 2026: When the Complexity Is Worth It</title>
+      <link>https://anooptube.in/blog/post77/</link>
+      <pubDate>Fri, 27 Nov 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/post77/</guid>
+      <description>I inherited a codebase once where a single updateOrder() method had grown to 400 lines because every team kept bolting new side effects onto the write path — inventory checks, loyalty points, fraud scoring, email triggers, analytics events, all crammed into one transaction that took 30 seconds to run and rolled back if any single piece failed. The fix wasn&amp;rsquo;t a bigger refactor. It was CQRS and event sourcing, applied to exactly one bounded context, not the whole system.</description>
+    </item>
+    
     <item>
       <title>Microservices vs Modular Monolith in 2026: Which Architecture Actually Wins</title>
       <link>https://anooptube.in/blog/post68/</link>

@@ -6,7 +6,43 @@
     <description>Recent content in Playlists on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Wed, 25 Nov 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/playlists/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Tue, 01 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/playlists/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Basics of CPP Development</title>
+      <link>https://anooptube.in/playlists/basics-of-cpp-development/</link>
+      <pubDate>Tue, 01 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/playlists/basics-of-cpp-development/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>Python</title>
+      <link>https://anooptube.in/playlists/python/</link>
+      <pubDate>Sun, 29 Nov 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/playlists/python/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>Modern CPP and Systems Programming</title>
+      <link>https://anooptube.in/playlists/modern-cpp-and-systems-programming/</link>
+      <pubDate>Sat, 28 Nov 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/playlists/modern-cpp-and-systems-programming/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>Android</title>
+      <link>https://anooptube.in/playlists/android/</link>
+      <pubDate>Thu, 26 Nov 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/playlists/android/</guid>
+      <description></description>
+    </item>
+    
     <item>
       <title>PostgreSQL</title>
       <link>https://anooptube.in/playlists/postgresql/</link>
@@ -26,38 +62,11 @@
     </item>
     
     <item>
-      <title>Python</title>
-      <link>https://anooptube.in/playlists/python/</link>
-      <pubDate>Mon, 23 Nov 2026 09:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/playlists/python/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>Modern CPP and Systems Programming</title>
-      <link>https://anooptube.in/playlists/modern-cpp-and-systems-programming/</link>
-      <pubDate>Sun, 22 Nov 2026 09:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/playlists/modern-cpp-and-systems-programming/</guid>
-      <description></description>
-    </item>
-    
-    <item>
       <title>Flutter</title>
       <link>https://anooptube.in/playlists/flutter/</link>
       <pubDate>Fri, 20 Nov 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/playlists/flutter/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>Android</title>
-      <link>https://anooptube.in/playlists/android/</link>
-      <pubDate>Tue, 17 Nov 2026 09:45:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/playlists/android/</guid>
       <description></description>
     </item>
     
@@ -76,15 +85,6 @@
       <pubDate>Fri, 29 Aug 2025 09:35:43 +0530</pubDate>
       
       <guid>https://anooptube.in/playlists/design-patterns/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>Basics of CPP Development</title>
-      <link>https://anooptube.in/playlists/basics-of-cpp-development/</link>
-      <pubDate>Mon, 11 Aug 2025 10:32:09 +0530</pubDate>
-      
-      <guid>https://anooptube.in/playlists/basics-of-cpp-development/</guid>
       <description></description>
     </item>
     
