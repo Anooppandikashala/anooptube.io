@@ -6,22 +6,22 @@
     <description>Recent content in Playlists on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Tue, 01 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/playlists/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Wed, 02 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/playlists/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Python</title>
+      <link>https://anooptube.in/playlists/python/</link>
+      <pubDate>Wed, 02 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/playlists/python/</guid>
+      <description></description>
+    </item>
+    
     <item>
       <title>Basics of CPP Development</title>
       <link>https://anooptube.in/playlists/basics-of-cpp-development/</link>
       <pubDate>Tue, 01 Dec 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/playlists/basics-of-cpp-development/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>Python</title>
-      <link>https://anooptube.in/playlists/python/</link>
-      <pubDate>Sun, 29 Nov 2026 09:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/playlists/python/</guid>
       <description></description>
     </item>
     

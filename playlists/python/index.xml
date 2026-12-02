@@ -6,7 +6,16 @@
     <description>Recent content in Python on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Sun, 29 Nov 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/playlists/python/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Wed, 02 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/playlists/python/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Running Gemma 4 Locally: Open-Source AI On Your Own Hardware in 2026</title>
+      <link>https://anooptube.in/blog/run-gemma-4-locally/</link>
+      <pubDate>Wed, 02 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/run-gemma-4-locally/</guid>
+      <description>I finally moved a document-summarization tool off a paid API and onto a local model this month, mostly triggered by Google releasing Gemma 4 under a genuinely permissive Apache 2.0 license. Local, self-hosted AI stopped being a hobbyist curiosity a while back — it&amp;rsquo;s now a real cost and privacy lever teams are pulling in 2026 — and Gemma 4 is one of the more capable options landing on that side of the ledger right now.</description>
+    </item>
+    
     <item>
       <title>Claude Opus 5 and Terminal AI Agents: What Changed for Coding in 2026</title>
       <link>https://anooptube.in/blog/claude-opus-5-terminal-ai-agents/</link>
