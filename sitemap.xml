@@ -2,14 +2,30 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://anooptube.in/</loc>
-    <lastmod>2026-12-02T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/ai/</loc>
-    <lastmod>2026-12-02T09:00:00+05:30</lastmod>
+    <lastmod>2026-12-03T09:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/</loc>
+    <lastmod>2026-12-03T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/playlists/python/</loc>
+    <lastmod>2026-12-03T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/python/</loc>
+    <lastmod>2026-12-03T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/blog/rust-in-cpython-python-3-16/</loc>
+    <lastmod>2026-12-03T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/</loc>
+    <lastmod>2026-12-03T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/ai/</loc>
     <lastmod>2026-12-02T09:00:00+05:30</lastmod>
   </url>
   <url>
@@ -17,15 +33,7 @@
     <lastmod>2026-12-02T09:00:00+05:30</lastmod>
   </url>
   <url>
-    <loc>https://anooptube.in/playlists/python/</loc>
-    <lastmod>2026-12-02T09:00:00+05:30</lastmod>
-  </url>
-  <url>
     <loc>https://anooptube.in/blog/run-gemma-4-locally/</loc>
-    <lastmod>2026-12-02T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/</loc>
     <lastmod>2026-12-02T09:00:00+05:30</lastmod>
   </url>
   <url>
@@ -95,10 +103,6 @@
   <url>
     <loc>https://anooptube.in/blog/tmux-vs-zellij/</loc>
     <lastmod>2026-11-24T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/python/</loc>
-    <lastmod>2026-11-23T09:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/python-asyncio-guide/</loc>
