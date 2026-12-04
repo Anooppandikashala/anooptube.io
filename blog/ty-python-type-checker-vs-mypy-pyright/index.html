@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
+
+    <link rel="icon" href="https://anooptube.in/favicon.svg">
+    <link rel="canonical" href="https://anooptube.in/blog/ty-python-type-checker-vs-mypy-pyright/" />
+
+    <title>ty 1.0 Is Here: Astral&#39;s Python Type Checker vs mypy vs Pyright | #anooptube</title>
+
+    <script>
+     
+    try { if (localStorage.getItem('darkmode') !== 'light') document.documentElement.classList.add('dark'); }
+    catch (e) { document.documentElement.classList.add('dark'); }
+    </script><meta name="description" content="Astral&#39;s ty 1.0 is production-ready. How it compares to mypy and Pyright, how to install and configure it, and how to migrate an existing project safely." />
+    <meta name="keywords" content="ty python type checker, ty 1.0 release, ty vs mypy, ty vs pyright, astral ty, fastest python type checker, uvx ty check, ty pyproject.toml configuration, migrate from mypy to ty, ty language server vscode, python type checking 2026, ty ignore comment" />
+    <meta name="author" content="ANOOP P" /><link rel="stylesheet" href="https://anooptube.in/css/styles.min.cbd5e7222b04ee6ec4b2adf221d658e42b8448faaeb693a28763b13501115360.css" integrity="sha256-y9XnIisE7m7Esq3yIdZY5CuESPqutpOih2OxNQERU2A=" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet" />
+
+    
+    
+
+    <meta property="og:title" content="ty 1.0 Is Here: Astral&#39;s Python Type Checker vs mypy vs Pyright" />
+<meta property="og:description" content="Astral&#39;s ty 1.0 is production-ready. How it compares to mypy and Pyright, how to install and configure it, and how to migrate an existing project safely." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://anooptube.in/blog/ty-python-type-checker-vs-mypy-pyright/" /><meta property="article:section" content="blog" />
+<meta property="article:published_time" content="2026-12-04T09:00:00+05:30" />
+<meta property="article:modified_time" content="2026-12-04T09:00:00+05:30" />
+
+
+
+
+    
+
+    
+    <meta property="og:image" content="https://anooptube.in/thumbs/ty-python-type-checker-2026.webp" />
+    <meta property="og:image:width" content="1536" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:alt" content="ty 1.0 Is Here: Astral&#39;s Python Type Checker vs mypy vs Pyright" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ty 1.0 Is Here: Astral&#39;s Python Type Checker vs mypy vs Pyright" />
+    <meta name="twitter:description" content="Astral&#39;s ty 1.0 is production-ready. How it compares to mypy and Pyright, how to install and configure it, and how to migrate an existing project safely." />
+    <meta name="twitter:image" content="https://anooptube.in/thumbs/ty-python-type-checker-2026.webp" />
+    <link rel="preload" as="image" href="/thumbs/ty-python-type-checker-2026.webp" fetchpriority="high" />
+
+    
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    
+
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CT7Q0CNLC2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-CT7Q0CNLC2', { 'anonymize_ip': true });
+    </script>
+
+    
+    <script data-goatcounter="https://anooptube.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9749303862760552" crossorigin="anonymous"></script>
+
+    
+    <script>
+    (function () {
+      function scaleAd(container) {
+        var iframe = container.querySelector('iframe');
+        if (!iframe) return;
+        var adW = parseInt(iframe.getAttribute('width') || iframe.offsetWidth || 728, 10);
+        var adH = parseInt(iframe.getAttribute('height') || iframe.offsetHeight || 90, 10);
+        var cW = container.offsetWidth;
+        if (cW > 0 && cW < adW) {
+          var ratio = cW / adW;
+          iframe.style.transform = 'scale(' + ratio + ')';
+          iframe.style.transformOrigin = 'left top';
+          container.style.height = Math.ceil(adH * ratio) + 'px';
+        } else {
+          iframe.style.transform = '';
+          container.style.height = '';
+        }
+      }
+
+      function initAdScaling() {
+        var containers = document.querySelectorAll('.ad-container');
+        if (!containers.length) return;
+        var observer = new MutationObserver(function (mutations) {
+          mutations.forEach(function (m) {
+            m.addedNodes.forEach(function (node) {
+              if (node.nodeType === 1) {
+                var iframe = node.tagName === 'IFRAME' ? node : node.querySelector('iframe');
+                if (iframe) scaleAd(iframe.closest('.ad-container') || iframe.parentElement);
+              }
+            });
+          });
+        });
+        containers.forEach(function (c) {
+          observer.observe(c, { childList: true, subtree: true });
+        });
+        window.addEventListener('resize', function () {
+          containers.forEach(scaleAd);
+        }, { passive: true });
+      }
+
+      document.addEventListener('DOMContentLoaded', initAdScaling);
+    })();
+    </script>
+
+</head><body class="dark:bg-gray-800 dark:text-white relative flex flex-col min-h-screen"><div id="scroll-progress"></div>
+<header class="anooptube-sticky">
+    <div class="container flex max-w-6xl justify-between gap-4 flex-wrap px-6 py-4 mx-auto relative">
+        <a href="https://anooptube.in/" class="capitalize font-extrabold text-2xl flex items-center" aria-label="#anooptube home">
+            <img src="/logo.webp" alt="#anooptube" width="691" height="160" class="max-w-full anooptube-logo logo-light" />
+            <img src="/logo_dark.webp" alt="#anooptube" width="691" height="160" class="max-w-full anooptube-logo logo-dark" />
+        </a>
+
+        <button class="mobile-menu-button md:hidden" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                <line x1="4" y1="8" x2="20" y2="8" />
+                <line x1="4" y1="16" x2="20" y2="16" />
+            </svg>
+        </button>
+
+        <ul id="mobile-menu" class="mobile-menu absolute z-10 px-6 pb-6 md:p-0 top-full left-0 w-full md:w-auto md:relative hidden md:flex flex-col md:flex-row items-end md:items-center gap-4 lg:gap-7 bg-white dark:bg-gray-900">
+
+            
+            <li>
+                <a href="/"
+                  
+                  >
+                  Home
+                </a>
+            </li>
+            
+            <li>
+                <a href="/blog"
+                  
+                  >
+                  Blogs
+                </a>
+            </li>
+            
+            <li>
+                <a href="/page/about/"
+                  
+                  >
+                  About
+                </a>
+            </li>
+            
+            <li>
+                <a href="https://anooppandikashala.github.io/"
+                  target="_blank"
+                  rel="noopener">
+                  Portfolio
+                </a>
+            </li>
+            
+
+            
+
+
+            <li class="grid place-items-center">
+                <a href="/blog/?q=" class="header-search-btn" aria-label="Search articles">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><line x1="21" y1="21" x2="15" y2="15"/></svg>
+                    <span class="md:hidden">Search</span>
+                </a>
+            </li>
+            
+            <li class="grid place-items-center">
+                <button class="toggle-dark-mode cursor-pointer opacity-60 hover:opacity-100 transition-opacity bg-transparent border-0 p-0 leading-none" id="anooptube-dark-mode-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+                </button>
+            </li>
+            
+        </ul>
+    </div>
+</header>
+<main class="flex-1">   
+
+
+
+<div class="container px-4 md:px-6 mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-6">
+    <div class="col-span-3">
+
+        <article class="prose lg:prose-lg anooptube-bg mx-auto my-8 dark:prose-dark px-2 md:px-4"><nav class="post-breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <a href="/blog">Blog</a>
+    
+    
+    
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <a href="/playlists/python/">Python</a>
+    
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <span class="post-breadcrumbs-current" title="ty 1.0 Is Here: Astral&#39;s Python Type Checker vs mypy vs Pyright">ty 1.0 Is Here: Astral&#39;s Python Type Checker vs mypy vs Pyright</span>
+</nav>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://anooptube.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://anooptube.in/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Python",
+      "item": "https://anooptube.in/playlists/python/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "ty 1.0 Is Here: Astral's Python Type Checker vs mypy vs Pyright",
+      "item": "https://anooptube.in/blog/ty-python-type-checker-vs-mypy-pyright/"
+    }
+    
+  ]
+}
+</script>
+<h1 class="post-title">ty 1.0 Is Here: Astral&#39;s Python Type Checker vs mypy vs Pyright</h1>
+                <p class="post-lead">Astral&#39;s ty 1.0 is production-ready. How it compares to mypy and Pyright, how to install and configure it, and how to migrate an existing project safely.</p>
+                
+                <div class="post-meta-strip">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <rect x="4" y="5" width="16" height="16" rx="2"/>
+                            <line x1="16" y1="3" x2="16" y2="7"/>
+                            <line x1="8" y1="3" x2="8" y2="7"/>
+                            <line x1="4" y1="11" x2="20" y2="11"/>
+                        </svg>
+                        
+  
+    December 4, 2026
+  
+
+
+                    </span>
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        10 min read
+                    </span>
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/>
+                            <path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/>
+                            <line x1="3" y1="6" x2="3" y2="19"/>
+                            <line x1="12" y1="6" x2="12" y2="19"/>
+                            <line x1="21" y1="6" x2="21" y2="19"/>
+                        </svg>
+                        2064 words
+                    </span>
+                    
+                    <span class="flex items-center gap-1" id="post-view-count" style="display:none!important">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="2"/>
+                            <path d="M22 12c-2.667 4.667-6 7-10 7s-7.333-2.333-10-7c2.667-4.667 6-7 10-7s7.333 2.333 10 7"/>
+                        </svg>
+                        <span id="post-view-count-text"></span>
+                    </span>
+                    <script>
+                    (window.requestIdleCallback || function(fn){ setTimeout(fn, 200); })(function () {
+                        fetch('https://anooptube.goatcounter.com/counter/' + encodeURIComponent(window.location.pathname) + '.json')
+                            .then(function (r) { return r.ok ? r.json() : null; })
+                            .then(function (d) {
+                                if (d && parseInt(d.count, 10) > 0) {
+                                    document.getElementById('post-view-count-text').textContent = d.count + ' views';
+                                    document.getElementById('post-view-count').style.removeProperty('display');
+                                }
+                            })
+                            .catch(function () {});
+                    });
+                    </script>
+                    
+                      
+                </div>
+                
+                
+                <figure class="post-hero">
+                    <img src="/thumbs/ty-python-type-checker-2026.webp" alt="ty 1.0 Is Here: Astral&#39;s Python Type Checker vs mypy vs Pyright" fetchpriority="high" decoding="async" width="1536" height="1024" />
+                </figure>
+                
+                <div id="ad-post-top" class="ad-container"></div>
+                <script>
+                window.addEventListener('load', function () {
+                    window.atOptions = {
+                        'key': '502480a173cea121c3fa59819e26fc88',
+                        'format': 'iframe',
+                        'height': 90,
+                        'width': 728,
+                        'params': {}
+                    };
+                    var s = document.createElement('script');
+                    s.type = 'text/javascript';
+                    s.src = '//www.highperformanceformat.com/502480a173cea121c3fa59819e26fc88/invoke.js';
+                    document.getElementById('ad-post-top').appendChild(s);
+                });
+                </script>
+
+  
+  
+  
+  
+    
+    
+
+    
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+        
+      
+    
+
+    <div class="series-nav" role="navigation" aria-label="Series navigation">
+      
+      <details class="series-nav-details" >
+        <summary class="series-nav-summary">
+          <span class="series-nav-summary-left">
+            <svg class="series-nav-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+            <span class="series-nav-title">Python</span>
+          </span>
+          <span class="series-nav-badge">11 / 11</span>
+        </summary>
+
+        <ol class="series-nav-list">
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/python-todo-list-cli-app/" class="series-nav-link">
+                <span class="series-nav-num">1</span>
+                <span class="series-nav-name">Build a To-Do List CLI App in Python</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/python-youtube-thumbnail-automation/" class="series-nav-link">
+                <span class="series-nav-num">2</span>
+                <span class="series-nav-name">Automate YouTube Thumbnail Changes with Python</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/install-python3-pycharm-ubuntu/" class="series-nav-link">
+                <span class="series-nav-num">3</span>
+                <span class="series-nav-name">Install Python 3 and PyCharm Community Edition on Ubuntu</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/python-enumerate-zip-filter-map-lambda/" class="series-nav-link">
+                <span class="series-nav-num">4</span>
+                <span class="series-nav-name">5 Powerful Python Functions: enumerate, zip, filter, map and lambda</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/python-ai-agent-from-scratch/" class="series-nav-link">
+                <span class="series-nav-num">5</span>
+                <span class="series-nav-name">Build a Simple AI Agent in Python (No Framework Needed)</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/python-3-14-new-features/" class="series-nav-link">
+                <span class="series-nav-num">6</span>
+                <span class="series-nav-name">Python 3.14: New Features Every Developer Should Know in 2026</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/python-asyncio-guide/" class="series-nav-link">
+                <span class="series-nav-num">7</span>
+                <span class="series-nav-name">Python asyncio in 2026: A Practical Guide to Async/Await</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/claude-opus-5-terminal-ai-agents/" class="series-nav-link">
+                <span class="series-nav-num">8</span>
+                <span class="series-nav-name">Claude Opus 5 and Terminal AI Agents: What Changed for Coding in 2026</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/run-gemma-4-locally/" class="series-nav-link">
+                <span class="series-nav-num">9</span>
+                <span class="series-nav-name">Running Gemma 4 Locally: Open-Source AI On Your Own Hardware in 2026</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/rust-in-cpython-python-3-16/" class="series-nav-link">
+                <span class="series-nav-num">10</span>
+                <span class="series-nav-name">Rust Is Coming to CPython: The Python 3.16 Roadmap Explained</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item series-nav-item--active">
+              
+              <span class="series-nav-link series-nav-link--active" aria-current="page">
+                <span class="series-nav-num">11</span>
+                <span class="series-nav-name">ty 1.0 Is Here: Astral&#39;s Python Type Checker vs mypy vs Pyright</span>
+                <span class="series-nav-here">← here</span>
+              </span>
+              
+            </li>
+          
+        </ol>
+
+        <a href="https://anooptube.in/playlists/python/" class="series-nav-footer-link">
+          View all in "Python" →
+        </a>
+
+      </details>
+    </div>
+
+    <script>
+    (function () {
+      var details = document.querySelector('.series-nav-details');
+      if (!details) return;
+      function scrollActive() {
+        var active = details.querySelector('.series-nav-item--active');
+        var list   = details.querySelector('.series-nav-list');
+        if (!active || !list) return;
+        var itemTop    = active.offsetTop;
+        var listHeight = list.clientHeight;
+        list.scrollTop = itemTop - listHeight / 2 + active.clientHeight / 2;
+      }
+      if (details.open) {
+        scrollActive();
+      } else {
+        details.addEventListener('toggle', function () {
+          if (details.open) scrollActive();
+        }, { once: true });
+      }
+    })();
+    </script>
+  
+
+
+
+                <details class="toc-mobile lg:hidden">
+                    <summary>On this page</summary>
+                    <nav >
+  <ul>
+    <li><a href="#what-is-ty-astrals-python-type-checker-and-language-server">What Is ty? Astral&rsquo;s Python Type Checker and Language Server</a></li>
+    <li><a href="#ty-10-benchmarks-how-fast-is-it-really">ty 1.0 Benchmarks: How Fast Is It Really?</a>
+      <ul>
+        <li><a href="#correctness-not-just-speed">Correctness, not just speed</a></li>
+      </ul>
+    </li>
+    <li><a href="#how-to-install-ty">How to Install ty</a></li>
+    <li><a href="#ty-commands-youll-actually-use">ty Commands You&rsquo;ll Actually Use</a></li>
+    <li><a href="#configuring-ty-in-pyprojecttoml">Configuring ty in pyproject.toml</a>
+      <ul>
+        <li><a href="#suppressing-a-ty-error-on-one-line">Suppressing a ty error on one line</a></li>
+      </ul>
+    </li>
+    <li><a href="#ty-vs-mypy-vs-pyright-the-real-differences">ty vs mypy vs Pyright: The Real Differences</a>
+      <ul>
+        <li><a href="#gradual-typing-done-differently">Gradual typing done differently</a></li>
+        <li><a href="#no-plugins--and-why-thats-mostly-fine">No plugins — and why that&rsquo;s mostly fine</a></li>
+        <li><a href="#third-party-stubs">Third-party stubs</a></li>
+      </ul>
+    </li>
+    <li><a href="#how-to-migrate-from-mypy-to-ty-step-by-step">How to Migrate from mypy to ty (Step by Step)</a>
+      <ul>
+        <li><a href="#step-1-run-it-read-only-first">Step 1: Run it read-only first</a></li>
+        <li><a href="#step-2-install-missing-stubs">Step 2: Install missing stubs</a></li>
+        <li><a href="#step-3-freeze-the-existing-errors">Step 3: Freeze the existing errors</a></li>
+        <li><a href="#step-4-map-your-mypypyright-settings">Step 4: Map your mypy/Pyright settings</a></li>
+        <li><a href="#step-5-run-both-in-ci-for-a-while">Step 5: Run both in CI for a while</a></li>
+      </ul>
+    </li>
+    <li><a href="#setting-up-ty-in-vs-code-neovim-and-pycharm">Setting Up ty in VS Code, Neovim and PyCharm</a></li>
+    <li><a href="#faq-ty-python-type-checker">FAQ: ty Python Type Checker</a>
+      <ul>
+        <li><a href="#is-ty-production-ready">Is ty production-ready?</a></li>
+        <li><a href="#does-ty-replace-ruff">Does ty replace Ruff?</a></li>
+        <li><a href="#will-my-existing--type-ignore-comments-still-work">Will my existing <code># type: ignore</code> comments still work?</a></li>
+        <li><a href="#is-ty-faster-than-mypy">Is ty faster than mypy?</a></li>
+        <li><a href="#should-i-switch-from-pyrightpylance">Should I switch from Pyright/Pylance?</a></li>
+      </ul>
+    </li>
+    <li><a href="#my-take-should-you-switch-to-ty">My Take: Should You Switch to ty?</a></li>
+  </ul>
+</nav>
+                </details>
+                
+                <p>Every Python project I&rsquo;ve worked on eventually hits the same wall: the codebase grows, mypy takes long enough that people stop running it locally, and type checking quietly becomes &ldquo;something CI does.&rdquo; So when Astral — the team behind Ruff and uv — announced on December 1, 2026 that <strong>ty 1.0</strong> is ready for production use, I wanted to know whether it actually changes that situation, or whether it&rsquo;s just another fast tool with rough edges.</p>
+<p>This post covers what ty is, how it compares to mypy and Pyright, how to install and configure it, and — most importantly — how to migrate an existing project without drowning in a thousand new errors on day one.</p>
+<h2 id="what-is-ty-astrals-python-type-checker-and-language-server">What Is ty? Astral&rsquo;s Python Type Checker and Language Server</h2>
+<p>ty is a Python type checker <strong>and</strong> language server, written in Rust. Astral describes it as an alternative to tools like mypy, Pyright and Pyrefly. That double role matters: the same engine that runs <code>ty check</code> in your CI also powers autocompletion, go-to-definition and inline diagnostics in your editor.</p>
+<p>If you&rsquo;ve used Ruff, the pitch will feel familiar. Ruff replaced a stack of Python linters (flake8, isort, pyupgrade and friends) with one very fast binary. uv did the same for pip, virtualenv and pip-tools. ty is the third piece: a fast replacement for the type checker.</p>
+<p>The 1.0 announcement says Astral is &ldquo;ready to recommend it for production use, for all users.&rdquo; That&rsquo;s a notable change from the beta period, where the honest advice was &ldquo;try it, but keep mypy around.&rdquo;</p>
+<p><img src="/blogs-images/ty-python-type-checker-architecture.webp" alt="ty Python type checker architecture showing CLI and language server sharing one Rust engine"></p>
+<h2 id="ty-10-benchmarks-how-fast-is-it-really">ty 1.0 Benchmarks: How Fast Is It Really?</h2>
+<p>Speed is the headline, so let&rsquo;s look at the numbers Astral published (measured on an M3 Max, without caching):</p>
+<ul>
+<li><strong>CLI cold checks:</strong> ty was the fastest type checker on 16 of 18 open-source projects tested. By geometric mean it was 1.46x faster than Pyrefly and 3.56x faster than Zuban — and both of those are also written in Rust.</li>
+<li><strong>Editor diagnostics after an edit:</strong> ty was the fastest language server on 14 of 17 projects, 7.73x faster than Pyrefly and 3.22x faster than Zuban.</li>
+<li><strong>Against mypy and Pyright:</strong> the ty docs claim 10x–100x faster checks than mypy and Pyright.</li>
+</ul>
+<p>Astral also reported a real-world migration: ty is now the default type checker at OpenAI, where the internal switch gave a median 24x speedup and a 73% reduction in peak memory usage.</p>
+<p>Benchmarks are always vendor-published and best-case, so treat these as &ldquo;order of magnitude&rdquo; rather than a promise for your codebase. But even if your project only sees a fraction of that, going from &ldquo;mypy takes 90 seconds&rdquo; to &ldquo;ty takes a few seconds&rdquo; changes behaviour. People actually run a type checker when it&rsquo;s instant.</p>
+<h3 id="correctness-not-just-speed">Correctness, not just speed</h3>
+<p>A fast checker that misses bugs isn&rsquo;t useful. Astral points to the official typing conformance suite (which they call &ldquo;an imperfect proxy&rdquo; for real-world quality). At 1.0, ty has 14 false positives and 13 false negatives, down from 224 and 405 at beta. For comparison, mypy sits at 190 false positives and 109 false negatives on the same suite.</p>
+<h2 id="how-to-install-ty">How to Install ty</h2>
+<p>You have several options. If you already use uv, the fastest way to try it is to run it without installing anything:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">uvx ty check
+</code></pre></div><p>That checks every Python file in the current project. For a real setup, add it as a dev dependency so everyone on the team uses the same version:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">uv add --dev ty
+uv run ty check
+</code></pre></div><p>To upgrade the project&rsquo;s pinned version later:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">uv lock --upgrade-package ty
+</code></pre></div><p>Other install methods from the official docs:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash"><span style="color:#6272a4"># Global install with uv</span>
+uv tool install ty@latest
+
+<span style="color:#6272a4"># pipx</span>
+pipx install ty
+
+<span style="color:#6272a4"># Plain pip</span>
+pip install ty
+
+<span style="color:#6272a4"># Standalone installer (macOS / Linux)</span>
+curl -LsSf https://astral.sh/ty/install.sh | sh
+</code></pre></div><p>There&rsquo;s also a Docker image if you want it in a CI container:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-dockerfile" data-lang="dockerfile"><span style="color:#ff79c6">COPY</span> --from<span style="color:#ff79c6">=</span>ghcr.io/astral-sh/ty:latest /ty /bin/
+</code></pre></div><h2 id="ty-commands-youll-actually-use">ty Commands You&rsquo;ll Actually Use</h2>
+<p>The CLI is small. The commands that matter day to day:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">ty check                    <span style="color:#6272a4"># check the whole project</span>
+ty check src/ tests/        <span style="color:#6272a4"># check specific paths</span>
+ty check --watch            <span style="color:#6272a4"># re-check on file changes</span>
+ty check --fix              <span style="color:#6272a4"># apply available automatic fixes</span>
+ty explain rule invalid-argument-type   <span style="color:#6272a4"># explain what a rule does</span>
+ty server                   <span style="color:#6272a4"># start the language server (editors call this)</span>
+</code></pre></div><p>For CI, the output format flag is useful. GitHub, GitLab, JUnit and SARIF formats are all supported:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">ty check --output-format github
+</code></pre></div><p>By default ty exits with code 1 if it reports any warning or error, so a CI step fails on any diagnostic. If you want warnings to be informational only, set <code>error-on-warning = false</code> under <code>[tool.ty.terminal]</code> in your configuration.</p>
+<p>You can also change rule severity straight from the command line, which is handy for experiments:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">ty check --warn possibly-unresolved-reference --ignore division-by-zero
+</code></pre></div><h2 id="configuring-ty-in-pyprojecttoml">Configuring ty in pyproject.toml</h2>
+<p>ty reads configuration from a <code>[tool.ty]</code> table in <code>pyproject.toml</code>, or from top-level keys in a <code>ty.toml</code> file. Here&rsquo;s a realistic starting configuration:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-toml" data-lang="toml">[tool.ty.environment]
+python-version = <span style="color:#f1fa8c">&#34;3.12&#34;</span>
+
+[tool.ty.rules]
+possibly-unresolved-reference = <span style="color:#f1fa8c">&#34;warn&#34;</span>
+division-by-zero = <span style="color:#f1fa8c">&#34;ignore&#34;</span>
+
+[[tool.ty.overrides]]
+include = [<span style="color:#f1fa8c">&#34;tests/**&#34;</span>, <span style="color:#f1fa8c">&#34;**/test_*.py&#34;</span>]
+
+[tool.ty.overrides.rules]
+missing-attribute = <span style="color:#f1fa8c">&#34;warn&#34;</span>
+</code></pre></div><p>A few things to note:</p>
+<ul>
+<li><strong>Rule severity has three levels:</strong> <code>ignore</code>, <code>warn</code> and <code>error</code>. That&rsquo;s it. If you&rsquo;re coming from Pyright, its &ldquo;information&rdquo; level maps to <code>warn</code>.</li>
+<li><strong><code>all</code> is a special rule name</strong> that sets a default for every rule, so <code>all = &quot;warn&quot;</code> is a quick way to make everything non-blocking during a migration.</li>
+<li><strong>Overrides</strong> let you relax rules for tests or generated code without weakening the rest of the codebase.</li>
+<li><strong>Environment settings</strong> cover the interpreter (<code>python</code>), extra search paths (<code>extra-paths</code>), the target platform (<code>python-platform</code>) and source roots (<code>root</code>).</li>
+</ul>
+<p><img src="/blogs-images/ty-pyproject-toml-configuration-example.webp" alt="ty pyproject.toml configuration with rules and per-file overrides"></p>
+<h3 id="suppressing-a-ty-error-on-one-line">Suppressing a ty error on one line</h3>
+<p>Sometimes the type checker is wrong, or you know something it doesn&rsquo;t. ty&rsquo;s suppression comment looks like this:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">a <span style="color:#ff79c6">=</span> <span style="color:#bd93f9">10</span> <span style="color:#ff79c6">+</span> <span style="color:#f1fa8c">&#34;test&#34;</span>  <span style="color:#6272a4"># ty: ignore[unsupported-operator]</span>
+</code></pre></div><p>Multiple rules on one line are comma-separated:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">sum_three_numbers(<span style="color:#f1fa8c">&#34;one&#34;</span>, <span style="color:#bd93f9">5</span>)  <span style="color:#6272a4"># ty: ignore[missing-argument, invalid-argument-type]</span>
+</code></pre></div><p>The standard PEP 484 <code># type: ignore</code> comment also works, which is good news for migrations — your existing mypy ignores don&rsquo;t break. ty also warns about <strong>unused</strong> suppression comments by default, so stale ignores get flagged instead of piling up forever.</p>
+<h2 id="ty-vs-mypy-vs-pyright-the-real-differences">ty vs mypy vs Pyright: The Real Differences</h2>
+<p>Here&rsquo;s the comparison I wish I&rsquo;d had when deciding whether to switch:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>ty 1.0</th>
+<th>mypy</th>
+<th>Pyright</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Written in</td>
+<td>Rust</td>
+<td>Python (mypyc-compiled)</td>
+<td>TypeScript</td>
+</tr>
+<tr>
+<td>Language server</td>
+<td>Built in</td>
+<td>No (separate tools)</td>
+<td>Built in (Pylance in VS Code)</td>
+</tr>
+<tr>
+<td>Checks unannotated function bodies</td>
+<td>Yes, by default</td>
+<td>Only with <code>--check-untyped-defs</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Plugin system</td>
+<td>No — built-in support for Pydantic, Django, attrs, pytest</td>
+<td>Yes (mypy plugins)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Severity levels</td>
+<td>ignore / warn / error</td>
+<td>error codes on/off</td>
+<td>none / information / warning / error</td>
+</tr>
+<tr>
+<td>Suppression comment</td>
+<td><code># ty: ignore[rule]</code></td>
+<td><code># type: ignore[code]</code></td>
+<td><code># pyright: ignore[rule]</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="gradual-typing-done-differently">Gradual typing done differently</h3>
+<p>The most interesting technical difference is ty&rsquo;s foundation in <strong>gradual and set-theoretic typing</strong>. In practice that shows up in two places.</p>
+<p>First, <strong>intersection types are first-class</strong>. If you narrow a value with two <code>isinstance</code> checks, ty keeps both facts. Astral&rsquo;s example infers <code>Sized &amp; Iterable[int]</code>, where mypy inferred <code>Never</code>, Pyright inferred just <code>Sized</code>, and Pyrefly inferred a union. That means fewer false positives after narrowing, and better autocompletion.</p>
+<p>Second, ty&rsquo;s defaults favour usefulness over strict soundness, but soundness is available as opt-in. For example, the <code>unsound-return</code> rule can flag functions that return partially-<code>Any</code> values like <code>list[Any]</code> — cases that mypy&rsquo;s <code>warn-return-any</code> misses.</p>
+<h3 id="no-plugins--and-why-thats-mostly-fine">No plugins — and why that&rsquo;s mostly fine</h3>
+<p>mypy users with Django or Pydantic projects often rely on mypy plugins. ty has no plugin system, but it ships built-in support for Pydantic, Django, attrs and pytest. If your project depends on a niche mypy plugin, check whether ty understands that library before switching.</p>
+<h3 id="third-party-stubs">Third-party stubs</h3>
+<p>ty doesn&rsquo;t bundle third-party stubs. If you import <code>yaml</code>, install the stub package yourself:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">uv add --dev types-PyYAML
+</code></pre></div><p>ty picks up stub packages from your project&rsquo;s environment automatically.</p>
+<h2 id="how-to-migrate-from-mypy-to-ty-step-by-step">How to Migrate from mypy to ty (Step by Step)</h2>
+<p>The worst way to migrate is to run <code>ty check</code> on a big codebase, see 800 errors, and give up. Here&rsquo;s the approach that works:</p>
+<h3 id="step-1-run-it-read-only-first">Step 1: Run it read-only first</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">uvx ty check
+</code></pre></div><p>Look at the error counts by rule. Often a handful of rules account for most of the noise — usually missing stubs or unannotated third-party code.</p>
+<h3 id="step-2-install-missing-stubs">Step 2: Install missing stubs</h3>
+<p>Fix the <code>unresolved-import</code> style errors by adding the right <code>types-*</code> packages. This alone usually removes a big chunk of the output.</p>
+<h3 id="step-3-freeze-the-existing-errors">Step 3: Freeze the existing errors</h3>
+<p>You don&rsquo;t have to fix everything before adopting ty. Two options:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash"><span style="color:#6272a4"># Option A: add inline ty: ignore comments everywhere in one pass</span>
+ty check --add-ignore
+
+<span style="color:#6272a4"># Option B (preview): record a baseline file so CI only fails on NEW errors</span>
+ty check --update-baseline --baseline ty-baseline.json
+</code></pre></div><p>With a baseline, add <code>baseline = &quot;ty-baseline.json&quot;</code> under <code>[tool.ty]</code>. Note that the baseline feature is marked as <strong>preview</strong> in the docs, so it may change. I prefer the baseline over inline comments because it doesn&rsquo;t touch hundreds of files in one commit.</p>
+<h3 id="step-4-map-your-mypypyright-settings">Step 4: Map your mypy/Pyright settings</h3>
+<p>Translate your existing config. Disabled error codes in mypy (<code>disable_error_code</code>) and <code>reportXyz = &quot;none&quot;</code> in Pyright both become <code>&lt;rule&gt; = &quot;ignore&quot;</code> under <code>[tool.ty.rules]</code>. The ty docs have a &ldquo;coming from mypy or Pyright&rdquo; page with a mapping table.</p>
+<p>If you want strictness close to mypy&rsquo;s <code>--strict</code>, the ty docs recommend starting with:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-toml" data-lang="toml">[tool.ty.rules]
+dynamic-function-decorator-return = <span style="color:#f1fa8c">&#34;error&#34;</span>
+missing-type-argument = <span style="color:#f1fa8c">&#34;error&#34;</span>
+possibly-unresolved-reference = <span style="color:#f1fa8c">&#34;warn&#34;</span>
+unsound-return = <span style="color:#f1fa8c">&#34;error&#34;</span>
+
+[tool.ruff.lint]
+extend-select = [<span style="color:#f1fa8c">&#34;ANN&#34;</span>, <span style="color:#f1fa8c">&#34;PYI&#34;</span>]
+preview = <span style="color:#ff79c6">true</span>
+</code></pre></div><p>Note how missing annotations are left to Ruff&rsquo;s <code>ANN</code> rules rather than the type checker. That split — Ruff for style and annotation coverage, ty for type correctness — is how Astral intends the tools to be used together.</p>
+<h3 id="step-5-run-both-in-ci-for-a-while">Step 5: Run both in CI for a while</h3>
+<p>For a week or two, run mypy and ty side by side. When ty catches everything mypy did (and usually more), remove mypy.</p>
+<h2 id="setting-up-ty-in-vs-code-neovim-and-pycharm">Setting Up ty in VS Code, Neovim and PyCharm</h2>
+<p>Because ty is also a language server, editor setup is where you feel the speed most.</p>
+<p><strong>VS Code:</strong> install the official ty extension from the Marketplace (<code>astral-sh.ty</code>). By default it turns off the Python extension&rsquo;s language server, so you don&rsquo;t get duplicate diagnostics. If you want to keep Pylance for completions and use ty only in CI, set:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-json" data-lang="json">{
+  <span style="color:#ff79c6">&#34;python.languageServer&#34;</span>: <span style="color:#f1fa8c">&#34;Pylance&#34;</span>,
+  <span style="color:#ff79c6">&#34;ty.disableLanguageServices&#34;</span>: <span style="color:#ff79c6">true</span>
+}
+</code></pre></div><p><strong>Neovim 0.11+</strong> with nvim-lspconfig:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-lua" data-lang="lua">vim.lsp.config(<span style="color:#f1fa8c">&#39;ty&#39;</span>, { settings <span style="color:#ff79c6">=</span> { ty <span style="color:#ff79c6">=</span> {} } })
+vim.lsp.enable(<span style="color:#f1fa8c">&#39;ty&#39;</span>)
+</code></pre></div><p><strong>PyCharm:</strong> recent versions have ty under <em>Settings → Python → Tools</em>.</p>
+<p><strong>Anything else:</strong> any editor that speaks LSP can run <code>ty server</code>.</p>
+<p><img src="/blogs-images/ty-language-server-vscode-diagnostics.webp" alt="ty language server inline diagnostics in VS Code editor"></p>
+<h2 id="faq-ty-python-type-checker">FAQ: ty Python Type Checker</h2>
+<h3 id="is-ty-production-ready">Is ty production-ready?</h3>
+<p>Yes, according to Astral as of the 1.0 release on December 1, 2026. Some features, like baseline files and PEP 723 script support, are still marked as preview.</p>
+<h3 id="does-ty-replace-ruff">Does ty replace Ruff?</h3>
+<p>No. Ruff is a linter and formatter; ty is a type checker. They&rsquo;re designed to run together, and the recommended strict setup uses Ruff&rsquo;s <code>ANN</code> rules alongside ty.</p>
+<h3 id="will-my-existing--type-ignore-comments-still-work">Will my existing <code># type: ignore</code> comments still work?</h3>
+<p>Yes. ty honours the standard <code># type: ignore</code>. A bare <code># type: ignore</code> suppresses everything on that line; <code># type: ignore[ty:rule-name]</code> suppresses only that ty rule.</p>
+<h3 id="is-ty-faster-than-mypy">Is ty faster than mypy?</h3>
+<p>Astral&rsquo;s docs claim 10x–100x faster than mypy and Pyright. Your mileage will depend on project size and caching, but even conservative results are a big jump.</p>
+<h3 id="should-i-switch-from-pyrightpylance">Should I switch from Pyright/Pylance?</h3>
+<p>If you&rsquo;re happy with Pylance in VS Code, there&rsquo;s no urgency. The strongest reason to switch is consistency: one engine for the editor and CI, so &ldquo;it&rsquo;s green in my editor but red in CI&rdquo; stops happening.</p>
+<h2 id="my-take-should-you-switch-to-ty">My Take: Should You Switch to ty?</h2>
+<p>For a new project in 2026, I&rsquo;d start with ty from day one — <code>uv add --dev ty</code>, a small <code>[tool.ty]</code> section, done. For an existing project on mypy, the baseline-based migration makes the switch low-risk, and the speed alone pays for the afternoon it takes.</p>
+<p>The one case where I&rsquo;d wait is a project that leans heavily on a custom mypy plugin that ty doesn&rsquo;t understand. Everything else — Django, Pydantic, pytest, attrs — is covered.</p>
+<p>If you&rsquo;re modernising your Python setup, it pairs well with the async patterns from my <a href="/blog/python-asyncio-guide/">Python asyncio guide</a>
+ and the language changes in <a href="/blog/python-3-14-new-features/">Python 3.14</a>
+. Type checking used to be the slow, annoying part of the Python toolchain. With ty, it&rsquo;s finally fast enough to run without thinking about it.</p>
+<div class="post-share-strip">
+    <span class="post-share-label">Share</span>
+
+    
+    <button id="post-copy-btn" class="post-share-btn" onclick="postCopyLink(this)" title="Copy link to clipboard">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+            <path d="M10 13a5 5 0 0 0 7.54 .54l3 -3a5 5 0 0 0 -7.07 -7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0 -7.54 -.54l-3 3a5 5 0 0 0 7.07 7.07l1.71 -1.71"/>
+        </svg>
+        <span id="post-copy-label">Copy link</span>
+    </button>
+
+    
+    <a href="https://twitter.com/intent/tweet?text=ty&#43;1.0&#43;Is&#43;Here%3A&#43;Astral%27s&#43;Python&#43;Type&#43;Checker&#43;vs&#43;mypy&#43;vs&#43;Pyright&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fty-python-type-checker-vs-mypy-pyright%2F"
+       target="_blank" rel="noopener" class="post-share-btn" title="Share on X / Twitter">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        X / Twitter
+    </a>
+
+    
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fanooptube.in%2Fblog%2Fty-python-type-checker-vs-mypy-pyright%2F"
+       target="_blank" rel="noopener" class="post-share-btn" title="Share on LinkedIn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        LinkedIn
+    </a>
+</div>
+
+<script>
+function postCopyLink(btn) {
+    navigator.clipboard.writeText(window.location.href).then(function () {
+        var label = document.getElementById('post-copy-label');
+        btn.classList.add('share-copied');
+        label.textContent = 'Copied!';
+        setTimeout(function () {
+            btn.classList.remove('share-copied');
+            label.textContent = 'Copy link';
+        }, 2000);
+    });
+}
+</script>
+
+
+
+    
+    
+    
+        
+        
+        
+        
+        
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+                
+            
+            
+        
+
+        
+        <div class="post-nav">
+
+            
+            <a href="/blog/rust-in-cpython-python-3-16/" class="post-nav-link">
+                <span class="post-nav-label">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <line x1="19" y1="12" x2="5" y2="12"/>
+                        <polyline points="12 19 5 12 12 5"/>
+                    </svg>
+                    Previous
+                </span>
+                <span class="post-nav-playlist">Python</span>
+                <span class="post-nav-title">Rust Is Coming to CPython: The Python 3.16 Roadmap Explained</span>
+            </a>
+            
+
+            
+
+        </div>
+        
+    
+
+</article>
+
+
+    </div>
+
+    
+    <div class="hidden lg:block lg:col-span-1">
+
+        
+        <div class="toc-widget">
+            <div class="toc-widget-header">
+                <span class="toc-widget-title anooptube-blogtitle-fontFamily-Michroma">Contents</span>
+                <div class="toc-widget-line"></div>
+            </div>
+            <nav id="TableOfContents">
+  <ul>
+    <li><a href="#what-is-ty-astrals-python-type-checker-and-language-server">What Is ty? Astral&rsquo;s Python Type Checker and Language Server</a></li>
+    <li><a href="#ty-10-benchmarks-how-fast-is-it-really">ty 1.0 Benchmarks: How Fast Is It Really?</a>
+      <ul>
+        <li><a href="#correctness-not-just-speed">Correctness, not just speed</a></li>
+      </ul>
+    </li>
+    <li><a href="#how-to-install-ty">How to Install ty</a></li>
+    <li><a href="#ty-commands-youll-actually-use">ty Commands You&rsquo;ll Actually Use</a></li>
+    <li><a href="#configuring-ty-in-pyprojecttoml">Configuring ty in pyproject.toml</a>
+      <ul>
+        <li><a href="#suppressing-a-ty-error-on-one-line">Suppressing a ty error on one line</a></li>
+      </ul>
+    </li>
+    <li><a href="#ty-vs-mypy-vs-pyright-the-real-differences">ty vs mypy vs Pyright: The Real Differences</a>
+      <ul>
+        <li><a href="#gradual-typing-done-differently">Gradual typing done differently</a></li>
+        <li><a href="#no-plugins--and-why-thats-mostly-fine">No plugins — and why that&rsquo;s mostly fine</a></li>
+        <li><a href="#third-party-stubs">Third-party stubs</a></li>
+      </ul>
+    </li>
+    <li><a href="#how-to-migrate-from-mypy-to-ty-step-by-step">How to Migrate from mypy to ty (Step by Step)</a>
+      <ul>
+        <li><a href="#step-1-run-it-read-only-first">Step 1: Run it read-only first</a></li>
+        <li><a href="#step-2-install-missing-stubs">Step 2: Install missing stubs</a></li>
+        <li><a href="#step-3-freeze-the-existing-errors">Step 3: Freeze the existing errors</a></li>
+        <li><a href="#step-4-map-your-mypypyright-settings">Step 4: Map your mypy/Pyright settings</a></li>
+        <li><a href="#step-5-run-both-in-ci-for-a-while">Step 5: Run both in CI for a while</a></li>
+      </ul>
+    </li>
+    <li><a href="#setting-up-ty-in-vs-code-neovim-and-pycharm">Setting Up ty in VS Code, Neovim and PyCharm</a></li>
+    <li><a href="#faq-ty-python-type-checker">FAQ: ty Python Type Checker</a>
+      <ul>
+        <li><a href="#is-ty-production-ready">Is ty production-ready?</a></li>
+        <li><a href="#does-ty-replace-ruff">Does ty replace Ruff?</a></li>
+        <li><a href="#will-my-existing--type-ignore-comments-still-work">Will my existing <code># type: ignore</code> comments still work?</a></li>
+        <li><a href="#is-ty-faster-than-mypy">Is ty faster than mypy?</a></li>
+        <li><a href="#should-i-switch-from-pyrightpylance">Should I switch from Pyright/Pylance?</a></li>
+      </ul>
+    </li>
+    <li><a href="#my-take-should-you-switch-to-ty">My Take: Should You Switch to ty?</a></li>
+  </ul>
+</nav>
+        </div>
+        
+
+        
+        
+                
+                
+
+<div class="recent-widget">
+
+    <div class="recent-widget-header">
+        <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
+        <div class="recent-widget-line"></div>
+    </div>
+    <a href="/blog/ty-python-type-checker-vs-mypy-pyright/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/ty-python-type-checker-2026.webp" alt="ty 1.0 Is Here: Astral&#39;s Python Type Checker vs mypy vs Pyright" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">ty 1.0 Is Here: Astral&#39;s Python Type Checker vs mypy vs Pyright</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 4, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/rust-in-cpython-python-3-16/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/rust-cpython-2026.webp" alt="Rust Is Coming to CPython: The Python 3.16 Roadmap Explained" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Rust Is Coming to CPython: The Python 3.16 Roadmap Explained</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 3, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/run-gemma-4-locally/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/gemma-4-local-2026.webp" alt="Running Gemma 4 Locally: Open-Source AI On Your Own Hardware in 2026" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Running Gemma 4 Locally: Open-Source AI On Your Own Hardware in 2026</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 2, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/hexagonal-architecture-ports-adapters/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/hexagonal-architecture-2026.webp" alt="Hexagonal Architecture (Ports &amp; Adapters) Explained: When to Use It in 2026" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Hexagonal Architecture (Ports &amp; Adapters) Explained: When to Use It in 2026</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 1, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/serverless-webassembly-edge-functions/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/wasm-edge-functions-2026.webp" alt="Serverless and WebAssembly Edge Functions in 2026: A Practical Guide" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Serverless and WebAssembly Edge Functions in 2026: A Practical Guide</div>
+            <div class="recent-post-date">
+                
+  
+    Nov 30, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+
+</div>
+
+<div class="ad-container">
+<script type="text/javascript">
+    atOptions = {
+        'key' : '7bcf1a30bafb5e9c097af1c911fd1119',
+        'format' : 'iframe',
+        'height' : 250,
+        'width' : 300,
+        'params' : {}
+    };
+</script>
+<script async type="text/javascript" src="//www.highperformanceformat.com/7bcf1a30bafb5e9c097af1c911fd1119/invoke.js"></script>
+</div>
+
+            
+        
+
+    </div>
+
+</div>
+
+<script>
+(function () {
+    var tocLinks = document.querySelectorAll('.toc-widget #TableOfContents a');
+    if (!tocLinks.length) return;
+
+    var headings = [];
+    tocLinks.forEach(function (link) {
+        var id = decodeURIComponent(link.getAttribute('href').substring(1));
+        var el = document.getElementById(id);
+        if (el) headings.push({ el: el, link: link });
+    });
+    if (!headings.length) return;
+
+    var activeLink = null;
+    function setActive(link) {
+        if (activeLink === link) return;
+        if (activeLink) activeLink.classList.remove('toc-active');
+        activeLink = link;
+        if (activeLink) {
+            activeLink.classList.add('toc-active');
+            
+            var widget = document.querySelector('.toc-widget');
+            if (widget) {
+                var linkTop = activeLink.offsetTop;
+                var widgetScroll = widget.scrollTop;
+                var widgetHeight = widget.clientHeight;
+                if (linkTop < widgetScroll + 48 || linkTop > widgetScroll + widgetHeight - 48) {
+                    widget.scrollTo({ top: linkTop - widgetHeight / 2, behavior: 'smooth' });
+                }
+            }
+        }
+    }
+
+    
+    setActive(headings[0].link);
+
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                var found = headings.find(function (h) { return h.el === entry.target; });
+                if (found) setActive(found.link);
+            }
+        });
+    }, { rootMargin: '-64px 0px -55% 0px', threshold: 0 });
+
+    headings.forEach(function (h) { observer.observe(h.el); });
+})();
+</script>
+
+
+
+
+
+<div class="container px-4 md:px-6 mx-auto max-w-6xl py-10">
+
+    <div class="section-header mb-6">
+        <h2 class="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 anooptube-blogtitle-fontFamily-Michroma anooptube-letter-spacing-for-michroma whitespace-nowrap">Keep reading</h2>
+        <div class="section-header-line"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/rust-in-cpython-python-3-16/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/rust-cpython-2026.webp" alt="Rust Is Coming to CPython: The Python 3.16 Roadmap Explained" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 3, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/python/" class="card-tag">python</a>
+            
+            <a href="/tags/rust/" class="card-tag">rust</a>
+            
+            <a href="/tags/cpython/" class="card-tag">cpython</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/rust-in-cpython-python-3-16/" class="card-content-link">
+            <h3 class="card-title">Rust Is Coming to CPython: The Python 3.16 Roadmap Explained</h3>
+
+            
+            <div class="card-desc">CPython is adding Rust code ahead of Python 3.16 — here&#39;s the actual PEP timeline, what&#39;s changing under the hood, and what it means for Python developers who&#39;ll never write a line of Rust.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        8 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/python-asyncio-guide/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/python-asyncio.webp" alt="Python asyncio in 2026: A Practical Guide to Async/Await" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Nov 23, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/python/" class="card-tag">python</a>
+            
+            <a href="/tags/asyncio/" class="card-tag">asyncio</a>
+            
+            <a href="/tags/concurrency/" class="card-tag">concurrency</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/python-asyncio-guide/" class="card-content-link">
+            <h3 class="card-title">Python asyncio in 2026: A Practical Guide to Async/Await</h3>
+
+            
+            <div class="card-desc">A practical guide to Python asyncio in 2026 — how the event loop actually works, async/await syntax, tasks, gather, common pitfalls, and when to pick asyncio over threading or multiprocessing.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        10 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/python-3-14-new-features/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/python314.webp" alt="Python 3.14: New Features Every Developer Should Know in 2026" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Aug 19, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/python/" class="card-tag">python</a>
+            
+            <a href="/tags/python3.14/" class="card-tag">python3.14</a>
+            
+            <a href="/tags/programming/" class="card-tag">programming</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/python-3-14-new-features/" class="card-content-link">
+            <h3 class="card-title">Python 3.14: New Features Every Developer Should Know in 2026</h3>
+
+            
+            <div class="card-desc">Python 3.14&#39;s biggest language and runtime changes explained — template strings, free-threaded Python, subinterpreters, lazy annotations, and more.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        9 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/python-ai-agent-from-scratch/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/simple_ai_agent.webp" alt="Build a Simple AI Agent in Python (No Framework Needed)" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Aug 15, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/python/" class="card-tag">python</a>
+            
+            <a href="/tags/ai/" class="card-tag">ai</a>
+            
+            <a href="/tags/agent/" class="card-tag">agent</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/python-ai-agent-from-scratch/" class="card-content-link">
+            <h3 class="card-title">Build a Simple AI Agent in Python (No Framework Needed)</h3>
+
+            
+            <div class="card-desc">Step-by-step guide to building an AI agent in Python from scratch using the ReAct pattern — no LangChain, no LangGraph, just Python and an LLM API.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        15 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/python-enumerate-zip-filter-map-lambda/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/powerful_functions.webp" alt="5 Powerful Python Functions: enumerate, zip, filter, map and lambda" loading="lazy" decoding="async" width="1280" height="720" />
+        
+        <span class="card-date-badge">
+            
+  
+    Mar 10, 24
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/python/" class="card-tag">python</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/python-enumerate-zip-filter-map-lambda/" class="card-content-link">
+            <h3 class="card-title">5 Powerful Python Functions: enumerate, zip, filter, map and lambda</h3>
+
+            
+            <div class="card-desc">Learn 5 built-in Python tools every developer should know (enumerate, zip, filter, map and lambda) with examples and output.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        3 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/install-python3-pycharm-ubuntu/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/pycharm.webp" alt="Install Python 3 and PyCharm Community Edition on Ubuntu" loading="lazy" decoding="async" width="1280" height="720" />
+        
+        <span class="card-date-badge">
+            
+  
+    Feb 20, 24
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/linux/" class="card-tag">linux</a>
+            
+            <a href="/tags/pycharm/" class="card-tag">pycharm</a>
+            
+            <a href="/tags/python/" class="card-tag">python</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/install-python3-pycharm-ubuntu/" class="card-content-link">
+            <h3 class="card-title">Install Python 3 and PyCharm Community Edition on Ubuntu</h3>
+
+            
+            <div class="card-desc">A Step-by-Step Guide: Installing Python 3 on Ubuntu and Configuring PyCharm Community Edition</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        2 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+
+    </div>
+
+</div>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "inLanguage": "en-us",
+  "wordCount":  2064 ,
+  "keywords": "python, ty, type-checking, tooling, productivity",
+  "articleSection": "Python",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://anooptube.in/blog/ty-python-type-checker-vs-mypy-pyright/"
+  },
+  "headline": "ty 1.0 Is Here: Astral's Python Type Checker vs mypy vs Pyright",
+  "description": "Astral's ty 1.0 is production-ready. How it compares to mypy and Pyright, how to install and configure it, and how to migrate an existing project safely.",
+  "datePublished": "2026-12-04T09:00:00\u002b05:30",
+  "dateModified": "2026-12-04T09:00:00\u002b05:30",
+  "author": {
+    "@type": "Person",
+    "@id": "https://anooptube.in/#person",
+    "name": "ANOOP P",
+    "url": "https://anooptube.in/page/about/",
+    "sameAs": [
+      "https://www.youtube.com/anooptube",
+      "https://github.com/Anooppandikashala",
+      "https://www.linkedin.com/in/anooppandikashala/"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "#anooptube",
+    "url": "https://anooptube.in/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://anooptube.in/logo.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://anooptube.in/thumbs/ty-python-type-checker-2026.webp",
+    "width":  1536 ,
+    "height":  1024 
+  },
+  "url": "https://anooptube.in/blog/ty-python-type-checker-vs-mypy-pyright/"
+}
+</script>
+
+
+
+
+    </main>
+<footer class="site-footer mt-12">
+    <div class="container mx-auto max-w-6xl px-6 pt-12 pb-8 grid gap-10 md:grid-cols-4">
+        <div class="md:col-span-2">
+            <a href="https://anooptube.in/" class="inline-block mb-3" aria-label="#anooptube home">
+                <img src="/logo.webp" alt="#anooptube" width="691" height="160" loading="lazy" class="footer-logo logo-light" />
+                <img src="/logo_dark.webp" alt="#anooptube" width="691" height="160" loading="lazy" class="footer-logo logo-dark" />
+            </a>
+            <p class="footer-blurb">Practical programming tutorials on C&#43;&#43;, Python, Flutter, Android, Linux, PostgreSQL, Rust and software design, with free video lessons on YouTube.</p>
+            <ul class="footer-social">
+                <li><a href="https://www.youtube.com/anooptube" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a></li>
+                <li><a href="https://github.com/Anooppandikashala" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a></li>
+                <li><a href="https://www.linkedin.com/in/anooppandikashala/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a></li>
+                <li><a href="https://www.instagram.com/anoop_p_krishnan/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+                <li><a href="https://anooppandikashala.github.io/anoop/" target="_blank" rel="noopener" aria-label="Portfolio"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></a></li>
+                <li><a href="https://www.buymeacoffee.com/anoopp" target="_blank" rel="noopener" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg></a></li>
+            </ul>
+        </div>
+        <nav aria-label="Topics">
+            <h2 class="footer-head">Topics</h2>
+            <ul class="footer-links">
+                
+                <li><a href="/playlists/basics-of-cpp-development/">Basics of CPP Development</a></li>
+                
+                <li><a href="/playlists/python/">Python</a></li>
+                
+                <li><a href="/playlists/linux/">Linux</a></li>
+                
+                <li><a href="/playlists/android/">Android</a></li>
+                
+                <li><a href="/playlists/flutter/">Flutter</a></li>
+                
+                <li><a href="/playlists/modern-cpp-and-systems-programming/">Modern CPP and Systems Programming</a></li>
+                
+                <li><a href="/playlists/postgresql/">PostgreSQL</a></li>
+                
+            </ul>
+        </nav>
+        <nav aria-label="Site">
+            <h2 class="footer-head">Site</h2>
+            <ul class="footer-links">
+                <li><a href="/blog/">All articles</a></li>
+                <li><a href="/tags/">Tags</a></li>
+                <li><a href="/page/about/#projects">Projects</a></li>
+                <li><a href="/page/about/">About</a></li>
+                <li><a href="https://anooptube.in/privacy/">Privacy Policy</a></li>
+                <li><a href="/index.xml">RSS feed</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="footer-bottom">
+        <div class="container mx-auto max-w-6xl px-6 py-5 text-sm">
+            Copyright © 2026 - #anooptube · All rights reserved
+        </div>
+    </div>
+</footer>
+
+<div class="search-ui absolute top-4 left-0 w-full h-full bg-white dark:bg-gray-800 hidden">
+  <div class="container max-w-3xl mx-auto p-12">
+    <div class="relative">
+      <div class="my-4 text-center text-2xl font-bold">Search</div>
+
+      <button class="p-2 absolute right-0 top-0 cursor-pointer close-search bg-transparent border-0" aria-label="Close search">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"
+          stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <label for="search-query" class="sr-only">Search posts</label>
+    <input id="search-query" type="search" class="py-2 px-3 w-full anooptube-corner-rad dark:text-black border dark:border-transparent"
+      placeholder="Enter search query" />
+
+    <div class="search-results text-lg font-medium my-4 hidden">Results</div>
+    <ul class="search-list my-2">
+
+    </ul>
+
+    <div class="no-results text-center my-8 hidden">
+      <div class="text-xl font-semibold mb-2">No results found</div>
+      <p class="font-light text-sm">Try adjusting your search query</p>
+    </div>
+  </div>
+</div>
+
+
+<span class="open-search" style="display:none" aria-hidden="true"></span>
+
+
+
+
+
+<script src="https://anooptube.in/js/scripts.min.js"></script>   
+<script>
+    
+    const darkmode = document.querySelector('.toggle-dark-mode');
+
+    const darkModeIcon = '<svg class="svg-icon" style="width: 1em; height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="M623.709091 46.545455C826.181818 97.745455 977.454545 283.927273 977.454545 505.018182 977.454545 765.672727 768 977.454545 512 977.454545 267.636364 977.454545 67.490909 786.618182 48.872727 542.254545c-2.327273-2.327273-2.327273-4.654545-2.327272-9.30909 0-16.290909 11.636364-27.927273 27.927272-27.927273 13.963636 0 23.272727 9.309091 27.927273 20.945454 51.2 123.345455 172.218182 209.454545 311.854545 209.454546 186.181818 0 337.454545-153.6 337.454546-344.436364 0-121.018182-60.509091-225.745455-153.6-288.581818-9.309091-4.654545-16.290909-16.290909-16.290909-25.6 0-16.290909 13.963636-30.254545 27.927273-30.254545h13.963636z"  /></svg>';
+    const lightModeIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"> <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <circle cx="12" cy="12" r="3" /> <line x1="12" y1="5" x2="12" y2="5.01" /> <line x1="17" y1="7" x2="17" y2="7.01" /> <line x1="19" y1="12" x2="19" y2="12.01" /> <line x1="17" y1="17" x2="17" y2="17.01" /> <line x1="12" y1="19" x2="12" y2="19.01" /> <line x1="7" y1="17" x2="7" y2="7.01" /> <line x1="5" y1="12" x2="5" y2="12.01" /> <line x1="7" y1="7" x2="7" y2="7.01" /> </svg>';
+
+    function syncDarkIcon() {
+        var btn = document.getElementById("anooptube-dark-mode-toggle");
+        var isDark = document.documentElement.classList.contains('dark');
+        btn.innerHTML = isDark ? lightModeIcon : darkModeIcon;
+        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    }
+
+    function toggleDarkMode() {
+        var isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('darkmode', isDark ? 'dark' : 'light'); } catch (e) {}
+        syncDarkIcon();
+    }
+    if (darkmode) {
+        darkmode.addEventListener('click', toggleDarkMode);
+        syncDarkIcon();
+    }
+
+    const highlights = document.querySelectorAll("div.highlight")
+
+    highlights.forEach(div => {
+        const copy = document.createElement("button")
+        copy.innerHTML = 'Copy'
+        copy.addEventListener("click", handleCopyClick)
+
+        const spanCopy = document.createElement("span")
+        spanCopy.innerHTML = 'Copied'
+        spanCopy.setAttribute("class", "custom-tooltip")
+
+        div.append(spanCopy)
+        div.append(copy)
+    });
+
+    const copyToClipboard = str => {
+        const el = document.createElement("textarea")
+        el.value = str
+        el.setAttribute("readonly", "")
+        el.style.position = "absolute"
+        el.style.left = "-9999px"
+        document.body.appendChild(el)
+        const selected =
+            document.getSelection().rangeCount > 0
+            ?
+            document.getSelection().getRangeAt(0)
+            :
+            false
+        el.select()
+        document.execCommand("copy")
+        document.body.removeChild(el)
+        if (selected) {
+            document.getSelection().removeAllRanges()
+            document.getSelection().addRange(selected)
+        }
+    }
+
+    function handleCopyClick(evt) {
+        const { children } = evt.target.parentElement
+        const { innerText } = Array.from(children)[0]
+        copyToClipboard(innerText)
+
+        const parent = evt.target.parentElement
+        var x = parent.getElementsByClassName('custom-tooltip')[0].style.display = 'block'
+        setTimeout(function() {
+            parent.getElementsByClassName('custom-tooltip')[0].style.display = "none";
+        }, 1000);
+    }
+</script>
+
+
+<script>
+    
+    (function () {
+        var bar = document.getElementById('scroll-progress');
+        if (!bar) return;
+        function update() {
+            var scrollTop = window.scrollY || document.documentElement.scrollTop;
+            var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            bar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+        }
+        var ticking = false;
+        window.addEventListener('scroll', function () {
+            if (!ticking) {
+                requestAnimationFrame(function () { update(); ticking = false; });
+                ticking = true;
+            }
+        }, { passive: true });
+        update();
+    })();
+</script>
+
+
+<script>
+    const mobileMenuButton = document.querySelector('.mobile-menu-button')
+    const mobileMenu = document.querySelector('.mobile-menu')
+
+    function toggleMenu() {
+        mobileMenu.classList.toggle('hidden');
+        mobileMenu.classList.toggle('flex');
+    }
+    if (mobileMenu && mobileMenuButton) {
+        mobileMenuButton.addEventListener('click', toggleMenu)
+    }
+</script>
+<button id="back-to-top" aria-label="Back to top">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
+    </button>
+    <script>
+    (function () {
+      var btn = document.getElementById('back-to-top');
+      window.addEventListener('scroll', function () {
+        btn.classList.toggle('back-to-top--visible', window.scrollY > 400);
+      }, { passive: true });
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+    </script>
+</body>
+
+</html>

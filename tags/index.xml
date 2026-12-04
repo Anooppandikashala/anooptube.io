@@ -6,22 +6,58 @@
     <description>Recent content in Tags on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Thu, 03 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 04 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>cpython</title>
-      <link>https://anooptube.in/tags/cpython/</link>
-      <pubDate>Thu, 03 Dec 2026 09:00:00 +0530</pubDate>
+      <title>productivity</title>
+      <link>https://anooptube.in/tags/productivity/</link>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 +0530</pubDate>
       
-      <guid>https://anooptube.in/tags/cpython/</guid>
+      <guid>https://anooptube.in/tags/productivity/</guid>
       <description></description>
     </item>
     
     <item>
       <title>python</title>
       <link>https://anooptube.in/tags/python/</link>
-      <pubDate>Thu, 03 Dec 2026 09:00:00 +0530</pubDate>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/python/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>tooling</title>
+      <link>https://anooptube.in/tags/tooling/</link>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/tooling/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>ty</title>
+      <link>https://anooptube.in/tags/ty/</link>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/ty/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>type-checking</title>
+      <link>https://anooptube.in/tags/type-checking/</link>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/type-checking/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>cpython</title>
+      <link>https://anooptube.in/tags/cpython/</link>
+      <pubDate>Thu, 03 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/cpython/</guid>
       <description></description>
     </item>
     
@@ -319,15 +355,6 @@
       <pubDate>Tue, 24 Nov 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/linux/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>productivity</title>
-      <link>https://anooptube.in/tags/productivity/</link>
-      <pubDate>Tue, 24 Nov 2026 09:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/productivity/</guid>
       <description></description>
     </item>
     

@@ -6,7 +6,16 @@
     <description>Recent content in All Articles on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Thu, 03 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/blog/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 04 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/blog/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>ty 1.0 Is Here: Astral&#39;s Python Type Checker vs mypy vs Pyright</title>
+      <link>https://anooptube.in/blog/ty-python-type-checker-vs-mypy-pyright/</link>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/ty-python-type-checker-vs-mypy-pyright/</guid>
+      <description>Every Python project I&amp;rsquo;ve worked on eventually hits the same wall: the codebase grows, mypy takes long enough that people stop running it locally, and type checking quietly becomes &amp;ldquo;something CI does.&amp;rdquo; So when Astral — the team behind Ruff and uv — announced on December 1, 2026 that ty 1.0 is ready for production use, I wanted to know whether it actually changes that situation, or whether it&amp;rsquo;s just another fast tool with rough edges.</description>
+    </item>
+    
     <item>
       <title>Rust Is Coming to CPython: The Python 3.16 Roadmap Explained</title>
       <link>https://anooptube.in/blog/rust-in-cpython-python-3-16/</link>
