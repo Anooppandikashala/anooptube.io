@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
+
+    <link rel="icon" href="https://anooptube.in/favicon.svg">
+    <link rel="canonical" href="https://anooptube.in/blog/postgresql-19-new-features-repack-upgrade/" />
+
+    <title>PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas | #anooptube</title>
+
+    <script>
+     
+    try { if (localStorage.getItem('darkmode') !== 'light') document.documentElement.classList.add('dark'); }
+    catch (e) { document.documentElement.classList.add('dark'); }
+    </script><meta name="description" content="PostgreSQL 19 is out. A hands-on look at REPACK CONCURRENTLY, faster foreign keys, sequence replication, pg_plan_advice and upgrade gotchas." />
+    <meta name="keywords" content="postgresql 19 new features, postgresql 19 release, repack concurrently postgresql, postgresql repack command, vacuum full replacement, postgresql 19 sequence replication, pg_plan_advice, postgresql 19 upgrade, pg_upgrade postgresql 19, postgresql 19 breaking changes, postgresql 19 foreign key performance, postgresql 19 vs 18" />
+    <meta name="author" content="ANOOP P" /><link rel="stylesheet" href="https://anooptube.in/css/styles.min.cbd5e7222b04ee6ec4b2adf221d658e42b8448faaeb693a28763b13501115360.css" integrity="sha256-y9XnIisE7m7Esq3yIdZY5CuESPqutpOih2OxNQERU2A=" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet" />
+
+    
+    
+
+    <meta property="og:title" content="PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas" />
+<meta property="og:description" content="PostgreSQL 19 is out. A hands-on look at REPACK CONCURRENTLY, faster foreign keys, sequence replication, pg_plan_advice and upgrade gotchas." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://anooptube.in/blog/postgresql-19-new-features-repack-upgrade/" /><meta property="article:section" content="blog" />
+<meta property="article:published_time" content="2026-12-06T09:00:00+05:30" />
+<meta property="article:modified_time" content="2026-12-06T09:00:00+05:30" />
+
+
+
+
+    
+
+    
+    <meta property="og:image" content="https://anooptube.in/thumbs/postgresql-19-2026.webp" />
+    <meta property="og:image:width" content="1536" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:alt" content="PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas" />
+    <meta name="twitter:description" content="PostgreSQL 19 is out. A hands-on look at REPACK CONCURRENTLY, faster foreign keys, sequence replication, pg_plan_advice and upgrade gotchas." />
+    <meta name="twitter:image" content="https://anooptube.in/thumbs/postgresql-19-2026.webp" />
+    <link rel="preload" as="image" href="/thumbs/postgresql-19-2026.webp" fetchpriority="high" />
+
+    
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    
+
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CT7Q0CNLC2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-CT7Q0CNLC2', { 'anonymize_ip': true });
+    </script>
+
+    
+    <script data-goatcounter="https://anooptube.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9749303862760552" crossorigin="anonymous"></script>
+
+    
+    <script>
+    (function () {
+      function scaleAd(container) {
+        var iframe = container.querySelector('iframe');
+        if (!iframe) return;
+        var adW = parseInt(iframe.getAttribute('width') || iframe.offsetWidth || 728, 10);
+        var adH = parseInt(iframe.getAttribute('height') || iframe.offsetHeight || 90, 10);
+        var cW = container.offsetWidth;
+        if (cW > 0 && cW < adW) {
+          var ratio = cW / adW;
+          iframe.style.transform = 'scale(' + ratio + ')';
+          iframe.style.transformOrigin = 'left top';
+          container.style.height = Math.ceil(adH * ratio) + 'px';
+        } else {
+          iframe.style.transform = '';
+          container.style.height = '';
+        }
+      }
+
+      function initAdScaling() {
+        var containers = document.querySelectorAll('.ad-container');
+        if (!containers.length) return;
+        var observer = new MutationObserver(function (mutations) {
+          mutations.forEach(function (m) {
+            m.addedNodes.forEach(function (node) {
+              if (node.nodeType === 1) {
+                var iframe = node.tagName === 'IFRAME' ? node : node.querySelector('iframe');
+                if (iframe) scaleAd(iframe.closest('.ad-container') || iframe.parentElement);
+              }
+            });
+          });
+        });
+        containers.forEach(function (c) {
+          observer.observe(c, { childList: true, subtree: true });
+        });
+        window.addEventListener('resize', function () {
+          containers.forEach(scaleAd);
+        }, { passive: true });
+      }
+
+      document.addEventListener('DOMContentLoaded', initAdScaling);
+    })();
+    </script>
+
+</head><body class="dark:bg-gray-800 dark:text-white relative flex flex-col min-h-screen"><div id="scroll-progress"></div>
+<header class="anooptube-sticky">
+    <div class="container flex max-w-6xl justify-between gap-4 flex-wrap px-6 py-4 mx-auto relative">
+        <a href="https://anooptube.in/" class="capitalize font-extrabold text-2xl flex items-center" aria-label="#anooptube home">
+            <img src="/logo.webp" alt="#anooptube" width="691" height="160" class="max-w-full anooptube-logo logo-light" />
+            <img src="/logo_dark.webp" alt="#anooptube" width="691" height="160" class="max-w-full anooptube-logo logo-dark" />
+        </a>
+
+        <button class="mobile-menu-button md:hidden" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                <line x1="4" y1="8" x2="20" y2="8" />
+                <line x1="4" y1="16" x2="20" y2="16" />
+            </svg>
+        </button>
+
+        <ul id="mobile-menu" class="mobile-menu absolute z-10 px-6 pb-6 md:p-0 top-full left-0 w-full md:w-auto md:relative hidden md:flex flex-col md:flex-row items-end md:items-center gap-4 lg:gap-7 bg-white dark:bg-gray-900">
+
+            
+            <li>
+                <a href="/"
+                  
+                  >
+                  Home
+                </a>
+            </li>
+            
+            <li>
+                <a href="/blog"
+                  
+                  >
+                  Blogs
+                </a>
+            </li>
+            
+            <li>
+                <a href="/page/about/"
+                  
+                  >
+                  About
+                </a>
+            </li>
+            
+            <li>
+                <a href="https://anooppandikashala.github.io/"
+                  target="_blank"
+                  rel="noopener">
+                  Portfolio
+                </a>
+            </li>
+            
+
+            
+
+
+            <li class="grid place-items-center">
+                <a href="/blog/?q=" class="header-search-btn" aria-label="Search articles">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><line x1="21" y1="21" x2="15" y2="15"/></svg>
+                    <span class="md:hidden">Search</span>
+                </a>
+            </li>
+            
+            <li class="grid place-items-center">
+                <button class="toggle-dark-mode cursor-pointer opacity-60 hover:opacity-100 transition-opacity bg-transparent border-0 p-0 leading-none" id="anooptube-dark-mode-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+                </button>
+            </li>
+            
+        </ul>
+    </div>
+</header>
+<main class="flex-1">   
+
+
+
+<div class="container px-4 md:px-6 mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-6">
+    <div class="col-span-3">
+
+        <article class="prose lg:prose-lg anooptube-bg mx-auto my-8 dark:prose-dark px-2 md:px-4"><nav class="post-breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <a href="/blog">Blog</a>
+    
+    
+    
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <a href="/playlists/postgresql/">PostgreSQL</a>
+    
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <span class="post-breadcrumbs-current" title="PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas">PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas</span>
+</nav>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://anooptube.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://anooptube.in/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "PostgreSQL",
+      "item": "https://anooptube.in/playlists/postgresql/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas",
+      "item": "https://anooptube.in/blog/postgresql-19-new-features-repack-upgrade/"
+    }
+    
+  ]
+}
+</script>
+<h1 class="post-title">PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas</h1>
+                <p class="post-lead">PostgreSQL 19 is out. A hands-on look at REPACK CONCURRENTLY, faster foreign keys, sequence replication, pg_plan_advice and upgrade gotchas.</p>
+                
+                <div class="post-meta-strip">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <rect x="4" y="5" width="16" height="16" rx="2"/>
+                            <line x1="16" y1="3" x2="16" y2="7"/>
+                            <line x1="8" y1="3" x2="8" y2="7"/>
+                            <line x1="4" y1="11" x2="20" y2="11"/>
+                        </svg>
+                        
+  
+    December 6, 2026
+  
+
+
+                    </span>
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        8 min read
+                    </span>
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/>
+                            <path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/>
+                            <line x1="3" y1="6" x2="3" y2="19"/>
+                            <line x1="12" y1="6" x2="12" y2="19"/>
+                            <line x1="21" y1="6" x2="21" y2="19"/>
+                        </svg>
+                        1617 words
+                    </span>
+                    
+                    <span class="flex items-center gap-1" id="post-view-count" style="display:none!important">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="2"/>
+                            <path d="M22 12c-2.667 4.667-6 7-10 7s-7.333-2.333-10-7c2.667-4.667 6-7 10-7s7.333 2.333 10 7"/>
+                        </svg>
+                        <span id="post-view-count-text"></span>
+                    </span>
+                    <script>
+                    (window.requestIdleCallback || function(fn){ setTimeout(fn, 200); })(function () {
+                        fetch('https://anooptube.goatcounter.com/counter/' + encodeURIComponent(window.location.pathname) + '.json')
+                            .then(function (r) { return r.ok ? r.json() : null; })
+                            .then(function (d) {
+                                if (d && parseInt(d.count, 10) > 0) {
+                                    document.getElementById('post-view-count-text').textContent = d.count + ' views';
+                                    document.getElementById('post-view-count').style.removeProperty('display');
+                                }
+                            })
+                            .catch(function () {});
+                    });
+                    </script>
+                    
+                      
+                </div>
+                
+                
+                <figure class="post-hero">
+                    <img src="/thumbs/postgresql-19-2026.webp" alt="PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas" fetchpriority="high" decoding="async" width="1536" height="1024" />
+                </figure>
+                
+                <div id="ad-post-top" class="ad-container"></div>
+                <script>
+                window.addEventListener('load', function () {
+                    window.atOptions = {
+                        'key': '502480a173cea121c3fa59819e26fc88',
+                        'format': 'iframe',
+                        'height': 90,
+                        'width': 728,
+                        'params': {}
+                    };
+                    var s = document.createElement('script');
+                    s.type = 'text/javascript';
+                    s.src = '//www.highperformanceformat.com/502480a173cea121c3fa59819e26fc88/invoke.js';
+                    document.getElementById('ad-post-top').appendChild(s);
+                });
+                </script>
+
+  
+  
+  
+  
+    
+    
+
+    
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+        
+      
+    
+
+    <div class="series-nav" role="navigation" aria-label="Series navigation">
+      
+      <details class="series-nav-details" open>
+        <summary class="series-nav-summary">
+          <span class="series-nav-summary-left">
+            <svg class="series-nav-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+            <span class="series-nav-title">PostgreSQL</span>
+          </span>
+          <span class="series-nav-badge">5 / 5</span>
+        </summary>
+
+        <ol class="series-nav-list">
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/postgresql-crud-python-neon/" class="series-nav-link">
+                <span class="series-nav-num">1</span>
+                <span class="series-nav-name">PostgreSQL CRUD App with Python &amp; Neon</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/postgresql-18-pgvector-ai/" class="series-nav-link">
+                <span class="series-nav-num">2</span>
+                <span class="series-nav-name">PostgreSQL 18 and pgvector: Building AI-Native Applications on Postgres in 2026</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/postgresql-indexing-btree-gin-brin-hash/" class="series-nav-link">
+                <span class="series-nav-num">3</span>
+                <span class="series-nav-name">PostgreSQL Indexing Strategies in 2026: B-tree vs GIN vs BRIN vs Hash</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/postgresql-high-availability-patroni-pgbouncer/" class="series-nav-link">
+                <span class="series-nav-num">4</span>
+                <span class="series-nav-name">PostgreSQL High Availability in 2026: Patroni, pgBouncer, and Replication Strategies</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item series-nav-item--active">
+              
+              <span class="series-nav-link series-nav-link--active" aria-current="page">
+                <span class="series-nav-num">5</span>
+                <span class="series-nav-name">PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas</span>
+                <span class="series-nav-here">← here</span>
+              </span>
+              
+            </li>
+          
+        </ol>
+
+        <a href="https://anooptube.in/playlists/postgresql/" class="series-nav-footer-link">
+          View all in "PostgreSQL" →
+        </a>
+
+      </details>
+    </div>
+
+    <script>
+    (function () {
+      var details = document.querySelector('.series-nav-details');
+      if (!details) return;
+      function scrollActive() {
+        var active = details.querySelector('.series-nav-item--active');
+        var list   = details.querySelector('.series-nav-list');
+        if (!active || !list) return;
+        var itemTop    = active.offsetTop;
+        var listHeight = list.clientHeight;
+        list.scrollTop = itemTop - listHeight / 2 + active.clientHeight / 2;
+      }
+      if (details.open) {
+        scrollActive();
+      } else {
+        details.addEventListener('toggle', function () {
+          if (details.open) scrollActive();
+        }, { once: true });
+      }
+    })();
+    </script>
+  
+
+
+
+                <details class="toc-mobile lg:hidden">
+                    <summary>On this page</summary>
+                    <nav >
+  <ul>
+    <li><a href="#postgresql-19-at-a-glance">PostgreSQL 19 at a Glance</a></li>
+    <li><a href="#repack-the-replacement-for-vacuum-full-and-cluster">REPACK: The Replacement for VACUUM FULL and CLUSTER</a>
+      <ul>
+        <li><a href="#how-repack-concurrently-works">How REPACK CONCURRENTLY works</a></li>
+        <li><a href="#repack-concurrently-limitations">REPACK CONCURRENTLY limitations</a></li>
+      </ul>
+    </li>
+    <li><a href="#faster-foreign-key-inserts">Faster Foreign Key Inserts</a></li>
+    <li><a href="#logical-replication-of-sequences">Logical Replication of Sequences</a></li>
+    <li><a href="#pg_plan_advice-stabilising-query-plans">pg_plan_advice: Stabilising Query Plans</a></li>
+    <li><a href="#sni-support-with-pg_hostsconf">SNI Support with pg_hosts.conf</a></li>
+    <li><a href="#postgresql-19-upgrade-gotchas-check-these-before-pg_upgrade">PostgreSQL 19 Upgrade Gotchas: Check These Before pg_upgrade</a></li>
+    <li><a href="#faq-postgresql-19">FAQ: PostgreSQL 19</a>
+      <ul>
+        <li><a href="#when-was-postgresql-19-released">When was PostgreSQL 19 released?</a></li>
+        <li><a href="#does-repack-replace-pg_repack">Does REPACK replace pg_repack?</a></li>
+        <li><a href="#are-vacuum-full-and-cluster-removed">Are VACUUM FULL and CLUSTER removed?</a></li>
+        <li><a href="#do-i-need-to-change-my-application-for-faster-foreign-keys">Do I need to change my application for faster foreign keys?</a></li>
+        <li><a href="#should-i-upgrade-to-postgresql-19-now">Should I upgrade to PostgreSQL 19 now?</a></li>
+      </ul>
+    </li>
+    <li><a href="#final-thoughts">Final Thoughts</a></li>
+  </ul>
+</nav>
+                </details>
+                
+                <p>PostgreSQL 19 was released on November 19, 2026. I&rsquo;ve been running Postgres in production long enough to have a short list of things I always wished it did better: reclaiming bloated tables without locking them, keeping sequences in sync during logical-replication upgrades, and stopping the planner from suddenly picking a terrible plan at 2 a.m. PostgreSQL 19 makes progress on all three.</p>
+<p>This post skips the marketing summary and goes through the features developers will actually use, with the real syntax, plus the migration changes you need to check before upgrading.</p>
+<h2 id="postgresql-19-at-a-glance">PostgreSQL 19 at a Glance</h2>
+<p>The headline features from the release announcement:</p>
+<ul>
+<li><strong><code>REPACK</code></strong> — a new command that replaces both <code>VACUUM FULL</code> and <code>CLUSTER</code>, with a <code>CONCURRENTLY</code> option.</li>
+<li><strong>Faster foreign key checks</strong> — bulk inserts were nearly 2x faster in the project&rsquo;s testing.</li>
+<li><strong>Logical replication of sequences.</strong></li>
+<li><strong><code>pg_plan_advice</code></strong> — an extension to capture and stabilise query plans.</li>
+<li><strong><code>effective_wal_level</code></strong> — enabling logical replication no longer requires a restart for <code>wal_level</code>.</li>
+<li><strong><code>WAIT FOR LSN</code></strong> — read-your-writes consistency on standbys.</li>
+<li><strong>Parallel index vacuuming in autovacuum</strong>, plus a new scoring system for table priority.</li>
+<li><strong>New monitoring views</strong> like <code>pg_stat_lock</code>, <code>pg_stat_recovery</code> and <code>pg_stat_autovacuum_scores</code>, and an <code>IO</code> option for <code>EXPLAIN ANALYZE</code>.</li>
+<li><strong>SNI support</strong> via a new <code>pg_hosts.conf</code> file.</li>
+<li><strong>Developer features:</strong> <code>INSERT ... ON CONFLICT DO SELECT</code>, <code>COPY</code> output as JSON, <code>IGNORE NULLS</code> for window functions, and <code>random()</code> for dates and timestamps.</li>
+</ul>
+<p>If you followed the PostgreSQL 19 betas, note that some features discussed during the cycle did not make it into the final release. Check the official release notes before relying on anything you read about during beta.</p>
+<p><img src="/blogs-images/postgresql-19-new-features-overview.webp" alt="PostgreSQL 19 new features overview diagram REPACK replication monitoring"></p>
+<h2 id="repack-the-replacement-for-vacuum-full-and-cluster">REPACK: The Replacement for VACUUM FULL and CLUSTER</h2>
+<p>Table bloat is one of the most common Postgres pain points. Regular <code>VACUUM</code> marks dead rows as reusable but doesn&rsquo;t shrink the table file. Getting the disk space back meant <code>VACUUM FULL</code> or <code>CLUSTER</code>, both of which hold an <code>ACCESS EXCLUSIVE</code> lock for the whole operation — no reads, no writes, for as long as the rewrite takes. On a large table, that&rsquo;s an outage. That&rsquo;s why tools like <code>pg_repack</code> became standard kit.</p>
+<p>PostgreSQL 19 brings this into core with the <code>REPACK</code> command. Its syntax:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-sql" data-lang="sql">REPACK [ ( <span style="color:#ff79c6">option</span> [, ...] ) ] [ table_and_columns [ <span style="color:#ff79c6">USING</span> <span style="color:#ff79c6">INDEX</span> [ index_name ] ] ]
+REPACK [ ( <span style="color:#ff79c6">option</span> [, ...] ) ] <span style="color:#ff79c6">USING</span> <span style="color:#ff79c6">INDEX</span>
+</code></pre></div><p>The options are <code>VERBOSE</code>, <code>ANALYZE</code> and <code>CONCURRENTLY</code>. Some examples from the documentation:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-sql" data-lang="sql"><span style="color:#6272a4">-- Rewrite a table to reclaim space (like VACUUM FULL)
+</span><span style="color:#6272a4"></span>REPACK employees;
+
+<span style="color:#6272a4">-- Rewrite and physically order by an index (like CLUSTER)
+</span><span style="color:#6272a4"></span>REPACK employees <span style="color:#ff79c6">USING</span> <span style="color:#ff79c6">INDEX</span> employees_ind;
+
+<span style="color:#6272a4">-- Do it without blocking reads and writes for the bulk of the work
+</span><span style="color:#6272a4"></span>REPACK (CONCURRENTLY) employees <span style="color:#ff79c6">USING</span> <span style="color:#ff79c6">INDEX</span>;
+
+<span style="color:#6272a4">-- Repack and analyze, with progress output
+</span><span style="color:#6272a4"></span>REPACK (<span style="color:#ff79c6">ANALYZE</span>, <span style="color:#ff79c6">VERBOSE</span>) cases (district, case_nr);
+</code></pre></div><p><code>VACUUM FULL</code> and <code>CLUSTER</code> still work — the release notes say they&rsquo;re retained for compatibility — but <code>REPACK</code> is the command to learn going forward. Progress is visible in the <code>pg_stat_progress_repack</code> view.</p>
+<h3 id="how-repack-concurrently-works">How REPACK CONCURRENTLY works</h3>
+<p>Without <code>CONCURRENTLY</code>, <code>REPACK</code> takes an <code>ACCESS EXCLUSIVE</code> lock for the whole run. With <code>CONCURRENTLY</code>, the bulk of the work runs under a much weaker <code>SHARE UPDATE EXCLUSIVE</code> lock, so normal reads and writes continue. Changes made during the rebuild are captured with <strong>logical decoding</strong> and applied before the final swap, which needs a brief <code>ACCESS EXCLUSIVE</code> lock.</p>
+<h3 id="repack-concurrently-limitations">REPACK CONCURRENTLY limitations</h3>
+<p>Because it relies on logical decoding, <code>CONCURRENTLY</code> has real restrictions. It is <strong>not</strong> allowed on:</p>
+<ul>
+<li>tables without a primary key or index-based replica identity</li>
+<li>partitioned tables</li>
+<li><code>UNLOGGED</code> tables</li>
+<li>materialized views</li>
+<li>system and TOAST tables</li>
+<li>inside a transaction block</li>
+</ul>
+<p>It also needs a free slot under the <code>max_repack_replication_slots</code> setting, and the command fails if more than about 104 million rows are concurrently updated or deleted during the run. <code>REPACK</code> also refuses tables with invalid indexes, so clean those up first. You need the <code>MAINTAIN</code> privilege on the table.</p>
+<p>For most OLTP tables with a primary key, though, this means bloat cleanup becomes a routine maintenance task rather than a scheduled outage.</p>
+<h2 id="faster-foreign-key-inserts">Faster Foreign Key Inserts</h2>
+<p>The release notes describe this simply as improved performance of foreign key constraint checks, and the announcement says bulk inserts were nearly 2x faster in testing. You don&rsquo;t need to change anything to benefit — schemas with lots of foreign keys (which is most normalised schemas) get faster inserts after upgrading. As always, measure on your own workload rather than assuming the headline number.</p>
+<h2 id="logical-replication-of-sequences">Logical Replication of Sequences</h2>
+<p>This one fixes a long-standing annoyance. Logical replication has never replicated sequence values, so after a logical-replication-based upgrade or migration you had to manually bump every sequence on the new server — or watch inserts fail with duplicate key errors the moment you cut over.</p>
+<p>In PostgreSQL 19, publications can include sequences. On the publisher:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-sql" data-lang="sql"><span style="color:#ff79c6">CREATE</span> PUBLICATION pub1 <span style="color:#ff79c6">FOR</span> <span style="color:#ff79c6">ALL</span> SEQUENCES;
+</code></pre></div><p>On the subscriber, <code>CREATE SUBSCRIPTION</code> with the default <code>copy_data = true</code> copies initial sequence values. To resync values later — for example, right before a cutover:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-sql" data-lang="sql"><span style="color:#ff79c6">ALTER</span> SUBSCRIPTION sub1 REFRESH SEQUENCES;
+</code></pre></div><p><code>ALTER SUBSCRIPTION ... REFRESH PUBLICATION</code> picks up only newly added sequences, while <code>REFRESH SEQUENCES</code> resyncs all of them. A few notes:</p>
+<ul>
+<li>The publisher must be PostgreSQL 19 or later.</li>
+<li>Sequence definitions must match on both sides, or the sync worker logs an error and retries. Fix mismatches with <code>ALTER SEQUENCE</code>.</li>
+</ul>
+<p>Combined with <code>effective_wal_level</code> (no restart needed to turn on logical replication), zero-downtime major-version upgrades get noticeably less fiddly. If you run HA setups like the ones in my <a href="/blog/postgresql-high-availability-patroni-pgbouncer/">PostgreSQL high availability guide</a>
+, this is the feature to test first.</p>
+<p><img src="/blogs-images/postgresql-19-sequence-logical-replication.webp" alt="PostgreSQL 19 logical replication of sequences publisher subscriber diagram"></p>
+<h2 id="pg_plan_advice-stabilising-query-plans">pg_plan_advice: Stabilising Query Plans</h2>
+<p>Every Postgres user has a story about a query that was fast for months and then suddenly slow because the planner changed its mind after a statistics update. PostgreSQL 19 adds the <code>pg_plan_advice</code> extension to help with this.</p>
+<p>Load it via <code>shared_preload_libraries</code> (needs a restart), <code>session_preload_libraries</code>, or <code>LOAD</code> in a session. Then <code>EXPLAIN</code> gains a <code>PLAN_ADVICE</code> option:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-sql" data-lang="sql"><span style="color:#ff79c6">EXPLAIN</span> (COSTS <span style="color:#ff79c6">OFF</span>, PLAN_ADVICE)
+    <span style="color:#ff79c6">SELECT</span> <span style="color:#ff79c6">*</span> <span style="color:#ff79c6">FROM</span> join_fact f <span style="color:#ff79c6">JOIN</span> join_dim d <span style="color:#ff79c6">ON</span> f.dim_id <span style="color:#ff79c6">=</span> d.id;
+</code></pre></div><p>The output includes a &ldquo;Generated Plan Advice&rdquo; section with tags such as <code>JOIN_ORDER(f d)</code>, <code>HASH_JOIN(d)</code> and <code>SEQ_SCAN(f d)</code>. You can then supply advice to steer the planner:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-sql" data-lang="sql"><span style="color:#ff79c6">SET</span> pg_plan_advice.advice <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#39;JOIN_ORDER(f d)&#39;</span>;
+</code></pre></div><p>Important caveat from the docs: advice only <strong>constrains</strong> the planner. It can&rsquo;t force a plan the planner wouldn&rsquo;t otherwise consider, and it doesn&rsquo;t control aggregation or set operations. Think of it as &ldquo;keep doing what worked,&rdquo; not full plan hints. Good indexes still matter more — see my <a href="/blog/postgresql-indexing-btree-gin-brin-hash/">PostgreSQL indexing strategies</a>
+ post for that side of the problem.</p>
+<h2 id="sni-support-with-pg_hostsconf">SNI Support with pg_hosts.conf</h2>
+<p>If you host several databases behind one IP with different TLS certificates, PostgreSQL 19 supports server-side SNI. It&rsquo;s enabled with the <code>ssl_sni</code> parameter and configured in <code>pg_hosts.conf</code> in the data directory. Each line maps a hostname to a certificate and key:</p>
+<pre tabindex="0"><code>hostname  SSL_certificate  SSL_key  [ SSL_CA_certificate  [ ... ] ]
+</code></pre><p>Hostnames match case-insensitively. Two special values exist: <code>/no_sni/</code> for clients that don&rsquo;t send SNI, and <code>*</code> as a default. If the file is non-empty, it takes precedence over <code>ssl_cert_file</code> and <code>ssl_key_file</code>.</p>
+<h2 id="postgresql-19-upgrade-gotchas-check-these-before-pg_upgrade">PostgreSQL 19 Upgrade Gotchas: Check These Before pg_upgrade</h2>
+<p>As with every major version, you need <code>pg_dump</code>/restore, <code>pg_upgrade</code>, or logical replication to move from an older release. These are the migration notes I&rsquo;d check first:</p>
+<ol>
+<li><strong>RADIUS authentication is removed.</strong> The release notes call RADIUS over UDP &ldquo;unfixably insecure.&rdquo; If you use it, plan a replacement before upgrading.</li>
+<li><strong><code>standard_conforming_strings</code> is forced on.</strong> Dumps taken with <code>standard_conforming_strings = off</code> won&rsquo;t load.</li>
+<li><strong><code>max_locks_per_transaction</code> default doubled from 64 to 128,</strong> and per the release notes, if you set it explicitly you effectively need to double your value too.</li>
+<li><strong>JIT is disabled by default.</strong> If you rely on JIT for analytical queries, turn it back on explicitly.</li>
+<li><strong>MD5 password auth now emits a warning</strong> after successful login (controlled by <code>md5_password_warnings</code>). Good time to move to SCRAM.</li>
+<li><strong><code>io_workers</code> is gone,</strong> replaced by <code>io_min_workers</code> and <code>io_max_workers</code> for adaptive I/O workers.</li>
+<li><strong><code>json_array()</code> with no rows now returns <code>[]</code></strong> instead of <code>NULL</code>. Check application code that tests for <code>NULL</code>.</li>
+<li><strong><code>pg_upgrade</code> refuses some clusters:</strong> those with carriage returns or line feeds in database, role or tablespace names, and those with <code>btree_gist</code> indexes on <code>inet</code>/<code>cidr</code> columns.</li>
+<li><strong>Reindex text search and <code>pg_trgm</code> indexes</strong> after <code>pg_upgrade</code> if you use non-libc locale providers, as recommended by the release notes.</li>
+<li><strong>Parallel vacuum may be slower</strong> because leaders and workers now share the cost-based delay budget.</li>
+</ol>
+<p>None of these are exotic, but items 1, 3 and 7 are the kind that cause a &ldquo;why did this break after the upgrade&rdquo; incident.</p>
+<p><img src="/blogs-images/postgresql-19-upgrade-checklist.webp" alt="PostgreSQL 19 pg_upgrade checklist for breaking changes"></p>
+<h2 id="faq-postgresql-19">FAQ: PostgreSQL 19</h2>
+<h3 id="when-was-postgresql-19-released">When was PostgreSQL 19 released?</h3>
+<p>November 19, 2026.</p>
+<h3 id="does-repack-replace-pg_repack">Does REPACK replace pg_repack?</h3>
+<p>For many use cases, yes. <code>REPACK (CONCURRENTLY)</code> covers the core job of rebuilding a table without long locks. Check the limitations above — tables without a primary key or index-based replica identity still can&rsquo;t use <code>CONCURRENTLY</code>.</p>
+<h3 id="are-vacuum-full-and-cluster-removed">Are VACUUM FULL and CLUSTER removed?</h3>
+<p>No. They&rsquo;re retained for compatibility, but <code>REPACK</code> is the new unified command.</p>
+<h3 id="do-i-need-to-change-my-application-for-faster-foreign-keys">Do I need to change my application for faster foreign keys?</h3>
+<p>No. The improvement is internal; upgrade and your inserts benefit.</p>
+<h3 id="should-i-upgrade-to-postgresql-19-now">Should I upgrade to PostgreSQL 19 now?</h3>
+<p>For new projects, start on 19. For production, the usual advice applies: wait for the first minor release or two, test with your workload, and walk through the migration notes.</p>
+<h2 id="final-thoughts">Final Thoughts</h2>
+<p>PostgreSQL 19 is a maintenance-and-operations release more than a flashy one, and that&rsquo;s exactly what makes it valuable. <code>REPACK (CONCURRENTLY)</code> turns bloat cleanup from an outage into a routine job, sequence replication removes the most annoying step of logical-replication upgrades, and <code>pg_plan_advice</code> gives you a tool against surprise plan changes.</p>
+<p>If you&rsquo;re building AI features on Postgres, my <a href="/blog/postgresql-18-pgvector-ai/">PostgreSQL 18 and pgvector</a>
+ post still applies — and those bloat-prone embedding tables are exactly where <code>REPACK</code> will help.</p>
+<div class="post-share-strip">
+    <span class="post-share-label">Share</span>
+
+    
+    <button id="post-copy-btn" class="post-share-btn" onclick="postCopyLink(this)" title="Copy link to clipboard">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+            <path d="M10 13a5 5 0 0 0 7.54 .54l3 -3a5 5 0 0 0 -7.07 -7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0 -7.54 -.54l-3 3a5 5 0 0 0 7.07 7.07l1.71 -1.71"/>
+        </svg>
+        <span id="post-copy-label">Copy link</span>
+    </button>
+
+    
+    <a href="https://twitter.com/intent/tweet?text=PostgreSQL&#43;19&#43;for&#43;Developers%3A&#43;REPACK&#43;CONCURRENTLY%2C&#43;Sequence&#43;Replication&#43;and&#43;Upgrade&#43;Gotchas&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fpostgresql-19-new-features-repack-upgrade%2F"
+       target="_blank" rel="noopener" class="post-share-btn" title="Share on X / Twitter">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        X / Twitter
+    </a>
+
+    
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fanooptube.in%2Fblog%2Fpostgresql-19-new-features-repack-upgrade%2F"
+       target="_blank" rel="noopener" class="post-share-btn" title="Share on LinkedIn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        LinkedIn
+    </a>
+</div>
+
+<script>
+function postCopyLink(btn) {
+    navigator.clipboard.writeText(window.location.href).then(function () {
+        var label = document.getElementById('post-copy-label');
+        btn.classList.add('share-copied');
+        label.textContent = 'Copied!';
+        setTimeout(function () {
+            btn.classList.remove('share-copied');
+            label.textContent = 'Copy link';
+        }, 2000);
+    });
+}
+</script>
+
+
+
+    
+    
+    
+        
+        
+        
+        
+        
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+                
+            
+            
+        
+
+        
+        <div class="post-nav">
+
+            
+            <a href="/blog/postgresql-high-availability-patroni-pgbouncer/" class="post-nav-link">
+                <span class="post-nav-label">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <line x1="19" y1="12" x2="5" y2="12"/>
+                        <polyline points="12 19 5 12 12 5"/>
+                    </svg>
+                    Previous
+                </span>
+                <span class="post-nav-playlist">PostgreSQL</span>
+                <span class="post-nav-title">PostgreSQL High Availability in 2026: Patroni, pgBouncer, and Replication Strategies</span>
+            </a>
+            
+
+            
+
+        </div>
+        
+    
+
+</article>
+
+
+    </div>
+
+    
+    <div class="hidden lg:block lg:col-span-1">
+
+        
+        <div class="toc-widget">
+            <div class="toc-widget-header">
+                <span class="toc-widget-title anooptube-blogtitle-fontFamily-Michroma">Contents</span>
+                <div class="toc-widget-line"></div>
+            </div>
+            <nav id="TableOfContents">
+  <ul>
+    <li><a href="#postgresql-19-at-a-glance">PostgreSQL 19 at a Glance</a></li>
+    <li><a href="#repack-the-replacement-for-vacuum-full-and-cluster">REPACK: The Replacement for VACUUM FULL and CLUSTER</a>
+      <ul>
+        <li><a href="#how-repack-concurrently-works">How REPACK CONCURRENTLY works</a></li>
+        <li><a href="#repack-concurrently-limitations">REPACK CONCURRENTLY limitations</a></li>
+      </ul>
+    </li>
+    <li><a href="#faster-foreign-key-inserts">Faster Foreign Key Inserts</a></li>
+    <li><a href="#logical-replication-of-sequences">Logical Replication of Sequences</a></li>
+    <li><a href="#pg_plan_advice-stabilising-query-plans">pg_plan_advice: Stabilising Query Plans</a></li>
+    <li><a href="#sni-support-with-pg_hostsconf">SNI Support with pg_hosts.conf</a></li>
+    <li><a href="#postgresql-19-upgrade-gotchas-check-these-before-pg_upgrade">PostgreSQL 19 Upgrade Gotchas: Check These Before pg_upgrade</a></li>
+    <li><a href="#faq-postgresql-19">FAQ: PostgreSQL 19</a>
+      <ul>
+        <li><a href="#when-was-postgresql-19-released">When was PostgreSQL 19 released?</a></li>
+        <li><a href="#does-repack-replace-pg_repack">Does REPACK replace pg_repack?</a></li>
+        <li><a href="#are-vacuum-full-and-cluster-removed">Are VACUUM FULL and CLUSTER removed?</a></li>
+        <li><a href="#do-i-need-to-change-my-application-for-faster-foreign-keys">Do I need to change my application for faster foreign keys?</a></li>
+        <li><a href="#should-i-upgrade-to-postgresql-19-now">Should I upgrade to PostgreSQL 19 now?</a></li>
+      </ul>
+    </li>
+    <li><a href="#final-thoughts">Final Thoughts</a></li>
+  </ul>
+</nav>
+        </div>
+        
+
+        
+        
+                
+                
+
+<div class="recent-widget">
+
+    <div class="recent-widget-header">
+        <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
+        <div class="recent-widget-line"></div>
+    </div>
+    <a href="/blog/cpp26-reflection-gcc-16-tutorial/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/cpp26-reflection-gcc16.webp" alt="C&#43;&#43;26 Reflection Hands-On with GCC 16: Enum to String, Struct Iteration and More" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">C&#43;&#43;26 Reflection Hands-On with GCC 16: Enum to String, Struct Iteration and More</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 7, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/postgresql-19-new-features-repack-upgrade/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/postgresql-19-2026.webp" alt="PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 6, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/flutter-3-50-material-ui-cupertino-ui-migration/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/flutter-3-50-migration-2026.webp" alt="Flutter 3.50 Migration Guide: Moving to material_ui, cupertino_ui and package:web" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Flutter 3.50 Migration Guide: Moving to material_ui, cupertino_ui and package:web</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 5, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/ty-python-type-checker-vs-mypy-pyright/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/ty-python-type-checker-2026.webp" alt="ty 1.0 Is Here: Astral&#39;s Python Type Checker vs mypy vs Pyright" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">ty 1.0 Is Here: Astral&#39;s Python Type Checker vs mypy vs Pyright</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 4, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/rust-in-cpython-python-3-16/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/rust-cpython-2026.webp" alt="Rust Is Coming to CPython: The Python 3.16 Roadmap Explained" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Rust Is Coming to CPython: The Python 3.16 Roadmap Explained</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 3, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+
+</div>
+
+<div class="ad-container">
+<script type="text/javascript">
+    atOptions = {
+        'key' : '7bcf1a30bafb5e9c097af1c911fd1119',
+        'format' : 'iframe',
+        'height' : 250,
+        'width' : 300,
+        'params' : {}
+    };
+</script>
+<script async type="text/javascript" src="//www.highperformanceformat.com/7bcf1a30bafb5e9c097af1c911fd1119/invoke.js"></script>
+</div>
+
+            
+        
+
+    </div>
+
+</div>
+
+<script>
+(function () {
+    var tocLinks = document.querySelectorAll('.toc-widget #TableOfContents a');
+    if (!tocLinks.length) return;
+
+    var headings = [];
+    tocLinks.forEach(function (link) {
+        var id = decodeURIComponent(link.getAttribute('href').substring(1));
+        var el = document.getElementById(id);
+        if (el) headings.push({ el: el, link: link });
+    });
+    if (!headings.length) return;
+
+    var activeLink = null;
+    function setActive(link) {
+        if (activeLink === link) return;
+        if (activeLink) activeLink.classList.remove('toc-active');
+        activeLink = link;
+        if (activeLink) {
+            activeLink.classList.add('toc-active');
+            
+            var widget = document.querySelector('.toc-widget');
+            if (widget) {
+                var linkTop = activeLink.offsetTop;
+                var widgetScroll = widget.scrollTop;
+                var widgetHeight = widget.clientHeight;
+                if (linkTop < widgetScroll + 48 || linkTop > widgetScroll + widgetHeight - 48) {
+                    widget.scrollTo({ top: linkTop - widgetHeight / 2, behavior: 'smooth' });
+                }
+            }
+        }
+    }
+
+    
+    setActive(headings[0].link);
+
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                var found = headings.find(function (h) { return h.el === entry.target; });
+                if (found) setActive(found.link);
+            }
+        });
+    }, { rootMargin: '-64px 0px -55% 0px', threshold: 0 });
+
+    headings.forEach(function (h) { observer.observe(h.el); });
+})();
+</script>
+
+
+
+
+
+<div class="container px-4 md:px-6 mx-auto max-w-6xl py-10">
+
+    <div class="section-header mb-6">
+        <h2 class="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 anooptube-blogtitle-fontFamily-Michroma anooptube-letter-spacing-for-michroma whitespace-nowrap">Keep reading</h2>
+        <div class="section-header-line"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/postgresql-indexing-btree-gin-brin-hash/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/postgresql-indexing.webp" alt="PostgreSQL Indexing Strategies in 2026: B-tree vs GIN vs BRIN vs Hash" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Nov 21, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/postgresql/" class="card-tag">postgresql</a>
+            
+            <a href="/tags/postgres/" class="card-tag">postgres</a>
+            
+            <a href="/tags/database/" class="card-tag">database</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/postgresql-indexing-btree-gin-brin-hash/" class="card-content-link">
+            <h3 class="card-title">PostgreSQL Indexing Strategies in 2026: B-tree vs GIN vs BRIN vs Hash</h3>
+
+            
+            <div class="card-desc">A practical guide to PostgreSQL index types in 2026 — when to reach for B-tree, GIN, GiST, BRIN, or Hash, with real query examples and EXPLAIN ANALYZE output.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        11 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/postgresql-high-availability-patroni-pgbouncer/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/postgresql-ha.webp" alt="PostgreSQL High Availability in 2026: Patroni, pgBouncer, and Replication Strategies" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Nov 25, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/postgresql/" class="card-tag">postgresql</a>
+            
+            <a href="/tags/postgres/" class="card-tag">postgres</a>
+            
+            <a href="/tags/database/" class="card-tag">database</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/postgresql-high-availability-patroni-pgbouncer/" class="card-content-link">
+            <h3 class="card-title">PostgreSQL High Availability in 2026: Patroni, pgBouncer, and Replication Strategies</h3>
+
+            
+            <div class="card-desc">A practical guide to PostgreSQL high availability in 2026 — streaming replication, automated failover with Patroni, connection pooling with pgBouncer, and avoiding split-brain in production.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        11 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/postgresql-18-pgvector-ai/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/pg18-pgvector.webp" alt="PostgreSQL 18 and pgvector: Building AI-Native Applications on Postgres in 2026" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Aug 19, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/postgresql/" class="card-tag">postgresql</a>
+            
+            <a href="/tags/postgres/" class="card-tag">postgres</a>
+            
+            <a href="/tags/pgvector/" class="card-tag">pgvector</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/postgresql-18-pgvector-ai/" class="card-content-link">
+            <h3 class="card-title">PostgreSQL 18 and pgvector: Building AI-Native Applications on Postgres in 2026</h3>
+
+            
+            <div class="card-desc">How PostgreSQL 18&#39;s async I/O and pgvector&#39;s latest features turn Postgres into a real production vector database for RAG and AI apps in 2026.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        10 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/postgresql-crud-python-neon/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/postgresql_crud.webp" alt="PostgreSQL CRUD App with Python &amp; Neon" loading="lazy" decoding="async" width="1280" height="720" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 29, 25
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/python/" class="card-tag">python</a>
+            
+            <a href="/tags/postgres/" class="card-tag">postgres</a>
+            
+            <a href="/tags/postgresql/" class="card-tag">postgresql</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/postgresql-crud-python-neon/" class="card-content-link">
+            <h3 class="card-title">PostgreSQL CRUD App with Python &amp; Neon</h3>
+
+            
+            <div class="card-desc">PostgreSQL CRUD App with Python &amp; Neon | Build a Clean Backend (No Local DB!)</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        4 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/linux-kernel-7-postgresql-performance/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/linux_kernal.webp" alt="Linux Kernel 7.0 Didn&#39;t Halve PostgreSQL Throughput — Here&#39;s What Actually Happened" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Aug 16, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/linux/" class="card-tag">linux</a>
+            
+            <a href="/tags/postgresql/" class="card-tag">postgresql</a>
+            
+            <a href="/tags/performance/" class="card-tag">performance</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/linux-kernel-7-postgresql-performance/" class="card-content-link">
+            <h3 class="card-title">Linux Kernel 7.0 Didn&#39;t Halve PostgreSQL Throughput — Here&#39;s What Actually Happened</h3>
+
+            
+            <div class="card-desc">Linux Kernel 7.0 shipped a stable Rust implementation in April 2026, then a viral claim said it halved PostgreSQL throughput. Here&#39;s what the benchmarks actually show.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        13 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/rust-web-frameworks-axum-actix-rocket/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/rust-web-backends.webp" alt="Rust for Web Backends in 2026: Axum vs Actix vs Rocket" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Nov 16, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/rust/" class="card-tag">rust</a>
+            
+            <a href="/tags/web-development/" class="card-tag">web development</a>
+            
+            <a href="/tags/backend/" class="card-tag">backend</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/rust-web-frameworks-axum-actix-rocket/" class="card-content-link">
+            <h3 class="card-title">Rust for Web Backends in 2026: Axum vs Actix vs Rocket</h3>
+
+            
+            <div class="card-desc">Axum vs Actix-web vs Rocket compared for 2026 — performance, ergonomics, async runtime choices, and which Rust web framework to pick for your next backend.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        10 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+
+    </div>
+
+</div>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "inLanguage": "en-us",
+  "wordCount":  1617 ,
+  "keywords": "postgresql, postgres, database, performance, sql",
+  "articleSection": "PostgreSQL",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://anooptube.in/blog/postgresql-19-new-features-repack-upgrade/"
+  },
+  "headline": "PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas",
+  "description": "PostgreSQL 19 is out. A hands-on look at REPACK CONCURRENTLY, faster foreign keys, sequence replication, pg_plan_advice and upgrade gotchas.",
+  "datePublished": "2026-12-06T09:00:00\u002b05:30",
+  "dateModified": "2026-12-06T09:00:00\u002b05:30",
+  "author": {
+    "@type": "Person",
+    "@id": "https://anooptube.in/#person",
+    "name": "ANOOP P",
+    "url": "https://anooptube.in/page/about/",
+    "sameAs": [
+      "https://www.youtube.com/anooptube",
+      "https://github.com/Anooppandikashala",
+      "https://www.linkedin.com/in/anooppandikashala/"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "#anooptube",
+    "url": "https://anooptube.in/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://anooptube.in/logo.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://anooptube.in/thumbs/postgresql-19-2026.webp",
+    "width":  1536 ,
+    "height":  1024 
+  },
+  "url": "https://anooptube.in/blog/postgresql-19-new-features-repack-upgrade/"
+}
+</script>
+
+
+
+
+    </main>
+<footer class="site-footer mt-12">
+    <div class="container mx-auto max-w-6xl px-6 pt-12 pb-8 grid gap-10 md:grid-cols-4">
+        <div class="md:col-span-2">
+            <a href="https://anooptube.in/" class="inline-block mb-3" aria-label="#anooptube home">
+                <img src="/logo.webp" alt="#anooptube" width="691" height="160" loading="lazy" class="footer-logo logo-light" />
+                <img src="/logo_dark.webp" alt="#anooptube" width="691" height="160" loading="lazy" class="footer-logo logo-dark" />
+            </a>
+            <p class="footer-blurb">Practical programming tutorials on C&#43;&#43;, Python, Flutter, Android, Linux, PostgreSQL, Rust and software design, with free video lessons on YouTube.</p>
+            <ul class="footer-social">
+                <li><a href="https://www.youtube.com/anooptube" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a></li>
+                <li><a href="https://github.com/Anooppandikashala" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a></li>
+                <li><a href="https://www.linkedin.com/in/anooppandikashala/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a></li>
+                <li><a href="https://www.instagram.com/anoop_p_krishnan/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+                <li><a href="https://anooppandikashala.github.io/anoop/" target="_blank" rel="noopener" aria-label="Portfolio"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></a></li>
+                <li><a href="https://www.buymeacoffee.com/anoopp" target="_blank" rel="noopener" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg></a></li>
+            </ul>
+        </div>
+        <nav aria-label="Topics">
+            <h2 class="footer-head">Topics</h2>
+            <ul class="footer-links">
+                
+                <li><a href="/playlists/basics-of-cpp-development/">Basics of CPP Development</a></li>
+                
+                <li><a href="/playlists/python/">Python</a></li>
+                
+                <li><a href="/playlists/flutter/">Flutter</a></li>
+                
+                <li><a href="/playlists/linux/">Linux</a></li>
+                
+                <li><a href="/playlists/android/">Android</a></li>
+                
+                <li><a href="/playlists/modern-cpp-and-systems-programming/">Modern CPP and Systems Programming</a></li>
+                
+                <li><a href="/playlists/postgresql/">PostgreSQL</a></li>
+                
+            </ul>
+        </nav>
+        <nav aria-label="Site">
+            <h2 class="footer-head">Site</h2>
+            <ul class="footer-links">
+                <li><a href="/blog/">All articles</a></li>
+                <li><a href="/tags/">Tags</a></li>
+                <li><a href="/page/about/#projects">Projects</a></li>
+                <li><a href="/page/about/">About</a></li>
+                <li><a href="https://anooptube.in/privacy/">Privacy Policy</a></li>
+                <li><a href="/index.xml">RSS feed</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="footer-bottom">
+        <div class="container mx-auto max-w-6xl px-6 py-5 text-sm">
+            Copyright © 2026 - #anooptube · All rights reserved
+        </div>
+    </div>
+</footer>
+
+<div class="search-ui absolute top-4 left-0 w-full h-full bg-white dark:bg-gray-800 hidden">
+  <div class="container max-w-3xl mx-auto p-12">
+    <div class="relative">
+      <div class="my-4 text-center text-2xl font-bold">Search</div>
+
+      <button class="p-2 absolute right-0 top-0 cursor-pointer close-search bg-transparent border-0" aria-label="Close search">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"
+          stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <label for="search-query" class="sr-only">Search posts</label>
+    <input id="search-query" type="search" class="py-2 px-3 w-full anooptube-corner-rad dark:text-black border dark:border-transparent"
+      placeholder="Enter search query" />
+
+    <div class="search-results text-lg font-medium my-4 hidden">Results</div>
+    <ul class="search-list my-2">
+
+    </ul>
+
+    <div class="no-results text-center my-8 hidden">
+      <div class="text-xl font-semibold mb-2">No results found</div>
+      <p class="font-light text-sm">Try adjusting your search query</p>
+    </div>
+  </div>
+</div>
+
+
+<span class="open-search" style="display:none" aria-hidden="true"></span>
+
+
+
+
+
+<script src="https://anooptube.in/js/scripts.min.js"></script>   
+<script>
+    
+    const darkmode = document.querySelector('.toggle-dark-mode');
+
+    const darkModeIcon = '<svg class="svg-icon" style="width: 1em; height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="M623.709091 46.545455C826.181818 97.745455 977.454545 283.927273 977.454545 505.018182 977.454545 765.672727 768 977.454545 512 977.454545 267.636364 977.454545 67.490909 786.618182 48.872727 542.254545c-2.327273-2.327273-2.327273-4.654545-2.327272-9.30909 0-16.290909 11.636364-27.927273 27.927272-27.927273 13.963636 0 23.272727 9.309091 27.927273 20.945454 51.2 123.345455 172.218182 209.454545 311.854545 209.454546 186.181818 0 337.454545-153.6 337.454546-344.436364 0-121.018182-60.509091-225.745455-153.6-288.581818-9.309091-4.654545-16.290909-16.290909-16.290909-25.6 0-16.290909 13.963636-30.254545 27.927273-30.254545h13.963636z"  /></svg>';
+    const lightModeIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"> <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <circle cx="12" cy="12" r="3" /> <line x1="12" y1="5" x2="12" y2="5.01" /> <line x1="17" y1="7" x2="17" y2="7.01" /> <line x1="19" y1="12" x2="19" y2="12.01" /> <line x1="17" y1="17" x2="17" y2="17.01" /> <line x1="12" y1="19" x2="12" y2="19.01" /> <line x1="7" y1="17" x2="7" y2="7.01" /> <line x1="5" y1="12" x2="5" y2="12.01" /> <line x1="7" y1="7" x2="7" y2="7.01" /> </svg>';
+
+    function syncDarkIcon() {
+        var btn = document.getElementById("anooptube-dark-mode-toggle");
+        var isDark = document.documentElement.classList.contains('dark');
+        btn.innerHTML = isDark ? lightModeIcon : darkModeIcon;
+        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    }
+
+    function toggleDarkMode() {
+        var isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('darkmode', isDark ? 'dark' : 'light'); } catch (e) {}
+        syncDarkIcon();
+    }
+    if (darkmode) {
+        darkmode.addEventListener('click', toggleDarkMode);
+        syncDarkIcon();
+    }
+
+    const highlights = document.querySelectorAll("div.highlight")
+
+    highlights.forEach(div => {
+        const copy = document.createElement("button")
+        copy.innerHTML = 'Copy'
+        copy.addEventListener("click", handleCopyClick)
+
+        const spanCopy = document.createElement("span")
+        spanCopy.innerHTML = 'Copied'
+        spanCopy.setAttribute("class", "custom-tooltip")
+
+        div.append(spanCopy)
+        div.append(copy)
+    });
+
+    const copyToClipboard = str => {
+        const el = document.createElement("textarea")
+        el.value = str
+        el.setAttribute("readonly", "")
+        el.style.position = "absolute"
+        el.style.left = "-9999px"
+        document.body.appendChild(el)
+        const selected =
+            document.getSelection().rangeCount > 0
+            ?
+            document.getSelection().getRangeAt(0)
+            :
+            false
+        el.select()
+        document.execCommand("copy")
+        document.body.removeChild(el)
+        if (selected) {
+            document.getSelection().removeAllRanges()
+            document.getSelection().addRange(selected)
+        }
+    }
+
+    function handleCopyClick(evt) {
+        const { children } = evt.target.parentElement
+        const { innerText } = Array.from(children)[0]
+        copyToClipboard(innerText)
+
+        const parent = evt.target.parentElement
+        var x = parent.getElementsByClassName('custom-tooltip')[0].style.display = 'block'
+        setTimeout(function() {
+            parent.getElementsByClassName('custom-tooltip')[0].style.display = "none";
+        }, 1000);
+    }
+</script>
+
+
+<script>
+    
+    (function () {
+        var bar = document.getElementById('scroll-progress');
+        if (!bar) return;
+        function update() {
+            var scrollTop = window.scrollY || document.documentElement.scrollTop;
+            var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            bar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+        }
+        var ticking = false;
+        window.addEventListener('scroll', function () {
+            if (!ticking) {
+                requestAnimationFrame(function () { update(); ticking = false; });
+                ticking = true;
+            }
+        }, { passive: true });
+        update();
+    })();
+</script>
+
+
+<script>
+    const mobileMenuButton = document.querySelector('.mobile-menu-button')
+    const mobileMenu = document.querySelector('.mobile-menu')
+
+    function toggleMenu() {
+        mobileMenu.classList.toggle('hidden');
+        mobileMenu.classList.toggle('flex');
+    }
+    if (mobileMenu && mobileMenuButton) {
+        mobileMenuButton.addEventListener('click', toggleMenu)
+    }
+</script>
+<button id="back-to-top" aria-label="Back to top">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
+    </button>
+    <script>
+    (function () {
+      var btn = document.getElementById('back-to-top');
+      window.addEventListener('scroll', function () {
+        btn.classList.toggle('back-to-top--visible', window.scrollY > 400);
+      }, { passive: true });
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+    </script>
+</body>
+
+</html>

@@ -6,7 +6,17 @@
     <description>Recent content in reflection on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Sat, 22 Aug 2026 15:45:50 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/reflection/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Mon, 07 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/reflection/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>C&#43;&#43;26 Reflection Hands-On with GCC 16: Enum to String, Struct Iteration and More</title>
+      <link>https://anooptube.in/blog/cpp26-reflection-gcc-16-tutorial/</link>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/cpp26-reflection-gcc-16-tutorial/</guid>
+      <description>For as long as I&amp;rsquo;ve written C++, converting an enum to a string has meant one of three things: a hand-written switch that goes stale the moment someone adds a value, an X-macro that nobody enjoys reading, or a third-party library like magic_enum that relies on compiler-specific tricks. Every other modern language could just ask the compiler &amp;ldquo;what are this type&amp;rsquo;s members?&amp;rdquo; C++ couldn&amp;rsquo;t.
+C++26 static reflection changes that — and with GCC 16.</description>
+    </item>
+    
     <item>
       <title>What&#39;s Coming in C&#43;&#43;26: Reflection, Contracts, and the Biggest Standard Update in Years</title>
       <link>https://anooptube.in/blog/cpp26-reflection-contracts/</link>

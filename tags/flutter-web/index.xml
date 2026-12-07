@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>flutter web on #anooptube</title>
+    <link>https://anooptube.in/tags/flutter-web/</link>
+    <description>Recent content in flutter web on #anooptube</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Sat, 05 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/flutter-web/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Flutter 3.50 Migration Guide: Moving to material_ui, cupertino_ui and package:web</title>
+      <link>https://anooptube.in/blog/flutter-3-50-material-ui-cupertino-ui-migration/</link>
+      <pubDate>Sat, 05 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/flutter-3-50-material-ui-cupertino-ui-migration/</guid>
+      <description>When Flutter 3.50 landed on November 11, 2026, the headline wasn&amp;rsquo;t a shiny new widget. It was a deprecation: package:flutter/material.dart and package:flutter/cupertino.dart — the two imports at the top of practically every Flutter file ever written — are now formally deprecated. At the same time, Dart 3.14 deprecated dart:html and the other legacy web libraries.
+I opened one of my own Flutter apps after upgrading and got a wall of deprecation warnings.</description>
+    </item>
+    
+  </channel>
+</rss>
