@@ -6,7 +6,17 @@
     <description>Recent content on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Mon, 07 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Tue, 08 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Android AppFunctions Tutorial: Expose Your App to On-Device AI Agents in Android 17</title>
+      <link>https://anooptube.in/blog/android-appfunctions-tutorial-ai-agents/</link>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/android-appfunctions-tutorial-ai-agents/</guid>
+      <description>A few months ago I wrote about MCP, the Model Context Protocol , and how it lets AI agents call tools on servers. The obvious follow-up question for Android developers was: what&amp;rsquo;s the equivalent on a phone? How does an assistant like Gemini actually do something inside my app, instead of just opening it?
+Android&amp;rsquo;s answer is AppFunctions. The docs describe apps that use it as behaving &amp;ldquo;like on-device MCP servers&amp;rdquo;: your app declares functions, the system indexes them, and authorised agents can discover and call them.</description>
+    </item>
+    
     <item>
       <title>C&#43;&#43;26 Reflection Hands-On with GCC 16: Enum to String, Struct Iteration and More</title>
       <link>https://anooptube.in/blog/cpp26-reflection-gcc-16-tutorial/</link>
