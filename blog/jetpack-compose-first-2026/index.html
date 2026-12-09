@@ -503,7 +503,7 @@
 <li>Google&rsquo;s own sample apps, codelabs, and architecture guidance assume Compose as the starting point.</li>
 <li>Hiring and code review norms are shifting — expect &ldquo;why isn&rsquo;t this a composable&rdquo; to become a more common review comment than &ldquo;why did you use Compose here.&rdquo;</li>
 </ul>
-<p><img src="/blogs-images/jetpack-compose-compose-first-2026-overview.webp" alt="Jetpack Compose Compose-first 2026 announcement overview"></p>
+<p><picture><source srcset="/blogs-images/jetpack-compose-compose-first-2026-overview.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/jetpack-compose-compose-first-2026-overview.jpg" alt="Jetpack Compose Compose-first 2026 announcement overview"></picture></p>
 <h2 id="whats-new-in-jetpack-compose-112">What&rsquo;s new in Jetpack Compose 1.12</h2>
 <p>Compose 1.12 landed stable in August 2026, and it&rsquo;s a meatier release than the version number suggests. The headline additions:</p>
 <ul>
@@ -553,7 +553,7 @@
     }
 }
 </code></pre></div><p>Small API, but it removes a real seam — you no longer need to thread an <code>Activity</code> reference or a <code>rememberLauncherForActivityResult</code> callback through a ViewModel just to trigger a credential prompt. It&rsquo;s a good example of what &ldquo;Compose-first&rdquo; means in practice: the auth team designed the primary API surface for composables, not for Activities with Compose bolted on top.</p>
-<p><img src="/blogs-images/compose-1-12-mesh-gradient-wide-color-gamut.webp" alt="Jetpack Compose 1.12 Mesh Gradients and Wide Color Gamut rendering example"></p>
+<p><picture><source srcset="/blogs-images/compose-1-12-mesh-gradient-wide-color-gamut.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/compose-1-12-mesh-gradient-wide-color-gamut.jpg" alt="Jetpack Compose 1.12 Mesh Gradients and Wide Color Gamut rendering example"></picture></p>
 <h2 id="kotlin-22-the-k2-compiler-and-fewer-unnecessary-recompositions">Kotlin 2.2, the K2 compiler, and fewer unnecessary recompositions</h2>
 <p>The other half of this story isn&rsquo;t a Compose release at all — it&rsquo;s Kotlin 2.2, and specifically what the K2 compiler enables for the Compose compiler plugin. Kotlin 2.2 brought improved type inference, smarter compiler warnings, and context parameters, but the part that matters most for Compose performance is subtler: K2 gives the Compose compiler plugin a much better view into whether a type is actually stable.</p>
 <p>Compose&rsquo;s recomposition skipping only works when it can prove a composable&rsquo;s parameters are stable — unstable types force recomposition even when nothing observable changed. Historically, this &ldquo;stability inference&rdquo; was conservative and sometimes wrong in ways that were hard to diagnose; a data class with a <code>List&lt;T&gt;</code> field, for instance, often got marked unstable even when you never mutated it. With K2&rsquo;s improved analysis, the Compose compiler plugin infers stability more accurately, and teams upgrading to Kotlin 2.2 have reported <strong>15-20% fewer unnecessary recompositions on list-heavy screens</strong> — feeds, chat threads, dashboards — purely from the compiler understanding their existing data classes better, with zero code changes required.</p>
@@ -597,7 +597,7 @@
 <h2 id="compose-multiplatform-one-androidkotlin-codebase-four-targets">Compose Multiplatform: one Android/Kotlin codebase, four targets</h2>
 <p>The other piece of the 2026 Compose story that&rsquo;s easy to miss if you&rsquo;re Android-only: <strong>Compose Multiplatform now supports Android, iOS, Desktop, and Web from a single codebase.</strong> This isn&rsquo;t a new project — Compose Multiplatform has been maturing for a few years — but by mid-2026 the story is genuinely production-ready across all four targets rather than &ldquo;Android and Desktop work, iOS is experimental.&rdquo;</p>
 <p>For a lot of Android teams, this changes the build-vs-share calculus for internal tools and even consumer surfaces. A settings screen, an admin dashboard, a companion desktop app — code you&rsquo;d previously have written three times (Android, iOS, web) can now live once, in Kotlin, using the same composables and the same stability patterns described above. The Compose-first shift on the Android side and the Compose Multiplatform maturity are clearly the same strategic bet from Google/JetBrains: Compose isn&rsquo;t just &ldquo;Android&rsquo;s modern UI toolkit&rdquo; anymore, it&rsquo;s positioned as Kotlin&rsquo;s cross-platform UI answer, full stop.</p>
-<p><img src="/blogs-images/compose-multiplatform-android-ios-desktop-web.webp" alt="Compose Multiplatform running on Android, iOS, Desktop, and Web from one Kotlin codebase"></p>
+<p><picture><source srcset="/blogs-images/compose-multiplatform-android-ios-desktop-web.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/compose-multiplatform-android-ios-desktop-web.jpg" alt="Compose Multiplatform running on Android, iOS, Desktop, and Web from one Kotlin codebase"></picture></p>
 <h2 id="should-you-migrate-your-views-based-app-now">Should you migrate your Views-based app now?</h2>
 <p>This is the question I keep getting asked, and the honest answer depends on where your app sits:</p>
 <ul>

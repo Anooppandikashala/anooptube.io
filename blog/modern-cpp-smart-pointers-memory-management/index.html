@@ -472,7 +472,7 @@
 <p>C++ doesn&rsquo;t have a garbage collector, and in 2026 that&rsquo;s still a deliberate design choice, not a gap waiting to be filled. You get deterministic destruction, zero runtime overhead when you don&rsquo;t need it, and full control over layout and lifetime — which is exactly why C++ still runs game engines, trading systems, and embedded firmware where a GC pause is unacceptable.</p>
 <p>The tradeoff is that every allocation needs an owner, and every owner needs a plan for release. Miss that plan once and you get a leak. Get the ownership model wrong under concurrency and you get a use-after-free that only shows up in production, three months later, under load. Static analyzers and sanitizers (ASan, UBSan) catch a lot of this in CI now, but they&rsquo;re a safety net, not a substitute for a codebase where ownership is obvious from the type signature.</p>
 <p>That&rsquo;s the actual point of modern smart pointers: they turn &ldquo;who owns this and when does it die&rdquo; from a comment or a mental note into something the compiler enforces.</p>
-<p><img src="/blogs-images/cpp-smart-pointer-ownership-model.webp" alt="C++ smart pointer ownership model showing unique_ptr and shared_ptr lifetimes"></p>
+<p><picture><source srcset="/blogs-images/cpp-smart-pointer-ownership-model.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/cpp-smart-pointer-ownership-model.jpg" alt="C&#43;&#43; smart pointer ownership model showing unique_ptr and shared_ptr lifetimes"></picture></p>
 <h2 id="raii-the-idea-everything-else-is-built-on">RAII: The Idea Everything Else Is Built On</h2>
 <p>RAII — Resource Acquisition Is Initialization — is the one concept that makes all of this work. Tie a resource&rsquo;s lifetime to a stack-allocated object&rsquo;s lifetime. Acquire the resource in the constructor, release it in the destructor. When the object goes out of scope — normal return, early return, or an exception unwinding the stack — the destructor runs and the resource is freed. No <code>finally</code> block, no manual cleanup path to forget.</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp"><span style="color:#ff79c6">class</span> <span style="color:#50fa7b">FileHandle</span> {
@@ -548,7 +548,7 @@ Sprite <span style="color:#50fa7b">s2</span>(shared_tex); <span style="color:#62
     }
 };
 </code></pre></div><p><code>weak_ptr</code> observes without owning. It can&rsquo;t be dereferenced directly — you call <code>.lock()</code>, which atomically produces a <code>shared_ptr</code> if the object is still alive, or an empty one if it&rsquo;s already been destroyed. That single method is what makes it safe to hold a non-owning reference to something that might disappear out from under you, which a raw pointer can never guarantee on its own.</p>
-<p><img src="/blogs-images/cpp-weak-ptr-reference-cycle-fix.webp" alt="C++ shared_ptr reference cycle broken with weak_ptr parent pointer"></p>
+<p><picture><source srcset="/blogs-images/cpp-weak-ptr-reference-cycle-fix.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/cpp-weak-ptr-reference-cycle-fix.jpg" alt="C&#43;&#43; shared_ptr reference cycle broken with weak_ptr parent pointer"></picture></p>
 <h2 id="unique_ptr-vs-shared_ptr-picking-the-right-one">unique_ptr vs shared_ptr: Picking the Right One</h2>
 <table>
 <thead>

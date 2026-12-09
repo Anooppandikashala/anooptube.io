@@ -349,7 +349,7 @@
 <p>Vibe coding worked fine on green-field toy projects because there was nothing to break. A single file, no existing conventions, no test suite depending on prior behavior — a vague prompt could barely go wrong. The moment you add a real codebase — hundreds of files, an established architecture, other people&rsquo;s assumptions baked into every module — that same vague prompt becomes a liability generator.</p>
 <p>I watched this happen on my own projects before I had a name for it. I&rsquo;d paste a prompt, get back code that looked plausible, run it, and it worked — for the happy path. Three days later a bug report would surface that traced straight back to an edge case the model never considered because I never told it to consider it. The failure wasn&rsquo;t the model being &ldquo;dumb.&rdquo; The failure was mine: I gave it a vibe instead of a spec, and it gave me back a vibe instead of a solution.</p>
 <p>This is the core reason vibe coding vs spec-driven development isn&rsquo;t really a stylistic debate — it&rsquo;s a reliability debate. A spec constrains the solution space. A vibe doesn&rsquo;t. When the blast radius of a wrong guess is a single file nobody depends on, that&rsquo;s fine. When the blast radius is a shared authentication module, it isn&rsquo;t.</p>
-<p><img src="/blogs-images/pev-loop-overview.webp" alt="agentic AI coding workflow diagram showing plan execute verify loop"></p>
+<p><picture><source srcset="/blogs-images/pev-loop-overview.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/pev-loop-overview.jpg" alt="agentic AI coding workflow diagram showing plan execute verify loop"></picture></p>
 <h2 id="the-loop-that-actually-works-plan-execute-verify">The loop that actually works: Plan, Execute, Verify</h2>
 <p>The pattern I&rsquo;ve landed on — and apparently most serious teams have too — is what&rsquo;s being called the PEV loop:</p>
 <ul>
@@ -403,7 +403,7 @@ Done when:
 <li><strong>Overtrusting a green test suite.</strong> Passing tests confirm the code does what the tests check. They don&rsquo;t confirm the tests check the right thing. This is the single most common way &ldquo;verified&rdquo; code still ships a real bug.</li>
 </ul>
 <p>None of these are reasons to go back to typing everything by hand. They&rsquo;re reasons the verify step in PEV isn&rsquo;t optional decoration — it&rsquo;s the whole point.</p>
-<p><img src="/blogs-images/reviewing-agent-diff.webp" alt="developer reviewing AI agent diff output on laptop screen"></p>
+<p><picture><source srcset="/blogs-images/reviewing-agent-diff.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/reviewing-agent-diff.jpg" alt="developer reviewing AI agent diff output on laptop screen"></picture></p>
 <h2 id="what-my-day-actually-looks-like-now">What my day actually looks like now</h2>
 <ul>
 <li>Morning: write specs for 2-3 features, not code. Precise constraints, not vague vibes.</li>

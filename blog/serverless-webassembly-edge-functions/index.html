@@ -339,7 +339,7 @@
 <h2 id="why-serverless-needed-fixing-in-the-first-place">Why Serverless Needed Fixing in the First Place</h2>
 <p>Traditional serverless (AWS Lambda, Google Cloud Functions, Azure Functions) solved a real problem — you stopped provisioning and managing servers, paid per invocation, and scaled automatically. But it inherited a structural cost: each function typically runs inside a container or micro-VM, and spinning that container up from cold is slow. For bursty or infrequent traffic, a meaningful fraction of requests pay a &ldquo;cold start tax&rdquo; that can run from tens of milliseconds to multiple seconds depending on runtime and package size.</p>
 <p>That cost pushed serverless toward warm-pool tricks — providers keeping containers pre-warmed, developers pinging their own functions to keep them alive — workarounds for a problem that&rsquo;s really about the unit of isolation being too heavy for how often it needs to spin up.</p>
-<p><img src="/blogs-images/serverless-cold-start-vs-wasm-latency.webp" alt="Traditional serverless cold start versus WebAssembly edge function latency comparison"></p>
+<p><picture><source srcset="/blogs-images/serverless-cold-start-vs-wasm-latency.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/serverless-cold-start-vs-wasm-latency.jpg" alt="Traditional serverless cold start versus WebAssembly edge function latency comparison"></picture></p>
 <h2 id="what-webassembly-actually-changes">What WebAssembly Actually Changes</h2>
 <p>WebAssembly (WASM) is a compact, portable binary instruction format originally built to run near-native code safely in a browser sandbox. Its properties turned out to be exactly what serverless needed for a lighter isolation unit:</p>
 <ul>
@@ -393,7 +393,7 @@
 </tbody>
 </table>
 <p>The practical rule of thumb: if a function needs to run close to the user and finish fast — auth token validation, geolocation-based routing, image resizing, request/response header rewriting — an edge function is the better fit. If it needs to run for a while, touch a large dependency graph, or do heavy CPU work, a traditional serverless function (or a real backend) is still the right tool.</p>
-<p><img src="/blogs-images/wasm-edge-function-architecture-diagram.webp" alt="WASM edge function architecture diagram showing distributed points of presence"></p>
+<p><picture><source srcset="/blogs-images/wasm-edge-function-architecture-diagram.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/wasm-edge-function-architecture-diagram.jpg" alt="WASM edge function architecture diagram showing distributed points of presence"></picture></p>
 <h2 id="a-practical-example-a-wasm-edge-function">A Practical Example: A WASM Edge Function</h2>
 <p>Here&rsquo;s a minimal example compiling Rust to WASM for a Cloudflare Workers-style edge deployment — a request-header check that would traditionally add a round trip to an origin server:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-rust" data-lang="rust"><span style="color:#ff79c6">use</span> worker::<span style="color:#ff79c6">*</span>;

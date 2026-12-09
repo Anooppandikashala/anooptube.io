@@ -513,7 +513,7 @@
 <li><strong>Process tree confusion.</strong> Containers are children of the daemon, not of the shell or process that launched them, which complicates process supervision and signal handling in some setups.</li>
 </ul>
 <p>Podman throws the daemon out entirely. Each <code>podman run</code> forks and execs a container as a direct child process of the command that invoked it, using <code>conmon</code> (a lightweight per-container monitor process) to keep it running and track its exit status. There&rsquo;s no long-lived privileged process sitting on the box waiting to be exploited. When you run <code>podman ps</code>, Podman queries container state directly from the container runtime and filesystem — there&rsquo;s no API call to a separate service, because there is no separate service.</p>
-<p><img src="/blogs-images/podman-daemonless-architecture-diagram.webp" alt="Diagram comparing Docker&rsquo;s daemon-based architecture against Podman&rsquo;s daemonless fork-exec model"></p>
+<p><picture><source srcset="/blogs-images/podman-daemonless-architecture-diagram.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/podman-daemonless-architecture-diagram.jpg" alt="Diagram comparing Docker&amp;rsquo;s daemon-based architecture against Podman&amp;rsquo;s daemonless fork-exec model"></picture></p>
 <p>This also means <code>systemctl restart</code> on your container tooling isn&rsquo;t a thing that can happen — because there&rsquo;s no service to restart. Podman genuinely just isn&rsquo;t running when you&rsquo;re not actively invoking it.</p>
 <h2 id="rootless-containers-explained-how-podman-runs-without-root">Rootless Containers Explained: How Podman Runs Without Root</h2>
 <p>This is Podman&rsquo;s headline feature, and it&rsquo;s worth understanding the actual mechanism rather than just trusting the marketing.</p>
@@ -571,7 +571,7 @@ systemctl start myapp.service
 systemctl <span style="color:#8be9fd;font-style:italic">enable</span> myapp.service
 journalctl -u myapp.service -f
 </code></pre></div><p>No sidecar orchestrator, no separate init system for containers, no split-brain between &ldquo;what systemd thinks is running&rdquo; and &ldquo;what the container runtime thinks is running.&rdquo; For a single host or a small fleet that doesn&rsquo;t justify the operational overhead of a full Kubernetes cluster, this is the sweet spot — production-grade service management using tooling that&rsquo;s already on every Linux box, applied directly to containers.</p>
-<p><img src="/blogs-images/podman-systemd-quadlet-service-diagram.webp" alt="Systemd quadlet configuration file being loaded as a managed container service unit"></p>
+<p><picture><source srcset="/blogs-images/podman-systemd-quadlet-service-diagram.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/podman-systemd-quadlet-service-diagram.jpg" alt="Systemd quadlet configuration file being loaded as a managed container service unit"></picture></p>
 <h2 id="pods-kubernetes-style-grouping-no-cluster-required">Pods: Kubernetes-Style Grouping, No Cluster Required</h2>
 <p>Podman&rsquo;s name isn&rsquo;t an accident — it natively understands the Kubernetes <strong>pod</strong> concept, a group of containers sharing a network namespace and localhost connectivity, without needing an actual Kubernetes cluster:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">podman pod create --name mystack -p 8080:80

@@ -476,7 +476,7 @@
 <li><strong>How does the application find the new primary within seconds, not minutes?</strong></li>
 </ol>
 <p>Streaming replication answers the &ldquo;getting data there&rdquo; part. Patroni answers questions 1 and 2. pgBouncer, combined with Patroni&rsquo;s routing, answers question 3.</p>
-<p><img src="/blogs-images/postgresql-ha-architecture-diagram.webp" alt="PostgreSQL high availability architecture diagram showing primary, replicas, Patroni, etcd, and pgBouncer"></p>
+<p><picture><source srcset="/blogs-images/postgresql-ha-architecture-diagram.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/postgresql-ha-architecture-diagram.jpg" alt="PostgreSQL high availability architecture diagram showing primary, replicas, Patroni, etcd, and pgBouncer"></picture></p>
 <h2 id="postgresql-streaming-replication-setup-the-foundation">PostgreSQL Streaming Replication Setup: The Foundation</h2>
 <p>Everything in a PostgreSQL HA cluster sits on top of streaming replication, so it&rsquo;s worth being precise about what it actually does. A replica connects to the primary&rsquo;s WAL (write-ahead log) stream and applies each record as it arrives, keeping a near-real-time copy of the database. The two modes you&rsquo;ll choose between:</p>
 <p><strong>Asynchronous replication</strong> (the default) — the primary commits a transaction and returns success to the client without waiting for any replica to confirm receipt. Fast, but a crash right after commit can lose the last few transactions that hadn&rsquo;t shipped yet.</p>
@@ -546,7 +546,7 @@ backend postgres_primary
     server node2 10.0.1.11:5432 check port 8008
     server node3 10.0.1.12:5432 check port 8008
 </code></pre><p>Patroni&rsquo;s <code>/master</code> endpoint returns 200 only from the current leader and a non-200 from replicas, so the load balancer naturally drains traffic away from a demoted node within a couple of health-check intervals — no application code changes, no manual DNS updates, no connection string edits at 3 AM.</p>
-<p><img src="/blogs-images/pgbouncer-connection-pooling-flow.webp" alt="pgBouncer connection pooling flow between application servers and PostgreSQL primary and replicas"></p>
+<p><picture><source srcset="/blogs-images/pgbouncer-connection-pooling-flow.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/pgbouncer-connection-pooling-flow.jpg" alt="pgBouncer connection pooling flow between application servers and PostgreSQL primary and replicas"></picture></p>
 <h2 id="putting-it-together-a-real-postgresql-ha-architecture-in-2026">Putting It Together: A Real PostgreSQL HA Architecture in 2026</h2>
 <p>A typical production setup looks like this:</p>
 <ul>

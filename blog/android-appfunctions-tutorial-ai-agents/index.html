@@ -529,7 +529,7 @@
 <li>The official docs still label it <strong>experimental</strong>: the API surface may change.</li>
 <li>Calling <em>other</em> apps' functions requires the <code>EXECUTE_APP_FUNCTIONS</code> permission, which Android grants only to authorised system assistants. Your app exposes functions; the assistant calls them.</li>
 </ul>
-<p><img src="/blogs-images/android-appfunctions-architecture-diagram.webp" alt="Android AppFunctions architecture: app declares functions, OS indexes schema, AI agent executes"></p>
+<p><picture><source srcset="/blogs-images/android-appfunctions-architecture-diagram.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/android-appfunctions-architecture-diagram.jpg" alt="Android AppFunctions architecture: app declares functions, OS indexes schema, AI agent executes"></picture></p>
 <h2 id="appfunctions-vs-intents-vs-app-actions">AppFunctions vs Intents vs App Actions</h2>
 <p>Android already had ways for other apps to trigger your features — intents, deep links, App Actions. The difference is that AppFunctions are designed for <strong>AI agents</strong>:</p>
 <ul>
@@ -627,7 +627,7 @@
 <li><code>@AppFunction</code> was renamed to <strong><code>@AppFunctionDeclaration</code></strong> in 1.0.0-alpha13.</li>
 <li><code>AppFunctionContext</code> was <strong>removed</strong> in 1.0.0-alpha12. If an example takes <code>appFunctionContext</code> as the first parameter, it predates that change.</li>
 </ul>
-<p><img src="/blogs-images/android-appfunctions-kotlin-declaration-example.webp" alt="Android AppFunctions Kotlin code with @AppFunctionDeclaration and KDoc descriptions"></p>
+<p><picture><source srcset="/blogs-images/android-appfunctions-kotlin-declaration-example.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/android-appfunctions-kotlin-declaration-example.jpg" alt="Android AppFunctions Kotlin code with @AppFunctionDeclaration and KDoc descriptions"></picture></p>
 <h2 id="step-5-register-the-service-in-androidmanifestxml">Step 5: Register the Service in AndroidManifest.xml</h2>
 <p>The KSP compiler generates the concrete <code>TaskAppFunctionService</code> class and the XML schema. You register the service in your manifest, as shown in the docs:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-xml" data-lang="xml"><span style="color:#ff79c6">&lt;service</span>
@@ -670,7 +670,7 @@
 </code></pre></div><p>This is the fastest feedback loop. If a function misbehaves here, it&rsquo;ll misbehave for the agent too.</p>
 <p>For unit tests, the <code>appfunctions-testing</code> artifact provides <code>AppFunctionTestRule</code> for Robolectric. One gotcha from the docs: when an agent omits an optional parameter, it arrives as <code>null</code>, <code>0</code>, <code>false</code> or empty — <strong>not</strong> your Kotlin default value. Test for that explicitly.</p>
 <p>For end-to-end testing with a real agent, there&rsquo;s an open-source AppFunctions testing agent on GitHub (<code>android/appfunctions</code>), and Gemini integration through the Connected Apps Platform developer preview.</p>
-<p><img src="/blogs-images/android-appfunctions-adb-testing.webp" alt="Testing Android AppFunctions with adb shell cmd app_function execute-app-function"></p>
+<p><picture><source srcset="/blogs-images/android-appfunctions-adb-testing.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/android-appfunctions-adb-testing.jpg" alt="Testing Android AppFunctions with adb shell cmd app_function execute-app-function"></picture></p>
 <h2 id="security-what-should-you-expose">Security: What Should You Expose?</h2>
 <p>The official safety guidance recommends exposing only <strong>non-sensitive, non-destructive</strong> actions. That matches my instinct. Good candidates:</p>
 <ul>

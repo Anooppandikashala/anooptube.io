@@ -561,7 +561,7 @@
 <li><strong>Observe</strong> — your code actually executes that tool call, and the result gets appended back into the conversation as if it were a new piece of information the model just learned.</li>
 </ol>
 <p>The loop repeats with that new information in context, so the model&rsquo;s next &ldquo;reason&rdquo; step can factor in what it just observed. It terminates the moment the model responds with plain text instead of a tool call — that&rsquo;s the model&rsquo;s way of saying &ldquo;I have what I need, here&rsquo;s the answer.&rdquo;</p>
-<p><img src="/blogs-images/react-pattern-loop-diagram.webp" alt="diagram of the ReAct reasoning act observe loop for an AI agent"></p>
+<p><picture><source srcset="/blogs-images/react-pattern-loop-diagram.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/react-pattern-loop-diagram.jpg" alt="diagram of the ReAct reasoning act observe loop for an AI agent"></picture></p>
 <p>The reason this pattern won over &ldquo;just ask the model to plan everything up front&rdquo; is that most real tasks aren&rsquo;t fully knowable in advance. You don&rsquo;t know what a search will return until you run it, and you don&rsquo;t know if you&rsquo;ll need a second search until you see the first result. ReAct lets the model adapt one step at a time instead of committing to a fixed plan before it has any information.</p>
 <h2 id="setup">Setup</h2>
 <p>You need Python 3.10+, an API key from an LLM provider, and their SDK. This post uses the OpenAI SDK&rsquo;s function-calling API because it&rsquo;s the most widely recognized shape for tool calling, but the loop below is identical in structure no matter which provider you use — only the request/response field names change.</p>
@@ -696,7 +696,7 @@ Step 3 — Reason
        anything especially notable — it doesn't appear to carry a widely
        recognized cultural or numerical significance beyond being the
        product of 47 and 12.&quot;
-</code></pre><p><img src="/blogs-images/ai-agent-reasoning-trace-example.webp" alt="example trace of an AI agent reasoning through tool calls step by step"></p>
+</code></pre><p><picture><source srcset="/blogs-images/ai-agent-reasoning-trace-example.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/ai-agent-reasoning-trace-example.jpg" alt="example trace of an AI agent reasoning through tool calls step by step"></picture></p>
 <p>Every one of those &ldquo;Model decides&rdquo; lines is invisible from the outside — it&rsquo;s not logged anywhere by default, it&rsquo;s just the model choosing to emit a tool call versus plain text based on everything currently in <code>messages</code>. If you want to actually see this happen, the cheapest debugging trick is printing <code>msg</code> (or <code>msg.tool_calls</code>) at the top of each loop iteration — you&rsquo;ll watch the agent&rsquo;s &ldquo;thinking&rdquo; unfold call by call.</p>
 <h2 id="common-pitfalls">Common pitfalls</h2>
 <p>A few things bite almost everyone building this for the first time:</p>

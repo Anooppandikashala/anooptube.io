@@ -511,7 +511,7 @@
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp"><span style="color:#ff79c6">#if defined(__cpp_impl_reflection)
 </span><span style="color:#ff79c6"></span><span style="color:#6272a4">// reflection available
 </span><span style="color:#6272a4"></span><span style="color:#ff79c6">#endif
-</span></code></pre></div><p><img src="/blogs-images/cpp26-reflection-gcc16-compile-flags.webp" alt="C++26 reflection compile pipeline in GCC 16 with -freflection flag"></p>
+</span></code></pre></div><p><picture><source srcset="/blogs-images/cpp26-reflection-gcc16-compile-flags.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/cpp26-reflection-gcc16-compile-flags.jpg" alt="C&#43;&#43;26 reflection compile pipeline in GCC 16 with -freflection flag"></picture></p>
 <h2 id="the-core-idea-reflections-are-values">The Core Idea: Reflections Are Values</h2>
 <p>C++26 reflection is built around one type: <code>std::meta::info</code>. A value of this type is an opaque handle to a program entity — a type, a variable, a data member, an enumerator, a namespace. Everything happens at <strong>compile time</strong>; there&rsquo;s no runtime metadata and no runtime cost.</p>
 <p>Two pieces of syntax move you between &ldquo;real code&rdquo; and &ldquo;reflection values&rdquo;:</p>
@@ -609,7 +609,7 @@
   <span style="color:#ff79c6">return</span> std<span style="color:#ff79c6">::</span>nullopt;
 }
 </code></pre></div><p>This is exactly what you need for parsing config files or command-line flags into enums.</p>
-<p><img src="/blogs-images/cpp26-reflection-enum-to-string-example.webp" alt="C++26 reflection enum to string using enumerators_of and template for"></p>
+<p><picture><source srcset="/blogs-images/cpp26-reflection-enum-to-string-example.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/cpp26-reflection-enum-to-string-example.jpg" alt="C&#43;&#43;26 reflection enum to string using enumerators_of and template for"></picture></p>
 <h2 id="example-2-iterating-over-struct-fields">Example 2: Iterating Over Struct Fields</h2>
 <p>The second big use case: doing something with every field of a struct — printing, hashing, serialising, comparing.</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp"><span style="color:#ff79c6">#include</span> <span style="color:#ff79c6">&lt;meta&gt;</span><span style="color:#ff79c6">
@@ -675,7 +675,7 @@
 <p>GCC 16 implements the core language feature, but libstdc++&rsquo;s <code>&lt;meta&gt;</code> is still marked partial. If a metafunction isn&rsquo;t found, check GCC&rsquo;s C++ status page.</p>
 <h3 id="compile-times">Compile times</h3>
 <p>Reflection is compile-time work. Heavy use in widely-included headers will cost build time, just like heavy template metaprogramming does today.</p>
-<p><img src="/blogs-images/cpp26-static-vs-runtime-reflection.webp" alt="Static reflection vs runtime reflection comparison C++26 vs Java"></p>
+<p><picture><source srcset="/blogs-images/cpp26-static-vs-runtime-reflection.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/cpp26-static-vs-runtime-reflection.jpg" alt="Static reflection vs runtime reflection comparison C&#43;&#43;26 vs Java"></picture></p>
 <h2 id="faq-c26-reflection">FAQ: C++26 Reflection</h2>
 <h3 id="what-compiler-flag-enables-reflection-in-gcc-16">What compiler flag enables reflection in GCC 16?</h3>
 <p><code>-std=c++26 -freflection</code>, according to the GCC 16 release notes.</p>

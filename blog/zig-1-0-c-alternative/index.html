@@ -470,7 +470,7 @@
 <h2 id="why-zig-10-matters-now">Why Zig 1.0 Matters Now</h2>
 <p>Every previous pitch for Zig came with an asterisk: &ldquo;cool idea, but it&rsquo;s still pre-1.0, API might change under you.&rdquo; That asterisk is gone. Zig 1.0 means the core language — syntax, <code>comptime</code>, the error-handling model, the standard library&rsquo;s shape — is now a stable target you can build production software against without fear of the next release quietly breaking your codebase.</p>
 <p>That stability is why the adoption numbers moved. Zig didn&rsquo;t get faster or gain new features overnight — it just became safe to bet on, and systems programmers who&rsquo;d been watching from the sidelines started actually shipping with it.</p>
-<p><img src="/blogs-images/zig-1-0-systems-programming-overview.webp" alt="Zig 1.0 2026 systems programming language overview"></p>
+<p><picture><source srcset="/blogs-images/zig-1-0-systems-programming-overview.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/zig-1-0-systems-programming-overview.jpg" alt="Zig 1.0 2026 systems programming language overview"></picture></p>
 <h2 id="what-zig-actually-is">What Zig Actually Is</h2>
 <p>Zig markets itself, honestly, as &ldquo;a better C&rdquo; — not a better C++, not a Rust competitor with different tradeoffs, but a direct answer to C&rsquo;s specific pain points: no hidden control flow, no hidden memory allocations, no hidden anything. If you read a line of Zig, you know exactly what machine code shape it produces, the same promise C made in 1972 and C++ slowly walked away from as it accumulated operator overloading, exceptions, and implicit conversions.</p>
 <p>Concretely, Zig gives you:</p>
@@ -496,7 +496,7 @@
 </span><span style="color:#6272a4"></span>}
 </code></pre></div><p>Compare that to the equivalent C, where <code>buffer[10] = 1</code> on a 10-byte buffer silently corrupts adjacent memory and might not crash until three function calls later, in a completely unrelated part of the program. Zig&rsquo;s safe build modes catch this class of bug at the point of the mistake, not three call frames downstream during a debugging session that eats your afternoon.</p>
 <p><code>defer</code> also does real work here: resource cleanup is written right next to acquisition, and it runs on every exit path — early return, error, or normal fall-through — without the goto-based cleanup patterns C code leans on for the same guarantee.</p>
-<p><img src="/blogs-images/zig-vs-c-memory-safety-comparison.webp" alt="Zig vs C memory safety comparison diagram"></p>
+<p><picture><source srcset="/blogs-images/zig-vs-c-memory-safety-comparison.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/zig-vs-c-memory-safety-comparison.jpg" alt="Zig vs C memory safety comparison diagram"></picture></p>
 <h2 id="zig-vs-c-where-the-philosophy-actually-diverges">Zig vs C++: Where the Philosophy Actually Diverges</h2>
 <p>This is the comparison I found most interesting, because C++ and Zig start from the same complaint about C and go in opposite directions.</p>
 <p>C++ solved C&rsquo;s problems by adding: RAII, templates, exceptions, operator overloading, smart pointers, the STL. Powerful, but each addition is also a place where control flow or cost can hide from a reader. A destructor runs implicitly. An operator can allocate. A template can generate a page of error output for one bad argument.</p>
@@ -571,7 +571,7 @@
 <li><strong>The package ecosystem is still young.</strong> Zig&rsquo;s package manager works, but the breadth of available libraries doesn&rsquo;t approach crates.io or C++&rsquo;s decades of <code>vcpkg</code>/Conan packages.</li>
 </ul>
 <p>Where I&rsquo;d actually reach for Zig in production today: greenfield systems tools, CLI utilities, embedded/firmware work, or as an incremental replacement for specific hot-path C files inside an existing C codebase — thanks to that <code>@cImport</code> interop story. Where I wouldn&rsquo;t yet: large existing C++ codebases with heavy template-based architecture (the migration cost dwarfs the benefit), or anywhere you need a deep bench of hire-able engineers on day one.</p>
-<p><img src="/blogs-images/zig-comptime-vs-cpp-templates.webp" alt="Zig comptime metaprogramming versus C++ templates code example"></p>
+<p><picture><source srcset="/blogs-images/zig-comptime-vs-cpp-templates.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/zig-comptime-vs-cpp-templates.jpg" alt="Zig comptime metaprogramming versus C&#43;&#43; templates code example"></picture></p>
 <h2 id="zig-vs-rust-the-other-comparison-people-ask-about">Zig vs Rust: The Other Comparison People Ask About</h2>
 <p>Worth addressing directly since it comes up in every Zig discussion. Rust and Zig both target &ldquo;C/C++ replacement,&rdquo; but they solve memory safety differently:</p>
 <ul>

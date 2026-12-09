@@ -541,7 +541,7 @@
 <li>Years later, with a capable quantum computer, they break the recorded key exchange and decrypt the session.</li>
 </ol>
 <p>If your sessions carry anything that needs to stay secret for years — credentials, database dumps, configuration with secrets in it — that&rsquo;s a real concern. That&rsquo;s why OpenSSH moved to <strong>hybrid</strong> algorithms: they combine a post-quantum algorithm with classic X25519, so the session is at least as secure as before even if the post-quantum part turns out to have a weakness.</p>
-<p><img src="/blogs-images/ssh-store-now-decrypt-later-attack-diagram.webp" alt="Store now decrypt later attack on SSH key exchange explained diagram"></p>
+<p><picture><source srcset="/blogs-images/ssh-store-now-decrypt-later-attack-diagram.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/ssh-store-now-decrypt-later-attack-diagram.jpg" alt="Store now decrypt later attack on SSH key exchange explained diagram"></picture></p>
 <h2 id="post-quantum-key-exchange-algorithms-in-openssh">Post-Quantum Key Exchange Algorithms in OpenSSH</h2>
 <p>There are two hybrid post-quantum key exchange methods to know:</p>
 <table>
@@ -603,7 +603,7 @@
 <p>Also check for drop-in files in <code>/etc/ssh/sshd_config.d/</code> — a hardening file there can override the main config.</p>
 <h3 id="case-c-distribution-crypto-policies">Case C: Distribution crypto policies</h3>
 <p>Some distributions manage SSH algorithms through system-wide crypto policies rather than <code>sshd_config</code> alone. If <code>sshd -T</code> shows a list without post-quantum algorithms and you didn&rsquo;t set one yourself, check your distribution&rsquo;s crypto policy documentation.</p>
-<p><img src="/blogs-images/sshd-config-kexalgorithms-post-quantum.webp" alt="sshd_config KexAlgorithms with mlkem768x25519-sha256 post-quantum first"></p>
+<p><picture><source srcset="/blogs-images/sshd-config-kexalgorithms-post-quantum.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/sshd-config-kexalgorithms-post-quantum.jpg" alt="sshd_config KexAlgorithms with mlkem768x25519-sha256 post-quantum first"></picture></p>
 <h2 id="step-4-verify-the-fix">Step 4: Verify the Fix</h2>
 <p>Connect again with verbose output:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">ssh -v user@server 2&gt;&amp;<span style="color:#bd93f9">1</span> | grep <span style="color:#f1fa8c">&#34;kex: algorithm&#34;</span>
@@ -633,7 +633,7 @@
 <p>If you live in the terminal on remote servers, my <a href="/blog/tmux-vs-zellij/">tmux vs Zellij</a>
  comparison and <a href="/blog/linux-commands-guide/">essential Linux commands</a>
  guide pair well with a freshly upgraded SSH setup.</p>
-<p><img src="/blogs-images/openssh-10-changes-overview.webp" alt="OpenSSH 10 changes overview DSA removal post-quantum default agent socket"></p>
+<p><picture><source srcset="/blogs-images/openssh-10-changes-overview.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/openssh-10-changes-overview.jpg" alt="OpenSSH 10 changes overview DSA removal post-quantum default agent socket"></picture></p>
 <h2 id="faq-openssh-post-quantum-warning">FAQ: OpenSSH Post-Quantum Warning</h2>
 <h3 id="is-my-ssh-connection-insecure-if-i-see-this-warning">Is my SSH connection insecure if I see this warning?</h3>
 <p>Not today. The session is still encrypted with strong classic cryptography. The warning is about the risk that recorded traffic could be decrypted in the future by a quantum computer.</p>

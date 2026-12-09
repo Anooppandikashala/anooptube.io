@@ -758,7 +758,7 @@
 <h2 id="the-problem-hexagonal-architecture-solves">The Problem Hexagonal Architecture Solves</h2>
 <p>Most codebases start clean and then slowly let infrastructure leak into business logic. A function that calculates a discount starts innocently, then someone adds a database lookup inline, then a logging call tied to a specific vendor&rsquo;s SDK, then an HTTP status code check because the caller happens to be a REST handler. Two years later, that &ldquo;discount calculation&rdquo; can&rsquo;t run without a live database connection, can&rsquo;t be unit tested without mocking three unrelated libraries, and can&rsquo;t be reused if you add a CLI tool or a message-queue consumer that needs the same logic.</p>
 <p>Hexagonal architecture — coined by Alistair Cockburn in 2005 as &ldquo;ports and adapters&rdquo; — addresses this with one rule: <strong>your business logic should never depend on infrastructure code, only on interfaces it defines itself.</strong> Everything external — databases, web frameworks, message queues, third-party APIs — becomes a plug-in behind an interface, not a hardwired dependency.</p>
-<p><img src="/blogs-images/hexagonal-architecture-ports-adapters-diagram.webp" alt="Hexagonal architecture ports and adapters diagram showing core domain isolated from infrastructure"></p>
+<p><picture><source srcset="/blogs-images/hexagonal-architecture-ports-adapters-diagram.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/hexagonal-architecture-ports-adapters-diagram.jpg" alt="Hexagonal architecture ports and adapters diagram showing core domain isolated from infrastructure"></picture></p>
 <h2 id="ports-and-adapters-the-core-vocabulary">Ports and Adapters: The Core Vocabulary</h2>
 <p>The name comes from the shape people draw it in — a hexagon (arbitrary shape, just &ldquo;more than two sides&rdquo; to signal &ldquo;many possible external connections&rdquo;) with the business logic in the center and connections poking out to the world.</p>
 <ul>
@@ -826,7 +826,7 @@
     service <span style="color:#ff79c6">=</span> PricingService(FakeOrderRepository(), FlatDiscount())
     <span style="color:#ff79c6">assert</span> service<span style="color:#ff79c6">.</span>final_price(<span style="color:#f1fa8c">&#34;o1&#34;</span>) <span style="color:#ff79c6">==</span> <span style="color:#bd93f9">90.0</span>
 </code></pre></div><p>No database, no mocking framework, no network call — a unit test that runs in milliseconds and tests exactly one thing: the pricing math. Swapping Postgres for MongoDB, or Stripe for a different payment provider, means writing a new adapter class — the core service code doesn&rsquo;t change at all.</p>
-<p><img src="/blogs-images/hexagonal-architecture-testing-fake-adapters.webp" alt="Hexagonal architecture testable core business logic with fake adapters example"></p>
+<p><picture><source srcset="/blogs-images/hexagonal-architecture-testing-fake-adapters.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/hexagonal-architecture-testing-fake-adapters.jpg" alt="Hexagonal architecture testable core business logic with fake adapters example"></picture></p>
 <h2 id="driving-vs-driven-ports-the-distinction-people-skip">Driving vs Driven Ports: The Distinction People Skip</h2>
 <p>Ports come in two flavors, and conflating them is the most common source of confusion when people first read about this pattern:</p>
 <ul>

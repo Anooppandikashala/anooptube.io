@@ -543,7 +543,7 @@
 <p>Most programs that feel &ldquo;slow&rdquo; aren&rsquo;t CPU-bound — they&rsquo;re waiting. Waiting on a database query, a downstream API, a file read over a network mount. A single-threaded synchronous program spends that waiting time doing nothing useful; the CPU sits idle while your code blocks on <code>requests.get()</code> or a DB call.</p>
 <p>Threads can fix this, but each OS thread carries real overhead — megabytes of stack space, kernel-level context switches, and in CPython, the GIL still serializes bytecode execution even though I/O releases it. Spin up a few thousand threads to handle a few thousand concurrent connections and you&rsquo;ll feel the memory and scheduling cost.</p>
 <p><code>asyncio</code> takes a different approach: one thread, one event loop, and cooperative multitasking. Instead of the OS deciding when to pause your code, your code explicitly says &ldquo;I&rsquo;m waiting now, run something else&rdquo; via <code>await</code>. Thousands of coroutines can be in flight on a single thread because most of them are just parked, waiting on I/O, costing almost nothing while they wait.</p>
-<p><img src="/blogs-images/python-asyncio-event-loop-diagram.webp" alt="Python asyncio event loop scheduling multiple coroutines diagram"></p>
+<p><picture><source srcset="/blogs-images/python-asyncio-event-loop-diagram.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/python-asyncio-event-loop-diagram.jpg" alt="Python asyncio event loop scheduling multiple coroutines diagram"></picture></p>
 <h2 id="how-the-event-loop-actually-works">How the event loop actually works</h2>
 <p>The event loop is the engine at the center of everything. It maintains a queue of tasks and callbacks, and it runs a simple cycle: pick the next ready task, run it until it hits an <code>await</code> that isn&rsquo;t ready yet, then move to the next ready task. Nothing runs in parallel — it&rsquo;s all interleaved on one thread.</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#ff79c6">import</span> asyncio
@@ -642,7 +642,7 @@ result <span style="color:#ff79c6">=</span> asyncio<span style="color:#ff79c6">.
 task <span style="color:#ff79c6">=</span> asyncio<span style="color:#ff79c6">.</span>create_task(some_coro())
 tasks<span style="color:#ff79c6">.</span>add(task)
 task<span style="color:#ff79c6">.</span>add_done_callback(tasks<span style="color:#ff79c6">.</span>discard)   <span style="color:#6272a4"># keeps a reference so it isn&#39;t GC&#39;d mid-flight</span>
-</code></pre></div><p><img src="/blogs-images/python-asyncio-blocking-vs-nonblocking-pitfall.webp" alt="Python asyncio common pitfalls blocking call versus async call comparison"></p>
+</code></pre></div><p><picture><source srcset="/blogs-images/python-asyncio-blocking-vs-nonblocking-pitfall.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/python-asyncio-blocking-vs-nonblocking-pitfall.jpg" alt="Python asyncio common pitfalls blocking call versus async call comparison"></picture></p>
 <h2 id="asyncio-vs-threading-vs-multiprocessing-picking-the-right-tool">asyncio vs threading vs multiprocessing: picking the right tool</h2>
 <p>Python gives you three separate concurrency models, and they solve different problems. Confusing them is the second-biggest source of asyncio frustration after the blocking-call trap.</p>
 <table>

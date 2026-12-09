@@ -496,7 +496,7 @@
 <li><strong>Developer features:</strong> <code>INSERT ... ON CONFLICT DO SELECT</code>, <code>COPY</code> output as JSON, <code>IGNORE NULLS</code> for window functions, and <code>random()</code> for dates and timestamps.</li>
 </ul>
 <p>If you followed the PostgreSQL 19 betas, note that some features discussed during the cycle did not make it into the final release. Check the official release notes before relying on anything you read about during beta.</p>
-<p><img src="/blogs-images/postgresql-19-new-features-overview.webp" alt="PostgreSQL 19 new features overview diagram REPACK replication monitoring"></p>
+<p><picture><source srcset="/blogs-images/postgresql-19-new-features-overview.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/postgresql-19-new-features-overview.jpg" alt="PostgreSQL 19 new features overview diagram REPACK replication monitoring"></picture></p>
 <h2 id="repack-the-replacement-for-vacuum-full-and-cluster">REPACK: The Replacement for VACUUM FULL and CLUSTER</h2>
 <p>Table bloat is one of the most common Postgres pain points. Regular <code>VACUUM</code> marks dead rows as reusable but doesn&rsquo;t shrink the table file. Getting the disk space back meant <code>VACUUM FULL</code> or <code>CLUSTER</code>, both of which hold an <code>ACCESS EXCLUSIVE</code> lock for the whole operation — no reads, no writes, for as long as the rewrite takes. On a large table, that&rsquo;s an outage. That&rsquo;s why tools like <code>pg_repack</code> became standard kit.</p>
 <p>PostgreSQL 19 brings this into core with the <code>REPACK</code> command. Its syntax:</p>
@@ -544,7 +544,7 @@ REPACK [ ( <span style="color:#ff79c6">option</span> [, ...] ) ] <span style="co
 </ul>
 <p>Combined with <code>effective_wal_level</code> (no restart needed to turn on logical replication), zero-downtime major-version upgrades get noticeably less fiddly. If you run HA setups like the ones in my <a href="/blog/postgresql-high-availability-patroni-pgbouncer/">PostgreSQL high availability guide</a>
 , this is the feature to test first.</p>
-<p><img src="/blogs-images/postgresql-19-sequence-logical-replication.webp" alt="PostgreSQL 19 logical replication of sequences publisher subscriber diagram"></p>
+<p><picture><source srcset="/blogs-images/postgresql-19-sequence-logical-replication.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/postgresql-19-sequence-logical-replication.jpg" alt="PostgreSQL 19 logical replication of sequences publisher subscriber diagram"></picture></p>
 <h2 id="pg_plan_advice-stabilising-query-plans">pg_plan_advice: Stabilising Query Plans</h2>
 <p>Every Postgres user has a story about a query that was fast for months and then suddenly slow because the planner changed its mind after a statistics update. PostgreSQL 19 adds the <code>pg_plan_advice</code> extension to help with this.</p>
 <p>Load it via <code>shared_preload_libraries</code> (needs a restart), <code>session_preload_libraries</code>, or <code>LOAD</code> in a session. Then <code>EXPLAIN</code> gains a <code>PLAN_ADVICE</code> option:</p>
@@ -573,7 +573,7 @@ REPACK [ ( <span style="color:#ff79c6">option</span> [, ...] ) ] <span style="co
 <li><strong>Parallel vacuum may be slower</strong> because leaders and workers now share the cost-based delay budget.</li>
 </ol>
 <p>None of these are exotic, but items 1, 3 and 7 are the kind that cause a &ldquo;why did this break after the upgrade&rdquo; incident.</p>
-<p><img src="/blogs-images/postgresql-19-upgrade-checklist.webp" alt="PostgreSQL 19 pg_upgrade checklist for breaking changes"></p>
+<p><picture><source srcset="/blogs-images/postgresql-19-upgrade-checklist.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/postgresql-19-upgrade-checklist.jpg" alt="PostgreSQL 19 pg_upgrade checklist for breaking changes"></picture></p>
 <h2 id="faq-postgresql-19">FAQ: PostgreSQL 19</h2>
 <h3 id="when-was-postgresql-19-released">When was PostgreSQL 19 released?</h3>
 <p>November 19, 2026.</p>

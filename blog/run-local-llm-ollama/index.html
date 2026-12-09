@@ -535,7 +535,7 @@
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">rocm-smi --showmeminfo vram
 </code></pre></div><p><strong>On Apple Silicon (macOS)</strong>, there&rsquo;s no separate VRAM to check — unified memory means the GPU shares system RAM directly, which is exactly why M-series Macs punch above their weight for this. Check total memory with:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">sysctl hw.memsize
-</code></pre></div><p><img src="/blogs-images/nvidia-smi-vram-check-terminal.webp" alt="terminal output showing nvidia-smi VRAM check before running a local LLM"></p>
+</code></pre></div><p><picture><source srcset="/blogs-images/nvidia-smi-vram-check-terminal.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/nvidia-smi-vram-check-terminal.jpg" alt="terminal output showing nvidia-smi VRAM check before running a local LLM"></picture></p>
 <p>The number that matters most is <strong>how much memory (RAM or VRAM) is free</strong>, not raw specs on a spec sheet. A model needs to fit its weights plus a working buffer for context — if it doesn&rsquo;t fit in VRAM, Ollama will spill over to system RAM or CPU, and that&rsquo;s where the tenfold-slower experience comes from.</p>
 <h2 id="hardware-tiers-what-you-actually-need">Hardware tiers: what you actually need</h2>
 <p>This is where advice from before roughly March 2026 already reads as outdated — the ecosystem moved fast. NVIDIA&rsquo;s Blackwell RTX 50-series cards are the mainstream consumer GPU line now, and Apple&rsquo;s M4 and M5 chips with their unified memory architecture are the dominant choice on the Mac side. Here&rsquo;s how I&rsquo;d bucket things as of today:</p>
@@ -547,7 +547,7 @@
 <p>Once you&rsquo;re running 13B–34B models, or want more headroom for larger context windows (long documents, big codebases), you want 24GB or more of VRAM, or a Mac with 32–64GB+ of unified memory. This tier is where local models start genuinely competing with mid-tier cloud models on quality.</p>
 <h3 id="tier-4--multi-gpu-or-workstation-class-hardware">Tier 4 — Multi-GPU or workstation-class hardware</h3>
 <p>Running the largest open models at reasonable speed and context length means multiple GPUs or a workstation card with 48GB+ VRAM. Most people reading this don&rsquo;t need this tier — it&rsquo;s for people running local inference as infrastructure, not as a personal assistant.</p>
-<p><img src="/blogs-images/local-llm-hardware-tier-comparison.webp" alt="hardware tier comparison chart for running local LLMs on GPU vs Apple Silicon vs CPU"></p>
+<p><picture><source srcset="/blogs-images/local-llm-hardware-tier-comparison.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/local-llm-hardware-tier-comparison.jpg" alt="hardware tier comparison chart for running local LLMs on GPU vs Apple Silicon vs CPU"></picture></p>
 <h2 id="picking-the-right-model-a-decision-framework">Picking the right model: a decision framework</h2>
 <p>Model choice should follow your hardware, not the other way around. Here&rsquo;s how I actually decide, and the three models worth knowing about by pull count on the Ollama library — Llama 3.1 (115.9M pulls), DeepSeek-R1 (87.7M pulls), and Llama 3.2 (72.7M pulls) — which roughly tells you what the community has converged on as reliable defaults.</p>
 <p><strong>If you&rsquo;re on Tier 1 (CPU, 8GB RAM):</strong> reach for Llama 3.2 in its smaller parameter sizes, or another compact model under ~3B parameters. You&rsquo;re optimizing for &ldquo;runs at all without swapping to disk,&rdquo; not for peak reasoning quality.</p>
@@ -571,7 +571,7 @@ ollama run deepseek-r1
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">ollama list
 </code></pre></div><p>Remove a model you&rsquo;re no longer using (they take up real disk space):</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">ollama rm llama3.2
-</code></pre></div><p><img src="/blogs-images/ollama-pull-run-cli-terminal.webp" alt="Ollama CLI terminal session showing ollama pull and ollama run commands for a local LLM"></p>
+</code></pre></div><p><picture><source srcset="/blogs-images/ollama-pull-run-cli-terminal.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/ollama-pull-run-cli-terminal.jpg" alt="Ollama CLI terminal session showing ollama pull and ollama run commands for a local LLM"></picture></p>
 <h2 id="measuring-your-actual-tokens-per-second">Measuring your actual tokens-per-second</h2>
 <p>Don&rsquo;t just trust a spec sheet number — measure what your specific setup gets. Ollama logs generation stats you can check with <code>--verbose</code>:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">ollama run llama3.1 --verbose

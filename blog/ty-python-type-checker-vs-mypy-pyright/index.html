@@ -575,7 +575,7 @@
 <p>ty is a Python type checker <strong>and</strong> language server, written in Rust. Astral describes it as an alternative to tools like mypy, Pyright and Pyrefly. That double role matters: the same engine that runs <code>ty check</code> in your CI also powers autocompletion, go-to-definition and inline diagnostics in your editor.</p>
 <p>If you&rsquo;ve used Ruff, the pitch will feel familiar. Ruff replaced a stack of Python linters (flake8, isort, pyupgrade and friends) with one very fast binary. uv did the same for pip, virtualenv and pip-tools. ty is the third piece: a fast replacement for the type checker.</p>
 <p>The 1.0 announcement says Astral is &ldquo;ready to recommend it for production use, for all users.&rdquo; That&rsquo;s a notable change from the beta period, where the honest advice was &ldquo;try it, but keep mypy around.&rdquo;</p>
-<p><img src="/blogs-images/ty-python-type-checker-architecture.webp" alt="ty Python type checker architecture showing CLI and language server sharing one Rust engine"></p>
+<p><picture><source srcset="/blogs-images/ty-python-type-checker-architecture.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/ty-python-type-checker-architecture.jpg" alt="ty Python type checker architecture showing CLI and language server sharing one Rust engine"></picture></p>
 <h2 id="ty-10-benchmarks-how-fast-is-it-really">ty 1.0 Benchmarks: How Fast Is It Really?</h2>
 <p>Speed is the headline, so let&rsquo;s look at the numbers Astral published (measured on an M3 Max, without caching):</p>
 <ul>
@@ -643,7 +643,7 @@ missing-attribute = <span style="color:#f1fa8c">&#34;warn&#34;</span>
 <li><strong>Overrides</strong> let you relax rules for tests or generated code without weakening the rest of the codebase.</li>
 <li><strong>Environment settings</strong> cover the interpreter (<code>python</code>), extra search paths (<code>extra-paths</code>), the target platform (<code>python-platform</code>) and source roots (<code>root</code>).</li>
 </ul>
-<p><img src="/blogs-images/ty-pyproject-toml-configuration-example.webp" alt="ty pyproject.toml configuration with rules and per-file overrides"></p>
+<p><picture><source srcset="/blogs-images/ty-pyproject-toml-configuration-example.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/ty-pyproject-toml-configuration-example.jpg" alt="ty pyproject.toml configuration with rules and per-file overrides"></picture></p>
 <h3 id="suppressing-a-ty-error-on-one-line">Suppressing a ty error on one line</h3>
 <p>Sometimes the type checker is wrong, or you know something it doesn&rsquo;t. ty&rsquo;s suppression comment looks like this:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">a <span style="color:#ff79c6">=</span> <span style="color:#bd93f9">10</span> <span style="color:#ff79c6">+</span> <span style="color:#f1fa8c">&#34;test&#34;</span>  <span style="color:#6272a4"># ty: ignore[unsupported-operator]</span>
@@ -752,7 +752,7 @@ preview = <span style="color:#ff79c6">true</span>
 vim.lsp.enable(<span style="color:#f1fa8c">&#39;ty&#39;</span>)
 </code></pre></div><p><strong>PyCharm:</strong> recent versions have ty under <em>Settings → Python → Tools</em>.</p>
 <p><strong>Anything else:</strong> any editor that speaks LSP can run <code>ty server</code>.</p>
-<p><img src="/blogs-images/ty-language-server-vscode-diagnostics.webp" alt="ty language server inline diagnostics in VS Code editor"></p>
+<p><picture><source srcset="/blogs-images/ty-language-server-vscode-diagnostics.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/ty-language-server-vscode-diagnostics.jpg" alt="ty language server inline diagnostics in VS Code editor"></picture></p>
 <h2 id="faq-ty-python-type-checker">FAQ: ty Python Type Checker</h2>
 <h3 id="is-ty-production-ready">Is ty production-ready?</h3>
 <p>Yes, according to Astral as of the 1.0 release on December 1, 2026. Some features, like baseline files and PEP 723 script support, are still marked as preview.</p>

@@ -535,7 +535,7 @@
 </ul>
 <p>The practical upside: Material and Cupertino can now version independently of the Flutter SDK. A Material fix no longer has to wait for the next quarterly Flutter release. Flutter&rsquo;s own DevTools already runs on the new packages.</p>
 <p>Importantly, <strong>no removal date has been announced</strong> for the old libraries. Deprecated means &ldquo;start migrating,&rdquo; not &ldquo;your app breaks next month.&rdquo;</p>
-<p><img src="/blogs-images/flutter-3-50-material-cupertino-decoupling-timeline.webp" alt="Flutter 3.50 Material and Cupertino decoupling timeline from 3.44 to 3.50"></p>
+<p><picture><source srcset="/blogs-images/flutter-3-50-material-cupertino-decoupling-timeline.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/flutter-3-50-material-cupertino-decoupling-timeline.jpg" alt="Flutter 3.50 Material and Cupertino decoupling timeline from 3.44 to 3.50"></picture></p>
 <h2 id="step-1-upgrade-to-flutter-350">Step 1: Upgrade to Flutter 3.50</h2>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">flutter upgrade
 flutter --version
@@ -562,7 +562,7 @@ flutter pub add cupertino_ui
 <p>If your app uses <code>flutter_localizations</code>, the localization delegate setup also changes as part of this migration. The official breaking-changes page for material_ui and cupertino_ui covers the exact before/after code, plus notes on <code>gen-l10n</code>. Follow that page rather than guessing — localization is the one area where I&rsquo;d read the guide line by line.</p>
 <h3 id="third-party-packages">Third-party packages</h3>
 <p>Your own code is only half the story. Packages you depend on may still import <code>package:flutter/material.dart</code>. That&rsquo;s fine — deprecated code still compiles. You&rsquo;ll see warnings until those packages publish updates, but nothing blocks your build.</p>
-<p><img src="/blogs-images/flutter-material-ui-migration-imports-diff.webp" alt="Flutter material_ui migration before and after imports in VS Code"></p>
+<p><picture><source srcset="/blogs-images/flutter-material-ui-migration-imports-diff.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/flutter-material-ui-migration-imports-diff.jpg" alt="Flutter material_ui migration before and after imports in VS Code"></picture></p>
 <h2 id="migrating-darthtml-to-packageweb-and-dartjs_interop">Migrating dart:html to package:web and dart:js_interop</h2>
 <p>The second big deprecation affects Flutter web apps and Dart web code. Dart 3.14 deprecates <code>dart:html</code>, <code>dart:js</code>, <code>dart:js_util</code> and <code>package:js</code> in favour of <strong><code>dart:js_interop</code></strong> and <strong><code>package:web</code></strong>. The Dart team says these legacy libraries are scheduled for removal from the SDK in an upcoming release, but no date has been given.</p>
 <h3 id="why-it-matters-webassembly">Why it matters: WebAssembly</h3>
@@ -623,7 +623,7 @@ element.isA<span style="color:#ff79c6">&lt;</span>HTMLInputElement<span style="c
 <p>Flutter 3.50 removes a full frame of input latency on iOS: 16 ms on 60 Hz displays and 8 ms on 120 Hz ProMotion displays. Scrolling and dragging feel noticeably snappier.</p>
 <h3 id="cocoapods-warning">CocoaPods warning</h3>
 <p>The Flutter team notes that the CocoaPods trunk becomes read-only in December 2026. If your iOS build still relies on CocoaPods, now is the time to move to Swift Package Manager.</p>
-<p><img src="/blogs-images/flutter-3-50-wasm-safari-firefox-support.webp" alt="Flutter 3.50 web Wasm support on Safari and Firefox browser compatibility"></p>
+<p><picture><source srcset="/blogs-images/flutter-3-50-wasm-safari-firefox-support.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/flutter-3-50-wasm-safari-firefox-support.jpg" alt="Flutter 3.50 web Wasm support on Safari and Firefox browser compatibility"></picture></p>
 <h2 id="whats-new-in-dart-314">What&rsquo;s New in Dart 3.14</h2>
 <p>Dart 3.14 is mostly a tooling release, with no new language features. The highlights:</p>
 <ul>
