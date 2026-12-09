@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>post-quantum on #anooptube</title>
+    <link>https://anooptube.in/tags/post-quantum/</link>
+    <description>Recent content in post-quantum on #anooptube</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 09 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/post-quantum/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Fix &#34;connection is not using a post-quantum key exchange algorithm&#34; in OpenSSH</title>
+      <link>https://anooptube.in/blog/openssh-post-quantum-key-exchange-warning-fix/</link>
+      <pubDate>Wed, 09 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/openssh-post-quantum-key-exchange-warning-fix/</guid>
+      <description>I SSH&amp;rsquo;d into an old box from my updated laptop the other day and got greeted with this:
+** WARNING: connection is not using a post-quantum key exchange algorithm. ** This session may be vulnerable to &amp;quot;store now, decrypt later&amp;quot; attacks. ** The server may need to be upgraded. See https://openssh.com/pq.html The connection worked fine. Nothing was broken. But it&amp;rsquo;s the kind of warning that makes you stop and wonder whether something is wrong — and the quickest &amp;ldquo;fix&amp;rdquo; people search for is how to hide it.</description>
+    </item>
+    
+  </channel>
+</rss>

@@ -2,14 +2,30 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://anooptube.in/</loc>
-    <lastmod>2026-12-08T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/ai/</loc>
-    <lastmod>2026-12-08T09:00:00+05:30</lastmod>
+    <lastmod>2026-12-09T09:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/</loc>
+    <lastmod>2026-12-09T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/blog/openssh-post-quantum-key-exchange-warning-fix/</loc>
+    <lastmod>2026-12-09T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/playlists/linux/</loc>
+    <lastmod>2026-12-09T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/linux/</loc>
+    <lastmod>2026-12-09T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/</loc>
+    <lastmod>2026-12-09T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/ai/</loc>
     <lastmod>2026-12-08T09:00:00+05:30</lastmod>
   </url>
   <url>
@@ -22,10 +38,6 @@
   </url>
   <url>
     <loc>https://anooptube.in/blog/android-appfunctions-tutorial-ai-agents/</loc>
-    <lastmod>2026-12-08T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/</loc>
     <lastmod>2026-12-08T09:00:00+05:30</lastmod>
   </url>
   <url>
@@ -139,14 +151,6 @@
   <url>
     <loc>https://anooptube.in/blog/postgresql-high-availability-patroni-pgbouncer/</loc>
     <lastmod>2026-11-25T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/playlists/linux/</loc>
-    <lastmod>2026-11-24T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/linux/</loc>
-    <lastmod>2026-11-24T09:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/tmux-vs-zellij/</loc>

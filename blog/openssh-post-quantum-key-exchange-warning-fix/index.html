@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
+
+    <link rel="icon" href="https://anooptube.in/favicon.svg">
+    <link rel="canonical" href="https://anooptube.in/blog/openssh-post-quantum-key-exchange-warning-fix/" />
+
+    <title>Fix &#34;connection is not using a post-quantum key exchange algorithm&#34; in OpenSSH | #anooptube</title>
+
+    <script>
+     
+    try { if (localStorage.getItem('darkmode') !== 'light') document.documentElement.classList.add('dark'); }
+    catch (e) { document.documentElement.classList.add('dark'); }
+    </script><meta name="description" content="Seeing OpenSSH&#39;s post-quantum key exchange warning? What it means, how to check which kex your SSH connection uses, and how to fix it on Linux." />
+    <meta name="keywords" content="connection is not using a post-quantum key exchange algorithm, openssh post quantum warning, store now decrypt later ssh, WarnWeakCrypto ssh_config, mlkem768x25519-sha256, sntrup761x25519-sha512, openssh 10 post quantum, check ssh key exchange algorithm, ssh -Q kex, sshd_config KexAlgorithms post quantum, disable openssh pq warning, upgrade openssh server ubuntu" />
+    <meta name="author" content="ANOOP P" /><link rel="stylesheet" href="https://anooptube.in/css/styles.min.cbd5e7222b04ee6ec4b2adf221d658e42b8448faaeb693a28763b13501115360.css" integrity="sha256-y9XnIisE7m7Esq3yIdZY5CuESPqutpOih2OxNQERU2A=" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet" />
+
+    
+    
+
+    <meta property="og:title" content="Fix &#34;connection is not using a post-quantum key exchange algorithm&#34; in OpenSSH" />
+<meta property="og:description" content="Seeing OpenSSH&#39;s post-quantum key exchange warning? What it means, how to check which kex your SSH connection uses, and how to fix it on Linux." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://anooptube.in/blog/openssh-post-quantum-key-exchange-warning-fix/" /><meta property="article:section" content="blog" />
+<meta property="article:published_time" content="2026-12-09T09:00:00+05:30" />
+<meta property="article:modified_time" content="2026-12-09T09:00:00+05:30" />
+
+
+
+
+    
+
+    
+    <meta property="og:image" content="https://anooptube.in/thumbs/openssh-post-quantum-2026.webp" />
+    <meta property="og:image:width" content="1536" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:alt" content="Fix &#34;connection is not using a post-quantum key exchange algorithm&#34; in OpenSSH" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Fix &#34;connection is not using a post-quantum key exchange algorithm&#34; in OpenSSH" />
+    <meta name="twitter:description" content="Seeing OpenSSH&#39;s post-quantum key exchange warning? What it means, how to check which kex your SSH connection uses, and how to fix it on Linux." />
+    <meta name="twitter:image" content="https://anooptube.in/thumbs/openssh-post-quantum-2026.webp" />
+    <link rel="preload" as="image" href="/thumbs/openssh-post-quantum-2026.webp" fetchpriority="high" />
+
+    
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    
+
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CT7Q0CNLC2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-CT7Q0CNLC2', { 'anonymize_ip': true });
+    </script>
+
+    
+    <script data-goatcounter="https://anooptube.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9749303862760552" crossorigin="anonymous"></script>
+
+    
+    <script>
+    (function () {
+      function scaleAd(container) {
+        var iframe = container.querySelector('iframe');
+        if (!iframe) return;
+        var adW = parseInt(iframe.getAttribute('width') || iframe.offsetWidth || 728, 10);
+        var adH = parseInt(iframe.getAttribute('height') || iframe.offsetHeight || 90, 10);
+        var cW = container.offsetWidth;
+        if (cW > 0 && cW < adW) {
+          var ratio = cW / adW;
+          iframe.style.transform = 'scale(' + ratio + ')';
+          iframe.style.transformOrigin = 'left top';
+          container.style.height = Math.ceil(adH * ratio) + 'px';
+        } else {
+          iframe.style.transform = '';
+          container.style.height = '';
+        }
+      }
+
+      function initAdScaling() {
+        var containers = document.querySelectorAll('.ad-container');
+        if (!containers.length) return;
+        var observer = new MutationObserver(function (mutations) {
+          mutations.forEach(function (m) {
+            m.addedNodes.forEach(function (node) {
+              if (node.nodeType === 1) {
+                var iframe = node.tagName === 'IFRAME' ? node : node.querySelector('iframe');
+                if (iframe) scaleAd(iframe.closest('.ad-container') || iframe.parentElement);
+              }
+            });
+          });
+        });
+        containers.forEach(function (c) {
+          observer.observe(c, { childList: true, subtree: true });
+        });
+        window.addEventListener('resize', function () {
+          containers.forEach(scaleAd);
+        }, { passive: true });
+      }
+
+      document.addEventListener('DOMContentLoaded', initAdScaling);
+    })();
+    </script>
+
+</head><body class="dark:bg-gray-800 dark:text-white relative flex flex-col min-h-screen"><div id="scroll-progress"></div>
+<header class="anooptube-sticky">
+    <div class="container flex max-w-6xl justify-between gap-4 flex-wrap px-6 py-4 mx-auto relative">
+        <a href="https://anooptube.in/" class="capitalize font-extrabold text-2xl flex items-center" aria-label="#anooptube home">
+            <img src="/logo.webp" alt="#anooptube" width="691" height="160" class="max-w-full anooptube-logo logo-light" />
+            <img src="/logo_dark.webp" alt="#anooptube" width="691" height="160" class="max-w-full anooptube-logo logo-dark" />
+        </a>
+
+        <button class="mobile-menu-button md:hidden" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                <line x1="4" y1="8" x2="20" y2="8" />
+                <line x1="4" y1="16" x2="20" y2="16" />
+            </svg>
+        </button>
+
+        <ul id="mobile-menu" class="mobile-menu absolute z-10 px-6 pb-6 md:p-0 top-full left-0 w-full md:w-auto md:relative hidden md:flex flex-col md:flex-row items-end md:items-center gap-4 lg:gap-7 bg-white dark:bg-gray-900">
+
+            
+            <li>
+                <a href="/"
+                  
+                  >
+                  Home
+                </a>
+            </li>
+            
+            <li>
+                <a href="/blog/"
+                  
+                  >
+                  Blogs
+                </a>
+            </li>
+            
+            <li>
+                <a href="/page/about/"
+                  
+                  >
+                  About
+                </a>
+            </li>
+            
+            <li>
+                <a href="https://anooppandikashala.github.io/"
+                  target="_blank"
+                  rel="noopener">
+                  Portfolio
+                </a>
+            </li>
+            
+
+            
+
+
+            <li class="grid place-items-center">
+                <a href="/blog/?q=" class="header-search-btn" aria-label="Search articles">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><line x1="21" y1="21" x2="15" y2="15"/></svg>
+                    <span class="md:hidden">Search</span>
+                </a>
+            </li>
+            
+            <li class="grid place-items-center">
+                <button class="toggle-dark-mode cursor-pointer opacity-60 hover:opacity-100 transition-opacity bg-transparent border-0 p-0 leading-none" id="anooptube-dark-mode-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+                </button>
+            </li>
+            
+        </ul>
+    </div>
+</header>
+<main class="flex-1">   
+
+
+
+<div class="container px-4 md:px-6 mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-6">
+    <div class="col-span-3">
+
+        <article class="prose lg:prose-lg anooptube-bg mx-auto my-8 dark:prose-dark px-2 md:px-4"><nav class="post-breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <a href="/blog/">Blog</a>
+    
+    
+    
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <a href="/playlists/linux/">Linux</a>
+    
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <span class="post-breadcrumbs-current" title="Fix &#34;connection is not using a post-quantum key exchange algorithm&#34; in OpenSSH">Fix &#34;connection is not using a post-quantum key exchange algorithm&#34; in OpenSSH</span>
+</nav>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://anooptube.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://anooptube.in/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Linux",
+      "item": "https://anooptube.in/playlists/linux/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Fix \"connection is not using a post-quantum key exchange algorithm\" in OpenSSH",
+      "item": "https://anooptube.in/blog/openssh-post-quantum-key-exchange-warning-fix/"
+    }
+    
+  ]
+}
+</script>
+<h1 class="post-title">Fix &#34;connection is not using a post-quantum key exchange algorithm&#34; in OpenSSH</h1>
+                <p class="post-lead">Seeing OpenSSH&#39;s post-quantum key exchange warning? What it means, how to check which kex your SSH connection uses, and how to fix it on Linux.</p>
+                
+                <div class="post-meta-strip">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <rect x="4" y="5" width="16" height="16" rx="2"/>
+                            <line x1="16" y1="3" x2="16" y2="7"/>
+                            <line x1="8" y1="3" x2="8" y2="7"/>
+                            <line x1="4" y1="11" x2="20" y2="11"/>
+                        </svg>
+                        
+  
+    December 9, 2026
+  
+
+
+                    </span>
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        8 min read
+                    </span>
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/>
+                            <path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/>
+                            <line x1="3" y1="6" x2="3" y2="19"/>
+                            <line x1="12" y1="6" x2="12" y2="19"/>
+                            <line x1="21" y1="6" x2="21" y2="19"/>
+                        </svg>
+                        1495 words
+                    </span>
+                    
+                    <span class="flex items-center gap-1" id="post-view-count" style="display:none!important">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="2"/>
+                            <path d="M22 12c-2.667 4.667-6 7-10 7s-7.333-2.333-10-7c2.667-4.667 6-7 10-7s7.333 2.333 10 7"/>
+                        </svg>
+                        <span id="post-view-count-text"></span>
+                    </span>
+                    <script>
+                    (window.requestIdleCallback || function(fn){ setTimeout(fn, 200); })(function () {
+                        fetch('https://anooptube.goatcounter.com/counter/' + encodeURIComponent(window.location.pathname) + '.json')
+                            .then(function (r) { return r.ok ? r.json() : null; })
+                            .then(function (d) {
+                                if (d && parseInt(d.count, 10) > 0) {
+                                    document.getElementById('post-view-count-text').textContent = d.count + ' views';
+                                    document.getElementById('post-view-count').style.removeProperty('display');
+                                }
+                            })
+                            .catch(function () {});
+                    });
+                    </script>
+                    
+                      
+                </div>
+                
+                
+                <figure class="post-hero">
+                    <img src="/thumbs/openssh-post-quantum-2026.webp" alt="Fix &#34;connection is not using a post-quantum key exchange algorithm&#34; in OpenSSH" fetchpriority="high" decoding="async" width="1536" height="1024" />
+                </figure>
+                
+                <div id="ad-post-top" class="ad-container"></div>
+                <script>
+                window.addEventListener('load', function () {
+                    window.atOptions = {
+                        'key': '502480a173cea121c3fa59819e26fc88',
+                        'format': 'iframe',
+                        'height': 90,
+                        'width': 728,
+                        'params': {}
+                    };
+                    var s = document.createElement('script');
+                    s.type = 'text/javascript';
+                    s.src = '//www.highperformanceformat.com/502480a173cea121c3fa59819e26fc88/invoke.js';
+                    document.getElementById('ad-post-top').appendChild(s);
+                });
+                </script>
+
+  
+  
+  
+  
+    
+    
+
+    
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+        
+      
+    
+
+    <div class="series-nav" role="navigation" aria-label="Series navigation">
+      
+      <details class="series-nav-details" >
+        <summary class="series-nav-summary">
+          <span class="series-nav-summary-left">
+            <svg class="series-nav-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+            <span class="series-nav-title">Linux</span>
+          </span>
+          <span class="series-nav-badge">8 / 8</span>
+        </summary>
+
+        <ol class="series-nav-list">
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/linux-commands-guide/" class="series-nav-link">
+                <span class="series-nav-num">1</span>
+                <span class="series-nav-name">Essential Linux Commands for Beginners, Exams and Interviews</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/linux-awk-command-guide/" class="series-nav-link">
+                <span class="series-nav-num">2</span>
+                <span class="series-nav-name">AWK Command in Linux: Beginner&#39;s Guide with Examples</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/linux-kernel-7-postgresql-performance/" class="series-nav-link">
+                <span class="series-nav-num">3</span>
+                <span class="series-nav-name">Linux Kernel 7.0 Didn&#39;t Halve PostgreSQL Throughput — Here&#39;s What Actually Happened</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/run-local-llm-ollama/" class="series-nav-link">
+                <span class="series-nav-num">4</span>
+                <span class="series-nav-name">How to Run a Local LLM in 2026: Ollama, Hardware Requirements, and Picking the Right Model</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/ebpf-linux-guide/" class="series-nav-link">
+                <span class="series-nav-num">5</span>
+                <span class="series-nav-name">eBPF in 2026: The Linux Superpower Every Backend Developer Should Understand</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/podman-rootless-containers/" class="series-nav-link">
+                <span class="series-nav-num">6</span>
+                <span class="series-nav-name">Podman and Rootless Containers in 2026: The Docker Alternative Sysadmins Are Switching To</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/tmux-vs-zellij/" class="series-nav-link">
+                <span class="series-nav-num">7</span>
+                <span class="series-nav-name">tmux vs Zellij: Modern Terminal Multiplexers for Linux in 2026</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item series-nav-item--active">
+              
+              <span class="series-nav-link series-nav-link--active" aria-current="page">
+                <span class="series-nav-num">8</span>
+                <span class="series-nav-name">Fix &#34;connection is not using a post-quantum key exchange algorithm&#34; in OpenSSH</span>
+                <span class="series-nav-here">← here</span>
+              </span>
+              
+            </li>
+          
+        </ol>
+
+        <a href="https://anooptube.in/playlists/linux/" class="series-nav-footer-link">
+          View all in "Linux" →
+        </a>
+
+      </details>
+    </div>
+
+    <script>
+    (function () {
+      var details = document.querySelector('.series-nav-details');
+      if (!details) return;
+      function scrollActive() {
+        var active = details.querySelector('.series-nav-item--active');
+        var list   = details.querySelector('.series-nav-list');
+        if (!active || !list) return;
+        var itemTop    = active.offsetTop;
+        var listHeight = list.clientHeight;
+        list.scrollTop = itemTop - listHeight / 2 + active.clientHeight / 2;
+      }
+      if (details.open) {
+        scrollActive();
+      } else {
+        details.addEventListener('toggle', function () {
+          if (details.open) scrollActive();
+        }, { once: true });
+      }
+    })();
+    </script>
+  
+
+
+
+                <details class="toc-mobile lg:hidden">
+                    <summary>On this page</summary>
+                    <nav >
+  <ul>
+    <li><a href="#where-does-this-warning-come-from">Where Does This Warning Come From?</a></li>
+    <li><a href="#what-is-a-store-now-decrypt-later-attack">What Is a &ldquo;Store Now, Decrypt Later&rdquo; Attack?</a></li>
+    <li><a href="#post-quantum-key-exchange-algorithms-in-openssh">Post-Quantum Key Exchange Algorithms in OpenSSH</a></li>
+    <li><a href="#step-1-check-which-key-exchange-your-ssh-connection-uses">Step 1: Check Which Key Exchange Your SSH Connection Uses</a></li>
+    <li><a href="#step-2-check-what-your-client-supports">Step 2: Check What Your Client Supports</a></li>
+    <li><a href="#step-3-check-the-server">Step 3: Check the Server</a>
+      <ul>
+        <li><a href="#case-a-the-servers-openssh-is-too-old">Case A: The server&rsquo;s OpenSSH is too old</a></li>
+        <li><a href="#case-b-the-server-supports-it-but-kexalgorithms-excludes-it">Case B: The server supports it, but KexAlgorithms excludes it</a></li>
+        <li><a href="#case-c-distribution-crypto-policies">Case C: Distribution crypto policies</a></li>
+      </ul>
+    </li>
+    <li><a href="#step-4-verify-the-fix">Step 4: Verify the Fix</a></li>
+    <li><a href="#what-if-you-cant-upgrade-the-server-warnweakcrypto">What If You Can&rsquo;t Upgrade the Server? WarnWeakCrypto</a>
+      <ul>
+        <li><a href="#server-side-logging-in-newer-openssh">Server-side logging in newer OpenSSH</a></li>
+      </ul>
+    </li>
+    <li><a href="#other-openssh-10x-changes-you-might-notice">Other OpenSSH 10.x Changes You Might Notice</a></li>
+    <li><a href="#faq-openssh-post-quantum-warning">FAQ: OpenSSH Post-Quantum Warning</a>
+      <ul>
+        <li><a href="#is-my-ssh-connection-insecure-if-i-see-this-warning">Is my SSH connection insecure if I see this warning?</a></li>
+        <li><a href="#how-do-i-disable-the-post-quantum-warning-in-openssh">How do I disable the post-quantum warning in OpenSSH?</a></li>
+        <li><a href="#which-openssh-version-supports-post-quantum-key-exchange">Which OpenSSH version supports post-quantum key exchange?</a></li>
+        <li><a href="#why-do-i-see-the-warning-even-though-my-server-is-new">Why do I see the warning even though my server is new?</a></li>
+        <li><a href="#do-i-need-new-ssh-keys-for-post-quantum-security">Do I need new SSH keys for post-quantum security?</a></li>
+      </ul>
+    </li>
+    <li><a href="#final-thoughts">Final Thoughts</a></li>
+  </ul>
+</nav>
+                </details>
+                
+                <p>I SSH&rsquo;d into an old box from my updated laptop the other day and got greeted with this:</p>
+<pre tabindex="0"><code>** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to &quot;store now, decrypt later&quot; attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+</code></pre><p>The connection worked fine. Nothing was broken. But it&rsquo;s the kind of warning that makes you stop and wonder whether something is wrong — and the quickest &ldquo;fix&rdquo; people search for is how to hide it. That&rsquo;s usually the wrong move. This post explains what the warning means, how to find out exactly what your connection is using, and how to fix it properly on the server side.</p>
+<h2 id="where-does-this-warning-come-from">Where Does This Warning Come From?</h2>
+<p>The warning was added in <strong>OpenSSH 10.1</strong> (released October 6, 2025). The release notes describe it as a warning shown &ldquo;when the connection negotiates a non-post quantum key agreement algorithm.&rdquo;</p>
+<p>It follows on from <strong>OpenSSH 10.0</strong> (April 2025), which made the hybrid post-quantum algorithm <code>mlkem768x25519-sha256</code> the default for key agreement.</p>
+<p>As newer OpenSSH versions reach Linux distributions, macOS and Windows, more people are seeing the warning — usually when connecting to older servers.</p>
+<p>Key point: <strong>the warning is printed by your client.</strong> It&rsquo;s telling you about the server you&rsquo;re connecting to.</p>
+<h2 id="what-is-a-store-now-decrypt-later-attack">What Is a &ldquo;Store Now, Decrypt Later&rdquo; Attack?</h2>
+<p>The SSH key exchange is how client and server agree on a shared secret that encrypts the rest of the session. Classic key exchange algorithms like <code>curve25519-sha256</code> rely on problems that a sufficiently large quantum computer could solve.</p>
+<p>No such quantum computer exists today. The threat is about the future:</p>
+<ol>
+<li>An attacker records your encrypted SSH traffic <strong>today</strong>.</li>
+<li>They store it.</li>
+<li>Years later, with a capable quantum computer, they break the recorded key exchange and decrypt the session.</li>
+</ol>
+<p>If your sessions carry anything that needs to stay secret for years — credentials, database dumps, configuration with secrets in it — that&rsquo;s a real concern. That&rsquo;s why OpenSSH moved to <strong>hybrid</strong> algorithms: they combine a post-quantum algorithm with classic X25519, so the session is at least as secure as before even if the post-quantum part turns out to have a weakness.</p>
+<p><img src="/blogs-images/ssh-store-now-decrypt-later-attack-diagram.webp" alt="Store now decrypt later attack on SSH key exchange explained diagram"></p>
+<h2 id="post-quantum-key-exchange-algorithms-in-openssh">Post-Quantum Key Exchange Algorithms in OpenSSH</h2>
+<p>There are two hybrid post-quantum key exchange methods to know:</p>
+<table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Based on</th>
+<th>Available since</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mlkem768x25519-sha256</code></td>
+<td>ML-KEM (NIST standardised) + X25519</td>
+<td>OpenSSH 9.9; default since 10.0</td>
+</tr>
+<tr>
+<td><code>sntrup761x25519-sha512</code></td>
+<td>Streamlined NTRU Prime + X25519</td>
+<td>Default since OpenSSH 9.0</td>
+</tr>
+</tbody>
+</table>
+<p>On older OpenSSH versions the NTRU Prime method is listed as <code>sntrup761x25519-sha512@openssh.com</code>. For example, Ubuntu 22.04&rsquo;s OpenSSH 8.9 supports it under that name.</p>
+<p><strong>The rule of thumb:</strong> if both sides support either of these, you get a post-quantum key exchange and no warning.</p>
+<h2 id="step-1-check-which-key-exchange-your-ssh-connection-uses">Step 1: Check Which Key Exchange Your SSH Connection Uses</h2>
+<p>Before changing anything, confirm what&rsquo;s being negotiated. Run your connection with verbose output and look for the <code>kex: algorithm</code> line:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">ssh -v user@server 2&gt;&amp;<span style="color:#bd93f9">1</span> | grep <span style="color:#f1fa8c">&#34;kex: algorithm&#34;</span>
+</code></pre></div><p>You&rsquo;ll see something like:</p>
+<pre tabindex="0"><code>debug1: kex: algorithm: curve25519-sha256
+</code></pre><p>That&rsquo;s a classic, non-post-quantum algorithm — hence the warning. A post-quantum connection would show <code>mlkem768x25519-sha256</code> or <code>sntrup761x25519-sha512</code>.</p>
+<h2 id="step-2-check-what-your-client-supports">Step 2: Check What Your Client Supports</h2>
+<p>List all key exchange algorithms your local OpenSSH supports:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">ssh -Q kex
+</code></pre></div><p>And check what your client will actually offer for a given host (this includes your config files):</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">ssh -G server | grep -i <span style="color:#f1fa8c">&#39;^kexalgorithms&#39;</span>
+</code></pre></div><p>If you&rsquo;ve customised <code>KexAlgorithms</code> in <code>~/.ssh/config</code> or <code>/etc/ssh/ssh_config</code> — common in older hardening guides — you might have accidentally excluded the post-quantum algorithms on your own side.</p>
+<h2 id="step-3-check-the-server">Step 3: Check the Server</h2>
+<p>On the server, check the effective sshd configuration:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">sudo sshd -T | grep -i kexalgorithms
+</code></pre></div><p>And check the version:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">ssh -V
+</code></pre></div><p>Now you&rsquo;ll be in one of three situations.</p>
+<h3 id="case-a-the-servers-openssh-is-too-old">Case A: The server&rsquo;s OpenSSH is too old</h3>
+<p>Servers older than OpenSSH 8.5 don&rsquo;t support either hybrid algorithm. Old LTS distributions are the usual culprits — Ubuntu 20.04, for example, ships OpenSSH 8.2.</p>
+<p><strong>Fix:</strong> upgrade OpenSSH, which in practice usually means upgrading the distribution:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">sudo apt update <span style="color:#ff79c6">&amp;&amp;</span> sudo apt full-upgrade
+</code></pre></div><p>followed by a release upgrade if the release itself is too old. On end-of-life systems, this warning is a useful nudge — an outdated SSH server is rarely the only outdated thing on that machine.</p>
+<h3 id="case-b-the-server-supports-it-but-kexalgorithms-excludes-it">Case B: The server supports it, but KexAlgorithms excludes it</h3>
+<p>This is surprisingly common. Many hardening guides from a few years ago recommended a fixed <code>KexAlgorithms</code> line in <code>sshd_config</code>, for example:</p>
+<pre tabindex="0"><code>KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org,diffie-hellman-group16-sha512
+</code></pre><p>That line pins the server to classic algorithms forever — even after you upgrade OpenSSH. The OpenSSH post-quantum page says exactly this: if the server version supports the algorithms, check whether <code>KexAlgorithms</code> has disabled them.</p>
+<p><strong>Fix:</strong> the simplest option is to remove the custom <code>KexAlgorithms</code> line entirely and let OpenSSH use its defaults, which on modern versions prefer post-quantum algorithms. If you must keep an explicit list, put the post-quantum algorithms first:</p>
+<pre tabindex="0"><code>KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,curve25519-sha256
+</code></pre><p>Only list algorithms your server version supports — check with <code>ssh -Q kex</code> on the server. On older servers, use the <code>sntrup761x25519-sha512@openssh.com</code> name.</p>
+<p>Then validate and reload:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">sudo sshd -t <span style="color:#ff79c6">&amp;&amp;</span> sudo systemctl reload ssh
+</code></pre></div><p>(The service is <code>sshd</code> instead of <code>ssh</code> on some distributions.) <strong>Keep your existing session open</strong> while testing a new connection, in case you made a typo.</p>
+<p>Also check for drop-in files in <code>/etc/ssh/sshd_config.d/</code> — a hardening file there can override the main config.</p>
+<h3 id="case-c-distribution-crypto-policies">Case C: Distribution crypto policies</h3>
+<p>Some distributions manage SSH algorithms through system-wide crypto policies rather than <code>sshd_config</code> alone. If <code>sshd -T</code> shows a list without post-quantum algorithms and you didn&rsquo;t set one yourself, check your distribution&rsquo;s crypto policy documentation.</p>
+<p><img src="/blogs-images/sshd-config-kexalgorithms-post-quantum.webp" alt="sshd_config KexAlgorithms with mlkem768x25519-sha256 post-quantum first"></p>
+<h2 id="step-4-verify-the-fix">Step 4: Verify the Fix</h2>
+<p>Connect again with verbose output:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">ssh -v user@server 2&gt;&amp;<span style="color:#bd93f9">1</span> | grep <span style="color:#f1fa8c">&#34;kex: algorithm&#34;</span>
+</code></pre></div><p>You should now see:</p>
+<pre tabindex="0"><code>debug1: kex: algorithm: mlkem768x25519-sha256
+</code></pre><p>And the warning is gone.</p>
+<h2 id="what-if-you-cant-upgrade-the-server-warnweakcrypto">What If You Can&rsquo;t Upgrade the Server? WarnWeakCrypto</h2>
+<p>Sometimes you genuinely can&rsquo;t fix the server: a network switch, an embedded device, a vendor appliance. For those cases, OpenSSH added the <strong><code>WarnWeakCrypto</code></strong> client option. The OpenSSH post-quantum page shows how to disable the warning for one specific host:</p>
+<pre tabindex="0"><code>Match host unsafe.example.com
+    WarnWeakCrypto no-pq-kex
+</code></pre><p>Put that in <code>~/.ssh/config</code>. Two pieces of advice:</p>
+<ol>
+<li><strong>Scope it to specific hosts.</strong> Don&rsquo;t disable the warning globally — you&rsquo;d lose the signal for servers that <em>should</em> be upgraded.</li>
+<li><strong>Treat it as a to-do list.</strong> Every <code>Match</code> block you add is a device that&rsquo;s behind on security updates.</li>
+</ol>
+<p>The 10.1 release notes also say <code>WarnWeakCrypto</code> &ldquo;is likely to control additional weak crypto warnings in the future,&rdquo; so don&rsquo;t be surprised if it grows more values.</p>
+<h3 id="server-side-logging-in-newer-openssh">Server-side logging in newer OpenSSH</h3>
+<p>Starting with OpenSSH 10.6 (October 2026), <code>WarnWeakCrypto</code> is also available in <code>sshd_config</code>. It&rsquo;s on by default and logs when a client uses a key agreement scheme that isn&rsquo;t post-quantum safe. That&rsquo;s a useful way for server admins to find clients that need upgrading.</p>
+<h2 id="other-openssh-10x-changes-you-might-notice">Other OpenSSH 10.x Changes You Might Notice</h2>
+<p>While you&rsquo;re upgrading, a few other OpenSSH 10.x changes can catch people out:</p>
+<ul>
+<li><strong>DSA keys are gone.</strong> OpenSSH 10.0 removed support for DSA signatures. If an ancient <code>id_dsa</code> key stops working, that&rsquo;s why — generate an Ed25519 key.</li>
+<li><strong>Finite-field Diffie-Hellman disabled in sshd by default</strong> (10.0). Very old clients that only support <code>diffie-hellman-group*</code> methods may fail to connect to new servers.</li>
+<li><strong>Version string starts with <code>OpenSSH_10</code>.</strong> Scripts that pattern-match <code>OpenSSH_1*</code> expecting version 1.x may get confused.</li>
+<li><strong>Agent sockets moved</strong> from <code>/tmp</code> to <code>~/.ssh/agent</code> in 10.1.</li>
+</ul>
+<p>If you live in the terminal on remote servers, my <a href="/blog/tmux-vs-zellij/">tmux vs Zellij</a>
+ comparison and <a href="/blog/linux-commands-guide/">essential Linux commands</a>
+ guide pair well with a freshly upgraded SSH setup.</p>
+<p><img src="/blogs-images/openssh-10-changes-overview.webp" alt="OpenSSH 10 changes overview DSA removal post-quantum default agent socket"></p>
+<h2 id="faq-openssh-post-quantum-warning">FAQ: OpenSSH Post-Quantum Warning</h2>
+<h3 id="is-my-ssh-connection-insecure-if-i-see-this-warning">Is my SSH connection insecure if I see this warning?</h3>
+<p>Not today. The session is still encrypted with strong classic cryptography. The warning is about the risk that recorded traffic could be decrypted in the future by a quantum computer.</p>
+<h3 id="how-do-i-disable-the-post-quantum-warning-in-openssh">How do I disable the post-quantum warning in OpenSSH?</h3>
+<p>Use <code>WarnWeakCrypto no-pq-kex</code> inside a <code>Match host</code> block in <code>~/.ssh/config</code>. Only do this for hosts you can&rsquo;t upgrade.</p>
+<h3 id="which-openssh-version-supports-post-quantum-key-exchange">Which OpenSSH version supports post-quantum key exchange?</h3>
+<p><code>sntrup761x25519-sha512</code> has been the default since OpenSSH 9.0, and <code>mlkem768x25519-sha256</code> has been available since 9.9 and the default since 10.0.</p>
+<h3 id="why-do-i-see-the-warning-even-though-my-server-is-new">Why do I see the warning even though my server is new?</h3>
+<p>Most likely a custom <code>KexAlgorithms</code> line in <code>sshd_config</code> or a drop-in file is excluding the post-quantum algorithms. Check with <code>sudo sshd -T | grep -i kexalgorithms</code>.</p>
+<h3 id="do-i-need-new-ssh-keys-for-post-quantum-security">Do I need new SSH keys for post-quantum security?</h3>
+<p>No. The warning is about the key exchange, not your authentication keys. Your existing Ed25519 or RSA keys continue to work.</p>
+<h2 id="final-thoughts">Final Thoughts</h2>
+<p>This warning is one of the more useful things OpenSSH has added in years: it costs nothing when everything is up to date, and it points straight at servers that are falling behind. The right response is almost never to silence it globally. Check the negotiated algorithm with <code>ssh -v</code>, look for an old <code>KexAlgorithms</code> line on the server, upgrade what you can, and use a scoped <code>WarnWeakCrypto</code> only for the devices you truly can&rsquo;t fix.</p>
+<div class="post-share-strip">
+    <span class="post-share-label">Share</span>
+
+    
+    <button id="post-copy-btn" class="post-share-btn" onclick="postCopyLink(this)" title="Copy link to clipboard">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+            <path d="M10 13a5 5 0 0 0 7.54 .54l3 -3a5 5 0 0 0 -7.07 -7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0 -7.54 -.54l-3 3a5 5 0 0 0 7.07 7.07l1.71 -1.71"/>
+        </svg>
+        <span id="post-copy-label">Copy link</span>
+    </button>
+
+    
+    <a href="https://twitter.com/intent/tweet?text=Fix&#43;%22connection&#43;is&#43;not&#43;using&#43;a&#43;post-quantum&#43;key&#43;exchange&#43;algorithm%22&#43;in&#43;OpenSSH&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fopenssh-post-quantum-key-exchange-warning-fix%2F"
+       target="_blank" rel="noopener" class="post-share-btn" title="Share on X / Twitter">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        X / Twitter
+    </a>
+
+    
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fanooptube.in%2Fblog%2Fopenssh-post-quantum-key-exchange-warning-fix%2F"
+       target="_blank" rel="noopener" class="post-share-btn" title="Share on LinkedIn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        LinkedIn
+    </a>
+</div>
+
+<script>
+function postCopyLink(btn) {
+    navigator.clipboard.writeText(window.location.href).then(function () {
+        var label = document.getElementById('post-copy-label');
+        btn.classList.add('share-copied');
+        label.textContent = 'Copied!';
+        setTimeout(function () {
+            btn.classList.remove('share-copied');
+            label.textContent = 'Copy link';
+        }, 2000);
+    });
+}
+</script>
+
+
+
+    
+    
+    
+        
+        
+        
+        
+        
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+                
+            
+            
+        
+
+        
+        <div class="post-nav">
+
+            
+            <a href="/blog/tmux-vs-zellij/" class="post-nav-link">
+                <span class="post-nav-label">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <line x1="19" y1="12" x2="5" y2="12"/>
+                        <polyline points="12 19 5 12 12 5"/>
+                    </svg>
+                    Previous
+                </span>
+                <span class="post-nav-playlist">Linux</span>
+                <span class="post-nav-title">tmux vs Zellij: Modern Terminal Multiplexers for Linux in 2026</span>
+            </a>
+            
+
+            
+
+        </div>
+        
+    
+
+</article>
+
+
+    </div>
+
+    
+    <div class="hidden lg:block lg:col-span-1">
+
+        
+        <div class="toc-widget">
+            <div class="toc-widget-header">
+                <span class="toc-widget-title anooptube-blogtitle-fontFamily-Michroma">Contents</span>
+                <div class="toc-widget-line"></div>
+            </div>
+            <nav id="TableOfContents">
+  <ul>
+    <li><a href="#where-does-this-warning-come-from">Where Does This Warning Come From?</a></li>
+    <li><a href="#what-is-a-store-now-decrypt-later-attack">What Is a &ldquo;Store Now, Decrypt Later&rdquo; Attack?</a></li>
+    <li><a href="#post-quantum-key-exchange-algorithms-in-openssh">Post-Quantum Key Exchange Algorithms in OpenSSH</a></li>
+    <li><a href="#step-1-check-which-key-exchange-your-ssh-connection-uses">Step 1: Check Which Key Exchange Your SSH Connection Uses</a></li>
+    <li><a href="#step-2-check-what-your-client-supports">Step 2: Check What Your Client Supports</a></li>
+    <li><a href="#step-3-check-the-server">Step 3: Check the Server</a>
+      <ul>
+        <li><a href="#case-a-the-servers-openssh-is-too-old">Case A: The server&rsquo;s OpenSSH is too old</a></li>
+        <li><a href="#case-b-the-server-supports-it-but-kexalgorithms-excludes-it">Case B: The server supports it, but KexAlgorithms excludes it</a></li>
+        <li><a href="#case-c-distribution-crypto-policies">Case C: Distribution crypto policies</a></li>
+      </ul>
+    </li>
+    <li><a href="#step-4-verify-the-fix">Step 4: Verify the Fix</a></li>
+    <li><a href="#what-if-you-cant-upgrade-the-server-warnweakcrypto">What If You Can&rsquo;t Upgrade the Server? WarnWeakCrypto</a>
+      <ul>
+        <li><a href="#server-side-logging-in-newer-openssh">Server-side logging in newer OpenSSH</a></li>
+      </ul>
+    </li>
+    <li><a href="#other-openssh-10x-changes-you-might-notice">Other OpenSSH 10.x Changes You Might Notice</a></li>
+    <li><a href="#faq-openssh-post-quantum-warning">FAQ: OpenSSH Post-Quantum Warning</a>
+      <ul>
+        <li><a href="#is-my-ssh-connection-insecure-if-i-see-this-warning">Is my SSH connection insecure if I see this warning?</a></li>
+        <li><a href="#how-do-i-disable-the-post-quantum-warning-in-openssh">How do I disable the post-quantum warning in OpenSSH?</a></li>
+        <li><a href="#which-openssh-version-supports-post-quantum-key-exchange">Which OpenSSH version supports post-quantum key exchange?</a></li>
+        <li><a href="#why-do-i-see-the-warning-even-though-my-server-is-new">Why do I see the warning even though my server is new?</a></li>
+        <li><a href="#do-i-need-new-ssh-keys-for-post-quantum-security">Do I need new SSH keys for post-quantum security?</a></li>
+      </ul>
+    </li>
+    <li><a href="#final-thoughts">Final Thoughts</a></li>
+  </ul>
+</nav>
+        </div>
+        
+
+        
+        
+                
+                
+
+<div class="recent-widget">
+
+    <div class="recent-widget-header">
+        <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
+        <div class="recent-widget-line"></div>
+    </div>
+    <a href="/blog/openssh-post-quantum-key-exchange-warning-fix/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/openssh-post-quantum-2026.webp" alt="Fix &#34;connection is not using a post-quantum key exchange algorithm&#34; in OpenSSH" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Fix &#34;connection is not using a post-quantum key exchange algorithm&#34; in OpenSSH</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 9, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/android-appfunctions-tutorial-ai-agents/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/android-appfunctions-2026.webp" alt="Android AppFunctions Tutorial: Expose Your App to On-Device AI Agents in Android 17" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Android AppFunctions Tutorial: Expose Your App to On-Device AI Agents in Android 17</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 8, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/cpp26-reflection-gcc-16-tutorial/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/cpp26-reflection-gcc16.webp" alt="C&#43;&#43;26 Reflection Hands-On with GCC 16: Enum to String, Struct Iteration and More" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">C&#43;&#43;26 Reflection Hands-On with GCC 16: Enum to String, Struct Iteration and More</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 7, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/postgresql-19-new-features-repack-upgrade/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/postgresql-19-2026.webp" alt="PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 6, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/flutter-3-50-material-ui-cupertino-ui-migration/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/flutter-3-50-migration-2026.webp" alt="Flutter 3.50 Migration Guide: Moving to material_ui, cupertino_ui and package:web" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Flutter 3.50 Migration Guide: Moving to material_ui, cupertino_ui and package:web</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 5, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+
+</div>
+
+<div class="ad-container">
+<script type="text/javascript">
+    atOptions = {
+        'key' : '7bcf1a30bafb5e9c097af1c911fd1119',
+        'format' : 'iframe',
+        'height' : 250,
+        'width' : 300,
+        'params' : {}
+    };
+</script>
+<script async type="text/javascript" src="//www.highperformanceformat.com/7bcf1a30bafb5e9c097af1c911fd1119/invoke.js"></script>
+</div>
+
+            
+        
+
+    </div>
+
+</div>
+
+<script>
+(function () {
+    var tocLinks = document.querySelectorAll('.toc-widget #TableOfContents a');
+    if (!tocLinks.length) return;
+
+    var headings = [];
+    tocLinks.forEach(function (link) {
+        var id = decodeURIComponent(link.getAttribute('href').substring(1));
+        var el = document.getElementById(id);
+        if (el) headings.push({ el: el, link: link });
+    });
+    if (!headings.length) return;
+
+    var activeLink = null;
+    function setActive(link) {
+        if (activeLink === link) return;
+        if (activeLink) activeLink.classList.remove('toc-active');
+        activeLink = link;
+        if (activeLink) {
+            activeLink.classList.add('toc-active');
+            
+            var widget = document.querySelector('.toc-widget');
+            if (widget) {
+                var linkTop = activeLink.offsetTop;
+                var widgetScroll = widget.scrollTop;
+                var widgetHeight = widget.clientHeight;
+                if (linkTop < widgetScroll + 48 || linkTop > widgetScroll + widgetHeight - 48) {
+                    widget.scrollTo({ top: linkTop - widgetHeight / 2, behavior: 'smooth' });
+                }
+            }
+        }
+    }
+
+    
+    setActive(headings[0].link);
+
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                var found = headings.find(function (h) { return h.el === entry.target; });
+                if (found) setActive(found.link);
+            }
+        });
+    }, { rootMargin: '-64px 0px -55% 0px', threshold: 0 });
+
+    headings.forEach(function (h) { observer.observe(h.el); });
+})();
+</script>
+
+
+
+
+
+<div class="container px-4 md:px-6 mx-auto max-w-6xl py-10">
+
+    <div class="section-header mb-6">
+        <h2 class="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 anooptube-blogtitle-fontFamily-Michroma anooptube-letter-spacing-for-michroma whitespace-nowrap">Keep reading</h2>
+        <div class="section-header-line"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/tmux-vs-zellij/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/tmux-zellij.webp" alt="tmux vs Zellij: Modern Terminal Multiplexers for Linux in 2026" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Nov 24, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/linux/" class="card-tag">linux</a>
+            
+            <a href="/tags/tmux/" class="card-tag">tmux</a>
+            
+            <a href="/tags/zellij/" class="card-tag">zellij</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/tmux-vs-zellij/" class="card-content-link">
+            <h3 class="card-title">tmux vs Zellij: Modern Terminal Multiplexers for Linux in 2026</h3>
+
+            
+            <div class="card-desc">tmux vs Zellij compared for 2026 — classic pane/session workflow versus WASM plugins, built-in layouts, and session persistence. Which terminal multiplexer to pick.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        11 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/podman-rootless-containers/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/podman-rootless.webp" alt="Podman and Rootless Containers in 2026: The Docker Alternative Sysadmins Are Switching To" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Nov 19, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/linux/" class="card-tag">linux</a>
+            
+            <a href="/tags/podman/" class="card-tag">podman</a>
+            
+            <a href="/tags/containers/" class="card-tag">containers</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/podman-rootless-containers/" class="card-content-link">
+            <h3 class="card-title">Podman and Rootless Containers in 2026: The Docker Alternative Sysadmins Are Switching To</h3>
+
+            
+            <div class="card-desc">Why sysadmins are migrating to Podman in 2026 — rootless containers, a daemonless architecture, Docker CLI compatibility, and systemd quadlets for production.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        10 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/ebpf-linux-guide/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/ebpf-linux.webp" alt="eBPF in 2026: The Linux Superpower Every Backend Developer Should Understand" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Aug 22, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/linux/" class="card-tag">linux</a>
+            
+            <a href="/tags/ebpf/" class="card-tag">ebpf</a>
+            
+            <a href="/tags/performance/" class="card-tag">performance</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/ebpf-linux-guide/" class="card-content-link">
+            <h3 class="card-title">eBPF in 2026: The Linux Superpower Every Backend Developer Should Understand</h3>
+
+            
+            <div class="card-desc">What eBPF actually is, how it lets you trace and observe a running Linux kernel safely, and why every backend developer should have at least one bpftrace one-liner in their toolkit.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        12 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/run-local-llm-ollama/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/local_llm_ollama.webp" alt="How to Run a Local LLM in 2026: Ollama, Hardware Requirements, and Picking the Right Model" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Aug 18, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/ai/" class="card-tag">ai</a>
+            
+            <a href="/tags/linux/" class="card-tag">linux</a>
+            
+            <a href="/tags/llm/" class="card-tag">llm</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/run-local-llm-ollama/" class="card-content-link">
+            <h3 class="card-title">How to Run a Local LLM in 2026: Ollama, Hardware Requirements, and Picking the Right Model</h3>
+
+            
+            <div class="card-desc">A practical 2026 guide to running local LLMs with Ollama — hardware requirements, VRAM math, and how to pick the right model for your laptop or GPU.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        10 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/linux-kernel-7-postgresql-performance/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/linux_kernal.webp" alt="Linux Kernel 7.0 Didn&#39;t Halve PostgreSQL Throughput — Here&#39;s What Actually Happened" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Aug 16, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/linux/" class="card-tag">linux</a>
+            
+            <a href="/tags/postgresql/" class="card-tag">postgresql</a>
+            
+            <a href="/tags/performance/" class="card-tag">performance</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/linux-kernel-7-postgresql-performance/" class="card-content-link">
+            <h3 class="card-title">Linux Kernel 7.0 Didn&#39;t Halve PostgreSQL Throughput — Here&#39;s What Actually Happened</h3>
+
+            
+            <div class="card-desc">Linux Kernel 7.0 shipped a stable Rust implementation in April 2026, then a viral claim said it halved PostgreSQL throughput. Here&#39;s what the benchmarks actually show.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        13 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/linux-awk-command-guide/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/awk.webp" alt="AWK Command in Linux: Beginner&#39;s Guide with Examples" loading="lazy" decoding="async" width="1280" height="720" />
+        
+        <span class="card-date-badge">
+            
+  
+    Mar 3, 24
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/linux/" class="card-tag">linux</a>
+            
+            <a href="/tags/commands/" class="card-tag">commands</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/linux-awk-command-guide/" class="card-content-link">
+            <h3 class="card-title">AWK Command in Linux: Beginner&#39;s Guide with Examples</h3>
+
+            
+            <div class="card-desc">Learn the awk command in Linux: basic structure, built-in variables, BEGIN and END, if/else, loops and built-in functions, with examples.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        6 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+
+    </div>
+
+</div>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "inLanguage": "en-us",
+  "wordCount":  1495 ,
+  "keywords": "linux, ssh, openssh, security, post-quantum",
+  "articleSection": "Linux",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://anooptube.in/blog/openssh-post-quantum-key-exchange-warning-fix/"
+  },
+  "headline": "Fix \"connection is not using a post-quantum key exchange algorithm\" in OpenSSH",
+  "description": "Seeing OpenSSH's post-quantum key exchange warning? What it means, how to check which kex your SSH connection uses, and how to fix it on Linux.",
+  "datePublished": "2026-12-09T09:00:00\u002b05:30",
+  "dateModified": "2026-12-09T09:00:00\u002b05:30",
+  "author": {
+    "@type": "Person",
+    "@id": "https://anooptube.in/#person",
+    "name": "ANOOP P",
+    "url": "https://anooptube.in/page/about/",
+    "sameAs": [
+      "https://www.youtube.com/anooptube",
+      "https://github.com/Anooppandikashala",
+      "https://www.linkedin.com/in/anooppandikashala/"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "#anooptube",
+    "url": "https://anooptube.in/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://anooptube.in/logo.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://anooptube.in/thumbs/openssh-post-quantum-2026.webp",
+    "width":  1536 ,
+    "height":  1024 
+  },
+  "url": "https://anooptube.in/blog/openssh-post-quantum-key-exchange-warning-fix/"
+}
+</script>
+
+
+
+
+    </main>
+<footer class="site-footer mt-12">
+    <div class="container mx-auto max-w-6xl px-6 pt-12 pb-8 grid gap-10 md:grid-cols-4">
+        <div class="md:col-span-2">
+            <a href="https://anooptube.in/" class="inline-block mb-3" aria-label="#anooptube home">
+                <img src="/logo.webp" alt="#anooptube" width="691" height="160" loading="lazy" class="footer-logo logo-light" />
+                <img src="/logo_dark.webp" alt="#anooptube" width="691" height="160" loading="lazy" class="footer-logo logo-dark" />
+            </a>
+            <p class="footer-blurb">Practical programming tutorials on C&#43;&#43;, Python, Flutter, Android, Linux, PostgreSQL, Rust and software design, with free video lessons on YouTube.</p>
+            <ul class="footer-social">
+                <li><a href="https://www.youtube.com/anooptube" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a></li>
+                <li><a href="https://github.com/Anooppandikashala" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a></li>
+                <li><a href="https://www.linkedin.com/in/anooppandikashala/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a></li>
+                <li><a href="https://www.instagram.com/anoop_p_krishnan/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+                <li><a href="https://anooppandikashala.github.io/anoop/" target="_blank" rel="noopener" aria-label="Portfolio"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></a></li>
+                <li><a href="https://www.buymeacoffee.com/anoopp" target="_blank" rel="noopener" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg></a></li>
+            </ul>
+        </div>
+        <nav aria-label="Topics">
+            <h2 class="footer-head">Topics</h2>
+            <ul class="footer-links">
+                
+                <li><a href="/playlists/basics-of-cpp-development/">Basics of CPP Development</a></li>
+                
+                <li><a href="/playlists/python/">Python</a></li>
+                
+                <li><a href="/playlists/linux/">Linux</a></li>
+                
+                <li><a href="/playlists/android/">Android</a></li>
+                
+                <li><a href="/playlists/flutter/">Flutter</a></li>
+                
+                <li><a href="/playlists/modern-cpp-and-systems-programming/">Modern CPP and Systems Programming</a></li>
+                
+                <li><a href="/playlists/postgresql/">PostgreSQL</a></li>
+                
+            </ul>
+        </nav>
+        <nav aria-label="Site">
+            <h2 class="footer-head">Site</h2>
+            <ul class="footer-links">
+                <li><a href="/blog/">All articles</a></li>
+                <li><a href="/tags/">Tags</a></li>
+                <li><a href="/page/about/#projects">Projects</a></li>
+                <li><a href="/page/about/">About</a></li>
+                <li><a href="https://anooptube.in/privacy/">Privacy Policy</a></li>
+                <li><a href="/index.xml">RSS feed</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="footer-bottom">
+        <div class="container mx-auto max-w-6xl px-6 py-5 text-sm">
+            Copyright © 2026 - #anooptube · All rights reserved
+        </div>
+    </div>
+</footer>
+
+<div class="search-ui absolute top-4 left-0 w-full h-full bg-white dark:bg-gray-800 hidden">
+  <div class="container max-w-3xl mx-auto p-12">
+    <div class="relative">
+      <div class="my-4 text-center text-2xl font-bold">Search</div>
+
+      <button class="p-2 absolute right-0 top-0 cursor-pointer close-search bg-transparent border-0" aria-label="Close search">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"
+          stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <label for="search-query" class="sr-only">Search posts</label>
+    <input id="search-query" type="search" class="py-2 px-3 w-full anooptube-corner-rad dark:text-black border dark:border-transparent"
+      placeholder="Enter search query" />
+
+    <div class="search-results text-lg font-medium my-4 hidden">Results</div>
+    <ul class="search-list my-2">
+
+    </ul>
+
+    <div class="no-results text-center my-8 hidden">
+      <div class="text-xl font-semibold mb-2">No results found</div>
+      <p class="font-light text-sm">Try adjusting your search query</p>
+    </div>
+  </div>
+</div>
+
+
+<span class="open-search" style="display:none" aria-hidden="true"></span>
+
+
+
+
+
+<script src="https://anooptube.in/js/scripts.min.js"></script>   
+<script>
+    
+    const darkmode = document.querySelector('.toggle-dark-mode');
+
+    const darkModeIcon = '<svg class="svg-icon" style="width: 1em; height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="M623.709091 46.545455C826.181818 97.745455 977.454545 283.927273 977.454545 505.018182 977.454545 765.672727 768 977.454545 512 977.454545 267.636364 977.454545 67.490909 786.618182 48.872727 542.254545c-2.327273-2.327273-2.327273-4.654545-2.327272-9.30909 0-16.290909 11.636364-27.927273 27.927272-27.927273 13.963636 0 23.272727 9.309091 27.927273 20.945454 51.2 123.345455 172.218182 209.454545 311.854545 209.454546 186.181818 0 337.454545-153.6 337.454546-344.436364 0-121.018182-60.509091-225.745455-153.6-288.581818-9.309091-4.654545-16.290909-16.290909-16.290909-25.6 0-16.290909 13.963636-30.254545 27.927273-30.254545h13.963636z"  /></svg>';
+    const lightModeIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"> <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <circle cx="12" cy="12" r="3" /> <line x1="12" y1="5" x2="12" y2="5.01" /> <line x1="17" y1="7" x2="17" y2="7.01" /> <line x1="19" y1="12" x2="19" y2="12.01" /> <line x1="17" y1="17" x2="17" y2="17.01" /> <line x1="12" y1="19" x2="12" y2="19.01" /> <line x1="7" y1="17" x2="7" y2="7.01" /> <line x1="5" y1="12" x2="5" y2="12.01" /> <line x1="7" y1="7" x2="7" y2="7.01" /> </svg>';
+
+    function syncDarkIcon() {
+        var btn = document.getElementById("anooptube-dark-mode-toggle");
+        var isDark = document.documentElement.classList.contains('dark');
+        btn.innerHTML = isDark ? lightModeIcon : darkModeIcon;
+        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    }
+
+    function toggleDarkMode() {
+        var isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('darkmode', isDark ? 'dark' : 'light'); } catch (e) {}
+        syncDarkIcon();
+    }
+    if (darkmode) {
+        darkmode.addEventListener('click', toggleDarkMode);
+        syncDarkIcon();
+    }
+
+    const highlights = document.querySelectorAll("div.highlight")
+
+    highlights.forEach(div => {
+        const copy = document.createElement("button")
+        copy.innerHTML = 'Copy'
+        copy.addEventListener("click", handleCopyClick)
+
+        const spanCopy = document.createElement("span")
+        spanCopy.innerHTML = 'Copied'
+        spanCopy.setAttribute("class", "custom-tooltip")
+
+        div.append(spanCopy)
+        div.append(copy)
+    });
+
+    const copyToClipboard = str => {
+        const el = document.createElement("textarea")
+        el.value = str
+        el.setAttribute("readonly", "")
+        el.style.position = "absolute"
+        el.style.left = "-9999px"
+        document.body.appendChild(el)
+        const selected =
+            document.getSelection().rangeCount > 0
+            ?
+            document.getSelection().getRangeAt(0)
+            :
+            false
+        el.select()
+        document.execCommand("copy")
+        document.body.removeChild(el)
+        if (selected) {
+            document.getSelection().removeAllRanges()
+            document.getSelection().addRange(selected)
+        }
+    }
+
+    function handleCopyClick(evt) {
+        const { children } = evt.target.parentElement
+        const { innerText } = Array.from(children)[0]
+        copyToClipboard(innerText)
+
+        const parent = evt.target.parentElement
+        var x = parent.getElementsByClassName('custom-tooltip')[0].style.display = 'block'
+        setTimeout(function() {
+            parent.getElementsByClassName('custom-tooltip')[0].style.display = "none";
+        }, 1000);
+    }
+</script>
+
+
+<script>
+    
+    (function () {
+        var bar = document.getElementById('scroll-progress');
+        if (!bar) return;
+        function update() {
+            var scrollTop = window.scrollY || document.documentElement.scrollTop;
+            var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            bar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+        }
+        var ticking = false;
+        window.addEventListener('scroll', function () {
+            if (!ticking) {
+                requestAnimationFrame(function () { update(); ticking = false; });
+                ticking = true;
+            }
+        }, { passive: true });
+        update();
+    })();
+</script>
+
+
+<script>
+    const mobileMenuButton = document.querySelector('.mobile-menu-button')
+    const mobileMenu = document.querySelector('.mobile-menu')
+
+    function toggleMenu() {
+        mobileMenu.classList.toggle('hidden');
+        mobileMenu.classList.toggle('flex');
+    }
+    if (mobileMenu && mobileMenuButton) {
+        mobileMenuButton.addEventListener('click', toggleMenu)
+    }
+</script>
+<button id="back-to-top" aria-label="Back to top">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
+    </button>
+    <script>
+    (function () {
+      var btn = document.getElementById('back-to-top');
+      window.addEventListener('scroll', function () {
+        btn.classList.toggle('back-to-top--visible', window.scrollY > 400);
+      }, { passive: true });
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+    </script>
+</body>
+
+</html>
