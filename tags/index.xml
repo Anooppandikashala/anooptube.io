@@ -6,7 +6,52 @@
     <description>Recent content in Tags on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Wed, 09 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Thu, 10 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>ci-cd</title>
+      <link>https://anooptube.in/tags/ci-cd/</link>
+      <pubDate>Thu, 10 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/ci-cd/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>devops</title>
+      <link>https://anooptube.in/tags/devops/</link>
+      <pubDate>Thu, 10 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/devops/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>github</title>
+      <link>https://anooptube.in/tags/github/</link>
+      <pubDate>Thu, 10 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/github/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>github-actions</title>
+      <link>https://anooptube.in/tags/github-actions/</link>
+      <pubDate>Thu, 10 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/github-actions/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>security</title>
+      <link>https://anooptube.in/tags/security/</link>
+      <pubDate>Thu, 10 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/security/</guid>
+      <description></description>
+    </item>
+    
     <item>
       <title>linux</title>
       <link>https://anooptube.in/tags/linux/</link>
@@ -31,15 +76,6 @@
       <pubDate>Wed, 09 Dec 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/post-quantum/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>security</title>
-      <link>https://anooptube.in/tags/security/</link>
-      <pubDate>Wed, 09 Dec 2026 09:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/security/</guid>
       <description></description>
     </item>
     
@@ -625,15 +661,6 @@
       <pubDate>Thu, 19 Nov 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/containers/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>devops</title>
-      <link>https://anooptube.in/tags/devops/</link>
-      <pubDate>Thu, 19 Nov 2026 09:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/devops/</guid>
       <description></description>
     </item>
     
