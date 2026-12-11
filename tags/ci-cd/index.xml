@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>ci-cd on #anooptube</title>
+    <link>https://anooptube.in/tags/ci-cd/</link>
+    <description>Recent content in ci-cd on #anooptube</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 10 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/ci-cd/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>GitHub Actions pull_request_target Blocked by Default: Why Your Workflow Stopped and How to Fix It</title>
+      <link>https://anooptube.in/blog/github-actions-pull-request-target-blocked-fix/</link>
+      <pubDate>Thu, 10 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/github-actions-pull-request-target-blocked-fix/</guid>
+      <description>If you maintain a public repository and some of your GitHub Actions workflows quietly stopped running on pull requests this week, you&amp;rsquo;re not alone. Starting Wednesday, December 2, 2026, GitHub Actions blocks pull_request_target workflows by default in affected public repositories, unless an Actions event policy explicitly allows them.
+I have a couple of open-source projects with workflows that label PRs and post comments — exactly the kind of automation that tends to use pull_request_target.</description>
+    </item>
+    
+  </channel>
+</rss>
