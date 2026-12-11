@@ -6,7 +6,17 @@
     <description>Recent content in Linux on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Wed, 09 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/playlists/linux/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 11 Dec 2026 10:51:06 +0530</lastBuildDate><atom:link href="https://anooptube.in/playlists/linux/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>OpenSSH Is Switching the Default ssh-keygen Key from Ed25519 to ECDSA P-384: What Changes for You</title>
+      <link>https://anooptube.in/blog/openssh-default-ssh-keygen-key-ecdsa-p384/</link>
+      <pubDate>Fri, 11 Dec 2026 10:51:06 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/openssh-default-ssh-keygen-key-ecdsa-p384/</guid>
+      <description>For about three years, typing ssh-keygen and hitting Enter a few times gave you an Ed25519 key. Most tutorials, onboarding docs and setup scripts quietly depend on that. On December 3, 2026, that changed in the OpenSSH source tree: plain ssh-keygen will now generate an ECDSA key on the NIST P-384 curve.
+When I saw the headline I had two questions: do I need to replace my keys, and which of my scripts will break?</description>
+    </item>
+    
     <item>
       <title>Fix &#34;connection is not using a post-quantum key exchange algorithm&#34; in OpenSSH</title>
       <link>https://anooptube.in/blog/openssh-post-quantum-key-exchange-warning-fix/</link>
