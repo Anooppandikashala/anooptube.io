@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
+
+    <link rel="icon" href="https://anooptube.in/favicon.svg">
+    <link rel="canonical" href="https://anooptube.in/blog/flutter-cocoapods-to-swift-package-manager-migration/" />
+
+    <title>CocoaPods Is Read-Only: How to Migrate Your Flutter App and Plugins to Swift Package Manager | #anooptube</title>
+
+    <script>
+     
+    try { if (localStorage.getItem('darkmode') !== 'light') document.documentElement.classList.add('dark'); }
+    catch (e) { document.documentElement.classList.add('dark'); }
+    </script><meta name="description" content="CocoaPods trunk went read-only on December 2, 2026. A step-by-step guide to moving Flutter iOS and macOS apps and plugins to Swift Package Manager." />
+    <meta name="keywords" content="flutter swift package manager migration, cocoapods read-only december 2026, flutter remove cocoapods, flutter enable-swift-package-manager, cocoapods trunk read-only, flutter plugin package.swift, FlutterGeneratedPluginSwiftPackage, pod deintegrate flutter, flutter cocoapods deprecated, migrate flutter plugin to swiftpm, flutter ios swiftpm minimum platform version error, flutter 3.44 swift package manager default" />
+    <meta name="author" content="ANOOP P" /><link rel="stylesheet" href="https://anooptube.in/css/styles.min.cbd5e7222b04ee6ec4b2adf221d658e42b8448faaeb693a28763b13501115360.css" integrity="sha256-y9XnIisE7m7Esq3yIdZY5CuESPqutpOih2OxNQERU2A=" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet" />
+
+    
+    
+
+    <meta property="og:title" content="CocoaPods Is Read-Only: How to Migrate Your Flutter App and Plugins to Swift Package Manager" />
+<meta property="og:description" content="CocoaPods trunk went read-only on December 2, 2026. A step-by-step guide to moving Flutter iOS and macOS apps and plugins to Swift Package Manager." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://anooptube.in/blog/flutter-cocoapods-to-swift-package-manager-migration/" /><meta property="article:section" content="blog" />
+<meta property="article:published_time" content="2026-12-12T09:52:00+05:30" />
+<meta property="article:modified_time" content="2026-12-12T09:52:00+05:30" />
+
+
+
+
+    
+
+    
+    <meta property="og:image" content="https://anooptube.in/thumbs/flutter-cocoapods-swift-package-manager-2026.webp" />
+    <meta property="og:image:width" content="1536" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:alt" content="CocoaPods Is Read-Only: How to Migrate Your Flutter App and Plugins to Swift Package Manager" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CocoaPods Is Read-Only: How to Migrate Your Flutter App and Plugins to Swift Package Manager" />
+    <meta name="twitter:description" content="CocoaPods trunk went read-only on December 2, 2026. A step-by-step guide to moving Flutter iOS and macOS apps and plugins to Swift Package Manager." />
+    <meta name="twitter:image" content="https://anooptube.in/thumbs/flutter-cocoapods-swift-package-manager-2026.webp" />
+    <link rel="preload" as="image" href="/thumbs/flutter-cocoapods-swift-package-manager-2026.webp" fetchpriority="high" />
+
+    
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    
+
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CT7Q0CNLC2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-CT7Q0CNLC2', { 'anonymize_ip': true });
+    </script>
+
+    
+    <script data-goatcounter="https://anooptube.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9749303862760552" crossorigin="anonymous"></script>
+
+    
+    <script>
+    (function () {
+      function scaleAd(container) {
+        var iframe = container.querySelector('iframe');
+        if (!iframe) return;
+        var adW = parseInt(iframe.getAttribute('width') || iframe.offsetWidth || 728, 10);
+        var adH = parseInt(iframe.getAttribute('height') || iframe.offsetHeight || 90, 10);
+        var cW = container.offsetWidth;
+        if (cW > 0 && cW < adW) {
+          var ratio = cW / adW;
+          iframe.style.transform = 'scale(' + ratio + ')';
+          iframe.style.transformOrigin = 'left top';
+          container.style.height = Math.ceil(adH * ratio) + 'px';
+        } else {
+          iframe.style.transform = '';
+          container.style.height = '';
+        }
+      }
+
+      function initAdScaling() {
+        var containers = document.querySelectorAll('.ad-container');
+        if (!containers.length) return;
+        var observer = new MutationObserver(function (mutations) {
+          mutations.forEach(function (m) {
+            m.addedNodes.forEach(function (node) {
+              if (node.nodeType === 1) {
+                var iframe = node.tagName === 'IFRAME' ? node : node.querySelector('iframe');
+                if (iframe) scaleAd(iframe.closest('.ad-container') || iframe.parentElement);
+              }
+            });
+          });
+        });
+        containers.forEach(function (c) {
+          observer.observe(c, { childList: true, subtree: true });
+        });
+        window.addEventListener('resize', function () {
+          containers.forEach(scaleAd);
+        }, { passive: true });
+      }
+
+      document.addEventListener('DOMContentLoaded', initAdScaling);
+    })();
+    </script>
+
+</head><body class="dark:bg-gray-800 dark:text-white relative flex flex-col min-h-screen"><div id="scroll-progress"></div>
+<header class="anooptube-sticky">
+    <div class="container flex max-w-6xl justify-between gap-4 flex-wrap px-6 py-4 mx-auto relative">
+        <a href="https://anooptube.in/" class="capitalize font-extrabold text-2xl flex items-center" aria-label="#anooptube home">
+            <img src="/logo.webp" alt="#anooptube" width="691" height="160" class="max-w-full anooptube-logo logo-light" />
+            <img src="/logo_dark.webp" alt="#anooptube" width="691" height="160" class="max-w-full anooptube-logo logo-dark" />
+        </a>
+
+        <button class="mobile-menu-button md:hidden" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                <line x1="4" y1="8" x2="20" y2="8" />
+                <line x1="4" y1="16" x2="20" y2="16" />
+            </svg>
+        </button>
+
+        <ul id="mobile-menu" class="mobile-menu absolute z-10 px-6 pb-6 md:p-0 top-full left-0 w-full md:w-auto md:relative hidden md:flex flex-col md:flex-row items-end md:items-center gap-4 lg:gap-7 bg-white dark:bg-gray-900">
+
+            
+            <li>
+                <a href="/"
+                  
+                  >
+                  Home
+                </a>
+            </li>
+            
+            <li>
+                <a href="/blog/"
+                  
+                  >
+                  Blogs
+                </a>
+            </li>
+            
+            <li>
+                <a href="/page/about/"
+                  
+                  >
+                  About
+                </a>
+            </li>
+            
+            <li>
+                <a href="https://anooppandikashala.github.io/"
+                  target="_blank"
+                  rel="noopener">
+                  Portfolio
+                </a>
+            </li>
+            
+
+            
+
+
+            <li class="grid place-items-center">
+                <a href="/blog/?q=" class="header-search-btn" aria-label="Search articles">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><line x1="21" y1="21" x2="15" y2="15"/></svg>
+                    <span class="md:hidden">Search</span>
+                </a>
+            </li>
+            
+            <li class="grid place-items-center">
+                <button class="toggle-dark-mode cursor-pointer opacity-60 hover:opacity-100 transition-opacity bg-transparent border-0 p-0 leading-none" id="anooptube-dark-mode-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+                </button>
+            </li>
+            
+        </ul>
+    </div>
+</header>
+<main class="flex-1">   
+
+
+
+<div class="container px-4 md:px-6 mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-6">
+    <div class="col-span-3">
+
+        <article class="prose lg:prose-lg anooptube-bg mx-auto my-8 dark:prose-dark px-2 md:px-4"><nav class="post-breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <a href="/blog/">Blog</a>
+    
+    
+    
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <a href="/playlists/flutter/">Flutter</a>
+    
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <span class="post-breadcrumbs-current" title="CocoaPods Is Read-Only: How to Migrate Your Flutter App and Plugins to Swift Package Manager">CocoaPods Is Read-Only: How to Migrate Your Flutter App and Plugins to Swift Package Manager</span>
+</nav>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://anooptube.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://anooptube.in/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Flutter",
+      "item": "https://anooptube.in/playlists/flutter/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "CocoaPods Is Read-Only: How to Migrate Your Flutter App and Plugins to Swift Package Manager",
+      "item": "https://anooptube.in/blog/flutter-cocoapods-to-swift-package-manager-migration/"
+    }
+    
+  ]
+}
+</script>
+<h1 class="post-title">CocoaPods Is Read-Only: How to Migrate Your Flutter App and Plugins to Swift Package Manager</h1>
+                <p class="post-lead">CocoaPods trunk went read-only on December 2, 2026. A step-by-step guide to moving Flutter iOS and macOS apps and plugins to Swift Package Manager.</p>
+                
+                <div class="post-meta-strip">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <rect x="4" y="5" width="16" height="16" rx="2"/>
+                            <line x1="16" y1="3" x2="16" y2="7"/>
+                            <line x1="8" y1="3" x2="8" y2="7"/>
+                            <line x1="4" y1="11" x2="20" y2="11"/>
+                        </svg>
+                        
+  
+    December 12, 2026
+  
+
+
+                    </span>
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        9 min read
+                    </span>
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/>
+                            <path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/>
+                            <line x1="3" y1="6" x2="3" y2="19"/>
+                            <line x1="12" y1="6" x2="12" y2="19"/>
+                            <line x1="21" y1="6" x2="21" y2="19"/>
+                        </svg>
+                        1883 words
+                    </span>
+                    
+                    <span class="flex items-center gap-1" id="post-view-count" style="display:none!important">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="2"/>
+                            <path d="M22 12c-2.667 4.667-6 7-10 7s-7.333-2.333-10-7c2.667-4.667 6-7 10-7s7.333 2.333 10 7"/>
+                        </svg>
+                        <span id="post-view-count-text"></span>
+                    </span>
+                    <script>
+                    (window.requestIdleCallback || function(fn){ setTimeout(fn, 200); })(function () {
+                        fetch('https://anooptube.goatcounter.com/counter/' + encodeURIComponent(window.location.pathname) + '.json')
+                            .then(function (r) { return r.ok ? r.json() : null; })
+                            .then(function (d) {
+                                if (d && parseInt(d.count, 10) > 0) {
+                                    document.getElementById('post-view-count-text').textContent = d.count + ' views';
+                                    document.getElementById('post-view-count').style.removeProperty('display');
+                                }
+                            })
+                            .catch(function () {});
+                    });
+                    </script>
+                    
+                      
+                </div>
+                
+                
+                <figure class="post-hero">
+                    <img src="/thumbs/flutter-cocoapods-swift-package-manager-2026.webp" alt="CocoaPods Is Read-Only: How to Migrate Your Flutter App and Plugins to Swift Package Manager" fetchpriority="high" decoding="async" width="1536" height="1024" />
+                </figure>
+                
+                <div id="ad-post-top" class="ad-container"></div>
+                <script>
+                window.addEventListener('load', function () {
+                    window.atOptions = {
+                        'key': '502480a173cea121c3fa59819e26fc88',
+                        'format': 'iframe',
+                        'height': 90,
+                        'width': 728,
+                        'params': {}
+                    };
+                    var s = document.createElement('script');
+                    s.type = 'text/javascript';
+                    s.src = '//www.highperformanceformat.com/502480a173cea121c3fa59819e26fc88/invoke.js';
+                    document.getElementById('ad-post-top').appendChild(s);
+                });
+                </script>
+
+  
+  
+  
+  
+    
+    
+
+    
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+        
+      
+    
+
+    <div class="series-nav" role="navigation" aria-label="Series navigation">
+      
+      <details class="series-nav-details" >
+        <summary class="series-nav-summary">
+          <span class="series-nav-summary-left">
+            <svg class="series-nav-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+            <span class="series-nav-title">Flutter</span>
+          </span>
+          <span class="series-nav-badge">8 / 8</span>
+        </summary>
+
+        <ol class="series-nav-list">
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/flutter-first-app-login-page/" class="series-nav-link">
+                <span class="series-nav-num">1</span>
+                <span class="series-nav-name">Build Your First Flutter App: Login and Home Page</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/flutter-stateless-vs-stateful-widgets/" class="series-nav-link">
+                <span class="series-nav-num">2</span>
+                <span class="series-nav-name">Understanding Stateless and Stateful Widgets in Flutter</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/invoiso-offline-flutter-invoice-app/" class="series-nav-link">
+                <span class="series-nav-num">3</span>
+                <span class="series-nav-name">I Built a Free, Offline Invoice App with Flutter</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/invoiso-v3-4-2-release/" class="series-nav-link">
+                <span class="series-nav-num">4</span>
+                <span class="series-nav-name">What I Shipped This Month Building Invoiso (v3.4.2)</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/flutter-3-44-dart-3-12-whats-new/" class="series-nav-link">
+                <span class="series-nav-num">5</span>
+                <span class="series-nav-name">What&#39;s New in Flutter 3.44 and Dart 3.12: Agentic Hot Reload and Genkit AI</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/flutter-state-management-riverpod-bloc-signals/" class="series-nav-link">
+                <span class="series-nav-num">6</span>
+                <span class="series-nav-name">Flutter State Management in 2026: Riverpod vs Bloc vs Signals</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/flutter-3-50-material-ui-cupertino-ui-migration/" class="series-nav-link">
+                <span class="series-nav-num">7</span>
+                <span class="series-nav-name">Flutter 3.50 Migration Guide: Moving to material_ui, cupertino_ui and package:web</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item series-nav-item--active">
+              
+              <span class="series-nav-link series-nav-link--active" aria-current="page">
+                <span class="series-nav-num">8</span>
+                <span class="series-nav-name">CocoaPods Is Read-Only: How to Migrate Your Flutter App and Plugins to Swift Package Manager</span>
+                <span class="series-nav-here">← here</span>
+              </span>
+              
+            </li>
+          
+        </ol>
+
+        <a href="https://anooptube.in/playlists/flutter/" class="series-nav-footer-link">
+          View all in "Flutter" →
+        </a>
+
+      </details>
+    </div>
+
+    <script>
+    (function () {
+      var details = document.querySelector('.series-nav-details');
+      if (!details) return;
+      function scrollActive() {
+        var active = details.querySelector('.series-nav-item--active');
+        var list   = details.querySelector('.series-nav-list');
+        if (!active || !list) return;
+        var itemTop    = active.offsetTop;
+        var listHeight = list.clientHeight;
+        list.scrollTop = itemTop - listHeight / 2 + active.clientHeight / 2;
+      }
+      if (details.open) {
+        scrollActive();
+      } else {
+        details.addEventListener('toggle', function () {
+          if (details.open) scrollActive();
+        }, { once: true });
+      }
+    })();
+    </script>
+  
+
+
+
+                <details class="toc-mobile lg:hidden">
+                    <summary>On this page</summary>
+                    <nav >
+  <ul>
+    <li><a href="#what-cocoapods-is-read-only-actually-means">What &ldquo;CocoaPods Is Read-Only&rdquo; Actually Means</a></li>
+    <li><a href="#flutter-swift-package-manager-on-by-default-since-344">Flutter Swift Package Manager: On by Default Since 3.44</a></li>
+    <li><a href="#how-flutters-swiftpm-integration-works">How Flutter&rsquo;s SwiftPM Integration Works</a>
+      <ul>
+        <li><a href="#what-happens-with-plugins-that-dont-support-swiftpm">What happens with plugins that don&rsquo;t support SwiftPM?</a></li>
+      </ul>
+    </li>
+    <li><a href="#step-1-check-if-your-flutter-app-is-using-swiftpm">Step 1: Check If Your Flutter App Is Using SwiftPM</a></li>
+    <li><a href="#step-2-check-which-plugins-still-need-cocoapods">Step 2: Check Which Plugins Still Need CocoaPods</a></li>
+    <li><a href="#step-3-how-to-remove-cocoapods-from-a-flutter-ios-app">Step 3: How to Remove CocoaPods from a Flutter iOS App</a></li>
+    <li><a href="#migrating-a-flutter-plugin-to-swift-package-manager">Migrating a Flutter Plugin to Swift Package Manager</a>
+      <ul>
+        <li><a href="#the-new-plugin-folder-layout">The new plugin folder layout</a></li>
+        <li><a href="#packageswift-template-for-a-flutter-plugin">Package.swift template for a Flutter plugin</a></li>
+        <li><a href="#update-the-podspec">Update the podspec</a></li>
+        <li><a href="#resources-use-bundlemodule-carefully">Resources: use Bundle.module carefully</a></li>
+        <li><a href="#test-both-paths">Test both paths</a></li>
+      </ul>
+    </li>
+    <li><a href="#common-flutter-swiftpm-errors-and-fixes">Common Flutter SwiftPM Errors and Fixes</a>
+      <ul>
+        <li><a href="#the-package-product-plugin_name_ios-requires-minimum-platform-version-140">&ldquo;The package product &lsquo;plugin_name_ios&rsquo; requires minimum platform version 14.0&rdquo;</a></li>
+        <li><a href="#xcode-doesnt-pick-up-package-changes">Xcode doesn&rsquo;t pick up package changes</a></li>
+        <li><a href="#ci-suddenly-stops-running-pod-install">CI suddenly stops running pod install</a></li>
+      </ul>
+    </li>
+    <li><a href="#faq-flutter-cocoapods-to-swift-package-manager">FAQ: Flutter CocoaPods to Swift Package Manager</a>
+      <ul>
+        <li><a href="#will-my-flutter-ios-app-stop-building-because-cocoapods-is-read-only">Will my Flutter iOS app stop building because CocoaPods is read-only?</a></li>
+        <li><a href="#which-flutter-version-enabled-swift-package-manager-by-default">Which Flutter version enabled Swift Package Manager by default?</a></li>
+        <li><a href="#can-cocoapods-and-swift-package-manager-be-used-together-in-flutter">Can CocoaPods and Swift Package Manager be used together in Flutter?</a></li>
+        <li><a href="#how-do-i-disable-swift-package-manager-in-flutter">How do I disable Swift Package Manager in Flutter?</a></li>
+        <li><a href="#do-plugin-authors-need-to-drop-their-podspec">Do plugin authors need to drop their podspec?</a></li>
+      </ul>
+    </li>
+    <li><a href="#final-thoughts">Final Thoughts</a></li>
+  </ul>
+</nav>
+                </details>
+                
+                <p>On December 2, 2026, the CocoaPods trunk stopped accepting new podspecs for good. If you&rsquo;ve built a Flutter app for iOS any time in the last eight years, CocoaPods was doing quiet work in the background: <code>pod install</code>, a <code>Podfile</code> you never really read, and a <code>Pods/</code> folder that occasionally needed deleting to fix a weird build error.</p>
+<p>When I wrote my <a href="/blog/flutter-3-50-material-ui-cupertino-ui-migration/">Flutter 3.50 migration guide</a>
+, I mentioned the CocoaPods deadline in one line. Since then, enough people have asked &ldquo;what do I actually need to do?&rdquo; that it deserves its own post. Here&rsquo;s what the read-only switch means, how Flutter&rsquo;s Swift Package Manager (SwiftPM) support works, and the steps to move both apps and plugins over.</p>
+<h2 id="what-cocoapods-is-read-only-actually-means">What &ldquo;CocoaPods Is Read-Only&rdquo; Actually Means</h2>
+<p>First, the part that causes the most panic: <strong>your existing builds don&rsquo;t break.</strong></p>
+<p>The CocoaPods team announced the plan back in November 2024. After a test run in early November 2026, trunk switched to read-only on December 2, 2026. In their words, &ldquo;no new versions or pods will be added to trunk.&rdquo; They were also clear that the switch &ldquo;will keep all existing builds working.&rdquo;</p>
+<p>So what changes?</p>
+<ul>
+<li><strong>No new pod versions through trunk.</strong> If a native iOS library you depend on ships a fix, it won&rsquo;t arrive as a new pod version on trunk.</li>
+<li><strong>The ecosystem moves on.</strong> Library authors now publish to Swift Package Manager. Over time, the CocoaPods version of your dependencies will fall further behind.</li>
+<li><strong>Flutter will stop allowing you to opt out.</strong> Flutter&rsquo;s docs say CocoaPods is in &ldquo;maintenance mode&rdquo; and that disabling SwiftPM &ldquo;won&rsquo;t be allowed in the future.&rdquo;</li>
+</ul>
+<p>Custom spec repos and vendored dependencies aren&rsquo;t affected by the trunk change. But for most Flutter apps, the message is simple: move to SwiftPM now, while CocoaPods still works as a fallback.</p>
+<p><picture><source srcset="/blogs-images/cocoapods-trunk-read-only-flutter-timeline.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/cocoapods-trunk-read-only-flutter-timeline.jpg" alt="CocoaPods trunk read-only timeline and Flutter Swift Package Manager milestones"></picture></p>
+<h2 id="flutter-swift-package-manager-on-by-default-since-344">Flutter Swift Package Manager: On by Default Since 3.44</h2>
+<p>Here&rsquo;s the good news: if you&rsquo;re on a recent Flutter, you may already be using SwiftPM without noticing.</p>
+<p>From the Flutter docs: &ldquo;As of the 3.44 release, Flutter&rsquo;s Swift Package Manager (SwiftPM) support is on by default. Upgrading Flutter and running your app automatically adds SwiftPM integration.&rdquo;</p>
+<p>Flutter 3.50 (November 11, 2026) expanded the SwiftPM migration guidance for apps and plugins, so if you&rsquo;re upgrading anyway, start from there.</p>
+<p>If you (or a teammate) disabled it at some point, turn it back on:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">flutter config --enable-swift-package-manager
+</code></pre></div><p>You can also check whether it was disabled per project. Look in <code>pubspec.yaml</code> for:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-yaml" data-lang="yaml"><span style="color:#ff79c6">flutter</span>:
+  <span style="color:#ff79c6">config</span>:
+    <span style="color:#ff79c6">enable-swift-package-manager</span>: <span style="color:#ff79c6">false</span>
+</code></pre></div><p>That setting turns SwiftPM off for every contributor to the project. Remove it unless you have a specific, temporary reason to keep it.</p>
+<h2 id="how-flutters-swiftpm-integration-works">How Flutter&rsquo;s SwiftPM Integration Works</h2>
+<p>When Flutter migrates your project, it changes two files:</p>
+<ul>
+<li><code>ios/Runner.xcodeproj/project.pbxproj</code></li>
+<li><code>ios/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme</code></li>
+</ul>
+<p>(and the <code>macos/</code> equivalents for macOS apps).</p>
+<p>Two things get added:</p>
+<ol>
+<li><strong>A local Swift package called <code>FlutterGeneratedPluginSwiftPackage</code></strong> at <code>ios/Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage</code>. Flutter generates this package; it depends on all your plugins that support SwiftPM. It&rsquo;s linked to the Runner target under &ldquo;Frameworks, Libraries, and Embedded Content&rdquo;.</li>
+<li><strong>A scheme pre-action called &ldquo;Run Prepare Flutter Framework Script&rdquo;</strong>, which runs:</li>
+</ol>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash"><span style="color:#f1fa8c">&#34;</span><span style="color:#8be9fd;font-style:italic">$FLUTTER_ROOT</span><span style="color:#f1fa8c">/packages/flutter_tools/bin/xcode_backend.sh&#34;</span> prepare
+</code></pre></div><p>with build settings provided from the Runner target. This makes sure the Flutter framework is ready before Xcode resolves packages.</p>
+<h3 id="what-happens-with-plugins-that-dont-support-swiftpm">What happens with plugins that don&rsquo;t support SwiftPM?</h3>
+<p>This is the most important detail for real apps. Flutter&rsquo;s docs say: &ldquo;Flutter falls back to CocoaPods for dependencies that don&rsquo;t yet support Swift Package Manager.&rdquo;</p>
+<p>So a project can have <strong>both</strong>: SwiftPM for plugins that support it and CocoaPods for the rest. That&rsquo;s why you shouldn&rsquo;t delete your <code>Podfile</code> just because SwiftPM is enabled. The plugin author docs also warn that &ldquo;plugins that don&rsquo;t support Swift Package Manager can cause problems for projects that have migrated,&rdquo; which is a good reason to push those plugins to update.</p>
+<p><picture><source srcset="/blogs-images/flutter-swiftpm-xcode-integration-diagram.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/flutter-swiftpm-xcode-integration-diagram.jpg" alt="How Flutter Swift Package Manager integration works with FlutterGeneratedPluginSwiftPackage and CocoaPods fallback"></picture></p>
+<h2 id="step-1-check-if-your-flutter-app-is-using-swiftpm">Step 1: Check If Your Flutter App Is Using SwiftPM</h2>
+<p>Before removing anything, confirm the integration is actually in place:</p>
+<ol>
+<li>Open <code>ios/Runner.xcworkspace</code> in Xcode.</li>
+<li>Run the app from Xcode.</li>
+<li>Check that <strong>Run Prepare Flutter Framework Script</strong> runs as a pre-action.</li>
+<li>Check that <code>FlutterGeneratedPluginSwiftPackage</code> is a dependency of the Runner target.</li>
+</ol>
+<p>Also confirm <code>flutter run</code> still works from the command line.</p>
+<p>If the automatic migration failed (rare, usually on heavily customised Xcode projects), you can do it by hand:</p>
+<ol>
+<li>In Xcode, open <strong>Package Dependencies</strong>, click <strong>+</strong>, choose <strong>Add Local&hellip;</strong>, and select <code>ios/Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage</code>. Add it to the Runner target.</li>
+<li>For each scheme (each flavor), go to <strong>Product &gt; Scheme &gt; Edit Scheme &gt; Build &gt; Pre-actions</strong>, add a <strong>New Run Script Action</strong> titled &ldquo;Run Prepare Flutter Framework Script&rdquo;, set &ldquo;Provide build settings from&rdquo; to Runner, and use the <code>xcode_backend.sh prepare</code> script shown above.</li>
+<li>Run the app from Xcode and with <code>flutter run</code> to verify.</li>
+</ol>
+<p>If you use custom targets instead of Runner, use those instead.</p>
+<h2 id="step-2-check-which-plugins-still-need-cocoapods">Step 2: Check Which Plugins Still Need CocoaPods</h2>
+<p>Before you can remove CocoaPods completely, <strong>every plugin in your app must support SwiftPM</strong>, because Flutter falls back to CocoaPods for any that don&rsquo;t.</p>
+<p>A practical way to check is to look for a <code>Package.swift</code> in each plugin&rsquo;s iOS folder. A plugin that supports SwiftPM has one at <code>ios/&lt;plugin_name&gt;/Package.swift</code> (or <code>darwin/&lt;plugin_name&gt;/Package.swift</code> for plugins that share code between iOS and macOS). You can find plugin sources in your pub cache:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">flutter pub deps --style<span style="color:#ff79c6">=</span>compact
+ls ~/.pub-cache/hosted/pub.dev/ | grep &lt;plugin_name&gt;
+find ~/.pub-cache/hosted/pub.dev/&lt;plugin_name&gt;-&lt;version&gt; -name Package.swift
+</code></pre></div><p>If a plugin you depend on doesn&rsquo;t have one yet:</p>
+<ul>
+<li>Check its repository for an open issue or PR about Swift Package Manager.</li>
+<li>Upgrade to the latest version of the plugin; support may already have landed.</li>
+<li>If it&rsquo;s abandoned, this is a good moment to look for a maintained alternative.</li>
+</ul>
+<p>Until all plugins support SwiftPM, keep CocoaPods in place. Your app still builds, using both.</p>
+<h2 id="step-3-how-to-remove-cocoapods-from-a-flutter-ios-app">Step 3: How to Remove CocoaPods from a Flutter iOS App</h2>
+<p>Once every plugin supports SwiftPM, you can remove CocoaPods entirely. One warning from the docs first: &ldquo;If you have manually edited your <code>Podfile</code> to add CocoaPods dependencies or logic other than Flutter plugins, you must manually remove those changes.&rdquo; In practice, that means finding another way to add those native dependencies (usually adding them as Swift packages in Xcode).</p>
+<p>Then:</p>
+<p><strong>1. De-integrate CocoaPods from the Xcode project:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash"><span style="color:#8be9fd;font-style:italic">cd</span> ios
+pod deintegrate
+<span style="color:#8be9fd;font-style:italic">cd</span> ..
+</code></pre></div><p><strong>2. Delete the CocoaPods files:</strong> <code>ios/Podfile</code>, <code>ios/Podfile.lock</code>, the <code>ios/Pods/</code> directory, and <code>ios/.symlinks/</code> if it exists.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">rm -rf ios/Podfile ios/Podfile.lock ios/Pods ios/.symlinks
+</code></pre></div><p><strong>3. Clean up the xcconfig files.</strong> In <code>ios/Flutter/Debug.xcconfig</code> and <code>ios/Flutter/Release.xcconfig</code>, remove any <code>#include</code> lines that reference <code>Pods/Target Support Files</code> or CocoaPods <code>.xcconfig</code> files. They typically look like this:</p>
+<pre tabindex="0"><code>#include? &quot;Pods/Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig&quot;
+</code></pre><p>Leave the <code>#include &quot;Generated.xcconfig&quot;</code> line alone; that one is Flutter&rsquo;s.</p>
+<p><strong>4. Clean and rebuild:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">flutter clean
+flutter pub get
+flutter run
+</code></pre></div><p>For macOS apps, it&rsquo;s the same process in the <code>macos/</code> folder: <code>pod deintegrate</code>, delete <code>macos/Podfile</code>, <code>macos/Pods/</code> and <code>macos/.symlinks/</code>, and clean up the includes in <code>macos/Flutter/Flutter-Debug.xcconfig</code> and <code>macos/Flutter/Flutter-Release.xcconfig</code>.</p>
+<p>Commit this as a separate change, so if something goes wrong in CI you can revert it in one step.</p>
+<p><picture><source srcset="/blogs-images/flutter-remove-cocoapods-steps.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/flutter-remove-cocoapods-steps.jpg" alt="Steps to remove CocoaPods from a Flutter iOS app with pod deintegrate"></picture></p>
+<h2 id="migrating-a-flutter-plugin-to-swift-package-manager">Migrating a Flutter Plugin to Swift Package Manager</h2>
+<p>If you maintain a plugin, this part is for you. The short version: add a <code>Package.swift</code>, move your sources into the SwiftPM layout, and <strong>keep your podspec</strong>. The Flutter docs say: &ldquo;Flutter plugins should support <em>both</em> Swift Package Manager and CocoaPods until further notice.&rdquo;</p>
+<h3 id="the-new-plugin-folder-layout">The new plugin folder layout</h3>
+<p>For a Swift plugin called <code>plugin_name</code>, the layout becomes:</p>
+<pre tabindex="0"><code>plugin_name/ios/
+├── plugin_name.podspec          # keep this
+└── plugin_name/
+    ├── Package.swift
+    └── Sources/
+        └── plugin_name/
+            ├── PluginNamePlugin.swift
+            └── PrivacyInfo.xcprivacy   # if you have one
+</code></pre><p>Your Swift files move from <code>ios/Classes/</code> to <code>ios/plugin_name/Sources/plugin_name/</code>. For Objective-C plugins, public headers go into <code>Sources/plugin_name/include/plugin_name/</code>.</p>
+<h3 id="packageswift-template-for-a-flutter-plugin">Package.swift template for a Flutter plugin</h3>
+<p>Here&rsquo;s the template from the Flutter docs (comments trimmed):</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-swift" data-lang="swift"><span style="color:#6272a4">// swift-tools-version: 5.9</span>
+<span style="color:#8be9fd;font-style:italic">import</span> <span style="color:#50fa7b">PackageDescription</span>
+
+<span style="color:#8be9fd;font-style:italic">let</span> <span style="color:#8be9fd;font-style:italic">package</span> = Package(
+    name: <span style="color:#f1fa8c">&#34;plugin_name&#34;</span>,
+    platforms: [
+        .iOS(<span style="color:#f1fa8c">&#34;13.0&#34;</span>),
+        .macOS(<span style="color:#f1fa8c">&#34;10.15&#34;</span>)
+    ],
+    products: [
+        .library(name: <span style="color:#f1fa8c">&#34;plugin-name&#34;</span>, targets: [<span style="color:#f1fa8c">&#34;plugin_name&#34;</span>])
+    ],
+    dependencies: [
+        .package(name: <span style="color:#f1fa8c">&#34;FlutterFramework&#34;</span>, path: <span style="color:#f1fa8c">&#34;../FlutterFramework&#34;</span>)
+    ],
+    targets: [
+        .target(
+            name: <span style="color:#f1fa8c">&#34;plugin_name&#34;</span>,
+            dependencies: [
+                .product(name: <span style="color:#f1fa8c">&#34;FlutterFramework&#34;</span>, package: <span style="color:#f1fa8c">&#34;FlutterFramework&#34;</span>)
+            ],
+            resources: [
+                <span style="color:#6272a4">// .process(&#34;PrivacyInfo.xcprivacy&#34;),</span>
+            ]
+        )
+    ]
+)
+</code></pre></div><p>Things to adjust:</p>
+<ul>
+<li>Remove <code>.macOS(...)</code> if your plugin is iOS-only (or <code>.iOS(...)</code> if it&rsquo;s macOS-only).</li>
+<li>If the plugin name contains <code>_</code>, use <code>-</code> in the <strong>library</strong> name, as shown above.</li>
+<li>If your podspec has native dependencies, add the equivalent Swift packages to <code>dependencies</code>.</li>
+<li>If you ship a privacy manifest, move it into <code>Sources/plugin_name/</code> and uncomment the <code>.process(&quot;PrivacyInfo.xcprivacy&quot;)</code> line.</li>
+</ul>
+<h3 id="update-the-podspec">Update the podspec</h3>
+<p>Because the sources moved, point the podspec at the new location, for example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-ruby" data-lang="ruby">s<span style="color:#ff79c6">.</span>source_files <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#39;plugin_name/Sources/plugin_name/**/*.swift&#39;</span>
+</code></pre></div><p>And if you have a privacy manifest, add it as a resource bundle in the podspec too, so CocoaPods users still get it.</p>
+<h3 id="resources-use-bundlemodule-carefully">Resources: use Bundle.module carefully</h3>
+<p>SwiftPM bundles resources differently from CocoaPods. In Swift, resources are loaded with <code>Bundle.module</code>, which only exists when building as a Swift package, so wrap it:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-swift" data-lang="swift"><span style="color:#ff79c6">#if</span> <span style="color:#ff79c6">SWIFT_PACKAGE</span>
+<span style="color:#8be9fd;font-style:italic">let</span> <span style="color:#8be9fd;font-style:italic">imageURL</span> = Bundle.module.url(forResource: <span style="color:#f1fa8c">&#34;image&#34;</span>, withExtension: <span style="color:#f1fa8c">&#34;jpg&#34;</span>)
+<span style="color:#ff79c6">#else</span>
+<span style="color:#8be9fd;font-style:italic">let</span> <span style="color:#8be9fd;font-style:italic">imageURL</span> = Bundle(<span style="color:#ff79c6">for</span>: <span style="color:#ff79c6">Self</span>.<span style="color:#ff79c6">self</span>).url(forResource: <span style="color:#f1fa8c">&#34;image&#34;</span>, withExtension: <span style="color:#f1fa8c">&#34;jpg&#34;</span>)
+<span style="color:#ff79c6">#endif</span>
+</code></pre></div><p>Note that <code>Bundle.module</code> fails to compile if the package declares no resources.</p>
+<h3 id="test-both-paths">Test both paths</h3>
+<p>Test your plugin&rsquo;s example app with both integrations:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">flutter config --no-enable-swift-package-manager   <span style="color:#6272a4"># CocoaPods path</span>
+flutter run
+
+flutter config --enable-swift-package-manager      <span style="color:#6272a4"># SwiftPM path</span>
+flutter run
+</code></pre></div><p>And add <code>.build/</code> and <code>.swiftpm/</code> to your plugin&rsquo;s <code>.gitignore</code>.</p>
+<h2 id="common-flutter-swiftpm-errors-and-fixes">Common Flutter SwiftPM Errors and Fixes</h2>
+<h3 id="the-package-product-plugin_name_ios-requires-minimum-platform-version-140">&ldquo;The package product &lsquo;plugin_name_ios&rsquo; requires minimum platform version 14.0&rdquo;</h3>
+<p>This happens when a SwiftPM plugin needs a higher iOS version than your app&rsquo;s deployment target. Xcode reports it as a Target Integrity error. Fix it by raising <strong>Minimum Deployments</strong> for the Runner target in Xcode, then regenerate Flutter&rsquo;s config:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">flutter build ios --config-only
+</code></pre></div><p>(<code>flutter build macos --config-only</code> for macOS.)</p>
+<h3 id="xcode-doesnt-pick-up-package-changes">Xcode doesn&rsquo;t pick up package changes</h3>
+<p>Xcode caches package state aggressively. Quit Xcode completely and reopen it, or use <strong>File &gt; Packages &gt; Reset Package Caches</strong>.</p>
+<h3 id="ci-suddenly-stops-running-pod-install">CI suddenly stops running pod install</h3>
+<p>That&rsquo;s expected once CocoaPods is fully removed. Delete <code>pod install</code> steps and CocoaPods caching from your CI config, and cache the SwiftPM build directory instead if your CI supports it. If you&rsquo;re still in the mixed state, keep the CocoaPods steps.</p>
+<h2 id="faq-flutter-cocoapods-to-swift-package-manager">FAQ: Flutter CocoaPods to Swift Package Manager</h2>
+<h3 id="will-my-flutter-ios-app-stop-building-because-cocoapods-is-read-only">Will my Flutter iOS app stop building because CocoaPods is read-only?</h3>
+<p>No. Existing pods remain available and existing builds keep working. You just won&rsquo;t get new versions of dependencies through CocoaPods trunk.</p>
+<h3 id="which-flutter-version-enabled-swift-package-manager-by-default">Which Flutter version enabled Swift Package Manager by default?</h3>
+<p>Flutter 3.44. Upgrading and running your app adds the integration automatically.</p>
+<h3 id="can-cocoapods-and-swift-package-manager-be-used-together-in-flutter">Can CocoaPods and Swift Package Manager be used together in Flutter?</h3>
+<p>Yes. Flutter falls back to CocoaPods for plugins that don&rsquo;t support SwiftPM yet, so mixed projects work.</p>
+<h3 id="how-do-i-disable-swift-package-manager-in-flutter">How do I disable Swift Package Manager in Flutter?</h3>
+<p><code>flutter config --no-enable-swift-package-manager</code> for your user, or <code>enable-swift-package-manager: false</code> under <code>flutter: config:</code> in <code>pubspec.yaml</code> for the whole project. Flutter discourages this, and says it won&rsquo;t be allowed in the future.</p>
+<h3 id="do-plugin-authors-need-to-drop-their-podspec">Do plugin authors need to drop their podspec?</h3>
+<p>No. Flutter asks plugins to support both CocoaPods and SwiftPM until further notice.</p>
+<h2 id="final-thoughts">Final Thoughts</h2>
+<p>The CocoaPods read-only switch sounds dramatic, but for most Flutter apps the heavy lifting was already done by Flutter 3.44. The real work is checking your plugins, getting the stragglers updated, and then deleting the <code>Podfile</code> with a clear conscience. If you maintain a plugin, adding a <code>Package.swift</code> is a small job that helps every app that depends on you. Start with a branch, follow the steps above, and keep CocoaPods as the safety net until the last plugin is ready.</p>
+<div class="post-share-strip">
+    <span class="post-share-label">Share</span>
+
+    
+    <button id="post-copy-btn" class="post-share-btn" onclick="postCopyLink(this)" title="Copy link to clipboard">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+            <path d="M10 13a5 5 0 0 0 7.54 .54l3 -3a5 5 0 0 0 -7.07 -7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0 -7.54 -.54l-3 3a5 5 0 0 0 7.07 7.07l1.71 -1.71"/>
+        </svg>
+        <span id="post-copy-label">Copy link</span>
+    </button>
+
+    
+    <a href="https://twitter.com/intent/tweet?text=CocoaPods&#43;Is&#43;Read-Only%3A&#43;How&#43;to&#43;Migrate&#43;Your&#43;Flutter&#43;App&#43;and&#43;Plugins&#43;to&#43;Swift&#43;Package&#43;Manager&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fflutter-cocoapods-to-swift-package-manager-migration%2F"
+       target="_blank" rel="noopener" class="post-share-btn" title="Share on X / Twitter">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        X / Twitter
+    </a>
+
+    
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fanooptube.in%2Fblog%2Fflutter-cocoapods-to-swift-package-manager-migration%2F"
+       target="_blank" rel="noopener" class="post-share-btn" title="Share on LinkedIn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        LinkedIn
+    </a>
+</div>
+
+<script>
+function postCopyLink(btn) {
+    navigator.clipboard.writeText(window.location.href).then(function () {
+        var label = document.getElementById('post-copy-label');
+        btn.classList.add('share-copied');
+        label.textContent = 'Copied!';
+        setTimeout(function () {
+            btn.classList.remove('share-copied');
+            label.textContent = 'Copy link';
+        }, 2000);
+    });
+}
+</script>
+
+
+
+    
+    
+    
+        
+        
+        
+        
+        
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+                
+            
+            
+        
+
+        
+        <div class="post-nav">
+
+            
+            <a href="/blog/flutter-3-50-material-ui-cupertino-ui-migration/" class="post-nav-link">
+                <span class="post-nav-label">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <line x1="19" y1="12" x2="5" y2="12"/>
+                        <polyline points="12 19 5 12 12 5"/>
+                    </svg>
+                    Previous
+                </span>
+                <span class="post-nav-playlist">Flutter</span>
+                <span class="post-nav-title">Flutter 3.50 Migration Guide: Moving to material_ui, cupertino_ui and package:web</span>
+            </a>
+            
+
+            
+
+        </div>
+        
+    
+
+</article>
+
+
+    </div>
+
+    
+    <div class="hidden lg:block lg:col-span-1">
+
+        
+        <div class="toc-widget">
+            <div class="toc-widget-header">
+                <span class="toc-widget-title anooptube-blogtitle-fontFamily-Michroma">Contents</span>
+                <div class="toc-widget-line"></div>
+            </div>
+            <nav id="TableOfContents">
+  <ul>
+    <li><a href="#what-cocoapods-is-read-only-actually-means">What &ldquo;CocoaPods Is Read-Only&rdquo; Actually Means</a></li>
+    <li><a href="#flutter-swift-package-manager-on-by-default-since-344">Flutter Swift Package Manager: On by Default Since 3.44</a></li>
+    <li><a href="#how-flutters-swiftpm-integration-works">How Flutter&rsquo;s SwiftPM Integration Works</a>
+      <ul>
+        <li><a href="#what-happens-with-plugins-that-dont-support-swiftpm">What happens with plugins that don&rsquo;t support SwiftPM?</a></li>
+      </ul>
+    </li>
+    <li><a href="#step-1-check-if-your-flutter-app-is-using-swiftpm">Step 1: Check If Your Flutter App Is Using SwiftPM</a></li>
+    <li><a href="#step-2-check-which-plugins-still-need-cocoapods">Step 2: Check Which Plugins Still Need CocoaPods</a></li>
+    <li><a href="#step-3-how-to-remove-cocoapods-from-a-flutter-ios-app">Step 3: How to Remove CocoaPods from a Flutter iOS App</a></li>
+    <li><a href="#migrating-a-flutter-plugin-to-swift-package-manager">Migrating a Flutter Plugin to Swift Package Manager</a>
+      <ul>
+        <li><a href="#the-new-plugin-folder-layout">The new plugin folder layout</a></li>
+        <li><a href="#packageswift-template-for-a-flutter-plugin">Package.swift template for a Flutter plugin</a></li>
+        <li><a href="#update-the-podspec">Update the podspec</a></li>
+        <li><a href="#resources-use-bundlemodule-carefully">Resources: use Bundle.module carefully</a></li>
+        <li><a href="#test-both-paths">Test both paths</a></li>
+      </ul>
+    </li>
+    <li><a href="#common-flutter-swiftpm-errors-and-fixes">Common Flutter SwiftPM Errors and Fixes</a>
+      <ul>
+        <li><a href="#the-package-product-plugin_name_ios-requires-minimum-platform-version-140">&ldquo;The package product &lsquo;plugin_name_ios&rsquo; requires minimum platform version 14.0&rdquo;</a></li>
+        <li><a href="#xcode-doesnt-pick-up-package-changes">Xcode doesn&rsquo;t pick up package changes</a></li>
+        <li><a href="#ci-suddenly-stops-running-pod-install">CI suddenly stops running pod install</a></li>
+      </ul>
+    </li>
+    <li><a href="#faq-flutter-cocoapods-to-swift-package-manager">FAQ: Flutter CocoaPods to Swift Package Manager</a>
+      <ul>
+        <li><a href="#will-my-flutter-ios-app-stop-building-because-cocoapods-is-read-only">Will my Flutter iOS app stop building because CocoaPods is read-only?</a></li>
+        <li><a href="#which-flutter-version-enabled-swift-package-manager-by-default">Which Flutter version enabled Swift Package Manager by default?</a></li>
+        <li><a href="#can-cocoapods-and-swift-package-manager-be-used-together-in-flutter">Can CocoaPods and Swift Package Manager be used together in Flutter?</a></li>
+        <li><a href="#how-do-i-disable-swift-package-manager-in-flutter">How do I disable Swift Package Manager in Flutter?</a></li>
+        <li><a href="#do-plugin-authors-need-to-drop-their-podspec">Do plugin authors need to drop their podspec?</a></li>
+      </ul>
+    </li>
+    <li><a href="#final-thoughts">Final Thoughts</a></li>
+  </ul>
+</nav>
+        </div>
+        
+
+        
+        
+                
+                
+
+<div class="recent-widget">
+
+    <div class="recent-widget-header">
+        <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
+        <div class="recent-widget-line"></div>
+    </div>
+    <a href="/blog/flutter-cocoapods-to-swift-package-manager-migration/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/flutter-cocoapods-swift-package-manager-2026.webp" alt="CocoaPods Is Read-Only: How to Migrate Your Flutter App and Plugins to Swift Package Manager" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">CocoaPods Is Read-Only: How to Migrate Your Flutter App and Plugins to Swift Package Manager</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 12, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/openssh-default-ssh-keygen-key-ecdsa-p384/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/openssh-ecdsa-p384-default-key-2026.webp" alt="OpenSSH Is Switching the Default ssh-keygen Key from Ed25519 to ECDSA P-384: What Changes for You" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">OpenSSH Is Switching the Default ssh-keygen Key from Ed25519 to ECDSA P-384: What Changes for You</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 11, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/github-actions-pull-request-target-blocked-fix/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/github-actions-pull-request-target-2026.webp" alt="GitHub Actions pull_request_target Blocked by Default: Why Your Workflow Stopped and How to Fix It" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">GitHub Actions pull_request_target Blocked by Default: Why Your Workflow Stopped and How to Fix It</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 10, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/openssh-post-quantum-key-exchange-warning-fix/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/openssh-post-quantum-2026.webp" alt="Fix &#34;connection is not using a post-quantum key exchange algorithm&#34; in OpenSSH" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Fix &#34;connection is not using a post-quantum key exchange algorithm&#34; in OpenSSH</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 9, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/android-appfunctions-tutorial-ai-agents/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/android-appfunctions-2026.webp" alt="Android AppFunctions Tutorial: Expose Your App to On-Device AI Agents in Android 17" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Android AppFunctions Tutorial: Expose Your App to On-Device AI Agents in Android 17</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 8, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+
+</div>
+
+<div class="ad-container">
+<script type="text/javascript">
+    atOptions = {
+        'key' : '7bcf1a30bafb5e9c097af1c911fd1119',
+        'format' : 'iframe',
+        'height' : 250,
+        'width' : 300,
+        'params' : {}
+    };
+</script>
+<script async type="text/javascript" src="//www.highperformanceformat.com/7bcf1a30bafb5e9c097af1c911fd1119/invoke.js"></script>
+</div>
+
+            
+        
+
+    </div>
+
+</div>
+
+<script>
+(function () {
+    var tocLinks = document.querySelectorAll('.toc-widget #TableOfContents a');
+    if (!tocLinks.length) return;
+
+    var headings = [];
+    tocLinks.forEach(function (link) {
+        var id = decodeURIComponent(link.getAttribute('href').substring(1));
+        var el = document.getElementById(id);
+        if (el) headings.push({ el: el, link: link });
+    });
+    if (!headings.length) return;
+
+    var activeLink = null;
+    function setActive(link) {
+        if (activeLink === link) return;
+        if (activeLink) activeLink.classList.remove('toc-active');
+        activeLink = link;
+        if (activeLink) {
+            activeLink.classList.add('toc-active');
+            
+            var widget = document.querySelector('.toc-widget');
+            if (widget) {
+                var linkTop = activeLink.offsetTop;
+                var widgetScroll = widget.scrollTop;
+                var widgetHeight = widget.clientHeight;
+                if (linkTop < widgetScroll + 48 || linkTop > widgetScroll + widgetHeight - 48) {
+                    widget.scrollTo({ top: linkTop - widgetHeight / 2, behavior: 'smooth' });
+                }
+            }
+        }
+    }
+
+    
+    setActive(headings[0].link);
+
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                var found = headings.find(function (h) { return h.el === entry.target; });
+                if (found) setActive(found.link);
+            }
+        });
+    }, { rootMargin: '-64px 0px -55% 0px', threshold: 0 });
+
+    headings.forEach(function (h) { observer.observe(h.el); });
+})();
+</script>
+
+
+
+
+
+<div class="container px-4 md:px-6 mx-auto max-w-6xl py-10">
+
+    <div class="section-header mb-6">
+        <h2 class="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 anooptube-blogtitle-fontFamily-Michroma anooptube-letter-spacing-for-michroma whitespace-nowrap">Keep reading</h2>
+        <div class="section-header-line"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/flutter-3-50-material-ui-cupertino-ui-migration/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/flutter-3-50-migration-2026.webp" alt="Flutter 3.50 Migration Guide: Moving to material_ui, cupertino_ui and package:web" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 5, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/flutter/" class="card-tag">flutter</a>
+            
+            <a href="/tags/dart/" class="card-tag">dart</a>
+            
+            <a href="/tags/migration/" class="card-tag">migration</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/flutter-3-50-material-ui-cupertino-ui-migration/" class="card-content-link">
+            <h3 class="card-title">Flutter 3.50 Migration Guide: Moving to material_ui, cupertino_ui and package:web</h3>
+
+            
+            <div class="card-desc">Flutter 3.50 deprecates the built-in Material and Cupertino libraries and dart:html. A step-by-step guide to material_ui, cupertino_ui and package:web.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        7 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/flutter-state-management-riverpod-bloc-signals/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/flutter-state-management.webp" alt="Flutter State Management in 2026: Riverpod vs Bloc vs Signals" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Nov 20, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/flutter/" class="card-tag">flutter</a>
+            
+            <a href="/tags/riverpod/" class="card-tag">riverpod</a>
+            
+            <a href="/tags/bloc/" class="card-tag">bloc</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/flutter-state-management-riverpod-bloc-signals/" class="card-content-link">
+            <h3 class="card-title">Flutter State Management in 2026: Riverpod vs Bloc vs Signals</h3>
+
+            
+            <div class="card-desc">Riverpod, Bloc, and Signals compared for Flutter state management in 2026 — boilerplate, testability, rebuild granularity, and when to pick each.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        12 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/flutter-3-44-dart-3-12-whats-new/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/flutter_3_4_4.webp" alt="What&#39;s New in Flutter 3.44 and Dart 3.12: Agentic Hot Reload and Genkit AI" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Aug 16, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/flutter/" class="card-tag">flutter</a>
+            
+            <a href="/tags/ai/" class="card-tag">ai</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/flutter-3-44-dart-3-12-whats-new/" class="card-content-link">
+            <h3 class="card-title">What&#39;s New in Flutter 3.44 and Dart 3.12: Agentic Hot Reload and Genkit AI</h3>
+
+            
+            <div class="card-desc">Flutter 3.44 and Dart 3.12 bring Agentic Hot Reload and Genkit AI integration for building AI-ready apps — here&#39;s what changed and how to try it.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        11 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/invoiso-v3-4-2-release/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/invoiso_banner.webp" alt="What I Shipped This Month Building Invoiso (v3.4.2)" loading="lazy" decoding="async" width="1064" height="545" />
+        
+        <span class="card-date-badge">
+            
+  
+    Mar 31, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/flutter/" class="card-tag">flutter</a>
+            
+            <a href="/tags/opensource/" class="card-tag">opensource</a>
+            
+            <a href="/tags/invoice/" class="card-tag">invoice</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/invoiso-v3-4-2-release/" class="card-content-link">
+            <h3 class="card-title">What I Shipped This Month Building Invoiso (v3.4.2)</h3>
+
+            
+            <div class="card-desc">A full breakdown of everything shipped in Invoiso v3.4.2 - multi-currency, payment tracking, UPI QR codes, RBAC, and more. Building in public</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        4 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/invoiso-offline-flutter-invoice-app/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/invoiso_banner.png" alt="I Built a Free, Offline Invoice App with Flutter" loading="lazy" decoding="async" width="1021" height="565" />
+        
+        <span class="card-date-badge">
+            
+  
+    Mar 13, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/flutter/" class="card-tag">flutter</a>
+            
+            <a href="/tags/opensource/" class="card-tag">opensource</a>
+            
+            <a href="/tags/invoice/" class="card-tag">invoice</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/invoiso-offline-flutter-invoice-app/" class="card-content-link">
+            <h3 class="card-title">I Built a Free, Offline Invoice App with Flutter</h3>
+
+            
+            <div class="card-desc">How I built Invoiso — a fully offline, open-source desktop invoice app for Windows and Linux</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        5 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/flutter-stateless-vs-stateful-widgets/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/flutter_widgets.webp" alt="Understanding Stateless and Stateful Widgets in Flutter" loading="lazy" decoding="async" width="1280" height="720" />
+        
+        <span class="card-date-badge">
+            
+  
+    Jan 20, 25
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/flutter/" class="card-tag">flutter</a>
+            
+            <a href="/tags/android/" class="card-tag">android</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/flutter-stateless-vs-stateful-widgets/" class="card-content-link">
+            <h3 class="card-title">Understanding Stateless and Stateful Widgets in Flutter</h3>
+
+            
+            <div class="card-desc">Stateless vs stateful widgets in Flutter explained: what they are, when to use each, and the key differences.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        3 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+
+    </div>
+
+</div>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "inLanguage": "en-us",
+  "wordCount":  1883 ,
+  "keywords": "flutter, ios, swift package manager, cocoapods, migration",
+  "articleSection": "Flutter",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://anooptube.in/blog/flutter-cocoapods-to-swift-package-manager-migration/"
+  },
+  "headline": "CocoaPods Is Read-Only: How to Migrate Your Flutter App and Plugins to Swift Package Manager",
+  "description": "CocoaPods trunk went read-only on December 2, 2026. A step-by-step guide to moving Flutter iOS and macOS apps and plugins to Swift Package Manager.",
+  "datePublished": "2026-12-12T09:52:00\u002b05:30",
+  "dateModified": "2026-12-12T09:52:00\u002b05:30",
+  "author": {
+    "@type": "Person",
+    "@id": "https://anooptube.in/#person",
+    "name": "ANOOP P",
+    "url": "https://anooptube.in/page/about/",
+    "sameAs": [
+      "https://www.youtube.com/anooptube",
+      "https://github.com/Anooppandikashala",
+      "https://www.linkedin.com/in/anooppandikashala/"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "#anooptube",
+    "url": "https://anooptube.in/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://anooptube.in/logo.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://anooptube.in/thumbs/flutter-cocoapods-swift-package-manager-2026.webp",
+    "width":  1536 ,
+    "height":  1024 
+  },
+  "url": "https://anooptube.in/blog/flutter-cocoapods-to-swift-package-manager-migration/"
+}
+</script>
+
+
+
+
+    </main>
+<footer class="site-footer mt-12">
+    <div class="container mx-auto max-w-6xl px-6 pt-12 pb-8 grid gap-10 md:grid-cols-4">
+        <div class="md:col-span-2">
+            <a href="https://anooptube.in/" class="inline-block mb-3" aria-label="#anooptube home">
+                <img src="/logo.webp" alt="#anooptube" width="691" height="160" loading="lazy" class="footer-logo logo-light" />
+                <img src="/logo_dark.webp" alt="#anooptube" width="691" height="160" loading="lazy" class="footer-logo logo-dark" />
+            </a>
+            <p class="footer-blurb">Practical programming tutorials on C&#43;&#43;, Python, Flutter, Android, Linux, PostgreSQL, Rust and software design, with free video lessons on YouTube.</p>
+            <ul class="footer-social">
+                <li><a href="https://www.youtube.com/anooptube" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a></li>
+                <li><a href="https://github.com/Anooppandikashala" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a></li>
+                <li><a href="https://www.linkedin.com/in/anooppandikashala/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a></li>
+                <li><a href="https://www.instagram.com/anoop_p_krishnan/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+                <li><a href="https://anooppandikashala.github.io/anoop/" target="_blank" rel="noopener" aria-label="Portfolio"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></a></li>
+                <li><a href="https://www.buymeacoffee.com/anoopp" target="_blank" rel="noopener" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg></a></li>
+            </ul>
+        </div>
+        <nav aria-label="Topics">
+            <h2 class="footer-head">Topics</h2>
+            <ul class="footer-links">
+                
+                <li><a href="/playlists/basics-of-cpp-development/">Basics of CPP Development</a></li>
+                
+                <li><a href="/playlists/python/">Python</a></li>
+                
+                <li><a href="/playlists/linux/">Linux</a></li>
+                
+                <li><a href="/playlists/flutter/">Flutter</a></li>
+                
+                <li><a href="/playlists/android/">Android</a></li>
+                
+                <li><a href="/playlists/modern-cpp-and-systems-programming/">Modern CPP and Systems Programming</a></li>
+                
+                <li><a href="/playlists/postgresql/">PostgreSQL</a></li>
+                
+            </ul>
+        </nav>
+        <nav aria-label="Site">
+            <h2 class="footer-head">Site</h2>
+            <ul class="footer-links">
+                <li><a href="/blog/">All articles</a></li>
+                <li><a href="/tags/">Tags</a></li>
+                <li><a href="/page/about/#projects">Projects</a></li>
+                <li><a href="/page/about/">About</a></li>
+                <li><a href="https://anooptube.in/privacy/">Privacy Policy</a></li>
+                <li><a href="/index.xml">RSS feed</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="footer-bottom">
+        <div class="container mx-auto max-w-6xl px-6 py-5 text-sm">
+            Copyright © 2026 - #anooptube · All rights reserved
+        </div>
+    </div>
+</footer>
+
+<div class="search-ui absolute top-4 left-0 w-full h-full bg-white dark:bg-gray-800 hidden">
+  <div class="container max-w-3xl mx-auto p-12">
+    <div class="relative">
+      <div class="my-4 text-center text-2xl font-bold">Search</div>
+
+      <button class="p-2 absolute right-0 top-0 cursor-pointer close-search bg-transparent border-0" aria-label="Close search">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"
+          stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <label for="search-query" class="sr-only">Search posts</label>
+    <input id="search-query" type="search" class="py-2 px-3 w-full anooptube-corner-rad dark:text-black border dark:border-transparent"
+      placeholder="Enter search query" />
+
+    <div class="search-results text-lg font-medium my-4 hidden">Results</div>
+    <ul class="search-list my-2">
+
+    </ul>
+
+    <div class="no-results text-center my-8 hidden">
+      <div class="text-xl font-semibold mb-2">No results found</div>
+      <p class="font-light text-sm">Try adjusting your search query</p>
+    </div>
+  </div>
+</div>
+
+
+<span class="open-search" style="display:none" aria-hidden="true"></span>
+
+
+
+
+
+<script src="https://anooptube.in/js/scripts.min.js"></script>   
+<script>
+    
+    const darkmode = document.querySelector('.toggle-dark-mode');
+
+    const darkModeIcon = '<svg class="svg-icon" style="width: 1em; height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="M623.709091 46.545455C826.181818 97.745455 977.454545 283.927273 977.454545 505.018182 977.454545 765.672727 768 977.454545 512 977.454545 267.636364 977.454545 67.490909 786.618182 48.872727 542.254545c-2.327273-2.327273-2.327273-4.654545-2.327272-9.30909 0-16.290909 11.636364-27.927273 27.927272-27.927273 13.963636 0 23.272727 9.309091 27.927273 20.945454 51.2 123.345455 172.218182 209.454545 311.854545 209.454546 186.181818 0 337.454545-153.6 337.454546-344.436364 0-121.018182-60.509091-225.745455-153.6-288.581818-9.309091-4.654545-16.290909-16.290909-16.290909-25.6 0-16.290909 13.963636-30.254545 27.927273-30.254545h13.963636z"  /></svg>';
+    const lightModeIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"> <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <circle cx="12" cy="12" r="3" /> <line x1="12" y1="5" x2="12" y2="5.01" /> <line x1="17" y1="7" x2="17" y2="7.01" /> <line x1="19" y1="12" x2="19" y2="12.01" /> <line x1="17" y1="17" x2="17" y2="17.01" /> <line x1="12" y1="19" x2="12" y2="19.01" /> <line x1="7" y1="17" x2="7" y2="7.01" /> <line x1="5" y1="12" x2="5" y2="12.01" /> <line x1="7" y1="7" x2="7" y2="7.01" /> </svg>';
+
+    function syncDarkIcon() {
+        var btn = document.getElementById("anooptube-dark-mode-toggle");
+        var isDark = document.documentElement.classList.contains('dark');
+        btn.innerHTML = isDark ? lightModeIcon : darkModeIcon;
+        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    }
+
+    function toggleDarkMode() {
+        var isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('darkmode', isDark ? 'dark' : 'light'); } catch (e) {}
+        syncDarkIcon();
+    }
+    if (darkmode) {
+        darkmode.addEventListener('click', toggleDarkMode);
+        syncDarkIcon();
+    }
+
+    const highlights = document.querySelectorAll("div.highlight")
+
+    highlights.forEach(div => {
+        const copy = document.createElement("button")
+        copy.innerHTML = 'Copy'
+        copy.addEventListener("click", handleCopyClick)
+
+        const spanCopy = document.createElement("span")
+        spanCopy.innerHTML = 'Copied'
+        spanCopy.setAttribute("class", "custom-tooltip")
+
+        div.append(spanCopy)
+        div.append(copy)
+    });
+
+    const copyToClipboard = str => {
+        const el = document.createElement("textarea")
+        el.value = str
+        el.setAttribute("readonly", "")
+        el.style.position = "absolute"
+        el.style.left = "-9999px"
+        document.body.appendChild(el)
+        const selected =
+            document.getSelection().rangeCount > 0
+            ?
+            document.getSelection().getRangeAt(0)
+            :
+            false
+        el.select()
+        document.execCommand("copy")
+        document.body.removeChild(el)
+        if (selected) {
+            document.getSelection().removeAllRanges()
+            document.getSelection().addRange(selected)
+        }
+    }
+
+    function handleCopyClick(evt) {
+        const { children } = evt.target.parentElement
+        const { innerText } = Array.from(children)[0]
+        copyToClipboard(innerText)
+
+        const parent = evt.target.parentElement
+        var x = parent.getElementsByClassName('custom-tooltip')[0].style.display = 'block'
+        setTimeout(function() {
+            parent.getElementsByClassName('custom-tooltip')[0].style.display = "none";
+        }, 1000);
+    }
+</script>
+
+
+<script>
+    
+    (function () {
+        var bar = document.getElementById('scroll-progress');
+        if (!bar) return;
+        function update() {
+            var scrollTop = window.scrollY || document.documentElement.scrollTop;
+            var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            bar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+        }
+        var ticking = false;
+        window.addEventListener('scroll', function () {
+            if (!ticking) {
+                requestAnimationFrame(function () { update(); ticking = false; });
+                ticking = true;
+            }
+        }, { passive: true });
+        update();
+    })();
+</script>
+
+
+<script>
+    const mobileMenuButton = document.querySelector('.mobile-menu-button')
+    const mobileMenu = document.querySelector('.mobile-menu')
+
+    function toggleMenu() {
+        mobileMenu.classList.toggle('hidden');
+        mobileMenu.classList.toggle('flex');
+    }
+    if (mobileMenu && mobileMenuButton) {
+        mobileMenuButton.addEventListener('click', toggleMenu)
+    }
+</script>
+<button id="back-to-top" aria-label="Back to top">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
+    </button>
+    <script>
+    (function () {
+      var btn = document.getElementById('back-to-top');
+      window.addEventListener('scroll', function () {
+        btn.classList.toggle('back-to-top--visible', window.scrollY > 400);
+      }, { passive: true });
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+    </script>
+</body>
+
+</html>

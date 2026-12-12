@@ -6,7 +6,17 @@
     <description>Recent content in flutter on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Sat, 05 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/flutter/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sat, 12 Dec 2026 09:52:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/flutter/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>CocoaPods Is Read-Only: How to Migrate Your Flutter App and Plugins to Swift Package Manager</title>
+      <link>https://anooptube.in/blog/flutter-cocoapods-to-swift-package-manager-migration/</link>
+      <pubDate>Sat, 12 Dec 2026 09:52:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/flutter-cocoapods-to-swift-package-manager-migration/</guid>
+      <description>On December 2, 2026, the CocoaPods trunk stopped accepting new podspecs for good. If you&amp;rsquo;ve built a Flutter app for iOS any time in the last eight years, CocoaPods was doing quiet work in the background: pod install, a Podfile you never really read, and a Pods/ folder that occasionally needed deleting to fix a weird build error.
+When I wrote my Flutter 3.50 migration guide , I mentioned the CocoaPods deadline in one line.</description>
+    </item>
+    
     <item>
       <title>Flutter 3.50 Migration Guide: Moving to material_ui, cupertino_ui and package:web</title>
       <link>https://anooptube.in/blog/flutter-3-50-material-ui-cupertino-ui-migration/</link>
