@@ -6,7 +6,17 @@
     <description>Recent content in python on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Fri, 04 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/python/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 13 Dec 2026 09:53:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/python/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Python 3.15 Lazy Imports Tutorial: How the New lazy Keyword (PEP 810) Speeds Up Startup</title>
+      <link>https://anooptube.in/blog/python-3-15-lazy-imports-pep-810-tutorial/</link>
+      <pubDate>Sun, 13 Dec 2026 09:53:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/python-3-15-lazy-imports-pep-810-tutorial/</guid>
+      <description>Every Python CLI I&amp;rsquo;ve written eventually gets slow to start. Not because the work is slow, but because mytool --help imports pandas, requests, a cloud SDK and half the standard library before printing three lines of text. For years the fix was the same ugly trick: move imports inside functions and add a comment saying &amp;ldquo;imported here for startup time&amp;rdquo;.
+Python 3.15, released on October 9, 2026, finally gives us a proper fix: explicit lazy imports, from PEP 810.</description>
+    </item>
+    
     <item>
       <title>ty 1.0 Is Here: Astral&#39;s Python Type Checker vs mypy vs Pyright</title>
       <link>https://anooptube.in/blog/ty-python-type-checker-vs-mypy-pyright/</link>
