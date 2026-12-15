@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
+
+    <link rel="icon" href="https://anooptube.in/favicon.svg">
+    <link rel="canonical" href="https://anooptube.in/blog/systemd-timers-vs-cron-linux-tutorial/" />
+
+    <title>systemd Timers vs Cron: How to Schedule Jobs on Linux the Modern Way | #anooptube</title>
+
+    <script>
+     
+    try { if (localStorage.getItem('darkmode') !== 'light') document.documentElement.classList.add('dark'); }
+    catch (e) { document.documentElement.classList.add('dark'); }
+    </script><meta name="description" content="A practical systemd timers tutorial: write .timer and .service units, use OnCalendar and Persistent, debug with journalctl, and see when cron still wins." />
+    <meta name="keywords" content="systemd timers vs cron, systemd timer tutorial, how to create a systemd timer, OnCalendar examples, systemd-analyze calendar, systemctl list-timers, replace cron with systemd timer, systemd timer persistent true, systemd user timer, crontab vs systemd timer, schedule job linux, systemd-run on-calendar" />
+    <meta name="author" content="ANOOP P" /><link rel="stylesheet" href="https://anooptube.in/css/styles.min.cbd5e7222b04ee6ec4b2adf221d658e42b8448faaeb693a28763b13501115360.css" integrity="sha256-y9XnIisE7m7Esq3yIdZY5CuESPqutpOih2OxNQERU2A=" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet" />
+
+    
+    
+
+    <meta property="og:title" content="systemd Timers vs Cron: How to Schedule Jobs on Linux the Modern Way" />
+<meta property="og:description" content="A practical systemd timers tutorial: write .timer and .service units, use OnCalendar and Persistent, debug with journalctl, and see when cron still wins." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://anooptube.in/blog/systemd-timers-vs-cron-linux-tutorial/" /><meta property="article:section" content="blog" />
+<meta property="article:published_time" content="2026-12-14T09:00:00+05:30" />
+<meta property="article:modified_time" content="2026-12-14T09:00:00+05:30" />
+
+
+
+
+    
+
+    
+    <meta property="og:image" content="https://anooptube.in/thumbs/systemd-timers-vs-cron-2026.webp" />
+    <meta property="og:image:width" content="1536" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:alt" content="systemd Timers vs Cron: How to Schedule Jobs on Linux the Modern Way" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="systemd Timers vs Cron: How to Schedule Jobs on Linux the Modern Way" />
+    <meta name="twitter:description" content="A practical systemd timers tutorial: write .timer and .service units, use OnCalendar and Persistent, debug with journalctl, and see when cron still wins." />
+    <meta name="twitter:image" content="https://anooptube.in/thumbs/systemd-timers-vs-cron-2026.webp" />
+    <link rel="preload" as="image" href="/thumbs/systemd-timers-vs-cron-2026.webp" fetchpriority="high" />
+
+    
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    
+
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CT7Q0CNLC2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-CT7Q0CNLC2', { 'anonymize_ip': true });
+    </script>
+
+    
+    <script data-goatcounter="https://anooptube.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9749303862760552" crossorigin="anonymous"></script>
+
+    
+    <script>
+    (function () {
+      function scaleAd(container) {
+        var iframe = container.querySelector('iframe');
+        if (!iframe) return;
+        var adW = parseInt(iframe.getAttribute('width') || iframe.offsetWidth || 728, 10);
+        var adH = parseInt(iframe.getAttribute('height') || iframe.offsetHeight || 90, 10);
+        var cW = container.offsetWidth;
+        if (cW > 0 && cW < adW) {
+          var ratio = cW / adW;
+          iframe.style.transform = 'scale(' + ratio + ')';
+          iframe.style.transformOrigin = 'left top';
+          container.style.height = Math.ceil(adH * ratio) + 'px';
+        } else {
+          iframe.style.transform = '';
+          container.style.height = '';
+        }
+      }
+
+      function initAdScaling() {
+        var containers = document.querySelectorAll('.ad-container');
+        if (!containers.length) return;
+        var observer = new MutationObserver(function (mutations) {
+          mutations.forEach(function (m) {
+            m.addedNodes.forEach(function (node) {
+              if (node.nodeType === 1) {
+                var iframe = node.tagName === 'IFRAME' ? node : node.querySelector('iframe');
+                if (iframe) scaleAd(iframe.closest('.ad-container') || iframe.parentElement);
+              }
+            });
+          });
+        });
+        containers.forEach(function (c) {
+          observer.observe(c, { childList: true, subtree: true });
+        });
+        window.addEventListener('resize', function () {
+          containers.forEach(scaleAd);
+        }, { passive: true });
+      }
+
+      document.addEventListener('DOMContentLoaded', initAdScaling);
+    })();
+    </script>
+
+</head><body class="dark:bg-gray-800 dark:text-white relative flex flex-col min-h-screen"><div id="scroll-progress"></div>
+<header class="anooptube-sticky">
+    <div class="container flex max-w-6xl justify-between gap-4 flex-wrap px-6 py-4 mx-auto relative">
+        <a href="https://anooptube.in/" class="capitalize font-extrabold text-2xl flex items-center" aria-label="#anooptube home">
+            <img src="/logo.webp" alt="#anooptube" width="691" height="160" class="max-w-full anooptube-logo logo-light" />
+            <img src="/logo_dark.webp" alt="#anooptube" width="691" height="160" class="max-w-full anooptube-logo logo-dark" />
+        </a>
+
+        <button class="mobile-menu-button md:hidden" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                <line x1="4" y1="8" x2="20" y2="8" />
+                <line x1="4" y1="16" x2="20" y2="16" />
+            </svg>
+        </button>
+
+        <ul id="mobile-menu" class="mobile-menu absolute z-10 px-6 pb-6 md:p-0 top-full left-0 w-full md:w-auto md:relative hidden md:flex flex-col md:flex-row items-end md:items-center gap-4 lg:gap-7 bg-white dark:bg-gray-900">
+
+            
+            <li>
+                <a href="/"
+                  
+                  >
+                  Home
+                </a>
+            </li>
+            
+            <li>
+                <a href="/blog/"
+                  
+                  >
+                  Blogs
+                </a>
+            </li>
+            
+            <li>
+                <a href="/page/about/"
+                  
+                  >
+                  About
+                </a>
+            </li>
+            
+            <li>
+                <a href="https://anooppandikashala.github.io/"
+                  target="_blank"
+                  rel="noopener">
+                  Portfolio
+                </a>
+            </li>
+            
+
+            
+
+
+            <li class="grid place-items-center">
+                <a href="/blog/?q=" class="header-search-btn" aria-label="Search articles">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><line x1="21" y1="21" x2="15" y2="15"/></svg>
+                    <span class="md:hidden">Search</span>
+                </a>
+            </li>
+            
+            <li class="grid place-items-center">
+                <button class="toggle-dark-mode cursor-pointer opacity-60 hover:opacity-100 transition-opacity bg-transparent border-0 p-0 leading-none" id="anooptube-dark-mode-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+                </button>
+            </li>
+            
+        </ul>
+    </div>
+</header>
+<main class="flex-1">   
+
+
+
+<div class="container px-4 md:px-6 mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-6">
+    <div class="col-span-3">
+
+        <article class="prose lg:prose-lg anooptube-bg mx-auto my-8 dark:prose-dark px-2 md:px-4"><nav class="post-breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <a href="/blog/">Blog</a>
+    
+    
+    
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <a href="/playlists/linux/">Linux</a>
+    
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <span class="post-breadcrumbs-current" title="systemd Timers vs Cron: How to Schedule Jobs on Linux the Modern Way">systemd Timers vs Cron: How to Schedule Jobs on Linux the Modern Way</span>
+</nav>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://anooptube.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://anooptube.in/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Linux",
+      "item": "https://anooptube.in/playlists/linux/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "systemd Timers vs Cron: How to Schedule Jobs on Linux the Modern Way",
+      "item": "https://anooptube.in/blog/systemd-timers-vs-cron-linux-tutorial/"
+    }
+    
+  ]
+}
+</script>
+<h1 class="post-title">systemd Timers vs Cron: How to Schedule Jobs on Linux the Modern Way</h1>
+                <p class="post-lead">A practical systemd timers tutorial: write .timer and .service units, use OnCalendar and Persistent, debug with journalctl, and see when cron still wins.</p>
+                
+                <div class="post-meta-strip">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <rect x="4" y="5" width="16" height="16" rx="2"/>
+                            <line x1="16" y1="3" x2="16" y2="7"/>
+                            <line x1="8" y1="3" x2="8" y2="7"/>
+                            <line x1="4" y1="11" x2="20" y2="11"/>
+                        </svg>
+                        
+  
+    December 14, 2026
+  
+
+
+                    </span>
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        11 min read
+                    </span>
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/>
+                            <path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/>
+                            <line x1="3" y1="6" x2="3" y2="19"/>
+                            <line x1="12" y1="6" x2="12" y2="19"/>
+                            <line x1="21" y1="6" x2="21" y2="19"/>
+                        </svg>
+                        2203 words
+                    </span>
+                    
+                    <span class="flex items-center gap-1" id="post-view-count" style="display:none!important">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="2"/>
+                            <path d="M22 12c-2.667 4.667-6 7-10 7s-7.333-2.333-10-7c2.667-4.667 6-7 10-7s7.333 2.333 10 7"/>
+                        </svg>
+                        <span id="post-view-count-text"></span>
+                    </span>
+                    <script>
+                    (window.requestIdleCallback || function(fn){ setTimeout(fn, 200); })(function () {
+                        fetch('https://anooptube.goatcounter.com/counter/' + encodeURIComponent(window.location.pathname) + '.json')
+                            .then(function (r) { return r.ok ? r.json() : null; })
+                            .then(function (d) {
+                                if (d && parseInt(d.count, 10) > 0) {
+                                    document.getElementById('post-view-count-text').textContent = d.count + ' views';
+                                    document.getElementById('post-view-count').style.removeProperty('display');
+                                }
+                            })
+                            .catch(function () {});
+                    });
+                    </script>
+                    
+                      
+                </div>
+                
+                
+                <figure class="post-hero">
+                    <img src="/thumbs/systemd-timers-vs-cron-2026.webp" alt="systemd Timers vs Cron: How to Schedule Jobs on Linux the Modern Way" fetchpriority="high" decoding="async" width="1536" height="1024" />
+                </figure>
+                
+                <div id="ad-post-top" class="ad-container"></div>
+                <script>
+                window.addEventListener('load', function () {
+                    window.atOptions = {
+                        'key': '502480a173cea121c3fa59819e26fc88',
+                        'format': 'iframe',
+                        'height': 90,
+                        'width': 728,
+                        'params': {}
+                    };
+                    var s = document.createElement('script');
+                    s.type = 'text/javascript';
+                    s.src = '//www.highperformanceformat.com/502480a173cea121c3fa59819e26fc88/invoke.js';
+                    document.getElementById('ad-post-top').appendChild(s);
+                });
+                </script>
+
+  
+  
+  
+  
+    
+    
+
+    
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+        
+      
+    
+
+    <div class="series-nav" role="navigation" aria-label="Series navigation">
+      
+      <details class="series-nav-details" >
+        <summary class="series-nav-summary">
+          <span class="series-nav-summary-left">
+            <svg class="series-nav-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+            <span class="series-nav-title">Linux</span>
+          </span>
+          <span class="series-nav-badge">10 / 10</span>
+        </summary>
+
+        <ol class="series-nav-list">
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/linux-commands-guide/" class="series-nav-link">
+                <span class="series-nav-num">1</span>
+                <span class="series-nav-name">Essential Linux Commands for Beginners, Exams and Interviews</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/linux-awk-command-guide/" class="series-nav-link">
+                <span class="series-nav-num">2</span>
+                <span class="series-nav-name">AWK Command in Linux: Beginner&#39;s Guide with Examples</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/linux-kernel-7-postgresql-performance/" class="series-nav-link">
+                <span class="series-nav-num">3</span>
+                <span class="series-nav-name">Linux Kernel 7.0 Didn&#39;t Halve PostgreSQL Throughput — Here&#39;s What Actually Happened</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/run-local-llm-ollama/" class="series-nav-link">
+                <span class="series-nav-num">4</span>
+                <span class="series-nav-name">How to Run a Local LLM in 2026: Ollama, Hardware Requirements, and Picking the Right Model</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/ebpf-linux-guide/" class="series-nav-link">
+                <span class="series-nav-num">5</span>
+                <span class="series-nav-name">eBPF in 2026: The Linux Superpower Every Backend Developer Should Understand</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/podman-rootless-containers/" class="series-nav-link">
+                <span class="series-nav-num">6</span>
+                <span class="series-nav-name">Podman and Rootless Containers in 2026: The Docker Alternative Sysadmins Are Switching To</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/tmux-vs-zellij/" class="series-nav-link">
+                <span class="series-nav-num">7</span>
+                <span class="series-nav-name">tmux vs Zellij: Modern Terminal Multiplexers for Linux in 2026</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/openssh-post-quantum-key-exchange-warning-fix/" class="series-nav-link">
+                <span class="series-nav-num">8</span>
+                <span class="series-nav-name">Fix &#34;connection is not using a post-quantum key exchange algorithm&#34; in OpenSSH</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/openssh-default-ssh-keygen-key-ecdsa-p384/" class="series-nav-link">
+                <span class="series-nav-num">9</span>
+                <span class="series-nav-name">OpenSSH Is Switching the Default ssh-keygen Key from Ed25519 to ECDSA P-384: What Changes for You</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item series-nav-item--active">
+              
+              <span class="series-nav-link series-nav-link--active" aria-current="page">
+                <span class="series-nav-num">10</span>
+                <span class="series-nav-name">systemd Timers vs Cron: How to Schedule Jobs on Linux the Modern Way</span>
+                <span class="series-nav-here">← here</span>
+              </span>
+              
+            </li>
+          
+        </ol>
+
+        <a href="https://anooptube.in/playlists/linux/" class="series-nav-footer-link">
+          View all in "Linux" →
+        </a>
+
+      </details>
+    </div>
+
+    <script>
+    (function () {
+      var details = document.querySelector('.series-nav-details');
+      if (!details) return;
+      function scrollActive() {
+        var active = details.querySelector('.series-nav-item--active');
+        var list   = details.querySelector('.series-nav-list');
+        if (!active || !list) return;
+        var itemTop    = active.offsetTop;
+        var listHeight = list.clientHeight;
+        list.scrollTop = itemTop - listHeight / 2 + active.clientHeight / 2;
+      }
+      if (details.open) {
+        scrollActive();
+      } else {
+        details.addEventListener('toggle', function () {
+          if (details.open) scrollActive();
+        }, { once: true });
+      }
+    })();
+    </script>
+  
+
+
+
+                <details class="toc-mobile lg:hidden">
+                    <summary>On this page</summary>
+                    <nav >
+  <ul>
+    <li><a href="#what-is-a-systemd-timer">What Is a systemd Timer?</a></li>
+    <li><a href="#how-to-create-a-systemd-timer-step-by-step">How to Create a systemd Timer Step by Step</a>
+      <ul>
+        <li><a href="#step-1-write-the-service-unit">Step 1: Write the service unit</a></li>
+        <li><a href="#step-2-write-the-timer-unit">Step 2: Write the timer unit</a></li>
+        <li><a href="#step-3-enable-and-start-the-timer">Step 3: Enable and start the timer</a></li>
+        <li><a href="#step-4-test-the-job-without-waiting-until-0230">Step 4: Test the job without waiting until 02:30</a></li>
+      </ul>
+    </li>
+    <li><a href="#oncalendar-examples-systemd-calendar-syntax-explained">OnCalendar Examples: systemd Calendar Syntax Explained</a>
+      <ul>
+        <li><a href="#validate-oncalendar-with-systemd-analyze-calendar">Validate OnCalendar with systemd-analyze calendar</a></li>
+      </ul>
+    </li>
+    <li><a href="#monotonic-timers-run-a-job-relative-to-boot-or-last-run">Monotonic Timers: Run a Job Relative to Boot or Last Run</a></li>
+    <li><a href="#how-to-check-and-debug-systemd-timers">How to Check and Debug systemd Timers</a>
+      <ul>
+        <li><a href="#systemctl-list-timers">systemctl list-timers</a></li>
+        <li><a href="#read-the-logs-with-journalctl">Read the logs with journalctl</a></li>
+        <li><a href="#get-notified-when-a-timer-job-fails">Get notified when a timer job fails</a></li>
+      </ul>
+    </li>
+    <li><a href="#systemd-user-timers-scheduling-without-root">systemd User Timers: Scheduling Without Root</a></li>
+    <li><a href="#one-off-jobs-with-systemd-run">One-Off Jobs with systemd-run</a></li>
+    <li><a href="#systemd-timers-vs-cron-full-comparison">systemd Timers vs Cron: Full Comparison</a></li>
+    <li><a href="#migrating-a-crontab-to-systemd-timers">Migrating a Crontab to systemd Timers</a></li>
+    <li><a href="#common-systemd-timer-mistakes-and-gotchas">Common systemd Timer Mistakes and Gotchas</a></li>
+    <li><a href="#when-cron-is-still-the-better-choice">When Cron Is Still the Better Choice</a></li>
+    <li><a href="#faq-systemd-timers-and-cron">FAQ: systemd Timers and Cron</a>
+      <ul>
+        <li><a href="#are-systemd-timers-better-than-cron">Are systemd timers better than cron?</a></li>
+        <li><a href="#how-do-i-list-all-systemd-timers">How do I list all systemd timers?</a></li>
+        <li><a href="#how-do-i-run-a-systemd-timer-every-5-minutes">How do I run a systemd timer every 5 minutes?</a></li>
+        <li><a href="#what-does-persistenttrue-do-in-a-systemd-timer">What does Persistent=true do in a systemd timer?</a></li>
+        <li><a href="#can-systemd-timers-and-cron-run-on-the-same-machine">Can systemd timers and cron run on the same machine?</a></li>
+      </ul>
+    </li>
+    <li><a href="#final-thoughts">Final Thoughts</a></li>
+  </ul>
+</nav>
+                </details>
+                
+                <p>For years every scheduled job I ran on a Linux box lived in <code>crontab -e</code>. Backups, log cleanup, certificate renewals, a little script that pinged a webhook. It worked, until a job silently stopped. Nothing told me. Cron had mailed the error to a local mailbox nobody reads, and the script had been failing for two weeks.</p>
+<p>That&rsquo;s what moved me to <strong>systemd timers</strong>. They&rsquo;re already on almost every modern distro. They log to the journal, they can catch up on runs the machine missed, and they never start a second copy of a job that&rsquo;s still running. This post shows how to build one from scratch, how to write <code>OnCalendar</code> expressions, how to debug timers, and when plain cron is still the better tool.</p>
+<h2 id="what-is-a-systemd-timer">What Is a systemd Timer?</h2>
+<p>A systemd timer is a unit file ending in <code>.timer</code> that activates another unit, usually a <code>.service</code>, on a schedule. The split is the key idea:</p>
+<ul>
+<li>The <strong><code>.service</code></strong> unit says <em>what</em> to run: the command, the user, the environment, resource limits.</li>
+<li>The <strong><code>.timer</code></strong> unit says <em>when</em> to run it: a calendar time, a delay after boot, or an interval after the last run.</li>
+</ul>
+<p>By default <code>backup.timer</code> triggers <code>backup.service</code>, the unit with the same name. You can point a timer at a different unit with <code>Unit=</code>, but matching names keeps things readable.</p>
+<p>Cron puts both parts on one line:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text"># m  h  dom mon dow  command
+30   2  *   *   *    /usr/local/bin/backup.sh
+</code></pre></div><p>That&rsquo;s compact, and it&rsquo;s the main reason cron is still popular. The two-file approach looks heavier at first. What you get back is everything systemd already does for services: logging, dependencies, sandboxing, and status you can actually query.</p>
+<p><picture><source srcset="/blogs-images/systemd-timer-vs-cron-architecture.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/systemd-timer-vs-cron-architecture.jpg" alt="systemd timer vs cron architecture: timer unit triggers service unit, logs to journal"></picture></p>
+<h2 id="how-to-create-a-systemd-timer-step-by-step">How to Create a systemd Timer Step by Step</h2>
+<p>Let&rsquo;s replace that cron backup line with a timer. We&rsquo;ll run a script every night at 02:30.</p>
+<h3 id="step-1-write-the-service-unit">Step 1: Write the service unit</h3>
+<p>Create <code>/etc/systemd/system/backup.service</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-ini" data-lang="ini"><span style="color:#ff79c6">[Unit]</span>
+<span style="color:#50fa7b">Description</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">Nightly backup of /srv/data</span>
+
+<span style="color:#ff79c6">[Service]</span>
+<span style="color:#50fa7b">Type</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">oneshot</span>
+<span style="color:#50fa7b">ExecStart</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">/usr/local/bin/backup.sh</span>
+<span style="color:#50fa7b">User</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">backup</span>
+<span style="color:#50fa7b">Nice</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">10</span>
+<span style="color:#50fa7b">IOSchedulingClass</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">idle</span>
+</code></pre></div><p><code>Type=oneshot</code> tells systemd the process runs to completion and exits. That&rsquo;s right for nearly every scheduled job. There&rsquo;s no <code>[Install]</code> section, because we never enable the service directly. The timer starts it.</p>
+<p><code>Nice=</code> and <code>IOSchedulingClass=idle</code> are optional, but they show something cron can&rsquo;t easily do: the backup gets low CPU and disk priority, so it doesn&rsquo;t fight your actual workload.</p>
+<h3 id="step-2-write-the-timer-unit">Step 2: Write the timer unit</h3>
+<p>Create <code>/etc/systemd/system/backup.timer</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-ini" data-lang="ini"><span style="color:#ff79c6">[Unit]</span>
+<span style="color:#50fa7b">Description</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">Run backup.service every night at 02:30</span>
+
+<span style="color:#ff79c6">[Timer]</span>
+<span style="color:#50fa7b">OnCalendar</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">*-*-* 02:30:00</span>
+<span style="color:#50fa7b">Persistent</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">true</span>
+<span style="color:#50fa7b">RandomizedDelaySec</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">10m</span>
+
+<span style="color:#ff79c6">[Install]</span>
+<span style="color:#50fa7b">WantedBy</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">timers.target</span>
+</code></pre></div><p>Three settings do the work here:</p>
+<ul>
+<li><strong><code>OnCalendar=</code></strong> is the schedule: every year, every month, every day, at 02:30:00.</li>
+<li><strong><code>Persistent=true</code></strong> means that if the machine was off at 02:30, the job runs as soon as it boots. Cron just skips it.</li>
+<li><strong><code>RandomizedDelaySec=10m</code></strong> adds a random delay of up to ten minutes. If you have fifty servers running the same timer, they won&rsquo;t all hit your backup storage at the same moment.</li>
+</ul>
+<h3 id="step-3-enable-and-start-the-timer">Step 3: Enable and start the timer</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">sudo systemctl daemon-reload
+sudo systemctl <span style="color:#8be9fd;font-style:italic">enable</span> --now backup.timer
+</code></pre></div><p>Note that you enable the <strong>timer</strong>, not the service. <code>--now</code> starts it right away as well as at every boot.</p>
+<h3 id="step-4-test-the-job-without-waiting-until-0230">Step 4: Test the job without waiting until 02:30</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">sudo systemctl start backup.service
+journalctl -u backup.service -n <span style="color:#bd93f9">50</span>
+</code></pre></div><p>Starting the service by hand runs it exactly the way the timer will: same user, same environment, same limits. That&rsquo;s one of my favourite things about timers. With cron, &ldquo;works in my shell, fails in cron&rdquo; is a classic bug, because cron&rsquo;s environment is so minimal.</p>
+<h2 id="oncalendar-examples-systemd-calendar-syntax-explained">OnCalendar Examples: systemd Calendar Syntax Explained</h2>
+<p><code>OnCalendar</code> uses this general shape:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text">DayOfWeek Year-Month-Day Hour:Minute:Second
+</code></pre></div><p>Any part can be <code>*</code>, a list (<code>1,15</code>), a range (<code>Mon..Fri</code>), or a repetition (<code>*:0/15</code> means &ldquo;every 15 minutes starting at minute 0&rdquo;). The day of week and the seconds are optional. Here are the expressions I actually use:</p>
+<table>
+<thead>
+<tr>
+<th>Schedule</th>
+<th>OnCalendar value</th>
+<th>Cron equivalent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every 15 minutes</td>
+<td><code>*:0/15</code></td>
+<td><code>*/15 * * * *</code></td>
+</tr>
+<tr>
+<td>Every hour on the hour</td>
+<td><code>hourly</code></td>
+<td><code>0 * * * *</code></td>
+</tr>
+<tr>
+<td>Every day at midnight</td>
+<td><code>daily</code></td>
+<td><code>0 0 * * *</code></td>
+</tr>
+<tr>
+<td>Every day at 09:00</td>
+<td><code>*-*-* 09:00:00</code></td>
+<td><code>0 9 * * *</code></td>
+</tr>
+<tr>
+<td>Weekdays at 08:30</td>
+<td><code>Mon..Fri 08:30</code></td>
+<td><code>30 8 * * 1-5</code></td>
+</tr>
+<tr>
+<td>First day of every month</td>
+<td><code>*-*-01 00:00:00</code> or <code>monthly</code></td>
+<td><code>0 0 1 * *</code></td>
+</tr>
+<tr>
+<td>Every Sunday at 03:00</td>
+<td><code>Sun 03:00</code></td>
+<td><code>0 3 * * 0</code></td>
+</tr>
+<tr>
+<td>Last day of every month</td>
+<td><code>*-*~01</code></td>
+<td>No clean equivalent</td>
+</tr>
+<tr>
+<td>09:00 in a specific time zone</td>
+<td><code>*-*-* 09:00:00 Asia/Kolkata</code></td>
+<td><code>CRON_TZ</code> (cronie only)</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>~</code> syntax counts days backwards from the end of the month, so <code>*-*~01</code> is the last day of the month. In cron that usually needs a wrapper script that checks tomorrow&rsquo;s date.</p>
+<p>You can also put several <code>OnCalendar=</code> lines in one timer. The timer fires whenever any of them matches.</p>
+<h3 id="validate-oncalendar-with-systemd-analyze-calendar">Validate OnCalendar with systemd-analyze calendar</h3>
+<p>Don&rsquo;t guess whether an expression is right. Ask systemd:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">systemd-analyze calendar <span style="color:#f1fa8c">&#34;Mon..Fri 08:30&#34;</span> --iterations<span style="color:#ff79c6">=</span><span style="color:#bd93f9">3</span>
+</code></pre></div><p>The output shows the normalized form and the next three times it will fire. I run this every time I write a new timer. It has caught several mistakes where I swapped a field or forgot that <code>Mon..Fri 08:30</code> and <code>Mon,Fri 08:30</code> mean very different things.</p>
+<p><picture><source srcset="/blogs-images/systemd-oncalendar-syntax-cheatsheet.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/systemd-oncalendar-syntax-cheatsheet.jpg" alt="OnCalendar syntax cheat sheet with systemd-analyze calendar output"></picture></p>
+<h2 id="monotonic-timers-run-a-job-relative-to-boot-or-last-run">Monotonic Timers: Run a Job Relative to Boot or Last Run</h2>
+<p><code>OnCalendar</code> is a <em>realtime</em> timer, tied to wall-clock time. systemd also has <em>monotonic</em> timers that count from an event:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-ini" data-lang="ini"><span style="color:#ff79c6">[Timer]</span>
+<span style="color:#50fa7b">OnBootSec</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">5min</span>
+<span style="color:#50fa7b">OnUnitActiveSec</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">1h</span>
+</code></pre></div><p>This runs the service five minutes after boot and then one hour after each time it was last started. That&rsquo;s ideal for jobs where the exact clock time doesn&rsquo;t matter, like syncing a cache or cleaning a temp directory. The other monotonic options are <code>OnActiveSec=</code> (relative to when the timer itself was started), <code>OnStartupSec=</code> (relative to when the service manager started, which is useful for user timers), and <code>OnUnitInactiveSec=</code> (relative to when the service last <em>finished</em>).</p>
+<p><code>OnUnitInactiveSec=</code> is handy for jobs whose runtime varies a lot. &ldquo;Wait 30 minutes after the last run finished&rdquo; can never pile up, no matter how long one run takes.</p>
+<h2 id="how-to-check-and-debug-systemd-timers">How to Check and Debug systemd Timers</h2>
+<h3 id="systemctl-list-timers">systemctl list-timers</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">systemctl list-timers --all
+</code></pre></div><p>This shows every timer with its <code>NEXT</code> and <code>LAST</code> trigger times, how long until the next run, and which unit it activates. Cron has no built-in equivalent. With cron you read the crontab and work out the next run in your head.</p>
+<p>For one timer:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">systemctl status backup.timer
+</code></pre></div><p>The <code>Trigger:</code> line tells you exactly when it will fire next.</p>
+<h3 id="read-the-logs-with-journalctl">Read the logs with journalctl</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">journalctl -u backup.service --since today
+journalctl -u backup.service -p err
+</code></pre></div><p>Everything the script prints to stdout and stderr goes into the journal, with timestamps. The <code>-p err</code> filter shows only errors. If the script exits with a non-zero code, <code>systemctl status backup.service</code> shows the service as <code>failed</code>, and <code>systemctl --failed</code> lists it alongside every other failed unit on the box.</p>
+<h3 id="get-notified-when-a-timer-job-fails">Get notified when a timer job fails</h3>
+<p>That silent two-week failure from the intro is fixable with <code>OnFailure=</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-ini" data-lang="ini"><span style="color:#ff79c6">[Unit]</span>
+<span style="color:#50fa7b">Description</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">Nightly backup of /srv/data</span>
+<span style="color:#50fa7b">OnFailure</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">notify-failure@%n.service</span>
+</code></pre></div><p><code>notify-failure@.service</code> is a template unit you write yourself. It can send an email, post to a chat webhook, or anything else. <code>%n</code> passes the failing unit&rsquo;s name in, so one notifier unit serves every job. This one setting is the biggest reliability win I got from moving off cron.</p>
+<h2 id="systemd-user-timers-scheduling-without-root">systemd User Timers: Scheduling Without Root</h2>
+<p>You don&rsquo;t need root to use timers. Put the same two files in <code>~/.config/systemd/user/</code> and use <code>--user</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">systemctl --user daemon-reload
+systemctl --user <span style="color:#8be9fd;font-style:italic">enable</span> --now backup.timer
+systemctl --user list-timers
+journalctl --user -u backup.service
+</code></pre></div><p>There&rsquo;s one catch that trips up everyone. By default, a user&rsquo;s systemd instance runs only while that user is logged in. Log out, and your timers stop. To keep them running all the time, enable lingering:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">sudo loginctl enable-linger <span style="color:#8be9fd;font-style:italic">$USER</span>
+</code></pre></div><p>With cron, a user crontab runs whether or not you&rsquo;re logged in, so this is a real difference to remember when you migrate.</p>
+<h2 id="one-off-jobs-with-systemd-run">One-Off Jobs with systemd-run</h2>
+<p>Sometimes you just want &ldquo;run this once in 30 minutes&rdquo; or &ldquo;run this every hour for today&rdquo;. <code>systemd-run</code> creates a <em>transient</em> timer without writing any files:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash"><span style="color:#6272a4"># Run once, 30 minutes from now</span>
+systemd-run --on-active<span style="color:#ff79c6">=</span>30m /usr/local/bin/cleanup.sh
+
+<span style="color:#6272a4"># Run on a calendar schedule until the next reboot</span>
+systemd-run --on-calendar<span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;*:0/10&#34;</span> /usr/local/bin/poll.sh
+</code></pre></div><p>These show up in <code>systemctl list-timers</code> like any other timer and disappear after a reboot. That makes <code>systemd-run</code> a decent replacement for the <code>at</code> command on systems that don&rsquo;t have <code>atd</code> installed.</p>
+<h2 id="systemd-timers-vs-cron-full-comparison">systemd Timers vs Cron: Full Comparison</h2>
+<p>Here&rsquo;s the honest side-by-side I&rsquo;d give a colleague deciding between the two:</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>cron</th>
+<th>systemd timers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup effort</td>
+<td>One line</td>
+<td>Two unit files</td>
+</tr>
+<tr>
+<td>Logging</td>
+<td>Output mailed (if MTA set up) or lost</td>
+<td>Journal, per unit, with timestamps</td>
+</tr>
+<tr>
+<td>Missed runs while powered off</td>
+<td>Skipped (anacron helps for daily jobs)</td>
+<td><code>Persistent=true</code> catches up</td>
+</tr>
+<tr>
+<td>Overlapping runs</td>
+<td>Starts another copy</td>
+<td>Won&rsquo;t start a service that&rsquo;s still running</td>
+</tr>
+<tr>
+<td>Next-run visibility</td>
+<td>Work it out yourself</td>
+<td><code>systemctl list-timers</code></td>
+</tr>
+<tr>
+<td>Environment</td>
+<td>Minimal, different from your shell</td>
+<td>Defined in the unit, testable with <code>systemctl start</code></td>
+</tr>
+<tr>
+<td>Resource limits</td>
+<td><code>nice</code> in the command line</td>
+<td><code>CPUQuota=</code>, <code>MemoryMax=</code>, <code>Nice=</code>, I/O class</td>
+</tr>
+<tr>
+<td>Dependencies</td>
+<td>None</td>
+<td><code>After=</code>, <code>Requires=</code>, e.g. wait for network or a mount</td>
+</tr>
+<tr>
+<td>Failure alerts</td>
+<td>Only via mail</td>
+<td><code>OnFailure=</code> hooks</td>
+</tr>
+<tr>
+<td>Random spread</td>
+<td>Not built in</td>
+<td><code>RandomizedDelaySec=</code></td>
+</tr>
+<tr>
+<td>Portability</td>
+<td>Every Unix, including BSD and macOS</td>
+<td>Linux with systemd only</td>
+</tr>
+</tbody>
+</table>
+<p>The overlap point deserves a closer look. If a cron job runs every five minutes and one run takes seven, cron happily starts a second copy. People work around that with <code>flock</code>. A timer won&rsquo;t start a unit that&rsquo;s already active, so the problem never comes up.</p>
+<p><picture><source srcset="/blogs-images/systemd-timers-vs-cron-comparison.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/systemd-timers-vs-cron-comparison.jpg" alt="systemd timers vs cron feature comparison table"></picture></p>
+<h2 id="migrating-a-crontab-to-systemd-timers">Migrating a Crontab to systemd Timers</h2>
+<p>When I moved my servers over, I followed the same checklist for every crontab line:</p>
+<ol>
+<li><strong>Copy the command</strong> into <code>ExecStart=</code> in a new <code>.service</code>, with <code>Type=oneshot</code>. Use absolute paths. Shell syntax like pipes and <code>&amp;&amp;</code> doesn&rsquo;t work directly in <code>ExecStart=</code>, so either wrap it in a script or use <code>ExecStart=/bin/sh -c '...'</code>.</li>
+<li><strong>Set <code>User=</code></strong> if the crontab belonged to a non-root user. Or create a user timer instead.</li>
+<li><strong>Move environment variables</strong> from the top of the crontab into <code>Environment=</code> or an <code>EnvironmentFile=</code>.</li>
+<li><strong>Translate the schedule</strong> to <code>OnCalendar=</code> and check it with <code>systemd-analyze calendar</code>.</li>
+<li><strong>Add <code>Persistent=true</code></strong> for anything daily or weekly, unless running late would cause harm.</li>
+<li><strong>Test with <code>systemctl start</code></strong>, then enable the timer and comment out the old cron line. Don&rsquo;t delete it until the timer has run on its own at least once.</li>
+<li><strong>Check <code>systemctl list-timers</code></strong> the next morning to confirm <code>LAST</code> updated.</li>
+</ol>
+<p>Doing it one job at a time, rather than all at once, made it easy to spot the one script that depended on something cron&rsquo;s environment happened to provide.</p>
+<h2 id="common-systemd-timer-mistakes-and-gotchas">Common systemd Timer Mistakes and Gotchas</h2>
+<ul>
+<li><strong>Enabling the service instead of the timer.</strong> <code>systemctl enable backup.service</code> does nothing useful if the service has no <code>[Install]</code> section. Enable <code>backup.timer</code>.</li>
+<li><strong>Forgetting <code>daemon-reload</code>.</strong> After editing unit files, systemd keeps using the old version until you reload.</li>
+<li><strong>Expecting second-level precision.</strong> The default <code>AccuracySec=</code> is one minute, so systemd may group wake-ups to save power. Set <code>AccuracySec=1s</code> if a job really must run on the second.</li>
+<li><strong>Assuming <code>Persistent=true</code> works for monotonic timers.</strong> It only applies to <code>OnCalendar=</code> timers.</li>
+<li><strong>User timers that stop at logout.</strong> Run <code>loginctl enable-linger</code>.</li>
+<li><strong>Wrong time zone.</strong> <code>OnCalendar</code> uses the system&rsquo;s local time zone unless you add one to the expression. Check <code>timedatectl</code> on servers that might be set to UTC.</li>
+<li><strong>Ignoring exit codes.</strong> A script that swallows errors and exits 0 looks healthy to systemd. Use <code>set -euo pipefail</code> in shell scripts so failures actually show up as failed units.</li>
+</ul>
+<h2 id="when-cron-is-still-the-better-choice">When Cron Is Still the Better Choice</h2>
+<p>I haven&rsquo;t removed cron from every machine. It&rsquo;s still the right call when:</p>
+<ul>
+<li>You need the same schedule to work on <strong>BSD, macOS, or minimal containers</strong> without systemd.</li>
+<li>A tool or hosting panel <strong>manages a crontab for you</strong> and expects to find it there.</li>
+<li>It&rsquo;s a <strong>throwaway job</strong> on a personal box where one line beats two files and nobody will read the logs anyway.</li>
+<li>Your team <strong>already knows cron</strong> well and has monitoring built around it.</li>
+</ul>
+<p>The choice isn&rsquo;t religious. Timers are better at reliability and visibility. Cron is better at being short and universal.</p>
+<h2 id="faq-systemd-timers-and-cron">FAQ: systemd Timers and Cron</h2>
+<h3 id="are-systemd-timers-better-than-cron">Are systemd timers better than cron?</h3>
+<p>For servers running systemd, mostly yes. You get logging, catch-up for missed runs, no overlapping runs, resource limits and failure hooks. Cron wins on simplicity and portability.</p>
+<h3 id="how-do-i-list-all-systemd-timers">How do I list all systemd timers?</h3>
+<p>Run <code>systemctl list-timers --all</code>. Add <code>--user</code> to see user timers.</p>
+<h3 id="how-do-i-run-a-systemd-timer-every-5-minutes">How do I run a systemd timer every 5 minutes?</h3>
+<p>Use <code>OnCalendar=*:0/5</code>, or a monotonic timer with <code>OnBootSec=5min</code> and <code>OnUnitActiveSec=5min</code>.</p>
+<h3 id="what-does-persistenttrue-do-in-a-systemd-timer">What does Persistent=true do in a systemd timer?</h3>
+<p>systemd records when the timer last fired. If the machine was off at a scheduled time, it runs the job once as soon as possible after boot.</p>
+<h3 id="can-systemd-timers-and-cron-run-on-the-same-machine">Can systemd timers and cron run on the same machine?</h3>
+<p>Yes. They&rsquo;re independent. Just make sure the same job isn&rsquo;t scheduled in both while you migrate.</p>
+<h2 id="final-thoughts">Final Thoughts</h2>
+<p>Moving from cron to systemd timers is one of those changes that feels like extra ceremony for about a week. Then the first time <code>systemctl list-timers</code> shows you a job that didn&rsquo;t run, or <code>OnFailure=</code> pings you the morning a backup breaks, the two extra files stop feeling like overhead. Start with your most important job, the one whose silent failure would hurt most, and migrate that one first.</p>
+<div class="post-share-strip">
+    <span class="post-share-label">Share</span>
+
+    
+    <button id="post-copy-btn" class="post-share-btn" onclick="postCopyLink(this)" title="Copy link to clipboard">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+            <path d="M10 13a5 5 0 0 0 7.54 .54l3 -3a5 5 0 0 0 -7.07 -7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0 -7.54 -.54l-3 3a5 5 0 0 0 7.07 7.07l1.71 -1.71"/>
+        </svg>
+        <span id="post-copy-label">Copy link</span>
+    </button>
+
+    
+    <a href="https://twitter.com/intent/tweet?text=systemd&#43;Timers&#43;vs&#43;Cron%3A&#43;How&#43;to&#43;Schedule&#43;Jobs&#43;on&#43;Linux&#43;the&#43;Modern&#43;Way&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fsystemd-timers-vs-cron-linux-tutorial%2F"
+       target="_blank" rel="noopener" class="post-share-btn" title="Share on X / Twitter">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        X / Twitter
+    </a>
+
+    
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fanooptube.in%2Fblog%2Fsystemd-timers-vs-cron-linux-tutorial%2F"
+       target="_blank" rel="noopener" class="post-share-btn" title="Share on LinkedIn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        LinkedIn
+    </a>
+</div>
+
+<script>
+function postCopyLink(btn) {
+    navigator.clipboard.writeText(window.location.href).then(function () {
+        var label = document.getElementById('post-copy-label');
+        btn.classList.add('share-copied');
+        label.textContent = 'Copied!';
+        setTimeout(function () {
+            btn.classList.remove('share-copied');
+            label.textContent = 'Copy link';
+        }, 2000);
+    });
+}
+</script>
+
+
+
+    
+    
+    
+        
+        
+        
+        
+        
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+                
+            
+            
+        
+
+        
+        <div class="post-nav">
+
+            
+            <a href="/blog/openssh-default-ssh-keygen-key-ecdsa-p384/" class="post-nav-link">
+                <span class="post-nav-label">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <line x1="19" y1="12" x2="5" y2="12"/>
+                        <polyline points="12 19 5 12 12 5"/>
+                    </svg>
+                    Previous
+                </span>
+                <span class="post-nav-playlist">Linux</span>
+                <span class="post-nav-title">OpenSSH Is Switching the Default ssh-keygen Key from Ed25519 to ECDSA P-384: What Changes for You</span>
+            </a>
+            
+
+            
+
+        </div>
+        
+    
+
+</article>
+
+
+    </div>
+
+    
+    <div class="hidden lg:block lg:col-span-1">
+
+        
+        <div class="toc-widget">
+            <div class="toc-widget-header">
+                <span class="toc-widget-title anooptube-blogtitle-fontFamily-Michroma">Contents</span>
+                <div class="toc-widget-line"></div>
+            </div>
+            <nav id="TableOfContents">
+  <ul>
+    <li><a href="#what-is-a-systemd-timer">What Is a systemd Timer?</a></li>
+    <li><a href="#how-to-create-a-systemd-timer-step-by-step">How to Create a systemd Timer Step by Step</a>
+      <ul>
+        <li><a href="#step-1-write-the-service-unit">Step 1: Write the service unit</a></li>
+        <li><a href="#step-2-write-the-timer-unit">Step 2: Write the timer unit</a></li>
+        <li><a href="#step-3-enable-and-start-the-timer">Step 3: Enable and start the timer</a></li>
+        <li><a href="#step-4-test-the-job-without-waiting-until-0230">Step 4: Test the job without waiting until 02:30</a></li>
+      </ul>
+    </li>
+    <li><a href="#oncalendar-examples-systemd-calendar-syntax-explained">OnCalendar Examples: systemd Calendar Syntax Explained</a>
+      <ul>
+        <li><a href="#validate-oncalendar-with-systemd-analyze-calendar">Validate OnCalendar with systemd-analyze calendar</a></li>
+      </ul>
+    </li>
+    <li><a href="#monotonic-timers-run-a-job-relative-to-boot-or-last-run">Monotonic Timers: Run a Job Relative to Boot or Last Run</a></li>
+    <li><a href="#how-to-check-and-debug-systemd-timers">How to Check and Debug systemd Timers</a>
+      <ul>
+        <li><a href="#systemctl-list-timers">systemctl list-timers</a></li>
+        <li><a href="#read-the-logs-with-journalctl">Read the logs with journalctl</a></li>
+        <li><a href="#get-notified-when-a-timer-job-fails">Get notified when a timer job fails</a></li>
+      </ul>
+    </li>
+    <li><a href="#systemd-user-timers-scheduling-without-root">systemd User Timers: Scheduling Without Root</a></li>
+    <li><a href="#one-off-jobs-with-systemd-run">One-Off Jobs with systemd-run</a></li>
+    <li><a href="#systemd-timers-vs-cron-full-comparison">systemd Timers vs Cron: Full Comparison</a></li>
+    <li><a href="#migrating-a-crontab-to-systemd-timers">Migrating a Crontab to systemd Timers</a></li>
+    <li><a href="#common-systemd-timer-mistakes-and-gotchas">Common systemd Timer Mistakes and Gotchas</a></li>
+    <li><a href="#when-cron-is-still-the-better-choice">When Cron Is Still the Better Choice</a></li>
+    <li><a href="#faq-systemd-timers-and-cron">FAQ: systemd Timers and Cron</a>
+      <ul>
+        <li><a href="#are-systemd-timers-better-than-cron">Are systemd timers better than cron?</a></li>
+        <li><a href="#how-do-i-list-all-systemd-timers">How do I list all systemd timers?</a></li>
+        <li><a href="#how-do-i-run-a-systemd-timer-every-5-minutes">How do I run a systemd timer every 5 minutes?</a></li>
+        <li><a href="#what-does-persistenttrue-do-in-a-systemd-timer">What does Persistent=true do in a systemd timer?</a></li>
+        <li><a href="#can-systemd-timers-and-cron-run-on-the-same-machine">Can systemd timers and cron run on the same machine?</a></li>
+      </ul>
+    </li>
+    <li><a href="#final-thoughts">Final Thoughts</a></li>
+  </ul>
+</nav>
+        </div>
+        
+
+        
+        
+                
+                
+
+<div class="recent-widget">
+
+    <div class="recent-widget-header">
+        <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
+        <div class="recent-widget-line"></div>
+    </div>
+    <a href="/blog/postgresql-explain-analyze-how-to-read-query-plans/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/postgresql-explain-analyze-2026.webp" alt="How to Read PostgreSQL EXPLAIN ANALYZE: A Practical Guide to Query Plans" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">How to Read PostgreSQL EXPLAIN ANALYZE: A Practical Guide to Query Plans</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 15, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/systemd-timers-vs-cron-linux-tutorial/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/systemd-timers-vs-cron-2026.webp" alt="systemd Timers vs Cron: How to Schedule Jobs on Linux the Modern Way" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">systemd Timers vs Cron: How to Schedule Jobs on Linux the Modern Way</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 14, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/python-3-15-lazy-imports-pep-810-tutorial/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/python-3-15-lazy-imports-2026.webp" alt="Python 3.15 Lazy Imports Tutorial: How the New lazy Keyword (PEP 810) Speeds Up Startup" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Python 3.15 Lazy Imports Tutorial: How the New lazy Keyword (PEP 810) Speeds Up Startup</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 13, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/flutter-cocoapods-to-swift-package-manager-migration/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/flutter-cocoapods-swift-package-manager-2026.webp" alt="CocoaPods Is Read-Only: How to Migrate Your Flutter App and Plugins to Swift Package Manager" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">CocoaPods Is Read-Only: How to Migrate Your Flutter App and Plugins to Swift Package Manager</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 12, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/openssh-default-ssh-keygen-key-ecdsa-p384/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/openssh-ecdsa-p384-default-key-2026.webp" alt="OpenSSH Is Switching the Default ssh-keygen Key from Ed25519 to ECDSA P-384: What Changes for You" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">OpenSSH Is Switching the Default ssh-keygen Key from Ed25519 to ECDSA P-384: What Changes for You</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 11, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+
+</div>
+
+<div class="ad-container">
+<script type="text/javascript">
+    atOptions = {
+        'key' : '7bcf1a30bafb5e9c097af1c911fd1119',
+        'format' : 'iframe',
+        'height' : 250,
+        'width' : 300,
+        'params' : {}
+    };
+</script>
+<script async type="text/javascript" src="//www.highperformanceformat.com/7bcf1a30bafb5e9c097af1c911fd1119/invoke.js"></script>
+</div>
+
+            
+        
+
+    </div>
+
+</div>
+
+<script>
+(function () {
+    var tocLinks = document.querySelectorAll('.toc-widget #TableOfContents a');
+    if (!tocLinks.length) return;
+
+    var headings = [];
+    tocLinks.forEach(function (link) {
+        var id = decodeURIComponent(link.getAttribute('href').substring(1));
+        var el = document.getElementById(id);
+        if (el) headings.push({ el: el, link: link });
+    });
+    if (!headings.length) return;
+
+    var activeLink = null;
+    function setActive(link) {
+        if (activeLink === link) return;
+        if (activeLink) activeLink.classList.remove('toc-active');
+        activeLink = link;
+        if (activeLink) {
+            activeLink.classList.add('toc-active');
+            
+            var widget = document.querySelector('.toc-widget');
+            if (widget) {
+                var linkTop = activeLink.offsetTop;
+                var widgetScroll = widget.scrollTop;
+                var widgetHeight = widget.clientHeight;
+                if (linkTop < widgetScroll + 48 || linkTop > widgetScroll + widgetHeight - 48) {
+                    widget.scrollTo({ top: linkTop - widgetHeight / 2, behavior: 'smooth' });
+                }
+            }
+        }
+    }
+
+    
+    setActive(headings[0].link);
+
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                var found = headings.find(function (h) { return h.el === entry.target; });
+                if (found) setActive(found.link);
+            }
+        });
+    }, { rootMargin: '-64px 0px -55% 0px', threshold: 0 });
+
+    headings.forEach(function (h) { observer.observe(h.el); });
+})();
+</script>
+
+
+
+
+
+<div class="container px-4 md:px-6 mx-auto max-w-6xl py-10">
+
+    <div class="section-header mb-6">
+        <h2 class="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 anooptube-blogtitle-fontFamily-Michroma anooptube-letter-spacing-for-michroma whitespace-nowrap">Keep reading</h2>
+        <div class="section-header-line"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/podman-rootless-containers/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/podman-rootless.webp" alt="Podman and Rootless Containers in 2026: The Docker Alternative Sysadmins Are Switching To" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Nov 19, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/linux/" class="card-tag">linux</a>
+            
+            <a href="/tags/podman/" class="card-tag">podman</a>
+            
+            <a href="/tags/containers/" class="card-tag">containers</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/podman-rootless-containers/" class="card-content-link">
+            <h3 class="card-title">Podman and Rootless Containers in 2026: The Docker Alternative Sysadmins Are Switching To</h3>
+
+            
+            <div class="card-desc">Why sysadmins are migrating to Podman in 2026 — rootless containers, a daemonless architecture, Docker CLI compatibility, and systemd quadlets for production.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        10 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/linux-awk-command-guide/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/awk.webp" alt="AWK Command in Linux: Beginner&#39;s Guide with Examples" loading="lazy" decoding="async" width="1280" height="720" />
+        
+        <span class="card-date-badge">
+            
+  
+    Mar 3, 24
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/linux/" class="card-tag">linux</a>
+            
+            <a href="/tags/commands/" class="card-tag">commands</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/linux-awk-command-guide/" class="card-content-link">
+            <h3 class="card-title">AWK Command in Linux: Beginner&#39;s Guide with Examples</h3>
+
+            
+            <div class="card-desc">Learn the awk command in Linux: basic structure, built-in variables, BEGIN and END, if/else, loops and built-in functions, with examples.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        6 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/linux-commands-guide/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/linux_commands.webp" alt="Essential Linux Commands for Beginners, Exams and Interviews" loading="lazy" decoding="async" width="1280" height="720" />
+        
+        <span class="card-date-badge">
+            
+  
+    Feb 12, 24
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/linux/" class="card-tag">linux</a>
+            
+            <a href="/tags/commands/" class="card-tag">commands</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/linux-commands-guide/" class="card-content-link">
+            <h3 class="card-title">Essential Linux Commands for Beginners, Exams and Interviews</h3>
+
+            
+            <div class="card-desc">Learn the essential Linux commands (ls, cd, pwd, cp, mv, rm, mkdir and more) with examples for exams and interviews.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        3 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/python-youtube-thumbnail-automation/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/youtube_api.webp" alt="Automate YouTube Thumbnail Changes with Python" loading="lazy" decoding="async" width="1280" height="720" />
+        
+        <span class="card-date-badge">
+            
+  
+    Feb 20, 24
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/linux/" class="card-tag">linux</a>
+            
+            <a href="/tags/commands/" class="card-tag">commands</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/python-youtube-thumbnail-automation/" class="card-content-link">
+            <h3 class="card-title">Automate YouTube Thumbnail Changes with Python</h3>
+
+            
+            <div class="card-desc">Use Python and the YouTube Data API to update the thumbnails of every video in a playlist automatically.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        5 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/openssh-default-ssh-keygen-key-ecdsa-p384/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/openssh-ecdsa-p384-default-key-2026.webp" alt="OpenSSH Is Switching the Default ssh-keygen Key from Ed25519 to ECDSA P-384: What Changes for You" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 11, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/linux/" class="card-tag">linux</a>
+            
+            <a href="/tags/ssh/" class="card-tag">ssh</a>
+            
+            <a href="/tags/openssh/" class="card-tag">openssh</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/openssh-default-ssh-keygen-key-ecdsa-p384/" class="card-content-link">
+            <h3 class="card-title">OpenSSH Is Switching the Default ssh-keygen Key from Ed25519 to ECDSA P-384: What Changes for You</h3>
+
+            
+            <div class="card-desc">OpenSSH is changing the default ssh-keygen key type from Ed25519 to ECDSA P-384. What changed, what breaks in scripts, and how to stay in control.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        9 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/openssh-post-quantum-key-exchange-warning-fix/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/openssh-post-quantum-2026.webp" alt="Fix &#34;connection is not using a post-quantum key exchange algorithm&#34; in OpenSSH" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 9, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/linux/" class="card-tag">linux</a>
+            
+            <a href="/tags/ssh/" class="card-tag">ssh</a>
+            
+            <a href="/tags/openssh/" class="card-tag">openssh</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/openssh-post-quantum-key-exchange-warning-fix/" class="card-content-link">
+            <h3 class="card-title">Fix &#34;connection is not using a post-quantum key exchange algorithm&#34; in OpenSSH</h3>
+
+            
+            <div class="card-desc">Seeing OpenSSH&#39;s post-quantum key exchange warning? What it means, how to check which kex your SSH connection uses, and how to fix it on Linux.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        8 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+
+    </div>
+
+</div>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "inLanguage": "en-us",
+  "wordCount":  2203 ,
+  "keywords": "linux, systemd, cron, devops, commands",
+  "articleSection": "Linux",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://anooptube.in/blog/systemd-timers-vs-cron-linux-tutorial/"
+  },
+  "headline": "systemd Timers vs Cron: How to Schedule Jobs on Linux the Modern Way",
+  "description": "A practical systemd timers tutorial: write .timer and .service units, use OnCalendar and Persistent, debug with journalctl, and see when cron still wins.",
+  "datePublished": "2026-12-14T09:00:00\u002b05:30",
+  "dateModified": "2026-12-14T09:00:00\u002b05:30",
+  "author": {
+    "@type": "Person",
+    "@id": "https://anooptube.in/#person",
+    "name": "ANOOP P",
+    "url": "https://anooptube.in/page/about/",
+    "sameAs": [
+      "https://www.youtube.com/anooptube",
+      "https://github.com/Anooppandikashala",
+      "https://www.linkedin.com/in/anooppandikashala/"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "#anooptube",
+    "url": "https://anooptube.in/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://anooptube.in/logo.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://anooptube.in/thumbs/systemd-timers-vs-cron-2026.webp",
+    "width":  1536 ,
+    "height":  1024 
+  },
+  "url": "https://anooptube.in/blog/systemd-timers-vs-cron-linux-tutorial/"
+}
+</script>
+
+
+
+
+    </main>
+<footer class="site-footer mt-12">
+    <div class="container mx-auto max-w-6xl px-6 pt-12 pb-8 grid gap-10 md:grid-cols-4">
+        <div class="md:col-span-2">
+            <a href="https://anooptube.in/" class="inline-block mb-3" aria-label="#anooptube home">
+                <img src="/logo.webp" alt="#anooptube" width="691" height="160" loading="lazy" class="footer-logo logo-light" />
+                <img src="/logo_dark.webp" alt="#anooptube" width="691" height="160" loading="lazy" class="footer-logo logo-dark" />
+            </a>
+            <p class="footer-blurb">Practical programming tutorials on C&#43;&#43;, Python, Flutter, Android, Linux, PostgreSQL, Rust and software design, with free video lessons on YouTube.</p>
+            <ul class="footer-social">
+                <li><a href="https://www.youtube.com/anooptube" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a></li>
+                <li><a href="https://github.com/Anooppandikashala" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a></li>
+                <li><a href="https://www.linkedin.com/in/anooppandikashala/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a></li>
+                <li><a href="https://www.instagram.com/anoop_p_krishnan/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+                <li><a href="https://anooppandikashala.github.io/anoop/" target="_blank" rel="noopener" aria-label="Portfolio"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></a></li>
+                <li><a href="https://www.buymeacoffee.com/anoopp" target="_blank" rel="noopener" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg></a></li>
+            </ul>
+        </div>
+        <nav aria-label="Topics">
+            <h2 class="footer-head">Topics</h2>
+            <ul class="footer-links">
+                
+                <li><a href="/playlists/basics-of-cpp-development/">Basics of CPP Development</a></li>
+                
+                <li><a href="/playlists/python/">Python</a></li>
+                
+                <li><a href="/playlists/linux/">Linux</a></li>
+                
+                <li><a href="/playlists/flutter/">Flutter</a></li>
+                
+                <li><a href="/playlists/android/">Android</a></li>
+                
+                <li><a href="/playlists/postgresql/">PostgreSQL</a></li>
+                
+                <li><a href="/playlists/modern-cpp-and-systems-programming/">Modern CPP and Systems Programming</a></li>
+                
+            </ul>
+        </nav>
+        <nav aria-label="Site">
+            <h2 class="footer-head">Site</h2>
+            <ul class="footer-links">
+                <li><a href="/blog/">All articles</a></li>
+                <li><a href="/tags/">Tags</a></li>
+                <li><a href="/page/about/#projects">Projects</a></li>
+                <li><a href="/page/about/">About</a></li>
+                <li><a href="https://anooptube.in/privacy/">Privacy Policy</a></li>
+                <li><a href="/index.xml">RSS feed</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="footer-bottom">
+        <div class="container mx-auto max-w-6xl px-6 py-5 text-sm">
+            Copyright © 2026 - #anooptube · All rights reserved
+        </div>
+    </div>
+</footer>
+
+<div class="search-ui absolute top-4 left-0 w-full h-full bg-white dark:bg-gray-800 hidden">
+  <div class="container max-w-3xl mx-auto p-12">
+    <div class="relative">
+      <div class="my-4 text-center text-2xl font-bold">Search</div>
+
+      <button class="p-2 absolute right-0 top-0 cursor-pointer close-search bg-transparent border-0" aria-label="Close search">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"
+          stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <label for="search-query" class="sr-only">Search posts</label>
+    <input id="search-query" type="search" class="py-2 px-3 w-full anooptube-corner-rad dark:text-black border dark:border-transparent"
+      placeholder="Enter search query" />
+
+    <div class="search-results text-lg font-medium my-4 hidden">Results</div>
+    <ul class="search-list my-2">
+
+    </ul>
+
+    <div class="no-results text-center my-8 hidden">
+      <div class="text-xl font-semibold mb-2">No results found</div>
+      <p class="font-light text-sm">Try adjusting your search query</p>
+    </div>
+  </div>
+</div>
+
+
+<span class="open-search" style="display:none" aria-hidden="true"></span>
+
+
+
+
+
+<script src="https://anooptube.in/js/scripts.min.js"></script>   
+<script>
+    
+    const darkmode = document.querySelector('.toggle-dark-mode');
+
+    const darkModeIcon = '<svg class="svg-icon" style="width: 1em; height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="M623.709091 46.545455C826.181818 97.745455 977.454545 283.927273 977.454545 505.018182 977.454545 765.672727 768 977.454545 512 977.454545 267.636364 977.454545 67.490909 786.618182 48.872727 542.254545c-2.327273-2.327273-2.327273-4.654545-2.327272-9.30909 0-16.290909 11.636364-27.927273 27.927272-27.927273 13.963636 0 23.272727 9.309091 27.927273 20.945454 51.2 123.345455 172.218182 209.454545 311.854545 209.454546 186.181818 0 337.454545-153.6 337.454546-344.436364 0-121.018182-60.509091-225.745455-153.6-288.581818-9.309091-4.654545-16.290909-16.290909-16.290909-25.6 0-16.290909 13.963636-30.254545 27.927273-30.254545h13.963636z"  /></svg>';
+    const lightModeIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"> <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <circle cx="12" cy="12" r="3" /> <line x1="12" y1="5" x2="12" y2="5.01" /> <line x1="17" y1="7" x2="17" y2="7.01" /> <line x1="19" y1="12" x2="19" y2="12.01" /> <line x1="17" y1="17" x2="17" y2="17.01" /> <line x1="12" y1="19" x2="12" y2="19.01" /> <line x1="7" y1="17" x2="7" y2="7.01" /> <line x1="5" y1="12" x2="5" y2="12.01" /> <line x1="7" y1="7" x2="7" y2="7.01" /> </svg>';
+
+    function syncDarkIcon() {
+        var btn = document.getElementById("anooptube-dark-mode-toggle");
+        var isDark = document.documentElement.classList.contains('dark');
+        btn.innerHTML = isDark ? lightModeIcon : darkModeIcon;
+        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    }
+
+    function toggleDarkMode() {
+        var isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('darkmode', isDark ? 'dark' : 'light'); } catch (e) {}
+        syncDarkIcon();
+    }
+    if (darkmode) {
+        darkmode.addEventListener('click', toggleDarkMode);
+        syncDarkIcon();
+    }
+
+    const highlights = document.querySelectorAll("div.highlight")
+
+    highlights.forEach(div => {
+        const copy = document.createElement("button")
+        copy.innerHTML = 'Copy'
+        copy.addEventListener("click", handleCopyClick)
+
+        const spanCopy = document.createElement("span")
+        spanCopy.innerHTML = 'Copied'
+        spanCopy.setAttribute("class", "custom-tooltip")
+
+        div.append(spanCopy)
+        div.append(copy)
+    });
+
+    const copyToClipboard = str => {
+        const el = document.createElement("textarea")
+        el.value = str
+        el.setAttribute("readonly", "")
+        el.style.position = "absolute"
+        el.style.left = "-9999px"
+        document.body.appendChild(el)
+        const selected =
+            document.getSelection().rangeCount > 0
+            ?
+            document.getSelection().getRangeAt(0)
+            :
+            false
+        el.select()
+        document.execCommand("copy")
+        document.body.removeChild(el)
+        if (selected) {
+            document.getSelection().removeAllRanges()
+            document.getSelection().addRange(selected)
+        }
+    }
+
+    function handleCopyClick(evt) {
+        const { children } = evt.target.parentElement
+        const { innerText } = Array.from(children)[0]
+        copyToClipboard(innerText)
+
+        const parent = evt.target.parentElement
+        var x = parent.getElementsByClassName('custom-tooltip')[0].style.display = 'block'
+        setTimeout(function() {
+            parent.getElementsByClassName('custom-tooltip')[0].style.display = "none";
+        }, 1000);
+    }
+</script>
+
+
+<script>
+    
+    (function () {
+        var bar = document.getElementById('scroll-progress');
+        if (!bar) return;
+        function update() {
+            var scrollTop = window.scrollY || document.documentElement.scrollTop;
+            var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            bar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+        }
+        var ticking = false;
+        window.addEventListener('scroll', function () {
+            if (!ticking) {
+                requestAnimationFrame(function () { update(); ticking = false; });
+                ticking = true;
+            }
+        }, { passive: true });
+        update();
+    })();
+</script>
+
+
+<script>
+    const mobileMenuButton = document.querySelector('.mobile-menu-button')
+    const mobileMenu = document.querySelector('.mobile-menu')
+
+    function toggleMenu() {
+        mobileMenu.classList.toggle('hidden');
+        mobileMenu.classList.toggle('flex');
+    }
+    if (mobileMenu && mobileMenuButton) {
+        mobileMenuButton.addEventListener('click', toggleMenu)
+    }
+</script>
+<button id="back-to-top" aria-label="Back to top">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
+    </button>
+    <script>
+    (function () {
+      var btn = document.getElementById('back-to-top');
+      window.addEventListener('scroll', function () {
+        btn.classList.toggle('back-to-top--visible', window.scrollY > 400);
+      }, { passive: true });
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+    </script>
+</body>
+
+</html>

@@ -2,15 +2,51 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://anooptube.in/</loc>
-    <lastmod>2026-12-13T09:53:00+05:30</lastmod>
+    <lastmod>2026-12-15T09:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/</loc>
-    <lastmod>2026-12-13T09:53:00+05:30</lastmod>
+    <lastmod>2026-12-15T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/database/</loc>
+    <lastmod>2026-12-15T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/blog/postgresql-explain-analyze-how-to-read-query-plans/</loc>
+    <lastmod>2026-12-15T09:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/tags/performance/</loc>
-    <lastmod>2026-12-13T09:53:00+05:30</lastmod>
+    <lastmod>2026-12-15T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/postgres/</loc>
+    <lastmod>2026-12-15T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/playlists/postgresql/</loc>
+    <lastmod>2026-12-15T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/postgresql/</loc>
+    <lastmod>2026-12-15T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/</loc>
+    <lastmod>2026-12-15T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/playlists/linux/</loc>
+    <lastmod>2026-12-14T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/linux/</loc>
+    <lastmod>2026-12-14T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/blog/systemd-timers-vs-cron-linux-tutorial/</loc>
+    <lastmod>2026-12-14T09:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/playlists/python/</loc>
@@ -25,10 +61,6 @@
     <lastmod>2026-12-13T09:53:00+05:30</lastmod>
   </url>
   <url>
-    <loc>https://anooptube.in/tags/</loc>
-    <lastmod>2026-12-13T09:53:00+05:30</lastmod>
-  </url>
-  <url>
     <loc>https://anooptube.in/blog/flutter-cocoapods-to-swift-package-manager-migration/</loc>
     <lastmod>2026-12-12T09:52:00+05:30</lastmod>
   </url>
@@ -39,14 +71,6 @@
   <url>
     <loc>https://anooptube.in/tags/flutter/</loc>
     <lastmod>2026-12-12T09:52:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/playlists/linux/</loc>
-    <lastmod>2026-12-11T10:51:06+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/linux/</loc>
-    <lastmod>2026-12-11T10:51:06+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/openssh-default-ssh-keygen-key-ecdsa-p384/</loc>
@@ -91,22 +115,6 @@
   <url>
     <loc>https://anooptube.in/playlists/modern-cpp-and-systems-programming/</loc>
     <lastmod>2026-12-07T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/database/</loc>
-    <lastmod>2026-12-06T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/postgres/</loc>
-    <lastmod>2026-12-06T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/playlists/postgresql/</loc>
-    <lastmod>2026-12-06T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/postgresql/</loc>
-    <lastmod>2026-12-06T09:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/postgresql-19-new-features-repack-upgrade/</loc>

@@ -6,7 +6,17 @@
     <description>Recent content in linux on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Fri, 11 Dec 2026 10:51:06 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/linux/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Mon, 14 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/linux/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>systemd Timers vs Cron: How to Schedule Jobs on Linux the Modern Way</title>
+      <link>https://anooptube.in/blog/systemd-timers-vs-cron-linux-tutorial/</link>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/systemd-timers-vs-cron-linux-tutorial/</guid>
+      <description>For years every scheduled job I ran on a Linux box lived in crontab -e. Backups, log cleanup, certificate renewals, a little script that pinged a webhook. It worked, until a job silently stopped. Nothing told me. Cron had mailed the error to a local mailbox nobody reads, and the script had been failing for two weeks.
+That&amp;rsquo;s what moved me to systemd timers. They&amp;rsquo;re already on almost every modern distro.</description>
+    </item>
+    
     <item>
       <title>OpenSSH Is Switching the Default ssh-keygen Key from Ed25519 to ECDSA P-384: What Changes for You</title>
       <link>https://anooptube.in/blog/openssh-default-ssh-keygen-key-ecdsa-p384/</link>

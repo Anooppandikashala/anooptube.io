@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>cron on #anooptube</title>
+    <link>https://anooptube.in/tags/cron/</link>
+    <description>Recent content in cron on #anooptube</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 14 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/cron/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>systemd Timers vs Cron: How to Schedule Jobs on Linux the Modern Way</title>
+      <link>https://anooptube.in/blog/systemd-timers-vs-cron-linux-tutorial/</link>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/systemd-timers-vs-cron-linux-tutorial/</guid>
+      <description>For years every scheduled job I ran on a Linux box lived in crontab -e. Backups, log cleanup, certificate renewals, a little script that pinged a webhook. It worked, until a job silently stopped. Nothing told me. Cron had mailed the error to a local mailbox nobody reads, and the script had been failing for two weeks.
+That&amp;rsquo;s what moved me to systemd timers. They&amp;rsquo;re already on almost every modern distro.</description>
+    </item>
+    
+  </channel>
+</rss>
