@@ -2,11 +2,31 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://anooptube.in/</loc>
-    <lastmod>2026-12-15T09:00:00+05:30</lastmod>
+    <lastmod>2026-12-16T09:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/</loc>
-    <lastmod>2026-12-15T09:00:00+05:30</lastmod>
+    <lastmod>2026-12-16T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/c&#43;&#43;/</loc>
+    <lastmod>2026-12-16T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/cpp/</loc>
+    <lastmod>2026-12-16T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/playlists/modern-cpp-and-systems-programming/</loc>
+    <lastmod>2026-12-16T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/blog/cpp23-std-expected-error-handling-tutorial/</loc>
+    <lastmod>2026-12-16T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/</loc>
+    <lastmod>2026-12-16T09:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/tags/database/</loc>
@@ -30,10 +50,6 @@
   </url>
   <url>
     <loc>https://anooptube.in/tags/postgresql/</loc>
-    <lastmod>2026-12-15T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/</loc>
     <lastmod>2026-12-15T09:00:00+05:30</lastmod>
   </url>
   <url>
@@ -101,19 +117,7 @@
     <lastmod>2026-12-08T09:00:00+05:30</lastmod>
   </url>
   <url>
-    <loc>https://anooptube.in/tags/c&#43;&#43;/</loc>
-    <lastmod>2026-12-07T09:00:00+05:30</lastmod>
-  </url>
-  <url>
     <loc>https://anooptube.in/blog/cpp26-reflection-gcc-16-tutorial/</loc>
-    <lastmod>2026-12-07T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/cpp/</loc>
-    <lastmod>2026-12-07T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/playlists/modern-cpp-and-systems-programming/</loc>
     <lastmod>2026-12-07T09:00:00+05:30</lastmod>
   </url>
   <url>

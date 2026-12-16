@@ -6,7 +6,17 @@
     <description>Recent content in All Articles on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Tue, 15 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/blog/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Wed, 16 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/blog/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>std::expected in C&#43;&#43;23: Error Handling Without Exceptions (With Examples)</title>
+      <link>https://anooptube.in/blog/cpp23-std-expected-error-handling-tutorial/</link>
+      <pubDate>Wed, 16 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/cpp23-std-expected-error-handling-tutorial/</guid>
+      <description>Every C++ codebase I&amp;rsquo;ve worked in has had at least three ways of reporting errors. Some functions throw. Some return -1 or nullptr. Some take an int&amp;amp; errorCode out-parameter that half the callers forget to check. Reading a new function always started with the same question: how does this one tell me it failed?
+C++23 finally gives us a standard answer for the &amp;ldquo;this can fail, and failure is normal&amp;rdquo; case: std::expected.</description>
+    </item>
+    
     <item>
       <title>How to Read PostgreSQL EXPLAIN ANALYZE: A Practical Guide to Query Plans</title>
       <link>https://anooptube.in/blog/postgresql-explain-analyze-how-to-read-query-plans/</link>
