@@ -6,7 +6,17 @@
     <description>Recent content in Flutter on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Sat, 12 Dec 2026 09:52:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/playlists/flutter/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Thu, 17 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/playlists/flutter/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Flutter Isolates Tutorial: Fix UI Jank with Isolate.run() and compute()</title>
+      <link>https://anooptube.in/blog/flutter-isolates-isolate-run-compute-tutorial/</link>
+      <pubDate>Thu, 17 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/flutter-isolates-isolate-run-compute-tutorial/</guid>
+      <description>I had a Flutter screen that loaded a few thousand products from an API and showed them in a list. On my laptop emulator it was fine. On a mid-range Android phone the loading spinner froze for almost a second every time the data arrived. The network call was async, so I assumed the UI would stay smooth. It didn&amp;rsquo;t.
+The problem wasn&amp;rsquo;t the network. It was jsonDecode and the mapping into model objects, which ran on the same thread that draws every frame.</description>
+    </item>
+    
     <item>
       <title>CocoaPods Is Read-Only: How to Migrate Your Flutter App and Plugins to Swift Package Manager</title>
       <link>https://anooptube.in/blog/flutter-cocoapods-to-swift-package-manager-migration/</link>
