@@ -6,7 +6,16 @@
     <description>Recent content in All Articles on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Thu, 17 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/blog/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 18 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/blog/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Android WorkManager Tutorial in Kotlin: Background Tasks That Survive App Restarts</title>
+      <link>https://anooptube.in/blog/android-workmanager-kotlin-tutorial/</link>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/android-workmanager-kotlin-tutorial/</guid>
+      <description>In one of my Android apps, users could write notes offline and the app would sync them to the server &amp;ldquo;later&amp;rdquo;. My first version did the sync in a coroutine launched from the ViewModel. It worked fine as long as the user kept the app open. If they swiped it away, or Android killed the process to free memory, the upload just vanished. Notes went missing and I got angry reviews.</description>
+    </item>
+    
     <item>
       <title>Flutter Isolates Tutorial: Fix UI Jank with Isolate.run() and compute()</title>
       <link>https://anooptube.in/blog/flutter-isolates-isolate-run-compute-tutorial/</link>
