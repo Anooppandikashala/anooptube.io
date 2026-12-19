@@ -6,7 +6,17 @@
     <description>Recent content on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Fri, 18 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sat, 19 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>uv Python Tutorial: Replace pip, venv and pyenv with One Fast Tool</title>
+      <link>https://anooptube.in/blog/uv-python-package-manager-tutorial/</link>
+      <pubDate>Sat, 19 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/uv-python-package-manager-tutorial/</guid>
+      <description>My Python setup used to be a stack of tools I half understood. pyenv for Python versions, venv for environments, pip for packages, pip-tools for pinned requirements, and pipx for command-line tools like black and httpie. Every new laptop meant an afternoon of getting them to agree with each other. Every new teammate meant a &amp;ldquo;works on my machine&amp;rdquo; bug.
+Then I switched to uv. It&amp;rsquo;s one binary that replaces all five tools, and it&amp;rsquo;s fast enough that installing dependencies stopped being a coffee break.</description>
+    </item>
+    
     <item>
       <title>Android WorkManager Tutorial in Kotlin: Background Tasks That Survive App Restarts</title>
       <link>https://anooptube.in/blog/android-workmanager-kotlin-tutorial/</link>
