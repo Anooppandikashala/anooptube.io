@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>rattle on #anooptube</title>
+    <link>https://anooptube.in/tags/rattle/</link>
+    <description>Recent content in rattle on #anooptube</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Sun, 20 Dec 2026 20:10:59 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/rattle/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Rattle Programming Language: Anthropic&#39;s Rust-Like Language That Proves Code Down to x86</title>
+      <link>https://anooptube.in/blog/rattle-programming-language-anthropic/</link>
+      <pubDate>Sun, 20 Dec 2026 20:10:59 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/rattle-programming-language-anthropic/</guid>
+      <description>On 17 December 2026, Anthropic quietly pushed a repository called Rattle to GitHub. No launch post, just one commit, an Apache 2.0 license and a README with a big claim: a Rust-like language whose programs can be proved correct all the way down to the bytes the processor runs. I write a lot about C&amp;#43;&amp;#43; and Rust , so I went through the repo, the README and the language guide to understand what Rattle actually is.</description>
+    </item>
+    
+  </channel>
+</rss>

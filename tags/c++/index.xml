@@ -6,7 +6,17 @@
     <description>Recent content in c&#43;&#43; on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Wed, 16 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/c++/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 20 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/c++/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Strategy Design Pattern in C&#43;&#43;: Classic, std::function and Template Versions</title>
+      <link>https://anooptube.in/blog/cpp-strategy-design-pattern/</link>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/cpp-strategy-design-pattern/</guid>
+      <description>I was working on a small order-processing module, and the shipping cost function had grown into a wall of if/else. Standard shipping, express, same-day, free over a threshold, a special rule for one region. Every new rule meant editing the same function, re-testing all the old branches, and hoping I didn&amp;rsquo;t break anything. That&amp;rsquo;s exactly the problem the Strategy design pattern solves.
+In this post I&amp;rsquo;ll show the Strategy pattern in C++ four ways: the classic object-oriented version with a virtual interface, a lighter version with std::function and lambdas, a compile-time version with templates and C++20 concepts, and a closed-set version with std::variant.</description>
+    </item>
+    
     <item>
       <title>std::expected in C&#43;&#43;23: Error Handling Without Exceptions (With Examples)</title>
       <link>https://anooptube.in/blog/cpp23-std-expected-error-handling-tutorial/</link>

@@ -6,7 +6,26 @@
     <description>Recent content on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Sat, 19 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 20 Dec 2026 20:10:59 +0530</lastBuildDate><atom:link href="https://anooptube.in/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Rattle Programming Language: Anthropic&#39;s Rust-Like Language That Proves Code Down to x86</title>
+      <link>https://anooptube.in/blog/rattle-programming-language-anthropic/</link>
+      <pubDate>Sun, 20 Dec 2026 20:10:59 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/rattle-programming-language-anthropic/</guid>
+      <description>On 17 December 2026, Anthropic quietly pushed a repository called Rattle to GitHub. No launch post, just one commit, an Apache 2.0 license and a README with a big claim: a Rust-like language whose programs can be proved correct all the way down to the bytes the processor runs. I write a lot about C&amp;#43;&amp;#43; and Rust , so I went through the repo, the README and the language guide to understand what Rattle actually is.</description>
+    </item>
+    
+    <item>
+      <title>Strategy Design Pattern in C&#43;&#43;: Classic, std::function and Template Versions</title>
+      <link>https://anooptube.in/blog/cpp-strategy-design-pattern/</link>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/cpp-strategy-design-pattern/</guid>
+      <description>I was working on a small order-processing module, and the shipping cost function had grown into a wall of if/else. Standard shipping, express, same-day, free over a threshold, a special rule for one region. Every new rule meant editing the same function, re-testing all the old branches, and hoping I didn&amp;rsquo;t break anything. That&amp;rsquo;s exactly the problem the Strategy design pattern solves.
+In this post I&amp;rsquo;ll show the Strategy pattern in C++ four ways: the classic object-oriented version with a virtual interface, a lighter version with std::function and lambdas, a compile-time version with templates and C++20 concepts, and a closed-set version with std::variant.</description>
+    </item>
+    
     <item>
       <title>uv Python Tutorial: Replace pip, venv and pyenv with One Fast Tool</title>
       <link>https://anooptube.in/blog/uv-python-package-manager-tutorial/</link>

@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
+
+    <link rel="icon" href="https://anooptube.in/favicon.svg">
+    <link rel="canonical" href="https://anooptube.in/blog/rattle-programming-language-anthropic/" />
+
+    <title>Rattle Programming Language: Anthropic&#39;s Rust-Like Language That Proves Code Down to x86 | #anooptube</title>
+
+    <script>
+     
+    try { if (localStorage.getItem('darkmode') !== 'light') document.documentElement.classList.add('dark'); }
+    catch (e) { document.documentElement.classList.add('dark'); }
+    </script><meta name="description" content="What is Rattle, Anthropic&#39;s new Rust-like, dependently typed language? Contracts, AnTT proofs, the verified x86 backend, setup steps and caveats." />
+    <meta name="keywords" content="rattle programming language, anthropic rattle language, rattle vs rust, rattle formal verification, rust like dependently typed language, rattle requires ensures contracts, antt proof assistant, verified compiler x86, rattle install bazel, rattle rust dialect, formal verification for llm written code" />
+    <meta name="author" content="ANOOP P" /><link rel="stylesheet" href="https://anooptube.in/css/styles.min.cbd5e7222b04ee6ec4b2adf221d658e42b8448faaeb693a28763b13501115360.css" integrity="sha256-y9XnIisE7m7Esq3yIdZY5CuESPqutpOih2OxNQERU2A=" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet" />
+
+    
+    
+
+    <meta property="og:title" content="Rattle Programming Language: Anthropic&#39;s Rust-Like Language That Proves Code Down to x86" />
+<meta property="og:description" content="What is Rattle, Anthropic&#39;s new Rust-like, dependently typed language? Contracts, AnTT proofs, the verified x86 backend, setup steps and caveats." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://anooptube.in/blog/rattle-programming-language-anthropic/" /><meta property="article:section" content="blog" />
+<meta property="article:published_time" content="2026-12-20T20:10:59+05:30" />
+<meta property="article:modified_time" content="2026-12-20T20:10:59+05:30" />
+
+
+
+
+    
+
+    
+    <meta property="og:image" content="https://anooptube.in/thumbs/rattle-programming-language.webp" />
+    <meta property="og:image:width" content="1536" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:alt" content="Rattle Programming Language: Anthropic&#39;s Rust-Like Language That Proves Code Down to x86" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Rattle Programming Language: Anthropic&#39;s Rust-Like Language That Proves Code Down to x86" />
+    <meta name="twitter:description" content="What is Rattle, Anthropic&#39;s new Rust-like, dependently typed language? Contracts, AnTT proofs, the verified x86 backend, setup steps and caveats." />
+    <meta name="twitter:image" content="https://anooptube.in/thumbs/rattle-programming-language.webp" />
+    <link rel="preload" as="image" href="/thumbs/rattle-programming-language.webp" fetchpriority="high" />
+
+    
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    
+
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CT7Q0CNLC2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-CT7Q0CNLC2', { 'anonymize_ip': true });
+    </script>
+
+    
+    <script data-goatcounter="https://anooptube.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9749303862760552" crossorigin="anonymous"></script>
+
+    
+    <script>
+    (function () {
+      function scaleAd(container) {
+        var iframe = container.querySelector('iframe');
+        if (!iframe) return;
+        var adW = parseInt(iframe.getAttribute('width') || iframe.offsetWidth || 728, 10);
+        var adH = parseInt(iframe.getAttribute('height') || iframe.offsetHeight || 90, 10);
+        var cW = container.offsetWidth;
+        if (cW > 0 && cW < adW) {
+          var ratio = cW / adW;
+          iframe.style.transform = 'scale(' + ratio + ')';
+          iframe.style.transformOrigin = 'left top';
+          container.style.height = Math.ceil(adH * ratio) + 'px';
+        } else {
+          iframe.style.transform = '';
+          container.style.height = '';
+        }
+      }
+
+      function initAdScaling() {
+        var containers = document.querySelectorAll('.ad-container');
+        if (!containers.length) return;
+        var observer = new MutationObserver(function (mutations) {
+          mutations.forEach(function (m) {
+            m.addedNodes.forEach(function (node) {
+              if (node.nodeType === 1) {
+                var iframe = node.tagName === 'IFRAME' ? node : node.querySelector('iframe');
+                if (iframe) scaleAd(iframe.closest('.ad-container') || iframe.parentElement);
+              }
+            });
+          });
+        });
+        containers.forEach(function (c) {
+          observer.observe(c, { childList: true, subtree: true });
+        });
+        window.addEventListener('resize', function () {
+          containers.forEach(scaleAd);
+        }, { passive: true });
+      }
+
+      document.addEventListener('DOMContentLoaded', initAdScaling);
+    })();
+    </script>
+
+</head><body class="dark:bg-gray-800 dark:text-white relative flex flex-col min-h-screen"><div id="scroll-progress"></div>
+<header class="anooptube-sticky">
+    <div class="container flex max-w-6xl justify-between gap-4 flex-wrap px-6 py-4 mx-auto relative">
+        <a href="https://anooptube.in/" class="capitalize font-extrabold text-2xl flex items-center" aria-label="#anooptube home">
+            <img src="/logo.webp" alt="#anooptube" width="691" height="160" class="max-w-full anooptube-logo logo-light" />
+            <img src="/logo_dark.webp" alt="#anooptube" width="691" height="160" class="max-w-full anooptube-logo logo-dark" />
+        </a>
+
+        <button class="mobile-menu-button md:hidden" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                <line x1="4" y1="8" x2="20" y2="8" />
+                <line x1="4" y1="16" x2="20" y2="16" />
+            </svg>
+        </button>
+
+        <ul id="mobile-menu" class="mobile-menu absolute z-10 px-6 pb-6 md:p-0 top-full left-0 w-full md:w-auto md:relative hidden md:flex flex-col md:flex-row items-end md:items-center gap-4 lg:gap-7 bg-white dark:bg-gray-900">
+
+            
+            <li>
+                <a href="/"
+                  
+                  >
+                  Home
+                </a>
+            </li>
+            
+            <li>
+                <a href="/blog/"
+                  
+                  >
+                  Blogs
+                </a>
+            </li>
+            
+            <li>
+                <a href="/page/about/"
+                  
+                  >
+                  About
+                </a>
+            </li>
+            
+            <li>
+                <a href="https://anooppandikashala.github.io/"
+                  target="_blank"
+                  rel="noopener">
+                  Portfolio
+                </a>
+            </li>
+            
+
+            
+
+
+            <li class="grid place-items-center">
+                <a href="/blog/?q=" class="header-search-btn" aria-label="Search articles">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><line x1="21" y1="21" x2="15" y2="15"/></svg>
+                    <span class="md:hidden">Search</span>
+                </a>
+            </li>
+            
+            <li class="grid place-items-center">
+                <button class="toggle-dark-mode cursor-pointer opacity-60 hover:opacity-100 transition-opacity bg-transparent border-0 p-0 leading-none" id="anooptube-dark-mode-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+                </button>
+            </li>
+            
+        </ul>
+    </div>
+</header>
+<main class="flex-1">   
+
+
+
+<div class="container px-4 md:px-6 mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-6">
+    <div class="col-span-3">
+
+        <article class="prose lg:prose-lg anooptube-bg mx-auto my-8 dark:prose-dark px-2 md:px-4"><nav class="post-breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <a href="/blog/">Blog</a>
+    
+    
+    
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <a href="/playlists/modern-cpp-and-systems-programming/">Modern CPP and Systems Programming</a>
+    
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <span class="post-breadcrumbs-current" title="Rattle Programming Language: Anthropic&#39;s Rust-Like Language That Proves Code Down to x86">Rattle Programming Language: Anthropic&#39;s Rust-Like Language That Proves Code Down to x86</span>
+</nav>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://anooptube.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://anooptube.in/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Modern CPP and Systems Programming",
+      "item": "https://anooptube.in/playlists/modern-cpp-and-systems-programming/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Rattle Programming Language: Anthropic's Rust-Like Language That Proves Code Down to x86",
+      "item": "https://anooptube.in/blog/rattle-programming-language-anthropic/"
+    }
+    
+  ]
+}
+</script>
+<h1 class="post-title">Rattle Programming Language: Anthropic&#39;s Rust-Like Language That Proves Code Down to x86</h1>
+                <p class="post-lead">What is Rattle, Anthropic&#39;s new Rust-like, dependently typed language? Contracts, AnTT proofs, the verified x86 backend, setup steps and caveats.</p>
+                
+                <div class="post-meta-strip">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <rect x="4" y="5" width="16" height="16" rx="2"/>
+                            <line x1="16" y1="3" x2="16" y2="7"/>
+                            <line x1="8" y1="3" x2="8" y2="7"/>
+                            <line x1="4" y1="11" x2="20" y2="11"/>
+                        </svg>
+                        
+  
+    December 20, 2026
+  
+
+
+                    </span>
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        15 min read
+                    </span>
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/>
+                            <path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/>
+                            <line x1="3" y1="6" x2="3" y2="19"/>
+                            <line x1="12" y1="6" x2="12" y2="19"/>
+                            <line x1="21" y1="6" x2="21" y2="19"/>
+                        </svg>
+                        3124 words
+                    </span>
+                    
+                    <span class="flex items-center gap-1" id="post-view-count" style="display:none!important">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="2"/>
+                            <path d="M22 12c-2.667 4.667-6 7-10 7s-7.333-2.333-10-7c2.667-4.667 6-7 10-7s7.333 2.333 10 7"/>
+                        </svg>
+                        <span id="post-view-count-text"></span>
+                    </span>
+                    <script>
+                    (window.requestIdleCallback || function(fn){ setTimeout(fn, 200); })(function () {
+                        fetch('https://anooptube.goatcounter.com/counter/' + encodeURIComponent(window.location.pathname) + '.json')
+                            .then(function (r) { return r.ok ? r.json() : null; })
+                            .then(function (d) {
+                                if (d && parseInt(d.count, 10) > 0) {
+                                    document.getElementById('post-view-count-text').textContent = d.count + ' views';
+                                    document.getElementById('post-view-count').style.removeProperty('display');
+                                }
+                            })
+                            .catch(function () {});
+                    });
+                    </script>
+                    
+                      
+                </div>
+                
+                
+                <figure class="post-hero">
+                    <img src="/thumbs/rattle-programming-language.webp" alt="Rattle Programming Language: Anthropic&#39;s Rust-Like Language That Proves Code Down to x86" fetchpriority="high" decoding="async" width="1536" height="1024" />
+                </figure>
+                
+                <div id="ad-post-top" class="ad-container"></div>
+                <script>
+                window.addEventListener('load', function () {
+                    window.atOptions = {
+                        'key': '502480a173cea121c3fa59819e26fc88',
+                        'format': 'iframe',
+                        'height': 90,
+                        'width': 728,
+                        'params': {}
+                    };
+                    var s = document.createElement('script');
+                    s.type = 'text/javascript';
+                    s.src = '//www.highperformanceformat.com/502480a173cea121c3fa59819e26fc88/invoke.js';
+                    document.getElementById('ad-post-top').appendChild(s);
+                });
+                </script>
+
+  
+  
+  
+  
+    
+    
+
+    
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+        
+      
+    
+
+    <div class="series-nav" role="navigation" aria-label="Series navigation">
+      
+      <details class="series-nav-details" >
+        <summary class="series-nav-summary">
+          <span class="series-nav-summary-left">
+            <svg class="series-nav-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+            <span class="series-nav-title">Modern CPP and Systems Programming</span>
+          </span>
+          <span class="series-nav-badge">7 / 7</span>
+        </summary>
+
+        <ol class="series-nav-list">
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp-vs-rust-vs-go-2026/" class="series-nav-link">
+                <span class="series-nav-num">1</span>
+                <span class="series-nav-name">C&#43;&#43; vs Rust vs Go in 2026: Which One Should You Actually Learn?</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp26-reflection-contracts/" class="series-nav-link">
+                <span class="series-nav-num">2</span>
+                <span class="series-nav-name">What&#39;s Coming in C&#43;&#43;26: Reflection, Contracts, and the Biggest Standard Update in Years</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/modern-cpp-smart-pointers-memory-management/" class="series-nav-link">
+                <span class="series-nav-num">3</span>
+                <span class="series-nav-name">Modern C&#43;&#43; Memory Management in 2026: unique_ptr, shared_ptr, and When You Still Need Raw Pointers</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/zig-1-0-c-alternative/" class="series-nav-link">
+                <span class="series-nav-num">4</span>
+                <span class="series-nav-name">Zig 1.0 in 2026: The C Alternative Systems Programmers Are Embracing</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp26-reflection-gcc-16-tutorial/" class="series-nav-link">
+                <span class="series-nav-num">5</span>
+                <span class="series-nav-name">C&#43;&#43;26 Reflection Hands-On with GCC 16: Enum to String, Struct Iteration and More</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp23-std-expected-error-handling-tutorial/" class="series-nav-link">
+                <span class="series-nav-num">6</span>
+                <span class="series-nav-name">std::expected in C&#43;&#43;23: Error Handling Without Exceptions (With Examples)</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item series-nav-item--active">
+              
+              <span class="series-nav-link series-nav-link--active" aria-current="page">
+                <span class="series-nav-num">7</span>
+                <span class="series-nav-name">Rattle Programming Language: Anthropic&#39;s Rust-Like Language That Proves Code Down to x86</span>
+                <span class="series-nav-here">← here</span>
+              </span>
+              
+            </li>
+          
+        </ol>
+
+        <a href="https://anooptube.in/playlists/modern-cpp-and-systems-programming/" class="series-nav-footer-link">
+          View all in "Modern CPP and Systems Programming" →
+        </a>
+
+      </details>
+    </div>
+
+    <script>
+    (function () {
+      var details = document.querySelector('.series-nav-details');
+      if (!details) return;
+      function scrollActive() {
+        var active = details.querySelector('.series-nav-item--active');
+        var list   = details.querySelector('.series-nav-list');
+        if (!active || !list) return;
+        var itemTop    = active.offsetTop;
+        var listHeight = list.clientHeight;
+        list.scrollTop = itemTop - listHeight / 2 + active.clientHeight / 2;
+      }
+      if (details.open) {
+        scrollActive();
+      } else {
+        details.addEventListener('toggle', function () {
+          if (details.open) scrollActive();
+        }, { once: true });
+      }
+    })();
+    </script>
+  
+
+
+
+                <details class="toc-mobile lg:hidden">
+                    <summary>On this page</summary>
+                    <nav >
+  <ul>
+    <li><a href="#what-is-the-rattle-programming-language">What Is the Rattle Programming Language?</a>
+      <ul>
+        <li><a href="#why-anthropic-built-a-verified-language">Why Anthropic built a verified language</a></li>
+      </ul>
+    </li>
+    <li><a href="#rattle-status-an-unmaintained-research-preview">Rattle Status: An Unmaintained Research Preview</a></li>
+    <li><a href="#how-rattle-verification-works-from-source-to-x86-bytes">How Rattle Verification Works: From Source to x86 Bytes</a>
+      <ul>
+        <li><a href="#what-proved-down-to-x86-really-means">What &ldquo;proved down to x86&rdquo; really means</a></li>
+      </ul>
+    </li>
+    <li><a href="#rattle-contracts-requires-ensures-and-proof-obligations">Rattle Contracts: requires, ensures and Proof Obligations</a>
+      <ul>
+        <li><a href="#operators-create-proof-obligations">Operators create proof obligations</a></li>
+        <li><a href="#writing-specs-and-proofs-in-antt">Writing specs and proofs in AnTT</a></li>
+      </ul>
+    </li>
+    <li><a href="#rattle-vs-rust-linear-types-panics-and-ownership">Rattle vs Rust: Linear Types, Panics and Ownership</a>
+      <ul>
+        <li><a href="#types-are-linear-by-default">Types are linear by default</a></li>
+        <li><a href="#panics-abort-no-unwinding">Panics abort, no unwinding</a></li>
+        <li><a href="#ghost-fields-and-models">Ghost fields and models</a></li>
+      </ul>
+    </li>
+    <li><a href="#the-rust-dialect-memory-safety-proofs-without-writing-contracts">The Rust Dialect: Memory-Safety Proofs Without Writing Contracts</a></li>
+    <li><a href="#how-to-install-rattle-and-run-your-first-program">How to Install Rattle and Run Your First Program</a>
+      <ul>
+        <li><a href="#project-layout-and-bazel-rules">Project layout and Bazel rules</a></li>
+        <li><a href="#fast-iteration-with-unproved-builds">Fast iteration with unproved builds</a></li>
+      </ul>
+    </li>
+    <li><a href="#what-rattle-has-proved-so-far-zlib-a-compiler-and-mathlib">What Rattle Has Proved So Far: zlib, a Compiler and Mathlib</a></li>
+    <li><a href="#rattle-limitations-and-missing-features">Rattle Limitations and Missing Features</a></li>
+    <li><a href="#rattle-programming-language-faq">Rattle Programming Language FAQ</a>
+      <ul>
+        <li><a href="#is-rattle-a-replacement-for-rust">Is Rattle a replacement for Rust?</a></li>
+        <li><a href="#is-rattle-open-source">Is Rattle open source?</a></li>
+        <li><a href="#what-file-extensions-does-rattle-use">What file extensions does Rattle use?</a></li>
+        <li><a href="#do-i-need-to-learn-a-proof-assistant-to-use-rattle">Do I need to learn a proof assistant to use Rattle?</a></li>
+        <li><a href="#does-rattle-really-prove-code-correct-down-to-the-machine-code">Does Rattle really prove code correct down to the machine code?</a></li>
+        <li><a href="#was-rattle-written-by-claude">Was Rattle written by Claude?</a></li>
+      </ul>
+    </li>
+    <li><a href="#final-thoughts">Final Thoughts</a></li>
+    <li><a href="#further-reading">Further Reading</a></li>
+  </ul>
+</nav>
+                </details>
+                
+                <p>On 17 December 2026, Anthropic quietly pushed a repository called <strong>Rattle</strong> to GitHub. No launch post, just one commit, an Apache 2.0 license and a README with a big claim: a Rust-like language whose programs can be proved correct <strong>all the way down to the bytes the processor runs</strong>. I write a lot about <a href="/blog/cpp-vs-rust-vs-go-2026/">C&#43;&#43; and Rust</a>
+, so I went through the repo, the README and the language guide to understand what Rattle actually is.</p>
+<p>This post is what I found: what the Rattle programming language is, how its contracts and proofs work, what the code looks like, how you build it, and the caveats you should know before you get excited. I haven&rsquo;t built it myself (the from-source bootstrap takes four to six hours on a 12-core machine), so everything here comes from the official documentation, not from my own benchmarks.</p>
+<h2 id="what-is-the-rattle-programming-language">What Is the Rattle Programming Language?</h2>
+<p>The README describes it in one line: &ldquo;Rattle is a Rust-like, dependently-typed language.&rdquo; Its syntax, type system, MIR (the compiler&rsquo;s intermediate representation) and standard library all follow Rust&rsquo;s. If you can read Rust, you can read most Rattle code on day one.</p>
+<p>The difference is that Rattle treats <strong>formal verification</strong> as a first-class feature, not an add-on tool. You write normal-looking functions, attach <strong>contracts</strong> that describe what they must do, and the compiler turns those contracts into proof obligations. If the proofs don&rsquo;t go through, you don&rsquo;t get a proved binary.</p>
+<p>Anthropic gives three design goals in the README:</p>
+<ul>
+<li><strong>Correctness</strong>: &ldquo;end-to-end verification of general-purpose programs, all the way down to their executable&rsquo;s bytes running on the target processor.&rdquo;</li>
+<li><strong>Fast compilation</strong>: Rattle <em>aims for</em> 10x faster debug builds than Rust, and under 100 ms from an edit to a binary in incremental mode.</li>
+<li><strong>Fast binaries</strong>: it is meant to be as expressive as Rust for low-level systems work, with &ldquo;a fully verified, self-hosted O3 backend that is competitive with LLVM O3.&rdquo;</li>
+</ul>
+<p>Note the wording. The build-speed numbers are stated as <strong>aims</strong>, and I didn&rsquo;t find measured results for them in the docs. Treat them as goals until someone benchmarks them independently.</p>
+<h3 id="why-anthropic-built-a-verified-language">Why Anthropic built a verified language</h3>
+<p>The motivation sentence in the README is the most interesting part to me:</p>
+<blockquote>
+<p>&ldquo;We believe formal verification of programs is a critical technology for enabling the correct and secure development of software when LLMs write most code.&rdquo;</p>
+</blockquote>
+<p>The idea is simple. If more and more code is written by AI models, reviewing it line by line doesn&rsquo;t scale. A machine-checked proof that the code meets its specification does. Rattle is a research bet on that future: humans (or models) write the spec as a contract, and the proof checker, not a tired reviewer, decides whether the implementation is right.</p>
+<h2 id="rattle-status-an-unmaintained-research-preview">Rattle Status: An Unmaintained Research Preview</h2>
+<p>Before going further, the warnings, because they matter. The README says the project is a &ldquo;Research preview. Not maintained and not accepting contributions.&rdquo; It also says:</p>
+<ul>
+<li>&ldquo;Rattle is not security audited, so it should not be used for deployment or verification of untrusted or malicious code.&rdquo;</li>
+<li>&ldquo;AnTT and Rattle both have known holes, and there may be more. Please do not use either for production use cases.&rdquo;</li>
+<li>&ldquo;Rattle only supports x86-64 Linux.&rdquo; The language and standard library are incomplete.</li>
+</ul>
+<p>So this is not something to migrate your service to. It&rsquo;s something to learn from, and maybe a preview of where systems programming is heading.</p>
+<h2 id="how-rattle-verification-works-from-source-to-x86-bytes">How Rattle Verification Works: From Source to x86 Bytes</h2>
+<p>Here&rsquo;s the pipeline as the README describes it. Rattle has fully defined formal semantics on its <strong>MIR</strong>. A function&rsquo;s contracts are lifted into proof obligations over that MIR. The compiler then lowers MIR into an x86 Linux executable via its <strong>verified backends</strong>, and each backend has to prove that it preserves the original program&rsquo;s semantics.</p>
+<p><picture><source srcset="/blogs-images/rattle-verification-pipeline.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/rattle-verification-pipeline.jpg" alt="Rattle verification pipeline from .rt source and contracts through trusted front end, MIR proof obligations in AnTT and verified backend to an x86-64 Linux executable"></picture></p>
+<p>Three pieces make this work:</p>
+<ol>
+<li><strong>The front end</strong> lowers Rattle source to MIR. Because the surface language doesn&rsquo;t have defined semantics yet, this step is <strong>trusted</strong>, not proved correct. The README says the front end is proven memory safe apart from its calls into AnTT, &ldquo;but we trust it to be correct.&rdquo;</li>
+<li><strong>AnTT</strong>, a &ldquo;dependent type theory and proof assistant&rdquo; that ships with Rattle. It implements Cartesian cubical type theory with higher inductive types, and it&rsquo;s where contracts and proofs live. The guide compares it to Agda or Lean.</li>
+<li><strong>A formal model of x86 processors and Linux processes</strong>, written in both Lean and AnTT. The backend proofs are stated against this model.</li>
+</ol>
+<p>That model is seriously detailed. According to the README, Linux boots on it from reset to a shell on four processors, and GCC, Python, Java with its JIT, nginx and Doom all run on it.</p>
+<h3 id="what-proved-down-to-x86-really-means">What &ldquo;proved down to x86&rdquo; really means</h3>
+<p>This is the part I want to be careful about, because the headline is easy to oversell. From the README&rsquo;s security section:</p>
+<ul>
+<li>&ldquo;Our proofs end at a model of x86 and Linux, whose match with the real ones is tested, not proved.&rdquo; Your proof is about the model, not the silicon in your laptop.</li>
+<li>The front end from source to MIR is trusted.</li>
+<li>&ldquo;The final <code>rattle</code> executable is not verified, since it statically links AnTT and we build it without checking proofs.&rdquo; AnTT itself is currently unverified. Theorems about Rattle&rsquo;s compiler don&rsquo;t strictly carry over to the <code>rattle</code> executable you run.</li>
+</ul>
+<p>That&rsquo;s still a much smaller trusted base than a normal compiler toolchain, where nothing is proved. But &ldquo;proved down to the bytes&rdquo; means &ldquo;proved down to bytes, against a tested model, with a trusted front end&rdquo;, and that difference matters.</p>
+<h2 id="rattle-contracts-requires-ensures-and-proof-obligations">Rattle Contracts: requires, ensures and Proof Obligations</h2>
+<p>Contracts are where Rattle feels different from Rust. Here&rsquo;s the <code>max</code> example from the guide:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-rust" data-lang="rust"><span style="color:#ff79c6">#[total]</span>
+<span style="color:#ff79c6">pub</span> <span style="color:#ff79c6">fn</span> <span style="color:#50fa7b">max</span>(x: <span style="color:#8be9fd">u8</span>, y: <span style="color:#8be9fd">u8</span>) -&gt; <span style="color:#8be9fd">u8</span>
+    <span style="color:#50fa7b">ensures</span> { result ≡ specs.larger x y }
+{
+    <span style="color:#ff79c6">if</span> x <span style="color:#ff79c6">&lt;</span> y { y } <span style="color:#ff79c6">else</span> { x }
+}
+</code></pre></div><p>The body is plain Rust. The <code>ensures</code> clause says the result must equal <code>specs.larger x y</code>, a specification written in AnTT. The <code>#[total]</code> attribute means the function doesn&rsquo;t panic and terminates (as long as no thread is starved), so total code does no IO. The guide lists the main contract clauses:</p>
+<table>
+<thead>
+<tr>
+<th>Clause</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>requires { P }</code></td>
+<td>Callers must prove <code>P</code>. Nothing is checked at run time.</td>
+</tr>
+<tr>
+<td><code>ensures { Q }</code></td>
+<td>The function must prove <code>Q</code> about its result.</td>
+</tr>
+<tr>
+<td><code>#[never_panics]</code></td>
+<td>The function doesn&rsquo;t panic.</td>
+</tr>
+<tr>
+<td><code>#[total]</code></td>
+<td>Doesn&rsquo;t panic, and terminates if no thread is starved. Total code does no IO.</td>
+</tr>
+<tr>
+<td><code>#[unconfined]</code></td>
+<td>The function may exit and do any IO, such as <code>println!</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>A contract is &ldquo;an AnTT proposition, and it never runs.&rdquo; There&rsquo;s no runtime cost: the check happens at compile time.</p>
+<p>Here&rsquo;s a more realistic example from the README, an indexed accessor on a buffer:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-rust" data-lang="rust"><span style="color:#ff79c6">#[total]</span>
+<span style="color:#ff79c6">pub</span> <span style="color:#ff79c6">fn</span> <span style="color:#50fa7b">at</span>(<span style="color:#ff79c6">&amp;</span>self, index: <span style="color:#8be9fd">usize</span>) -&gt; <span style="color:#ff79c6">&amp;</span><span style="color:#50fa7b">T</span>
+    requires { index <span style="color:#ff79c6">&lt;</span> length self.now }
+    ensures { specs.IsAt self.now index result.now }
+{
+    <span style="color:#ff79c6">unsafe</span> { <span style="color:#ff79c6">&amp;*</span>self.buffer.as_ptr().add(index) }
+}
+</code></pre></div><p>Look at that body: raw pointer arithmetic inside <code>unsafe</code>. In Rust, you&rsquo;d trust a comment saying &ldquo;index is always in bounds&rdquo;. In Rattle, the <code>requires</code> clause forces every caller to prove <code>index &lt; length</code>, and the <code>unsafe</code> block is verified along with everything else. The README says it plainly: &ldquo;a verified program without foreign code has no undefined behavior.&rdquo;</p>
+<p>And a contract for <code>push</code> on a vector, which reads almost like a math textbook:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-rust" data-lang="rust"><span style="color:#ff79c6">pub</span> <span style="color:#ff79c6">fn</span> <span style="color:#50fa7b">push</span>(<span style="color:#ff79c6">&amp;</span><span style="color:#ff79c6">mut</span> self, value: <span style="color:#50fa7b">T</span>)
+    ensures { self.new ≡ self.old <span style="color:#ff79c6">++</span> [ value ] }
+</code></pre></div><p>After the call, the new vector equals the old one with <code>value</code> appended. <code>self.old</code> and <code>self.new</code> read as the vector before and after the call.</p>
+<p><picture><source srcset="/blogs-images/rattle-contracts-proof-obligations.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/rattle-contracts-proof-obligations.jpg" alt="Rattle requires and ensures contracts example with the max function, its AnTT spec and the proof obligations each operator creates"></picture></p>
+<h3 id="operators-create-proof-obligations">Operators create proof obligations</h3>
+<p>This is the part that would change how I write code day to day. In Rattle&rsquo;s default mode, ordinary operators come with obligations you must discharge:</p>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>You must prove</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a + b</code>, <code>a - b</code>, <code>a * b</code>, <code>-a</code></td>
+<td>It doesn&rsquo;t overflow</td>
+</tr>
+<tr>
+<td><code>a / b</code>, <code>a % b</code></td>
+<td><code>b</code> is nonzero</td>
+</tr>
+<tr>
+<td><code>a[i]</code></td>
+<td><code>i</code> is in bounds</td>
+</tr>
+<tr>
+<td>Arithmetic on <code>f32</code> or <code>f64</code></td>
+<td>The result isn&rsquo;t NaN</td>
+</tr>
+</tbody>
+</table>
+<p>If you actually want wrapping arithmetic, you say so with <code>wrapping_add</code> and friends. When the automatic tactic can&rsquo;t see why something is safe, you can state a fact inline with <code>prove!</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-rust" data-lang="rust"><span style="color:#8be9fd;font-style:italic">let</span> (left, right) <span style="color:#ff79c6">=</span> (a <span style="color:#ff79c6">/</span> <span style="color:#bd93f9">2</span>, b <span style="color:#ff79c6">/</span> <span style="color:#bd93f9">2</span>);
+prove<span style="color:#ff79c6">!</span> { left <span style="color:#ff79c6">+</span> right <span style="color:#ff79c6">&lt;</span> <span style="color:#bd93f9">256</span> };
+left <span style="color:#ff79c6">+</span> right
+</code></pre></div><h3 id="writing-specs-and-proofs-in-antt">Writing specs and proofs in AnTT</h3>
+<p>Specs and proofs live in separate <code>.antt</code> files. Here&rsquo;s the <code>larger</code> spec that <code>max</code> refers to, from <code>specs/Lib.antt</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text">from Prim.Native.Nat use ℕ
+from native.Bool use ltb
+from std.Bool use cond
+
+abbrev pub larger : ℕ → ℕ → ℕ
+larger x y = cond (ltb x y) y x
+</code></pre></div><p>And the proof for <code>max</code>, in <code>proofs/Lib.antt</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text">from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+use Rattle.a.crate.needs as needs
+from std.Logic use inl, inr
+
+pub max {𝓁} : needs.max-needs {𝓁}
+max = record { returns = λ known. elim known.if-x-y.branch [ inl way ↦ grind_qf | inr way ↦ grind_qf ] }
+</code></pre></div><p>If you&rsquo;ve used Lean or Agda, this will look familiar. If you haven&rsquo;t, it&rsquo;s the steepest part of the learning curve. The proof splits on the two branches of the <code>if</code> and closes each one with the <code>grind_qf</code> tactic. Many simple obligations are handled by a default tactic, which a crate can set with:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text">pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+</code></pre></div><p>The README even lists contract legibility as an open question: &ldquo;How can we make contracts legible to human readers that aren&rsquo;t familiar with AnTT?&rdquo; So the Rattle team knows this is a barrier.</p>
+<h2 id="rattle-vs-rust-linear-types-panics-and-ownership">Rattle vs Rust: Linear Types, Panics and Ownership</h2>
+<p>Rattle keeps Rust&rsquo;s ownership model. In the guide&rsquo;s words: &ldquo;Each value has a single owner, who can lend it to many readers with <code>&amp;</code> or to one writer with <code>&amp;mut</code>.&rdquo; The borrow checker follows Polonius, the next-generation borrow checker design from the Rust project, and tracks loans separately along each path.</p>
+<p>But there are some real differences.</p>
+<h3 id="types-are-linear-by-default">Types are linear by default</h3>
+<p>In Rust, any value can be dropped when it goes out of scope. In Rattle, &ldquo;Types are linear unless they implement <code>Drop</code>.&rdquo; A linear value must be consumed exactly once, so letting it go out of scope is a compile error. To get Rust-like behaviour you opt in:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-rust" data-lang="rust"><span style="color:#ff79c6">#[derive(Drop)]</span>
+<span style="color:#ff79c6">struct</span> <span style="color:#50fa7b">Pause</span> {
+    is_over: <span style="color:#8be9fd">bool</span>,
+}
+</code></pre></div><p>So Rattle has three kinds of types: linear (the default), affine (<code>Drop</code> types, which can be dropped) and <code>Copy</code> types. Linear types are great for resources you must not forget, like a file handle that has to be closed or a transaction that has to be committed.</p>
+<h3 id="panics-abort-no-unwinding">Panics abort, no unwinding</h3>
+<p>&ldquo;There is no unwinding, so a panic kills the process with <code>SIGILL</code> without running any destructors.&rdquo; A stack overflow kills the process with <code>SIGTRAP</code>. Combined with <code>#[never_panics]</code>, the idea is that you prove panics can&rsquo;t happen rather than recover from them.</p>
+<h3 id="ghost-fields-and-models">Ghost fields and models</h3>
+<p>Rattle supports <strong>ghost</strong> fields that exist only for proofs and cost nothing at run time. The guide&rsquo;s <code>Even</code> example stores a <code>u8</code> together with a ghost proof that it&rsquo;s even:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-rust" data-lang="rust"><span style="color:#ff79c6">#[derive(Drop)]</span>
+<span style="color:#ff79c6">pub</span> <span style="color:#ff79c6">struct</span> <span style="color:#50fa7b">Even</span> {
+    n: <span style="color:#8be9fd">u8</span>,
+    ghost even: { n <span style="color:#ff79c6">%</span> <span style="color:#bd93f9">2</span> ≡ <span style="color:#bd93f9">0</span> },
+}
+</code></pre></div><p>The type carries its invariant with it, and the compiler won&rsquo;t let you build an <code>Even</code> that isn&rsquo;t.</p>
+<p><picture><source srcset="/blogs-images/rattle-vs-rust-comparison.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/rattle-vs-rust-comparison.jpg" alt="Rattle vs Rust comparison table covering contracts, overflow, linear types, panics, unsafe verification, platforms and maturity"></picture></p>
+<p>Here&rsquo;s a quick side-by-side summary:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Rust</th>
+<th>Rattle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Syntax and stdlib</td>
+<td>Rust</td>
+<td>Follows Rust</td>
+</tr>
+<tr>
+<td>Memory safety</td>
+<td>Borrow checker, <code>unsafe</code> trusted</td>
+<td>Borrow checker, <code>unsafe</code> verified too</td>
+</tr>
+<tr>
+<td>Functional correctness</td>
+<td>Tests</td>
+<td><code>requires</code> / <code>ensures</code> proofs</td>
+</tr>
+<tr>
+<td>Integer overflow</td>
+<td>Panics in debug, wraps in release</td>
+<td>Proof obligation (Rattle mode)</td>
+</tr>
+<tr>
+<td>Default type kind</td>
+<td>Affine (can drop)</td>
+<td>Linear (must consume)</td>
+</tr>
+<tr>
+<td>Panics</td>
+<td>Unwind by default</td>
+<td>Abort with <code>SIGILL</code></td>
+</tr>
+<tr>
+<td>Compiler backend</td>
+<td>LLVM, trusted</td>
+<td>Self-hosted verified backend</td>
+</tr>
+<tr>
+<td>Platforms</td>
+<td>Many</td>
+<td>x86-64 Linux only</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Stable, production</td>
+<td>Unmaintained research preview</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-rust-dialect-memory-safety-proofs-without-writing-contracts">The Rust Dialect: Memory-Safety Proofs Without Writing Contracts</h2>
+<p>The friendliest feature for Rust developers is the <strong>Rust dialect</strong>. From the README: &ldquo;You can start from ordinary Rust without contracts and get memory safety proofs, often without manual proof effort.&rdquo;</p>
+<p>You enable it with <code>#![dialect(Rust)]</code> or just by using a <code>.rs</code> file instead of <code>.rt</code>. The guide&rsquo;s example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-rust" data-lang="rust"><span style="color:#ff79c6">fn</span> <span style="color:#50fa7b">normalize</span>(word: <span style="color:#ff79c6">&amp;</span><span style="color:#8be9fd">str</span>) -&gt; <span style="color:#8be9fd;font-style:italic">String</span> {
+    word.chars()
+        .filter(<span style="color:#ff79c6">|</span>c<span style="color:#ff79c6">|</span> c.is_alphabetic())
+        .collect::<span style="color:#ff79c6">&lt;</span><span style="color:#8be9fd;font-style:italic">String</span><span style="color:#ff79c6">&gt;</span>()
+        .to_lowercase()
+}
+</code></pre></div><p>Rattle &ldquo;proves this safe without any contracts or handwritten proofs.&rdquo; In this dialect, overflows and out-of-bounds indices panic (like Rust), floats can be NaN, and every type you declare can be dropped.</p>
+<p>Be clear about what that buys you. The guide says it proves safety only, so the program &ldquo;may still panic, run forever or print the wrong answer.&rdquo; It&rsquo;s a memory-safety proof, not a correctness proof. You get correctness by moving code to <code>.rt</code> and adding contracts, one function at a time.</p>
+<h2 id="how-to-install-rattle-and-run-your-first-program">How to Install Rattle and Run Your First Program</h2>
+<p>There&rsquo;s no binary release or package manager yet. You build from source, and the docs are upfront that it&rsquo;s heavy. Requirements from the rattle README:</p>
+<ul>
+<li><strong>To build from source:</strong> rustup, network access, Bash 4.4 or later, GNU coreutils 8.31 or later, and the x86 model in <code>../x86-model</code>. It takes &ldquo;four to six hours on 12 cores with 32 GiB of memory.&rdquo;</li>
+<li><strong>To run the first examples:</strong> x86-64 Linux with AVX2, 16 GiB of memory, about 10 GB of disk, network access, gcc, and Bazelisk installed as <code>bazel</code>.</li>
+</ul>
+<p>The bootstrap, from inside the <code>rattle/</code> directory of the repo:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">git clone https://github.com/anthropics/rattle.git
+<span style="color:#8be9fd;font-style:italic">cd</span> rattle/rattle
+<span style="color:#ff79c6">(</span><span style="color:#8be9fd;font-style:italic">cd</span> ../antt <span style="color:#ff79c6">&amp;&amp;</span> rustup target add x86_64-unknown-linux-musl<span style="color:#ff79c6">)</span>
+./bootstrap.sh
+</code></pre></div><p>The bootstrap itself is a nice piece of engineering. Cargo builds AnTT, AnTT runs a small Rattle compiler with a reference front end and a simple verified backend, and from there the compiler self-hosts, &ldquo;ending with two O3 builds that must match byte for byte.&rdquo; The result ends up in <code>build/rattle</code>. After editing the compiler, <code>./bootstrap.sh build/rattle</code> rebuilds it in about 45 minutes.</p>
+<p>Then the first program, a verified <code>cat</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash"><span style="color:#6272a4"># prove a program that copies its input, and run it</span>
+<span style="color:#8be9fd;font-style:italic">echo</span> hello | bazel run //tests/programs/cat
+
+<span style="color:#6272a4"># run a crate&#39;s #[test] functions</span>
+bazel <span style="color:#8be9fd;font-style:italic">test</span> //tests/runner/stack:stack_test
+</code></pre></div><p>The first build &ldquo;takes about 5 minutes on 12 cores.&rdquo;</p>
+<h3 id="project-layout-and-bazel-rules">Project layout and Bazel rules</h3>
+<p>Rattle assumes a monorepo-like setup driven by Bazel. A crate&rsquo;s root is <code>src/main.rt</code> or <code>src/lib.rt</code>, specs go in <code>specs/*.antt</code> and proofs in <code>proofs/*.antt</code>. A binary target looks like this:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">load(<span style="color:#f1fa8c">&#34;@rattle//bazel:rules.bzl&#34;</span>, <span style="color:#f1fa8c">&#34;rattle_binary&#34;</span>)
+
+rattle_binary(
+    name <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#34;program&#34;</span>,
+    deps <span style="color:#ff79c6">=</span> [<span style="color:#f1fa8c">&#34;@rattle//library/std&#34;</span>],
+)
+</code></pre></div><p>The rules accept options like <code>o3 = True</code>, <code>proved = False</code> and <code>const_eval = True</code>. If your proofs need classical axioms, you list them explicitly, so they&rsquo;re visible in the build file:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">rattle_library(
+    name <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#34;shapes&#34;</span>,
+    axioms <span style="color:#ff79c6">=</span> [<span style="color:#f1fa8c">&#34;Prim.Axiom.lem&#34;</span>, <span style="color:#f1fa8c">&#34;Prim.Axiom.ac&#34;</span>],
+)
+</code></pre></div><h3 id="fast-iteration-with-unproved-builds">Fast iteration with unproved builds</h3>
+<p>Checking proofs is slow, so there&rsquo;s an escape hatch while you&rsquo;re iterating:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">rattle build --unproved   <span style="color:#6272a4"># skip all proofs, works without Bazel</span>
+</code></pre></div><p>The guide says it also supports <code>--incremental</code> and <code>--watch</code>.</p>
+<p>The guide is blunt about it: Rattle &ldquo;makes no guarantees for these builds, and even safe code can corrupt memory.&rdquo; Use it to iterate, never to ship. For incremental checking, <code>bazel run //PACKAGE:NAME.dev</code> only rechecks what changed, and <code>-- --only PREFIX</code> narrows it to specific functions. You still need a normal build to verify the whole program.</p>
+<h2 id="what-rattle-has-proved-so-far-zlib-a-compiler-and-mathlib">What Rattle Has Proved So Far: zlib, a Compiler and Mathlib</h2>
+<p>The README lists some demos that show the approach scales beyond toy examples:</p>
+<ul>
+<li><strong>A verified compiler</strong> for a small expression language down to x86: &ldquo;when Linux loads and runs the bytes it emits, they print what the interpreter returns.&rdquo;</li>
+<li><strong>A verified zlib</strong>, &ldquo;about 1.5x as fast as libdeflate, the fastest unverified library in our preliminary benchmark.&rdquo; Even its inline AVX-512 assembly is proved.</li>
+<li><strong>A verified ray tracer</strong>, with a preliminary speed comparison against industry ray tracers.</li>
+<li><strong>Mathlib in AnTT</strong>: nearly all of Lean&rsquo;s Mathlib, over 230,000 theorems, translated and checked.</li>
+</ul>
+<p>All the performance numbers come from Anthropic itself and are labelled preliminary, so wait for independent benchmarks before quoting them as fact.</p>
+<h2 id="rattle-limitations-and-missing-features">Rattle Limitations and Missing Features</h2>
+<p>The guide has an honest &ldquo;What is missing&rdquo; section. The highlights:</p>
+<ul>
+<li>No <code>static mut</code>, <code>union</code>, <code>repr(packed)</code>, <code>asm!</code>, <code>core::arch</code> or <code>include_bytes!</code> yet.</li>
+<li>No procedural macros, build scripts or package manager.</li>
+<li>Calls into C take their contract as an <strong>axiom</strong>, so FFI is trusted, not proved.</li>
+<li>Code with raw pointers needs handwritten separation-logic proofs, which the guide calls &ldquo;much more work.&rdquo;</li>
+<li>No line or unwind tables in debug info.</li>
+<li>A verified program can still abort by running out of stack or heap.</li>
+<li>x86-64 Linux only (no glibc support).</li>
+</ul>
+<p>The open questions in the README include effects, liveness and constant-time guarantees, kernel development, more targets, scaling beyond a single userspace Linux process, and package management.</p>
+<h2 id="rattle-programming-language-faq">Rattle Programming Language FAQ</h2>
+<h3 id="is-rattle-a-replacement-for-rust">Is Rattle a replacement for Rust?</h3>
+<p>No. It&rsquo;s an unmaintained research preview, not security audited and x86-64 Linux only. It borrows Rust&rsquo;s syntax and semantics to explore what a verified systems language could look like. Rust remains the practical choice; see my post on <a href="/blog/rust-web-frameworks-axum-actix-rocket/">Rust web frameworks</a>
+ if you&rsquo;re building something real today.</p>
+<h3 id="is-rattle-open-source">Is Rattle open source?</h3>
+<p>Yes, under the Apache 2.0 license, copyright Anthropic PBC. But the README says it&rsquo;s &ldquo;not accepting contributions.&rdquo;</p>
+<h3 id="what-file-extensions-does-rattle-use">What file extensions does Rattle use?</h3>
+<p><code>.rt</code> for Rattle code with contracts, <code>.rs</code> for the Rust dialect, and <code>.antt</code> for specs and proofs.</p>
+<h3 id="do-i-need-to-learn-a-proof-assistant-to-use-rattle">Do I need to learn a proof assistant to use Rattle?</h3>
+<p>For memory-safety proofs in the Rust dialect, often not. For functional correctness with <code>ensures</code> contracts, yes: you&rsquo;ll write specs in AnTT and sometimes proofs, so Lean or Agda experience helps a lot.</p>
+<h3 id="does-rattle-really-prove-code-correct-down-to-the-machine-code">Does Rattle really prove code correct down to the machine code?</h3>
+<p>The backends prove that the x86 bytes preserve the MIR&rsquo;s semantics, against a formal model of x86 and Linux. The model&rsquo;s match with real hardware is tested, not proved, the front end is trusted, and the <code>rattle</code> binary itself isn&rsquo;t verified. It&rsquo;s end-to-end against a model, with a small trusted base.</p>
+<h3 id="was-rattle-written-by-claude">Was Rattle written by Claude?</h3>
+<p>The sources I read don&rsquo;t say. The repo ships <code>AGENTS.md</code>, <code>CLAUDE.md</code> and a <code>skills/</code> folder, and one demo proof is credited as &ldquo;based on Levent Alpöge&rsquo;s proof with Claude&rdquo; (that proof hasn&rsquo;t been peer-reviewed yet). Beyond that I wouldn&rsquo;t assume anything.</p>
+<h2 id="final-thoughts">Final Thoughts</h2>
+<p>What I like about Rattle is that it takes the &ldquo;LLMs will write most code&rdquo; future seriously and asks the right question: how do we know that code is correct? Its answer is to make proofs part of the language, keep the syntax familiar to Rust developers, and push the guarantees as far down the stack as possible.</p>
+<p>It&rsquo;s not ready for real projects, and the README says so loudly. But the ideas, contracts as AnTT propositions, operators that create proof obligations, linear types by default, a verified backend, feel like a preview of where systems languages could go. I&rsquo;ll be watching to see whether any of them make their way back into Rust.</p>
+<h2 id="further-reading">Further Reading</h2>
+<ul>
+<li><a href="https://github.com/anthropics/rattle" target="_blank" rel="noopener">Rattle on GitHub</a>
+</li>
+<li><a href="https://github.com/anthropics/rattle/blob/main/rattle/README.md" target="_blank" rel="noopener">Rattle README</a>
+</li>
+<li><a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md" target="_blank" rel="noopener">Rattle language guide</a>
+</li>
+</ul>
+<div class="post-share-strip">
+    <span class="post-share-label">Share</span>
+
+    
+    <button id="post-copy-btn" class="post-share-btn" onclick="postCopyLink(this)" title="Copy link to clipboard">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+            <path d="M10 13a5 5 0 0 0 7.54 .54l3 -3a5 5 0 0 0 -7.07 -7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0 -7.54 -.54l-3 3a5 5 0 0 0 7.07 7.07l1.71 -1.71"/>
+        </svg>
+        <span id="post-copy-label">Copy link</span>
+    </button>
+
+    
+    <a href="https://twitter.com/intent/tweet?text=Rattle&#43;Programming&#43;Language%3A&#43;Anthropic%27s&#43;Rust-Like&#43;Language&#43;That&#43;Proves&#43;Code&#43;Down&#43;to&#43;x86&url=https%3A%2F%2Fanooptube.in%2Fblog%2Frattle-programming-language-anthropic%2F"
+       target="_blank" rel="noopener" class="post-share-btn" title="Share on X / Twitter">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        X / Twitter
+    </a>
+
+    
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fanooptube.in%2Fblog%2Frattle-programming-language-anthropic%2F"
+       target="_blank" rel="noopener" class="post-share-btn" title="Share on LinkedIn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        LinkedIn
+    </a>
+</div>
+
+<script>
+function postCopyLink(btn) {
+    navigator.clipboard.writeText(window.location.href).then(function () {
+        var label = document.getElementById('post-copy-label');
+        btn.classList.add('share-copied');
+        label.textContent = 'Copied!';
+        setTimeout(function () {
+            btn.classList.remove('share-copied');
+            label.textContent = 'Copy link';
+        }, 2000);
+    });
+}
+</script>
+
+
+
+    
+    
+    
+        
+        
+        
+        
+        
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+                
+            
+            
+        
+
+        
+        <div class="post-nav">
+
+            
+            <a href="/blog/cpp23-std-expected-error-handling-tutorial/" class="post-nav-link">
+                <span class="post-nav-label">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <line x1="19" y1="12" x2="5" y2="12"/>
+                        <polyline points="12 19 5 12 12 5"/>
+                    </svg>
+                    Previous
+                </span>
+                <span class="post-nav-playlist">Modern CPP and Systems Programming</span>
+                <span class="post-nav-title">std::expected in C&#43;&#43;23: Error Handling Without Exceptions (With Examples)</span>
+            </a>
+            
+
+            
+
+        </div>
+        
+    
+
+</article>
+
+
+    </div>
+
+    
+    <div class="hidden lg:block lg:col-span-1">
+
+        
+        <div class="toc-widget">
+            <div class="toc-widget-header">
+                <span class="toc-widget-title anooptube-blogtitle-fontFamily-Michroma">Contents</span>
+                <div class="toc-widget-line"></div>
+            </div>
+            <nav id="TableOfContents">
+  <ul>
+    <li><a href="#what-is-the-rattle-programming-language">What Is the Rattle Programming Language?</a>
+      <ul>
+        <li><a href="#why-anthropic-built-a-verified-language">Why Anthropic built a verified language</a></li>
+      </ul>
+    </li>
+    <li><a href="#rattle-status-an-unmaintained-research-preview">Rattle Status: An Unmaintained Research Preview</a></li>
+    <li><a href="#how-rattle-verification-works-from-source-to-x86-bytes">How Rattle Verification Works: From Source to x86 Bytes</a>
+      <ul>
+        <li><a href="#what-proved-down-to-x86-really-means">What &ldquo;proved down to x86&rdquo; really means</a></li>
+      </ul>
+    </li>
+    <li><a href="#rattle-contracts-requires-ensures-and-proof-obligations">Rattle Contracts: requires, ensures and Proof Obligations</a>
+      <ul>
+        <li><a href="#operators-create-proof-obligations">Operators create proof obligations</a></li>
+        <li><a href="#writing-specs-and-proofs-in-antt">Writing specs and proofs in AnTT</a></li>
+      </ul>
+    </li>
+    <li><a href="#rattle-vs-rust-linear-types-panics-and-ownership">Rattle vs Rust: Linear Types, Panics and Ownership</a>
+      <ul>
+        <li><a href="#types-are-linear-by-default">Types are linear by default</a></li>
+        <li><a href="#panics-abort-no-unwinding">Panics abort, no unwinding</a></li>
+        <li><a href="#ghost-fields-and-models">Ghost fields and models</a></li>
+      </ul>
+    </li>
+    <li><a href="#the-rust-dialect-memory-safety-proofs-without-writing-contracts">The Rust Dialect: Memory-Safety Proofs Without Writing Contracts</a></li>
+    <li><a href="#how-to-install-rattle-and-run-your-first-program">How to Install Rattle and Run Your First Program</a>
+      <ul>
+        <li><a href="#project-layout-and-bazel-rules">Project layout and Bazel rules</a></li>
+        <li><a href="#fast-iteration-with-unproved-builds">Fast iteration with unproved builds</a></li>
+      </ul>
+    </li>
+    <li><a href="#what-rattle-has-proved-so-far-zlib-a-compiler-and-mathlib">What Rattle Has Proved So Far: zlib, a Compiler and Mathlib</a></li>
+    <li><a href="#rattle-limitations-and-missing-features">Rattle Limitations and Missing Features</a></li>
+    <li><a href="#rattle-programming-language-faq">Rattle Programming Language FAQ</a>
+      <ul>
+        <li><a href="#is-rattle-a-replacement-for-rust">Is Rattle a replacement for Rust?</a></li>
+        <li><a href="#is-rattle-open-source">Is Rattle open source?</a></li>
+        <li><a href="#what-file-extensions-does-rattle-use">What file extensions does Rattle use?</a></li>
+        <li><a href="#do-i-need-to-learn-a-proof-assistant-to-use-rattle">Do I need to learn a proof assistant to use Rattle?</a></li>
+        <li><a href="#does-rattle-really-prove-code-correct-down-to-the-machine-code">Does Rattle really prove code correct down to the machine code?</a></li>
+        <li><a href="#was-rattle-written-by-claude">Was Rattle written by Claude?</a></li>
+      </ul>
+    </li>
+    <li><a href="#final-thoughts">Final Thoughts</a></li>
+    <li><a href="#further-reading">Further Reading</a></li>
+  </ul>
+</nav>
+        </div>
+        
+
+        
+        
+                
+                
+
+<div class="recent-widget">
+
+    <div class="recent-widget-header">
+        <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
+        <div class="recent-widget-line"></div>
+    </div>
+    <a href="/blog/rattle-programming-language-anthropic/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/rattle-programming-language.webp" alt="Rattle Programming Language: Anthropic&#39;s Rust-Like Language That Proves Code Down to x86" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Rattle Programming Language: Anthropic&#39;s Rust-Like Language That Proves Code Down to x86</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 20, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/cpp-strategy-design-pattern/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/cpp-strategy-design-pattern.webp" alt="Strategy Design Pattern in C&#43;&#43;: Classic, std::function and Template Versions" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Strategy Design Pattern in C&#43;&#43;: Classic, std::function and Template Versions</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 20, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/uv-python-package-manager-tutorial/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/uv-python-package-manager-tutorial.webp" alt="uv Python Tutorial: Replace pip, venv and pyenv with One Fast Tool" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">uv Python Tutorial: Replace pip, venv and pyenv with One Fast Tool</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 19, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/android-workmanager-kotlin-tutorial/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/android-workmanager-kotlin-tutorial.webp" alt="Android WorkManager Tutorial in Kotlin: Background Tasks That Survive App Restarts" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Android WorkManager Tutorial in Kotlin: Background Tasks That Survive App Restarts</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 18, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/flutter-isolates-isolate-run-compute-tutorial/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/flutter-isolates-isolate-run-compute.webp" alt="Flutter Isolates Tutorial: Fix UI Jank with Isolate.run() and compute()" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Flutter Isolates Tutorial: Fix UI Jank with Isolate.run() and compute()</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 17, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+
+</div>
+
+<div class="ad-container">
+<script type="text/javascript">
+    atOptions = {
+        'key' : '7bcf1a30bafb5e9c097af1c911fd1119',
+        'format' : 'iframe',
+        'height' : 250,
+        'width' : 300,
+        'params' : {}
+    };
+</script>
+<script async type="text/javascript" src="//www.highperformanceformat.com/7bcf1a30bafb5e9c097af1c911fd1119/invoke.js"></script>
+</div>
+
+            
+        
+
+    </div>
+
+</div>
+
+<script>
+(function () {
+    var tocLinks = document.querySelectorAll('.toc-widget #TableOfContents a');
+    if (!tocLinks.length) return;
+
+    var headings = [];
+    tocLinks.forEach(function (link) {
+        var id = decodeURIComponent(link.getAttribute('href').substring(1));
+        var el = document.getElementById(id);
+        if (el) headings.push({ el: el, link: link });
+    });
+    if (!headings.length) return;
+
+    var activeLink = null;
+    function setActive(link) {
+        if (activeLink === link) return;
+        if (activeLink) activeLink.classList.remove('toc-active');
+        activeLink = link;
+        if (activeLink) {
+            activeLink.classList.add('toc-active');
+            
+            var widget = document.querySelector('.toc-widget');
+            if (widget) {
+                var linkTop = activeLink.offsetTop;
+                var widgetScroll = widget.scrollTop;
+                var widgetHeight = widget.clientHeight;
+                if (linkTop < widgetScroll + 48 || linkTop > widgetScroll + widgetHeight - 48) {
+                    widget.scrollTo({ top: linkTop - widgetHeight / 2, behavior: 'smooth' });
+                }
+            }
+        }
+    }
+
+    
+    setActive(headings[0].link);
+
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                var found = headings.find(function (h) { return h.el === entry.target; });
+                if (found) setActive(found.link);
+            }
+        });
+    }, { rootMargin: '-64px 0px -55% 0px', threshold: 0 });
+
+    headings.forEach(function (h) { observer.observe(h.el); });
+})();
+</script>
+
+
+
+
+
+<div class="container px-4 md:px-6 mx-auto max-w-6xl py-10">
+
+    <div class="section-header mb-6">
+        <h2 class="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 anooptube-blogtitle-fontFamily-Michroma anooptube-letter-spacing-for-michroma whitespace-nowrap">Keep reading</h2>
+        <div class="section-header-line"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/run-gemma-4-locally/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/gemma-4-local-2026.webp" alt="Running Gemma 4 Locally: Open-Source AI On Your Own Hardware in 2026" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 2, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/ai/" class="card-tag">ai</a>
+            
+            <a href="/tags/opensource/" class="card-tag">opensource</a>
+            
+            <a href="/tags/llm/" class="card-tag">llm</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/run-gemma-4-locally/" class="card-content-link">
+            <h3 class="card-title">Running Gemma 4 Locally: Open-Source AI On Your Own Hardware in 2026</h3>
+
+            
+            <div class="card-desc">A practical guide to running Google&#39;s Gemma 4 locally in 2026 — hardware requirements, setup with Ollama, picking the right model size, and when local AI beats an API.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        7 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/openclaw-open-source-ai/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/openclaw_github_stars.webp" alt="OpenClaw: The Open-Source Project That Exploded to 200K&#43; GitHub Stars in 2026" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Aug 18, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/ai/" class="card-tag">ai</a>
+            
+            <a href="/tags/opensource/" class="card-tag">opensource</a>
+            
+            <a href="/tags/automation/" class="card-tag">automation</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/openclaw-open-source-ai/" class="card-content-link">
+            <h3 class="card-title">OpenClaw: The Open-Source Project That Exploded to 200K&#43; GitHub Stars in 2026</h3>
+
+            
+            <div class="card-desc">OpenClaw went from 9,000 to 60,000 GitHub stars in days and has since passed 210,000 — here&#39;s what the open-source project actually does and why it went viral.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        10 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/cpp23-std-expected-error-handling-tutorial/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/cpp23-std-expected-2026.webp" alt="std::expected in C&#43;&#43;23: Error Handling Without Exceptions (With Examples)" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 16, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/cpp/" class="card-tag">cpp</a>
+            
+            <a href="/tags/c&#43;&#43;/" class="card-tag">c&#43;&#43;</a>
+            
+            <a href="/tags/c&#43;&#43;23/" class="card-tag">c&#43;&#43;23</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/cpp23-std-expected-error-handling-tutorial/" class="card-content-link">
+            <h3 class="card-title">std::expected in C&#43;&#43;23: Error Handling Without Exceptions (With Examples)</h3>
+
+            
+            <div class="card-desc">A hands-on guide to C&#43;&#43;23 std::expected: return values or errors, chain and_then, transform and or_else, and compare to exceptions and error codes.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        9 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/cpp-vs-rust-vs-go-2026/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/cpp_rust_go.webp" alt="C&#43;&#43; vs Rust vs Go in 2026: Which One Should You Actually Learn?" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Aug 15, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/cpp/" class="card-tag">cpp</a>
+            
+            <a href="/tags/c&#43;&#43;/" class="card-tag">c&#43;&#43;</a>
+            
+            <a href="/tags/rust/" class="card-tag">rust</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/cpp-vs-rust-vs-go-2026/" class="card-content-link">
+            <h3 class="card-title">C&#43;&#43; vs Rust vs Go in 2026: Which One Should You Actually Learn?</h3>
+
+            
+            <div class="card-desc">C&#43;&#43; vs Rust vs Go in 2026 compared for performance, memory safety, and real use cases — which systems language is worth learning right now.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        10 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/python-3-15-lazy-imports-pep-810-tutorial/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/python-3-15-lazy-imports-2026.webp" alt="Python 3.15 Lazy Imports Tutorial: How the New lazy Keyword (PEP 810) Speeds Up Startup" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 13, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/python/" class="card-tag">python</a>
+            
+            <a href="/tags/python3.15/" class="card-tag">python3.15</a>
+            
+            <a href="/tags/performance/" class="card-tag">performance</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/python-3-15-lazy-imports-pep-810-tutorial/" class="card-content-link">
+            <h3 class="card-title">Python 3.15 Lazy Imports Tutorial: How the New lazy Keyword (PEP 810) Speeds Up Startup</h3>
+
+            
+            <div class="card-desc">A hands-on guide to Python 3.15 lazy imports (PEP 810): the lazy keyword, __lazy_modules__, -X lazy_imports, the rules, error behavior and real pitfalls.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        11 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/openssh-default-ssh-keygen-key-ecdsa-p384/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/openssh-ecdsa-p384-default-key-2026.webp" alt="OpenSSH Is Switching the Default ssh-keygen Key from Ed25519 to ECDSA P-384: What Changes for You" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 11, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/linux/" class="card-tag">linux</a>
+            
+            <a href="/tags/ssh/" class="card-tag">ssh</a>
+            
+            <a href="/tags/openssh/" class="card-tag">openssh</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/openssh-default-ssh-keygen-key-ecdsa-p384/" class="card-content-link">
+            <h3 class="card-title">OpenSSH Is Switching the Default ssh-keygen Key from Ed25519 to ECDSA P-384: What Changes for You</h3>
+
+            
+            <div class="card-desc">OpenSSH is changing the default ssh-keygen key type from Ed25519 to ECDSA P-384. What changed, what breaks in scripts, and how to stay in control.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        9 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+
+    </div>
+
+</div>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "inLanguage": "en-us",
+  "wordCount":  3124 ,
+  "keywords": "rattle, rust, formal verification, programming, ai, opensource, security",
+  "articleSection": "Modern CPP and Systems Programming",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://anooptube.in/blog/rattle-programming-language-anthropic/"
+  },
+  "headline": "Rattle Programming Language: Anthropic's Rust-Like Language That Proves Code Down to x86",
+  "description": "What is Rattle, Anthropic's new Rust-like, dependently typed language? Contracts, AnTT proofs, the verified x86 backend, setup steps and caveats.",
+  "datePublished": "2026-12-20T20:10:59\u002b05:30",
+  "dateModified": "2026-12-20T20:10:59\u002b05:30",
+  "author": {
+    "@type": "Person",
+    "@id": "https://anooptube.in/#person",
+    "name": "ANOOP P",
+    "url": "https://anooptube.in/page/about/",
+    "sameAs": [
+      "https://www.youtube.com/anooptube",
+      "https://github.com/Anooppandikashala",
+      "https://www.linkedin.com/in/anooppandikashala/"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "#anooptube",
+    "url": "https://anooptube.in/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://anooptube.in/logo.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://anooptube.in/thumbs/rattle-programming-language.webp",
+    "width":  1536 ,
+    "height":  1024 
+  },
+  "url": "https://anooptube.in/blog/rattle-programming-language-anthropic/"
+}
+</script>
+
+
+
+
+    </main>
+<footer class="site-footer mt-12">
+    <div class="container mx-auto max-w-6xl px-6 pt-12 pb-8 grid gap-10 md:grid-cols-4">
+        <div class="md:col-span-2">
+            <a href="https://anooptube.in/" class="inline-block mb-3" aria-label="#anooptube home">
+                <img src="/logo.webp" alt="#anooptube" width="691" height="160" loading="lazy" class="footer-logo logo-light" />
+                <img src="/logo_dark.webp" alt="#anooptube" width="691" height="160" loading="lazy" class="footer-logo logo-dark" />
+            </a>
+            <p class="footer-blurb">Practical programming tutorials on C&#43;&#43;, Python, Flutter, Android, Linux, PostgreSQL, Rust and software design, with free video lessons on YouTube.</p>
+            <ul class="footer-social">
+                <li><a href="https://www.youtube.com/anooptube" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a></li>
+                <li><a href="https://github.com/Anooppandikashala" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a></li>
+                <li><a href="https://www.linkedin.com/in/anooppandikashala/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a></li>
+                <li><a href="https://www.instagram.com/anoop_p_krishnan/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+                <li><a href="https://anooppandikashala.github.io/anoop/" target="_blank" rel="noopener" aria-label="Portfolio"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></a></li>
+                <li><a href="https://www.buymeacoffee.com/anoopp" target="_blank" rel="noopener" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg></a></li>
+            </ul>
+        </div>
+        <nav aria-label="Topics">
+            <h2 class="footer-head">Topics</h2>
+            <ul class="footer-links">
+                
+                <li><a href="/playlists/basics-of-cpp-development/">Basics of CPP Development</a></li>
+                
+                <li><a href="/playlists/python/">Python</a></li>
+                
+                <li><a href="/playlists/linux/">Linux</a></li>
+                
+                <li><a href="/playlists/flutter/">Flutter</a></li>
+                
+                <li><a href="/playlists/android/">Android</a></li>
+                
+                <li><a href="/playlists/modern-cpp-and-systems-programming/">Modern CPP and Systems Programming</a></li>
+                
+                <li><a href="/playlists/postgresql/">PostgreSQL</a></li>
+                
+            </ul>
+        </nav>
+        <nav aria-label="Site">
+            <h2 class="footer-head">Site</h2>
+            <ul class="footer-links">
+                <li><a href="/blog/">All articles</a></li>
+                <li><a href="/tags/">Tags</a></li>
+                <li><a href="/page/about/#projects">Projects</a></li>
+                <li><a href="/page/about/">About</a></li>
+                <li><a href="https://anooptube.in/privacy/">Privacy Policy</a></li>
+                <li><a href="/index.xml">RSS feed</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="footer-bottom">
+        <div class="container mx-auto max-w-6xl px-6 py-5 text-sm">
+            Copyright © 2026 - #anooptube · All rights reserved
+        </div>
+    </div>
+</footer>
+
+<div class="search-ui absolute top-4 left-0 w-full h-full bg-white dark:bg-gray-800 hidden">
+  <div class="container max-w-3xl mx-auto p-12">
+    <div class="relative">
+      <div class="my-4 text-center text-2xl font-bold">Search</div>
+
+      <button class="p-2 absolute right-0 top-0 cursor-pointer close-search bg-transparent border-0" aria-label="Close search">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"
+          stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <label for="search-query" class="sr-only">Search posts</label>
+    <input id="search-query" type="search" class="py-2 px-3 w-full anooptube-corner-rad dark:text-black border dark:border-transparent"
+      placeholder="Enter search query" />
+
+    <div class="search-results text-lg font-medium my-4 hidden">Results</div>
+    <ul class="search-list my-2">
+
+    </ul>
+
+    <div class="no-results text-center my-8 hidden">
+      <div class="text-xl font-semibold mb-2">No results found</div>
+      <p class="font-light text-sm">Try adjusting your search query</p>
+    </div>
+  </div>
+</div>
+
+
+<span class="open-search" style="display:none" aria-hidden="true"></span>
+
+
+
+
+
+<script src="https://anooptube.in/js/scripts.min.js"></script>   
+<script>
+    
+    const darkmode = document.querySelector('.toggle-dark-mode');
+
+    const darkModeIcon = '<svg class="svg-icon" style="width: 1em; height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="M623.709091 46.545455C826.181818 97.745455 977.454545 283.927273 977.454545 505.018182 977.454545 765.672727 768 977.454545 512 977.454545 267.636364 977.454545 67.490909 786.618182 48.872727 542.254545c-2.327273-2.327273-2.327273-4.654545-2.327272-9.30909 0-16.290909 11.636364-27.927273 27.927272-27.927273 13.963636 0 23.272727 9.309091 27.927273 20.945454 51.2 123.345455 172.218182 209.454545 311.854545 209.454546 186.181818 0 337.454545-153.6 337.454546-344.436364 0-121.018182-60.509091-225.745455-153.6-288.581818-9.309091-4.654545-16.290909-16.290909-16.290909-25.6 0-16.290909 13.963636-30.254545 27.927273-30.254545h13.963636z"  /></svg>';
+    const lightModeIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"> <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <circle cx="12" cy="12" r="3" /> <line x1="12" y1="5" x2="12" y2="5.01" /> <line x1="17" y1="7" x2="17" y2="7.01" /> <line x1="19" y1="12" x2="19" y2="12.01" /> <line x1="17" y1="17" x2="17" y2="17.01" /> <line x1="12" y1="19" x2="12" y2="19.01" /> <line x1="7" y1="17" x2="7" y2="7.01" /> <line x1="5" y1="12" x2="5" y2="12.01" /> <line x1="7" y1="7" x2="7" y2="7.01" /> </svg>';
+
+    function syncDarkIcon() {
+        var btn = document.getElementById("anooptube-dark-mode-toggle");
+        var isDark = document.documentElement.classList.contains('dark');
+        btn.innerHTML = isDark ? lightModeIcon : darkModeIcon;
+        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    }
+
+    function toggleDarkMode() {
+        var isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('darkmode', isDark ? 'dark' : 'light'); } catch (e) {}
+        syncDarkIcon();
+    }
+    if (darkmode) {
+        darkmode.addEventListener('click', toggleDarkMode);
+        syncDarkIcon();
+    }
+
+    const highlights = document.querySelectorAll("div.highlight")
+
+    highlights.forEach(div => {
+        const copy = document.createElement("button")
+        copy.innerHTML = 'Copy'
+        copy.addEventListener("click", handleCopyClick)
+
+        const spanCopy = document.createElement("span")
+        spanCopy.innerHTML = 'Copied'
+        spanCopy.setAttribute("class", "custom-tooltip")
+
+        div.append(spanCopy)
+        div.append(copy)
+    });
+
+    const copyToClipboard = str => {
+        const el = document.createElement("textarea")
+        el.value = str
+        el.setAttribute("readonly", "")
+        el.style.position = "absolute"
+        el.style.left = "-9999px"
+        document.body.appendChild(el)
+        const selected =
+            document.getSelection().rangeCount > 0
+            ?
+            document.getSelection().getRangeAt(0)
+            :
+            false
+        el.select()
+        document.execCommand("copy")
+        document.body.removeChild(el)
+        if (selected) {
+            document.getSelection().removeAllRanges()
+            document.getSelection().addRange(selected)
+        }
+    }
+
+    function handleCopyClick(evt) {
+        const { children } = evt.target.parentElement
+        const { innerText } = Array.from(children)[0]
+        copyToClipboard(innerText)
+
+        const parent = evt.target.parentElement
+        var x = parent.getElementsByClassName('custom-tooltip')[0].style.display = 'block'
+        setTimeout(function() {
+            parent.getElementsByClassName('custom-tooltip')[0].style.display = "none";
+        }, 1000);
+    }
+</script>
+
+
+<script>
+    
+    (function () {
+        var bar = document.getElementById('scroll-progress');
+        if (!bar) return;
+        function update() {
+            var scrollTop = window.scrollY || document.documentElement.scrollTop;
+            var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            bar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+        }
+        var ticking = false;
+        window.addEventListener('scroll', function () {
+            if (!ticking) {
+                requestAnimationFrame(function () { update(); ticking = false; });
+                ticking = true;
+            }
+        }, { passive: true });
+        update();
+    })();
+</script>
+
+
+<script>
+    const mobileMenuButton = document.querySelector('.mobile-menu-button')
+    const mobileMenu = document.querySelector('.mobile-menu')
+
+    function toggleMenu() {
+        mobileMenu.classList.toggle('hidden');
+        mobileMenu.classList.toggle('flex');
+    }
+    if (mobileMenu && mobileMenuButton) {
+        mobileMenuButton.addEventListener('click', toggleMenu)
+    }
+</script>
+<button id="back-to-top" aria-label="Back to top">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
+    </button>
+    <script>
+    (function () {
+      var btn = document.getElementById('back-to-top');
+      window.addEventListener('scroll', function () {
+        btn.classList.toggle('back-to-top--visible', window.scrollY > 400);
+      }, { passive: true });
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+    </script>
+</body>
+
+</html>
