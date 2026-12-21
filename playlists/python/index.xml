@@ -6,7 +6,17 @@
     <description>Recent content in Python on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Sat, 19 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/playlists/python/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Mon, 21 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/playlists/python/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>orjson Vulnerabilities: How to Check If Your Python App Is Affected and Migrate</title>
+      <link>https://anooptube.in/blog/orjson-vulnerabilities-check-and-migrate/</link>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/orjson-vulnerabilities-check-and-migrate/</guid>
+      <description>If you write Python web services, open your lockfile and search for one word: orjson. There&amp;rsquo;s a good chance it&amp;rsquo;s there even if you never added it yourself, pulled in by a framework or another package. Right now, that&amp;rsquo;s a problem.
+On 10 December 2026, Trail of Bits and OpenAI disclosed unpatched vulnerabilities in orjson, one of the most popular JSON libraries in Python. The flaws include code execution when serializing untrusted data and a parsing bug that can turn a validly signed JWT into an admin token.</description>
+    </item>
+    
     <item>
       <title>uv Python Tutorial: Replace pip, venv and pyenv with One Fast Tool</title>
       <link>https://anooptube.in/blog/uv-python-package-manager-tutorial/</link>
