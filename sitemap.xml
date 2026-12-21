@@ -2,11 +2,31 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://anooptube.in/</loc>
-    <lastmod>2026-12-21T09:00:00+05:30</lastmod>
+    <lastmod>2026-12-21T17:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/ai/</loc>
+    <lastmod>2026-12-21T17:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/</loc>
-    <lastmod>2026-12-21T09:00:00+05:30</lastmod>
+    <lastmod>2026-12-21T17:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/blog/run-muse-glimmer-1-5-locally/</loc>
+    <lastmod>2026-12-21T17:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/llm/</loc>
+    <lastmod>2026-12-21T17:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/opensource/</loc>
+    <lastmod>2026-12-21T17:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/</loc>
+    <lastmod>2026-12-21T17:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/orjson-vulnerabilities-check-and-migrate/</loc>
@@ -25,19 +45,7 @@
     <lastmod>2026-12-21T09:00:00+05:30</lastmod>
   </url>
   <url>
-    <loc>https://anooptube.in/tags/</loc>
-    <lastmod>2026-12-21T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/ai/</loc>
-    <lastmod>2026-12-20T20:10:59+05:30</lastmod>
-  </url>
-  <url>
     <loc>https://anooptube.in/playlists/modern-cpp-and-systems-programming/</loc>
-    <lastmod>2026-12-20T20:10:59+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/opensource/</loc>
     <lastmod>2026-12-20T20:10:59+05:30</lastmod>
   </url>
   <url>
@@ -183,10 +191,6 @@
   <url>
     <loc>https://anooptube.in/blog/rust-in-cpython-python-3-16/</loc>
     <lastmod>2026-12-03T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/llm/</loc>
-    <lastmod>2026-12-02T09:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/run-gemma-4-locally/</loc>

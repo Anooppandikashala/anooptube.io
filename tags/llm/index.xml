@@ -6,7 +6,17 @@
     <description>Recent content in llm on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Wed, 02 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/llm/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Mon, 21 Dec 2026 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/llm/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>How to Run Muse Glimmer 1.5 Locally: Meta&#39;s 30B Open Model on One GPU</title>
+      <link>https://anooptube.in/blog/run-muse-glimmer-1-5-locally/</link>
+      <pubDate>Mon, 21 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/run-muse-glimmer-1-5-locally/</guid>
+      <description>Every few months a new open model shows up that makes me want to clear space on my SSD. On 18 December 2026 it was Muse Glimmer 1.5, Meta&amp;rsquo;s 30B open-weight model that&amp;rsquo;s designed to run on a single consumer GPU, with an Apache 2.0 license and a 1M+ token context window.
+I&amp;rsquo;ve written about running local LLMs with Ollama and Gemma 4 on your own hardware before. This post does the same for Muse Glimmer 1.</description>
+    </item>
+    
     <item>
       <title>Running Gemma 4 Locally: Open-Source AI On Your Own Hardware in 2026</title>
       <link>https://anooptube.in/blog/run-gemma-4-locally/</link>

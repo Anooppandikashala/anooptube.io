@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
+
+    <link rel="icon" href="https://anooptube.in/favicon.svg">
+    <link rel="canonical" href="https://anooptube.in/blog/run-muse-glimmer-1-5-locally/" />
+
+    <title>How to Run Muse Glimmer 1.5 Locally: Meta&#39;s 30B Open Model on One GPU | #anooptube</title>
+
+    <script>
+     
+    try { if (localStorage.getItem('darkmode') !== 'light') document.documentElement.classList.add('dark'); }
+    catch (e) { document.documentElement.classList.add('dark'); }
+    </script><meta name="description" content="Run Meta&#39;s Muse Glimmer 1.5 locally: hardware and VRAM needs, INT4 vs NVFP4, muse-inference, vLLM and SGLang setup, and what changed from 1.0." />
+    <meta name="keywords" content="run muse glimmer 1.5 locally, muse glimmer 30b, how to run muse glimmer 30b locally, muse glimmer vram requirements, muse glimmer single gpu, muse-inference install, muse glimmer vllm, muse glimmer int4 vs nvfp4, meta open weight model 2026, local coding agent model, muse glimmer 1.5 vs 1.0" />
+    <meta name="author" content="ANOOP P" /><link rel="stylesheet" href="https://anooptube.in/css/styles.min.cbd5e7222b04ee6ec4b2adf221d658e42b8448faaeb693a28763b13501115360.css" integrity="sha256-y9XnIisE7m7Esq3yIdZY5CuESPqutpOih2OxNQERU2A=" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet" />
+
+    
+    
+
+    <meta property="og:title" content="How to Run Muse Glimmer 1.5 Locally: Meta&#39;s 30B Open Model on One GPU" />
+<meta property="og:description" content="Run Meta&#39;s Muse Glimmer 1.5 locally: hardware and VRAM needs, INT4 vs NVFP4, muse-inference, vLLM and SGLang setup, and what changed from 1.0." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://anooptube.in/blog/run-muse-glimmer-1-5-locally/" /><meta property="article:section" content="blog" />
+<meta property="article:published_time" content="2026-12-21T17:00:00+05:30" />
+<meta property="article:modified_time" content="2026-12-21T17:00:00+05:30" />
+
+
+
+
+    
+
+    
+    <meta property="og:image" content="https://anooptube.in/thumbs/muse-glimmer-1-5-local.webp" />
+    <meta property="og:image:width" content="1536" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:alt" content="How to Run Muse Glimmer 1.5 Locally: Meta&#39;s 30B Open Model on One GPU" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="How to Run Muse Glimmer 1.5 Locally: Meta&#39;s 30B Open Model on One GPU" />
+    <meta name="twitter:description" content="Run Meta&#39;s Muse Glimmer 1.5 locally: hardware and VRAM needs, INT4 vs NVFP4, muse-inference, vLLM and SGLang setup, and what changed from 1.0." />
+    <meta name="twitter:image" content="https://anooptube.in/thumbs/muse-glimmer-1-5-local.webp" />
+    <link rel="preload" as="image" href="/thumbs/muse-glimmer-1-5-local.webp" fetchpriority="high" />
+
+    
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    
+
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CT7Q0CNLC2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-CT7Q0CNLC2', { 'anonymize_ip': true });
+    </script>
+
+    
+    <script data-goatcounter="https://anooptube.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9749303862760552" crossorigin="anonymous"></script>
+
+    
+    <script>
+    (function () {
+      function scaleAd(container) {
+        var iframe = container.querySelector('iframe');
+        if (!iframe) return;
+        var adW = parseInt(iframe.getAttribute('width') || iframe.offsetWidth || 728, 10);
+        var adH = parseInt(iframe.getAttribute('height') || iframe.offsetHeight || 90, 10);
+        var cW = container.offsetWidth;
+        if (cW > 0 && cW < adW) {
+          var ratio = cW / adW;
+          iframe.style.transform = 'scale(' + ratio + ')';
+          iframe.style.transformOrigin = 'left top';
+          container.style.height = Math.ceil(adH * ratio) + 'px';
+        } else {
+          iframe.style.transform = '';
+          container.style.height = '';
+        }
+      }
+
+      function initAdScaling() {
+        var containers = document.querySelectorAll('.ad-container');
+        if (!containers.length) return;
+        var observer = new MutationObserver(function (mutations) {
+          mutations.forEach(function (m) {
+            m.addedNodes.forEach(function (node) {
+              if (node.nodeType === 1) {
+                var iframe = node.tagName === 'IFRAME' ? node : node.querySelector('iframe');
+                if (iframe) scaleAd(iframe.closest('.ad-container') || iframe.parentElement);
+              }
+            });
+          });
+        });
+        containers.forEach(function (c) {
+          observer.observe(c, { childList: true, subtree: true });
+        });
+        window.addEventListener('resize', function () {
+          containers.forEach(scaleAd);
+        }, { passive: true });
+      }
+
+      document.addEventListener('DOMContentLoaded', initAdScaling);
+    })();
+    </script>
+
+</head><body class="dark:bg-gray-800 dark:text-white relative flex flex-col min-h-screen"><div id="scroll-progress"></div>
+<header class="anooptube-sticky">
+    <div class="container flex max-w-6xl justify-between gap-4 flex-wrap px-6 py-4 mx-auto relative">
+        <a href="https://anooptube.in/" class="capitalize font-extrabold text-2xl flex items-center" aria-label="#anooptube home">
+            <img src="/logo.webp" alt="#anooptube" width="691" height="160" class="max-w-full anooptube-logo logo-light" />
+            <img src="/logo_dark.webp" alt="#anooptube" width="691" height="160" class="max-w-full anooptube-logo logo-dark" />
+        </a>
+
+        <button class="mobile-menu-button md:hidden" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                <line x1="4" y1="8" x2="20" y2="8" />
+                <line x1="4" y1="16" x2="20" y2="16" />
+            </svg>
+        </button>
+
+        <ul id="mobile-menu" class="mobile-menu absolute z-10 px-6 pb-6 md:p-0 top-full left-0 w-full md:w-auto md:relative hidden md:flex flex-col md:flex-row items-end md:items-center gap-4 lg:gap-7 bg-white dark:bg-gray-900">
+
+            
+            <li>
+                <a href="/"
+                  
+                  >
+                  Home
+                </a>
+            </li>
+            
+            <li>
+                <a href="/blog/"
+                  
+                  >
+                  Blogs
+                </a>
+            </li>
+            
+            <li>
+                <a href="/page/about/"
+                  
+                  >
+                  About
+                </a>
+            </li>
+            
+            <li>
+                <a href="https://anooppandikashala.github.io/"
+                  target="_blank"
+                  rel="noopener">
+                  Portfolio
+                </a>
+            </li>
+            
+
+            
+
+
+            <li class="grid place-items-center">
+                <a href="/blog/?q=" class="header-search-btn" aria-label="Search articles">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><line x1="21" y1="21" x2="15" y2="15"/></svg>
+                    <span class="md:hidden">Search</span>
+                </a>
+            </li>
+            
+            <li class="grid place-items-center">
+                <button class="toggle-dark-mode cursor-pointer opacity-60 hover:opacity-100 transition-opacity bg-transparent border-0 p-0 leading-none" id="anooptube-dark-mode-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+                </button>
+            </li>
+            
+        </ul>
+    </div>
+</header>
+<main class="flex-1">   
+
+
+
+<div class="container px-4 md:px-6 mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-6">
+    <div class="col-span-3">
+
+        <article class="prose lg:prose-lg anooptube-bg mx-auto my-8 dark:prose-dark px-2 md:px-4"><nav class="post-breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <a href="/blog/">Blog</a>
+    
+    
+    
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <span class="post-breadcrumbs-current" title="How to Run Muse Glimmer 1.5 Locally: Meta&#39;s 30B Open Model on One GPU">How to Run Muse Glimmer 1.5 Locally: Meta&#39;s 30B Open Model on One GPU</span>
+</nav>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://anooptube.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://anooptube.in/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Run Muse Glimmer 1.5 Locally: Meta's 30B Open Model on One GPU",
+      "item": "https://anooptube.in/blog/run-muse-glimmer-1-5-locally/"
+    }
+    
+  ]
+}
+</script>
+<h1 class="post-title">How to Run Muse Glimmer 1.5 Locally: Meta&#39;s 30B Open Model on One GPU</h1>
+                <p class="post-lead">Run Meta&#39;s Muse Glimmer 1.5 locally: hardware and VRAM needs, INT4 vs NVFP4, muse-inference, vLLM and SGLang setup, and what changed from 1.0.</p>
+                
+                <div class="post-meta-strip">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <rect x="4" y="5" width="16" height="16" rx="2"/>
+                            <line x1="16" y1="3" x2="16" y2="7"/>
+                            <line x1="8" y1="3" x2="8" y2="7"/>
+                            <line x1="4" y1="11" x2="20" y2="11"/>
+                        </svg>
+                        
+  
+    December 21, 2026
+  
+
+
+                    </span>
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        9 min read
+                    </span>
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/>
+                            <path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/>
+                            <line x1="3" y1="6" x2="3" y2="19"/>
+                            <line x1="12" y1="6" x2="12" y2="19"/>
+                            <line x1="21" y1="6" x2="21" y2="19"/>
+                        </svg>
+                        1714 words
+                    </span>
+                    
+                    <span class="flex items-center gap-1" id="post-view-count" style="display:none!important">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="2"/>
+                            <path d="M22 12c-2.667 4.667-6 7-10 7s-7.333-2.333-10-7c2.667-4.667 6-7 10-7s7.333 2.333 10 7"/>
+                        </svg>
+                        <span id="post-view-count-text"></span>
+                    </span>
+                    <script>
+                    (window.requestIdleCallback || function(fn){ setTimeout(fn, 200); })(function () {
+                        fetch('https://anooptube.goatcounter.com/counter/' + encodeURIComponent(window.location.pathname) + '.json')
+                            .then(function (r) { return r.ok ? r.json() : null; })
+                            .then(function (d) {
+                                if (d && parseInt(d.count, 10) > 0) {
+                                    document.getElementById('post-view-count-text').textContent = d.count + ' views';
+                                    document.getElementById('post-view-count').style.removeProperty('display');
+                                }
+                            })
+                            .catch(function () {});
+                    });
+                    </script>
+                    
+                      
+                </div>
+                
+                
+                <figure class="post-hero">
+                    <img src="/thumbs/muse-glimmer-1-5-local.webp" alt="How to Run Muse Glimmer 1.5 Locally: Meta&#39;s 30B Open Model on One GPU" fetchpriority="high" decoding="async" width="1536" height="1024" />
+                </figure>
+                
+                <div id="ad-post-top" class="ad-container"></div>
+                <script>
+                window.addEventListener('load', function () {
+                    window.atOptions = {
+                        'key': '502480a173cea121c3fa59819e26fc88',
+                        'format': 'iframe',
+                        'height': 90,
+                        'width': 728,
+                        'params': {}
+                    };
+                    var s = document.createElement('script');
+                    s.type = 'text/javascript';
+                    s.src = '//www.highperformanceformat.com/502480a173cea121c3fa59819e26fc88/invoke.js';
+                    document.getElementById('ad-post-top').appendChild(s);
+                });
+                </script>
+
+
+
+                <details class="toc-mobile lg:hidden">
+                    <summary>On this page</summary>
+                    <nav >
+  <ul>
+    <li><a href="#what-is-muse-glimmer-15">What Is Muse Glimmer 1.5?</a>
+      <ul>
+        <li><a href="#what-changed-in-muse-glimmer-15-vs-10">What changed in Muse Glimmer 1.5 vs 1.0</a></li>
+      </ul>
+    </li>
+    <li><a href="#muse-glimmer-15-benchmarks-meta-self-reported">Muse Glimmer 1.5 Benchmarks (Meta Self-Reported)</a></li>
+    <li><a href="#muse-glimmer-hardware-and-vram-requirements">Muse Glimmer Hardware and VRAM Requirements</a>
+      <ul>
+        <li><a href="#int4-vs-nvfp4-which-muse-glimmer-version-should-you-use">INT4 vs NVFP4: which Muse Glimmer version should you use?</a></li>
+      </ul>
+    </li>
+    <li><a href="#how-to-run-muse-glimmer-15-with-muse-inference">How to Run Muse Glimmer 1.5 with muse-inference</a></li>
+    <li><a href="#run-muse-glimmer-15-with-vllm-sglang-or-docker">Run Muse Glimmer 1.5 with vLLM, SGLang or Docker</a>
+      <ul>
+        <li><a href="#vllm">vLLM</a></li>
+        <li><a href="#sglang">SGLang</a></li>
+        <li><a href="#docker-model-runner">Docker Model Runner</a></li>
+        <li><a href="#hugging-face-transformers">Hugging Face Transformers</a></li>
+        <li><a href="#what-about-ollama-lm-studio-and-llamacpp">What about Ollama, LM Studio and llama.cpp?</a></li>
+      </ul>
+    </li>
+    <li><a href="#recommended-settings-sampling-and-reasoning-effort">Recommended Settings: Sampling and Reasoning Effort</a></li>
+    <li><a href="#muse-glimmer-15-speed-how-fast-is-it-on-one-gpu">Muse Glimmer 1.5 Speed: How Fast Is It on One GPU?</a></li>
+    <li><a href="#using-muse-glimmer-as-a-local-coding-agent">Using Muse Glimmer as a Local Coding Agent</a></li>
+    <li><a href="#muse-glimmer-15-faq">Muse Glimmer 1.5 FAQ</a>
+      <ul>
+        <li><a href="#can-i-run-muse-glimmer-15-on-a-16-gb-gpu">Can I run Muse Glimmer 1.5 on a 16 GB GPU?</a></li>
+        <li><a href="#is-muse-glimmer-15-open-source">Is Muse Glimmer 1.5 open source?</a></li>
+        <li><a href="#does-muse-glimmer-run-on-a-mac">Does Muse Glimmer run on a Mac?</a></li>
+        <li><a href="#should-i-use-int4-or-nvfp4">Should I use INT4 or NVFP4?</a></li>
+        <li><a href="#is-the-datacamp-tutorial-for-muse-glimmer-15">Is the DataCamp tutorial for Muse Glimmer 1.5?</a></li>
+      </ul>
+    </li>
+    <li><a href="#final-thoughts">Final Thoughts</a></li>
+    <li><a href="#further-reading">Further Reading</a></li>
+  </ul>
+</nav>
+                </details>
+                
+                <p>Every few months a new open model shows up that makes me want to clear space on my SSD. On 18 December 2026 it was <strong>Muse Glimmer 1.5</strong>, Meta&rsquo;s 30B open-weight model that&rsquo;s designed to run on a single consumer GPU, with an Apache 2.0 license and a 1M+ token context window.</p>
+<p>I&rsquo;ve written about <a href="/blog/run-local-llm-ollama/">running local LLMs with Ollama</a>
+ and <a href="/blog/run-gemma-4-locally/">Gemma 4 on your own hardware</a>
+ before. This post does the same for Muse Glimmer 1.5: what the model is, what hardware you need, which quantized version to pick, and how to run it with the tools Meta officially documents. One warning up front: a lot of &ldquo;how to run Muse Glimmer&rdquo; tutorials online are about <strong>version 1.0</strong> from August. I&rsquo;ll point out where the details differ.</p>
+<h2 id="what-is-muse-glimmer-15">What Is Muse Glimmer 1.5?</h2>
+<p>Muse Glimmer 1.5 is an open-weight model from Meta, released on 18 December 2026. The first Muse Glimmer came out on 10 August 2026, and 1.5 keeps the <strong>same architecture</strong> while improving agentic and coding ability.</p>
+<p>The key facts from Meta&rsquo;s blog and the Hugging Face model card:</p>
+<ul>
+<li><strong>Size</strong>: about 30B parameters (the card says ~29.6B total, including the vision encoder).</li>
+<li><strong>Architecture</strong>: a <strong>dense</strong> transformer, not mixture-of-experts, so every parameter is active for every token. Plus a frozen ~1.8B vision encoder.</li>
+<li><strong>Inputs</strong>: text, images and video. Output is text only. No audio.</li>
+<li><strong>Context</strong>: 1M+ tokens.</li>
+<li><strong>License</strong>: Apache 2.0 for weights and artifacts, plus a separate usage policy.</li>
+<li><strong>Knowledge cutoff</strong>: 28 February 2026.</li>
+</ul>
+<p>For the architecture fans, the card lists 52 layers, a hidden size of 6656, grouped-query attention with 32 query heads and 2 KV heads, and a local/global attention pattern with a 2048-token sliding window. That small number of KV heads is part of why a huge context fits in consumer memory.</p>
+<h3 id="what-changed-in-muse-glimmer-15-vs-10">What changed in Muse Glimmer 1.5 vs 1.0</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Muse Glimmer 1.0 (Aug 2026)</th>
+<th>Muse Glimmer 1.5 (Dec 2026)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Architecture</td>
+<td>30B dense, multimodal</td>
+<td>Same</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>~120K to 131K</td>
+<td>1M+</td>
+</tr>
+<tr>
+<td>Inputs</td>
+<td>Text, images</td>
+<td>Text, images, video</td>
+</tr>
+<tr>
+<td>4-bit versions</td>
+<td>K-Quant-Dynamic, K-Quant-17GB</td>
+<td>INT4, NVFP4</td>
+</tr>
+<tr>
+<td>Reasoning effort</td>
+<td>—</td>
+<td>low / medium / high / xhigh</td>
+</tr>
+<tr>
+<td>Runtime</td>
+<td>llama.cpp and others</td>
+<td>New <code>muse-inference</code> package</td>
+</tr>
+</tbody>
+</table>
+<p>Meta also says 1.5 produces shorter reasoning traces and uses fewer tool calls, and it ships <strong>DFlash-2 drafters</strong>, small ~2.8B draft models for speculative decoding that speed up generation.</p>
+<p><picture><source srcset="/blogs-images/muse-glimmer-overview.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/muse-glimmer-overview.jpg" alt="Muse Glimmer 1.5 overview: 30B dense multimodal model with text, image and video input, 1M context, Apache 2.0 license and INT4 or NVFP4 versions for one GPU"></picture></p>
+<h2 id="muse-glimmer-15-benchmarks-meta-self-reported">Muse Glimmer 1.5 Benchmarks (Meta Self-Reported)</h2>
+<p>Meta publishes a big benchmark table comparing 1.5 (at <code>xhigh</code> reasoning effort) with 1.0 (at <code>high</code>). These are <strong>self-reported by Meta</strong> and many are run through Artificial Analysis, so treat them as a guide until independent testing catches up. A few highlights:</p>
+<table>
+<thead>
+<tr>
+<th>Benchmark</th>
+<th>1.0</th>
+<th>1.5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DeepSWE v1.1 (coding)</td>
+<td>4.4</td>
+<td>74.1</td>
+</tr>
+<tr>
+<td>Terminal-Bench 4.1</td>
+<td>0.5</td>
+<td>34.9</td>
+</tr>
+<tr>
+<td>OSWorld v2.1 (computer use)</td>
+<td>1.9</td>
+<td>32.1</td>
+</tr>
+<tr>
+<td>VideoMME v2</td>
+<td>52.3</td>
+<td>66.0</td>
+</tr>
+<tr>
+<td>MMMU Pro</td>
+<td>74</td>
+<td>80</td>
+</tr>
+</tbody>
+</table>
+<p>The coding jump is the headline. On DeepSWE, Meta&rsquo;s table also lists Qwen4-35B-A3B at 63.0 and Qwen 3.8-27B at 49.1, so 1.5 claims the lead among models in its size class. It&rsquo;s not best at everything though: on ScreenSpot Pro, Inkling 2 Mini scores higher. Benchmarks rarely tell the whole story for your own workload, so test it on real tasks.</p>
+<h2 id="muse-glimmer-hardware-and-vram-requirements">Muse Glimmer Hardware and VRAM Requirements</h2>
+<p>Here&rsquo;s the good news and the bad news. The good news: a 4-bit Muse Glimmer 1.5 runs on <strong>one GPU</strong>. The bad news: that GPU needs <strong>24 GB of VRAM</strong> or more. Mainstream 8, 12 and 16 GB cards won&rsquo;t cut it.</p>
+<p>According to the Hugging Face card:</p>
+<ul>
+<li>Weights plus a full 1M-token KV cache take about <strong>22.1 GiB with INT4</strong> and <strong>21.8 GiB with NVFP4</strong>, not counting roughly 2.5 to 3.5 GiB of runtime buffers.</li>
+<li><strong>24 GB GPUs</strong> fit a 512K context, or 1M if you offload the vision encoder to the CPU.</li>
+<li><strong>32 GB</strong> devices have more headroom.</li>
+</ul>
+<p>Hardware the card lists for the 4-bit model:</p>
+<table>
+<thead>
+<tr>
+<th>Memory</th>
+<th>Example devices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>24 GB</td>
+<td>RTX 4090, Radeon RX 7900 XTX, Intel Arc Pro B60</td>
+</tr>
+<tr>
+<td>32 GB</td>
+<td>RTX 5090, Radeon AI PRO R9700, Intel Arc Pro B70, Mac M4/M5</td>
+</tr>
+</tbody>
+</table>
+<p>Meta&rsquo;s blog adds that 32 GB of memory is enough for a million tokens of context with 4-bit KV-cache quantization. Full BF16 precision is a different story: you&rsquo;d need a workstation or server GPU.</p>
+<h3 id="int4-vs-nvfp4-which-muse-glimmer-version-should-you-use">INT4 vs NVFP4: which Muse Glimmer version should you use?</h3>
+<p>Meta ships two 4-bit checkpoints, both trained with quantization-aware distillation:</p>
+<ul>
+<li><strong>INT4</strong> (INT4 weights, INT8 activations): for Apple Silicon, pre-Blackwell NVIDIA cards like the RTX 4090 and A100, AMD, Intel and CPUs. Average quality loss vs BF16 across 16 benchmarks: <strong>2.0%</strong>.</li>
+<li><strong>NVFP4</strong>: for NVIDIA <strong>Blackwell</strong> GPUs only (RTX 50-series and newer). Average loss: <strong>1.3%</strong>.</li>
+</ul>
+<p>The rule is simple: RTX 5090 or newer, use NVFP4. Anything else, use INT4. Both have matching DFlash-2 drafters.</p>
+<p><picture><source srcset="/blogs-images/muse-glimmer-vram-int4-nvfp4.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/muse-glimmer-vram-int4-nvfp4.jpg" alt="Muse Glimmer 1.5 VRAM requirements: INT4 for Apple Silicon, RTX 4090, AMD and Intel, NVFP4 for Blackwell RTX 50 series, 24 GB minimum and context limits"></picture></p>
+<h2 id="how-to-run-muse-glimmer-15-with-muse-inference">How to Run Muse Glimmer 1.5 with muse-inference</h2>
+<p>Meta released a new runtime package, <strong>muse-inference</strong>, alongside 1.5. It&rsquo;s the simplest officially documented path. The blog uses <a href="/blog/uv-python-package-manager-tutorial/">uv</a>
+ to set it up:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">uv venv --python 3.12 .venv
+<span style="color:#8be9fd;font-style:italic">source</span> .venv/bin/activate
+uv pip install muse-inference
+muse-inference pull glimmer_1_5
+muse-inference serve
+</code></pre></div><p><code>pull</code> downloads the model and <code>serve</code> starts a local server. Check the <a href="https://github.com/meta-models/muse-inference" target="_blank" rel="noopener">muse-inference repo</a>
+ for the server&rsquo;s port, API and which checkpoint it pulls before wiring it into other tools.</p>
+<h2 id="run-muse-glimmer-15-with-vllm-sglang-or-docker">Run Muse Glimmer 1.5 with vLLM, SGLang or Docker</h2>
+<p>The Hugging Face card also documents several standard serving stacks. These are better if you already run models in production or want an OpenAI-compatible endpoint.</p>
+<h3 id="vllm">vLLM</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">pip install vllm
+vllm serve <span style="color:#f1fa8c">&#34;meta-models/Muse-Glimmer-1.5-30B&#34;</span>
+</code></pre></div><h3 id="sglang">SGLang</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">pip install sglang
+python3 -m sglang.launch_server --model-path <span style="color:#f1fa8c">&#34;meta-models/Muse-Glimmer-1.5-30B&#34;</span> --host 0.0.0.0 --port <span style="color:#bd93f9">30000</span>
+</code></pre></div><p>There&rsquo;s also a <code>lmsysorg/sglang:latest</code> Docker image if you&rsquo;d rather not install SGLang locally.</p>
+<h3 id="docker-model-runner">Docker Model Runner</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">docker model run hf.co/meta-models/Muse-Glimmer-1.5-30B
+</code></pre></div><h3 id="hugging-face-transformers">Hugging Face Transformers</h3>
+<p>For experiments in Python:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">pip install -U transformers accelerate
+</code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#ff79c6">from</span> transformers <span style="color:#ff79c6">import</span> AutoModelForMultimodalLM
+
+model <span style="color:#ff79c6">=</span> AutoModelForMultimodalLM<span style="color:#ff79c6">.</span>from_pretrained(
+    <span style="color:#f1fa8c">&#34;meta-models/Muse-Glimmer-1.5-30B&#34;</span>, device_map<span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;auto&#34;</span>
+)
+</code></pre></div><p>Note that <code>meta-models/Muse-Glimmer-1.5-30B</code> is the full-precision BF16 repo. For a single consumer GPU, pick one of the 4-bit variants from the <a href="https://huggingface.co/collections/meta-models/muse-glimmer-15" target="_blank" rel="noopener">Muse Glimmer 1.5 collection</a>
+ on Hugging Face.</p>
+<h3 id="what-about-ollama-lm-studio-and-llamacpp">What about Ollama, LM Studio and llama.cpp?</h3>
+<p>This is where I&rsquo;d be careful. Meta&rsquo;s blog says 1.5 is &ldquo;supported across a variety of runtimes, including llama.cpp and ExecuTorch&rdquo;, and the Hugging Face page lists community quantizations for llama.cpp, Ollama, LM Studio and Jan. But the model card also says that until native 1.5 support lands in upstream engines, you should follow its Getting Started guide.</p>
+<p>So as of 20 December 2026, I wouldn&rsquo;t trust a random <code>ollama pull</code> tag or GGUF file name you find in a blog post, especially since most of the existing tutorials are for 1.0 and use 1.0&rsquo;s file names. Check the official collection and the GETTING_STARTED guide on the model page first.</p>
+<h2 id="recommended-settings-sampling-and-reasoning-effort">Recommended Settings: Sampling and Reasoning Effort</h2>
+<p>The card recommends these sampling settings:</p>
+<ul>
+<li><code>temperature</code>: 1.0</li>
+<li><code>top_p</code>: 0.95</li>
+<li><code>top_k</code>: 64</li>
+</ul>
+<p>Muse Glimmer 1.5 also has a <strong>reasoning effort</strong> setting with four levels: <code>low</code>, <code>medium</code>, <code>high</code> and <code>xhigh</code>. The default is <code>xhigh</code>, which gives the best benchmark scores but also produces the most thinking tokens. You set it with <code>reasoning_effort</code>, or through <code>chat_template_kwargs={&quot;reasoning_effort&quot;: ...}</code> in OpenAI-style clients.</p>
+<p>For quick chat or autocomplete-style tasks, I&rsquo;d start at <code>low</code> or <code>medium</code>. Save <code>xhigh</code> for hard coding and agent tasks where you&rsquo;re happy to wait.</p>
+<h2 id="muse-glimmer-15-speed-how-fast-is-it-on-one-gpu">Muse Glimmer 1.5 Speed: How Fast Is It on One GPU?</h2>
+<p>Meta&rsquo;s blog includes decode speed measured at batch size 1 with DFlash-2 speculative decoding:</p>
+<table>
+<thead>
+<tr>
+<th>Hardware</th>
+<th>Tokens/sec (short prompt)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RTX 5090, INT4</td>
+<td>~272</td>
+</tr>
+<tr>
+<td>RTX 5090, NVFP4</td>
+<td>~259</td>
+</tr>
+<tr>
+<td>NVIDIA A100</td>
+<td>~219</td>
+</tr>
+<tr>
+<td>AMD MI300X</td>
+<td>~160</td>
+</tr>
+<tr>
+<td>Apple M5 Max</td>
+<td>~56</td>
+</tr>
+</tbody>
+</table>
+<p>With a 128K-token input, the RTX 5090 (NVFP4) still does about 162 tokens/sec and the M5 Max about 46. These are Meta&rsquo;s numbers on its own setup, so expect your results to vary. You may also see NVIDIA quoting &ldquo;20K tokens/sec&rdquo;: that&rsquo;s batched throughput on data-center Blackwell Ultra hardware, not what you&rsquo;ll see on a desktop.</p>
+<p><picture><source srcset="/blogs-images/muse-glimmer-run-locally-paths.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/muse-glimmer-run-locally-paths.jpg" alt="Muse Glimmer 1.5 local setup paths: muse-inference, vLLM, SGLang, Docker Model Runner and Transformers, with Meta-reported tokens per second on RTX 5090, A100 and Apple M5 Max"></picture></p>
+<h2 id="using-muse-glimmer-as-a-local-coding-agent">Using Muse Glimmer as a Local Coding Agent</h2>
+<p>The 1.5 release is clearly aimed at agents: Meta&rsquo;s blog focuses on local agentic workflows and coding. Since vLLM and SGLang expose OpenAI-compatible endpoints, you can point most coding agents and editor plugins that support a custom OpenAI base URL at your local server. That gives you a coding assistant where your code never leaves your machine, which matters for proprietary projects.</p>
+<p>A few practical tips:</p>
+<ul>
+<li>Start the server with a context size you actually need. A 1M context is impressive, but smaller contexts leave more VRAM for speed.</li>
+<li>Use a lower reasoning effort for fast edits and <code>high</code> or <code>xhigh</code> for multi-step tasks.</li>
+<li>Compare it with the hosted models you already use on a few real tasks from your codebase before switching. My <a href="/blog/best-ai-coding-assistants-2026/">comparison of AI coding assistants</a>
+ covers what to look for.</li>
+</ul>
+<h2 id="muse-glimmer-15-faq">Muse Glimmer 1.5 FAQ</h2>
+<h3 id="can-i-run-muse-glimmer-15-on-a-16-gb-gpu">Can I run Muse Glimmer 1.5 on a 16 GB GPU?</h3>
+<p>Not comfortably. The 4-bit weights plus KV cache need around 22 GiB, so 24 GB is the practical minimum. You can use system or unified memory, but expect it to be much slower.</p>
+<h3 id="is-muse-glimmer-15-open-source">Is Muse Glimmer 1.5 open source?</h3>
+<p>The weights are released under Apache 2.0, which allows commercial use, alongside a separate usage policy.</p>
+<h3 id="does-muse-glimmer-run-on-a-mac">Does Muse Glimmer run on a Mac?</h3>
+<p>Yes. The INT4 version targets Apple Silicon, and Meta benchmarks an M5 Max. A Mac with 32 GB of unified memory is listed in the hardware table.</p>
+<h3 id="should-i-use-int4-or-nvfp4">Should I use INT4 or NVFP4?</h3>
+<p>NVFP4 on NVIDIA Blackwell GPUs (RTX 50-series and newer), INT4 everywhere else.</p>
+<h3 id="is-the-datacamp-tutorial-for-muse-glimmer-15">Is the DataCamp tutorial for Muse Glimmer 1.5?</h3>
+<p>The popular DataCamp tutorial was written for 1.0 in August 2026. The model family is the same, but file names, quantization types and context limits changed in 1.5.</p>
+<h2 id="final-thoughts">Final Thoughts</h2>
+<p>On paper, Muse Glimmer 1.5 is one of the most capable open models that genuinely targets one consumer GPU, and the Apache 2.0 license makes it easy to use at work. Meta&rsquo;s benchmarks still need independent confirmation, and the 24 GB VRAM floor is real though, and the tooling for 1.5 is still catching up. For now, muse-inference, vLLM and SGLang are the safe, documented paths.</p>
+<p>If you have a 24 GB card or a 32 GB Mac, it&rsquo;s worth an evening. Just double-check that the tutorial you&rsquo;re following is actually for 1.5.</p>
+<h2 id="further-reading">Further Reading</h2>
+<ul>
+<li><a href="https://research.meta.ai/blog/muse-glimmer-1-5" target="_blank" rel="noopener">Meta: Muse Glimmer 1.5</a>
+</li>
+<li><a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B" target="_blank" rel="noopener">Hugging Face: Muse-Glimmer-1.5-30B model card</a>
+</li>
+<li><a href="https://developer.nvidia.com/blog/run-local-agentic-ai-workflows-with-metas-muse-glimmer-on-nvidia/" target="_blank" rel="noopener">NVIDIA: Run local agentic AI workflows with Muse Glimmer</a>
+</li>
+<li><a href="https://www.notebookcheck.net/Meta-Muse-Glimmer-runs-offline-on-one-GPU-but-needs-24-GB-VRAM.1365512.0.html" target="_blank" rel="noopener">Notebookcheck: Muse Glimmer runs offline on one GPU but needs 24 GB VRAM</a>
+</li>
+</ul>
+<div class="post-share-strip">
+    <span class="post-share-label">Share</span>
+
+    
+    <button id="post-copy-btn" class="post-share-btn" onclick="postCopyLink(this)" title="Copy link to clipboard">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+            <path d="M10 13a5 5 0 0 0 7.54 .54l3 -3a5 5 0 0 0 -7.07 -7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0 -7.54 -.54l-3 3a5 5 0 0 0 7.07 7.07l1.71 -1.71"/>
+        </svg>
+        <span id="post-copy-label">Copy link</span>
+    </button>
+
+    
+    <a href="https://twitter.com/intent/tweet?text=How&#43;to&#43;Run&#43;Muse&#43;Glimmer&#43;1.5&#43;Locally%3A&#43;Meta%27s&#43;30B&#43;Open&#43;Model&#43;on&#43;One&#43;GPU&url=https%3A%2F%2Fanooptube.in%2Fblog%2Frun-muse-glimmer-1-5-locally%2F"
+       target="_blank" rel="noopener" class="post-share-btn" title="Share on X / Twitter">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        X / Twitter
+    </a>
+
+    
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fanooptube.in%2Fblog%2Frun-muse-glimmer-1-5-locally%2F"
+       target="_blank" rel="noopener" class="post-share-btn" title="Share on LinkedIn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        LinkedIn
+    </a>
+</div>
+
+<script>
+function postCopyLink(btn) {
+    navigator.clipboard.writeText(window.location.href).then(function () {
+        var label = document.getElementById('post-copy-label');
+        btn.classList.add('share-copied');
+        label.textContent = 'Copied!';
+        setTimeout(function () {
+            btn.classList.remove('share-copied');
+            label.textContent = 'Copy link';
+        }, 2000);
+    });
+}
+</script>
+
+
+
+</article>
+
+
+    </div>
+
+    
+    <div class="hidden lg:block lg:col-span-1">
+
+        
+        <div class="toc-widget">
+            <div class="toc-widget-header">
+                <span class="toc-widget-title anooptube-blogtitle-fontFamily-Michroma">Contents</span>
+                <div class="toc-widget-line"></div>
+            </div>
+            <nav id="TableOfContents">
+  <ul>
+    <li><a href="#what-is-muse-glimmer-15">What Is Muse Glimmer 1.5?</a>
+      <ul>
+        <li><a href="#what-changed-in-muse-glimmer-15-vs-10">What changed in Muse Glimmer 1.5 vs 1.0</a></li>
+      </ul>
+    </li>
+    <li><a href="#muse-glimmer-15-benchmarks-meta-self-reported">Muse Glimmer 1.5 Benchmarks (Meta Self-Reported)</a></li>
+    <li><a href="#muse-glimmer-hardware-and-vram-requirements">Muse Glimmer Hardware and VRAM Requirements</a>
+      <ul>
+        <li><a href="#int4-vs-nvfp4-which-muse-glimmer-version-should-you-use">INT4 vs NVFP4: which Muse Glimmer version should you use?</a></li>
+      </ul>
+    </li>
+    <li><a href="#how-to-run-muse-glimmer-15-with-muse-inference">How to Run Muse Glimmer 1.5 with muse-inference</a></li>
+    <li><a href="#run-muse-glimmer-15-with-vllm-sglang-or-docker">Run Muse Glimmer 1.5 with vLLM, SGLang or Docker</a>
+      <ul>
+        <li><a href="#vllm">vLLM</a></li>
+        <li><a href="#sglang">SGLang</a></li>
+        <li><a href="#docker-model-runner">Docker Model Runner</a></li>
+        <li><a href="#hugging-face-transformers">Hugging Face Transformers</a></li>
+        <li><a href="#what-about-ollama-lm-studio-and-llamacpp">What about Ollama, LM Studio and llama.cpp?</a></li>
+      </ul>
+    </li>
+    <li><a href="#recommended-settings-sampling-and-reasoning-effort">Recommended Settings: Sampling and Reasoning Effort</a></li>
+    <li><a href="#muse-glimmer-15-speed-how-fast-is-it-on-one-gpu">Muse Glimmer 1.5 Speed: How Fast Is It on One GPU?</a></li>
+    <li><a href="#using-muse-glimmer-as-a-local-coding-agent">Using Muse Glimmer as a Local Coding Agent</a></li>
+    <li><a href="#muse-glimmer-15-faq">Muse Glimmer 1.5 FAQ</a>
+      <ul>
+        <li><a href="#can-i-run-muse-glimmer-15-on-a-16-gb-gpu">Can I run Muse Glimmer 1.5 on a 16 GB GPU?</a></li>
+        <li><a href="#is-muse-glimmer-15-open-source">Is Muse Glimmer 1.5 open source?</a></li>
+        <li><a href="#does-muse-glimmer-run-on-a-mac">Does Muse Glimmer run on a Mac?</a></li>
+        <li><a href="#should-i-use-int4-or-nvfp4">Should I use INT4 or NVFP4?</a></li>
+        <li><a href="#is-the-datacamp-tutorial-for-muse-glimmer-15">Is the DataCamp tutorial for Muse Glimmer 1.5?</a></li>
+      </ul>
+    </li>
+    <li><a href="#final-thoughts">Final Thoughts</a></li>
+    <li><a href="#further-reading">Further Reading</a></li>
+  </ul>
+</nav>
+        </div>
+        
+
+        
+        
+                
+                
+
+<div class="recent-widget">
+
+    <div class="recent-widget-header">
+        <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
+        <div class="recent-widget-line"></div>
+    </div>
+    <a href="/blog/run-muse-glimmer-1-5-locally/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/muse-glimmer-1-5-local.webp" alt="How to Run Muse Glimmer 1.5 Locally: Meta&#39;s 30B Open Model on One GPU" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">How to Run Muse Glimmer 1.5 Locally: Meta&#39;s 30B Open Model on One GPU</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 21, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/orjson-vulnerabilities-check-and-migrate/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/orjson-vulnerabilities-migration.webp" alt="orjson Vulnerabilities: How to Check If Your Python App Is Affected and Migrate" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">orjson Vulnerabilities: How to Check If Your Python App Is Affected and Migrate</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 21, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/rattle-programming-language-anthropic/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/rattle-programming-language.webp" alt="Rattle Programming Language: Anthropic&#39;s Rust-Like Language That Proves Code Down to x86" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Rattle Programming Language: Anthropic&#39;s Rust-Like Language That Proves Code Down to x86</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 20, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/cpp-strategy-design-pattern/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/cpp-strategy-design-pattern.webp" alt="Strategy Design Pattern in C&#43;&#43;: Classic, std::function and Template Versions" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Strategy Design Pattern in C&#43;&#43;: Classic, std::function and Template Versions</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 20, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/uv-python-package-manager-tutorial/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/uv-python-package-manager-tutorial.webp" alt="uv Python Tutorial: Replace pip, venv and pyenv with One Fast Tool" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">uv Python Tutorial: Replace pip, venv and pyenv with One Fast Tool</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 19, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+
+</div>
+
+<div class="ad-container">
+<script type="text/javascript">
+    atOptions = {
+        'key' : '7bcf1a30bafb5e9c097af1c911fd1119',
+        'format' : 'iframe',
+        'height' : 250,
+        'width' : 300,
+        'params' : {}
+    };
+</script>
+<script async type="text/javascript" src="//www.highperformanceformat.com/7bcf1a30bafb5e9c097af1c911fd1119/invoke.js"></script>
+</div>
+
+            
+        
+
+    </div>
+
+</div>
+
+<script>
+(function () {
+    var tocLinks = document.querySelectorAll('.toc-widget #TableOfContents a');
+    if (!tocLinks.length) return;
+
+    var headings = [];
+    tocLinks.forEach(function (link) {
+        var id = decodeURIComponent(link.getAttribute('href').substring(1));
+        var el = document.getElementById(id);
+        if (el) headings.push({ el: el, link: link });
+    });
+    if (!headings.length) return;
+
+    var activeLink = null;
+    function setActive(link) {
+        if (activeLink === link) return;
+        if (activeLink) activeLink.classList.remove('toc-active');
+        activeLink = link;
+        if (activeLink) {
+            activeLink.classList.add('toc-active');
+            
+            var widget = document.querySelector('.toc-widget');
+            if (widget) {
+                var linkTop = activeLink.offsetTop;
+                var widgetScroll = widget.scrollTop;
+                var widgetHeight = widget.clientHeight;
+                if (linkTop < widgetScroll + 48 || linkTop > widgetScroll + widgetHeight - 48) {
+                    widget.scrollTo({ top: linkTop - widgetHeight / 2, behavior: 'smooth' });
+                }
+            }
+        }
+    }
+
+    
+    setActive(headings[0].link);
+
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                var found = headings.find(function (h) { return h.el === entry.target; });
+                if (found) setActive(found.link);
+            }
+        });
+    }, { rootMargin: '-64px 0px -55% 0px', threshold: 0 });
+
+    headings.forEach(function (h) { observer.observe(h.el); });
+})();
+</script>
+
+
+
+
+
+<div class="container px-4 md:px-6 mx-auto max-w-6xl py-10">
+
+    <div class="section-header mb-6">
+        <h2 class="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 anooptube-blogtitle-fontFamily-Michroma anooptube-letter-spacing-for-michroma whitespace-nowrap">Keep reading</h2>
+        <div class="section-header-line"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/run-gemma-4-locally/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/gemma-4-local-2026.webp" alt="Running Gemma 4 Locally: Open-Source AI On Your Own Hardware in 2026" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 2, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/ai/" class="card-tag">ai</a>
+            
+            <a href="/tags/opensource/" class="card-tag">opensource</a>
+            
+            <a href="/tags/llm/" class="card-tag">llm</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/run-gemma-4-locally/" class="card-content-link">
+            <h3 class="card-title">Running Gemma 4 Locally: Open-Source AI On Your Own Hardware in 2026</h3>
+
+            
+            <div class="card-desc">A practical guide to running Google&#39;s Gemma 4 locally in 2026 — hardware requirements, setup with Ollama, picking the right model size, and when local AI beats an API.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        7 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/rattle-programming-language-anthropic/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/rattle-programming-language.webp" alt="Rattle Programming Language: Anthropic&#39;s Rust-Like Language That Proves Code Down to x86" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 20, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/rattle/" class="card-tag">rattle</a>
+            
+            <a href="/tags/rust/" class="card-tag">rust</a>
+            
+            <a href="/tags/formal-verification/" class="card-tag">formal verification</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/rattle-programming-language-anthropic/" class="card-content-link">
+            <h3 class="card-title">Rattle Programming Language: Anthropic&#39;s Rust-Like Language That Proves Code Down to x86</h3>
+
+            
+            <div class="card-desc">What is Rattle, Anthropic&#39;s new Rust-like, dependently typed language? Contracts, AnTT proofs, the verified x86 backend, setup steps and caveats.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        15 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/claude-opus-5-terminal-ai-agents/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/claude-opus-5-agents-2026.webp" alt="Claude Opus 5 and Terminal AI Agents: What Changed for Coding in 2026" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Nov 29, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/ai/" class="card-tag">ai</a>
+            
+            <a href="/tags/claude/" class="card-tag">claude</a>
+            
+            <a href="/tags/coding-agents/" class="card-tag">coding agents</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/claude-opus-5-terminal-ai-agents/" class="card-content-link">
+            <h3 class="card-title">Claude Opus 5 and Terminal AI Agents: What Changed for Coding in 2026</h3>
+
+            
+            <div class="card-desc">Claude Opus 5 landed at half the flagship price and Claude Code shipped a built-in security scanner. Here&#39;s what actually changed for terminal-first AI coding agents in 2026.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        8 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/run-local-llm-ollama/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/local_llm_ollama.webp" alt="How to Run a Local LLM in 2026: Ollama, Hardware Requirements, and Picking the Right Model" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Aug 18, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/ai/" class="card-tag">ai</a>
+            
+            <a href="/tags/linux/" class="card-tag">linux</a>
+            
+            <a href="/tags/llm/" class="card-tag">llm</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/run-local-llm-ollama/" class="card-content-link">
+            <h3 class="card-title">How to Run a Local LLM in 2026: Ollama, Hardware Requirements, and Picking the Right Model</h3>
+
+            
+            <div class="card-desc">A practical 2026 guide to running local LLMs with Ollama — hardware requirements, VRAM math, and how to pick the right model for your laptop or GPU.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        10 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/what-is-mcp-model-context-protocol/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/mcp-explainer.webp" alt="What Is MCP (Model Context Protocol) and Why It Became AI&#39;s Most Important Protocol in 2026" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Aug 18, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/ai/" class="card-tag">ai</a>
+            
+            <a href="/tags/mcp/" class="card-tag">mcp</a>
+            
+            <a href="/tags/llm/" class="card-tag">llm</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/what-is-mcp-model-context-protocol/" class="card-content-link">
+            <h3 class="card-title">What Is MCP (Model Context Protocol) and Why It Became AI&#39;s Most Important Protocol in 2026</h3>
+
+            
+            <div class="card-desc">MCP explained plainly: what the Model Context Protocol is, how it connects AI models to real data and tools, and why it became the standard every major AI product adopted.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        10 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/openclaw-open-source-ai/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/openclaw_github_stars.webp" alt="OpenClaw: The Open-Source Project That Exploded to 200K&#43; GitHub Stars in 2026" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Aug 18, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/ai/" class="card-tag">ai</a>
+            
+            <a href="/tags/opensource/" class="card-tag">opensource</a>
+            
+            <a href="/tags/automation/" class="card-tag">automation</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/openclaw-open-source-ai/" class="card-content-link">
+            <h3 class="card-title">OpenClaw: The Open-Source Project That Exploded to 200K&#43; GitHub Stars in 2026</h3>
+
+            
+            <div class="card-desc">OpenClaw went from 9,000 to 60,000 GitHub stars in days and has since passed 210,000 — here&#39;s what the open-source project actually does and why it went viral.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        10 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+
+    </div>
+
+</div>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "inLanguage": "en-us",
+  "wordCount":  1714 ,
+  "keywords": "ai, llm, local llm, muse glimmer, opensource",
+  
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://anooptube.in/blog/run-muse-glimmer-1-5-locally/"
+  },
+  "headline": "How to Run Muse Glimmer 1.5 Locally: Meta's 30B Open Model on One GPU",
+  "description": "Run Meta's Muse Glimmer 1.5 locally: hardware and VRAM needs, INT4 vs NVFP4, muse-inference, vLLM and SGLang setup, and what changed from 1.0.",
+  "datePublished": "2026-12-21T17:00:00\u002b05:30",
+  "dateModified": "2026-12-21T17:00:00\u002b05:30",
+  "author": {
+    "@type": "Person",
+    "@id": "https://anooptube.in/#person",
+    "name": "ANOOP P",
+    "url": "https://anooptube.in/page/about/",
+    "sameAs": [
+      "https://www.youtube.com/anooptube",
+      "https://github.com/Anooppandikashala",
+      "https://www.linkedin.com/in/anooppandikashala/"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "#anooptube",
+    "url": "https://anooptube.in/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://anooptube.in/logo.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://anooptube.in/thumbs/muse-glimmer-1-5-local.webp",
+    "width":  1536 ,
+    "height":  1024 
+  },
+  "url": "https://anooptube.in/blog/run-muse-glimmer-1-5-locally/"
+}
+</script>
+
+
+
+
+    </main>
+<footer class="site-footer mt-12">
+    <div class="container mx-auto max-w-6xl px-6 pt-12 pb-8 grid gap-10 md:grid-cols-4">
+        <div class="md:col-span-2">
+            <a href="https://anooptube.in/" class="inline-block mb-3" aria-label="#anooptube home">
+                <img src="/logo.webp" alt="#anooptube" width="691" height="160" loading="lazy" class="footer-logo logo-light" />
+                <img src="/logo_dark.webp" alt="#anooptube" width="691" height="160" loading="lazy" class="footer-logo logo-dark" />
+            </a>
+            <p class="footer-blurb">Practical programming tutorials on C&#43;&#43;, Python, Flutter, Android, Linux, PostgreSQL, Rust and software design, with free video lessons on YouTube.</p>
+            <ul class="footer-social">
+                <li><a href="https://www.youtube.com/anooptube" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a></li>
+                <li><a href="https://github.com/Anooppandikashala" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a></li>
+                <li><a href="https://www.linkedin.com/in/anooppandikashala/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a></li>
+                <li><a href="https://www.instagram.com/anoop_p_krishnan/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+                <li><a href="https://anooppandikashala.github.io/anoop/" target="_blank" rel="noopener" aria-label="Portfolio"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></a></li>
+                <li><a href="https://www.buymeacoffee.com/anoopp" target="_blank" rel="noopener" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg></a></li>
+            </ul>
+        </div>
+        <nav aria-label="Topics">
+            <h2 class="footer-head">Topics</h2>
+            <ul class="footer-links">
+                
+                <li><a href="/playlists/basics-of-cpp-development/">Basics of CPP Development</a></li>
+                
+                <li><a href="/playlists/python/">Python</a></li>
+                
+                <li><a href="/playlists/linux/">Linux</a></li>
+                
+                <li><a href="/playlists/flutter/">Flutter</a></li>
+                
+                <li><a href="/playlists/android/">Android</a></li>
+                
+                <li><a href="/playlists/modern-cpp-and-systems-programming/">Modern CPP and Systems Programming</a></li>
+                
+                <li><a href="/playlists/postgresql/">PostgreSQL</a></li>
+                
+            </ul>
+        </nav>
+        <nav aria-label="Site">
+            <h2 class="footer-head">Site</h2>
+            <ul class="footer-links">
+                <li><a href="/blog/">All articles</a></li>
+                <li><a href="/tags/">Tags</a></li>
+                <li><a href="/page/about/#projects">Projects</a></li>
+                <li><a href="/page/about/">About</a></li>
+                <li><a href="https://anooptube.in/privacy/">Privacy Policy</a></li>
+                <li><a href="/index.xml">RSS feed</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="footer-bottom">
+        <div class="container mx-auto max-w-6xl px-6 py-5 text-sm">
+            Copyright © 2026 - #anooptube · All rights reserved
+        </div>
+    </div>
+</footer>
+
+<div class="search-ui absolute top-4 left-0 w-full h-full bg-white dark:bg-gray-800 hidden">
+  <div class="container max-w-3xl mx-auto p-12">
+    <div class="relative">
+      <div class="my-4 text-center text-2xl font-bold">Search</div>
+
+      <button class="p-2 absolute right-0 top-0 cursor-pointer close-search bg-transparent border-0" aria-label="Close search">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"
+          stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <label for="search-query" class="sr-only">Search posts</label>
+    <input id="search-query" type="search" class="py-2 px-3 w-full anooptube-corner-rad dark:text-black border dark:border-transparent"
+      placeholder="Enter search query" />
+
+    <div class="search-results text-lg font-medium my-4 hidden">Results</div>
+    <ul class="search-list my-2">
+
+    </ul>
+
+    <div class="no-results text-center my-8 hidden">
+      <div class="text-xl font-semibold mb-2">No results found</div>
+      <p class="font-light text-sm">Try adjusting your search query</p>
+    </div>
+  </div>
+</div>
+
+
+<span class="open-search" style="display:none" aria-hidden="true"></span>
+
+
+
+
+
+<script src="https://anooptube.in/js/scripts.min.js"></script>   
+<script>
+    
+    const darkmode = document.querySelector('.toggle-dark-mode');
+
+    const darkModeIcon = '<svg class="svg-icon" style="width: 1em; height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="M623.709091 46.545455C826.181818 97.745455 977.454545 283.927273 977.454545 505.018182 977.454545 765.672727 768 977.454545 512 977.454545 267.636364 977.454545 67.490909 786.618182 48.872727 542.254545c-2.327273-2.327273-2.327273-4.654545-2.327272-9.30909 0-16.290909 11.636364-27.927273 27.927272-27.927273 13.963636 0 23.272727 9.309091 27.927273 20.945454 51.2 123.345455 172.218182 209.454545 311.854545 209.454546 186.181818 0 337.454545-153.6 337.454546-344.436364 0-121.018182-60.509091-225.745455-153.6-288.581818-9.309091-4.654545-16.290909-16.290909-16.290909-25.6 0-16.290909 13.963636-30.254545 27.927273-30.254545h13.963636z"  /></svg>';
+    const lightModeIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"> <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <circle cx="12" cy="12" r="3" /> <line x1="12" y1="5" x2="12" y2="5.01" /> <line x1="17" y1="7" x2="17" y2="7.01" /> <line x1="19" y1="12" x2="19" y2="12.01" /> <line x1="17" y1="17" x2="17" y2="17.01" /> <line x1="12" y1="19" x2="12" y2="19.01" /> <line x1="7" y1="17" x2="7" y2="7.01" /> <line x1="5" y1="12" x2="5" y2="12.01" /> <line x1="7" y1="7" x2="7" y2="7.01" /> </svg>';
+
+    function syncDarkIcon() {
+        var btn = document.getElementById("anooptube-dark-mode-toggle");
+        var isDark = document.documentElement.classList.contains('dark');
+        btn.innerHTML = isDark ? lightModeIcon : darkModeIcon;
+        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    }
+
+    function toggleDarkMode() {
+        var isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('darkmode', isDark ? 'dark' : 'light'); } catch (e) {}
+        syncDarkIcon();
+    }
+    if (darkmode) {
+        darkmode.addEventListener('click', toggleDarkMode);
+        syncDarkIcon();
+    }
+
+    const highlights = document.querySelectorAll("div.highlight")
+
+    highlights.forEach(div => {
+        const copy = document.createElement("button")
+        copy.innerHTML = 'Copy'
+        copy.addEventListener("click", handleCopyClick)
+
+        const spanCopy = document.createElement("span")
+        spanCopy.innerHTML = 'Copied'
+        spanCopy.setAttribute("class", "custom-tooltip")
+
+        div.append(spanCopy)
+        div.append(copy)
+    });
+
+    const copyToClipboard = str => {
+        const el = document.createElement("textarea")
+        el.value = str
+        el.setAttribute("readonly", "")
+        el.style.position = "absolute"
+        el.style.left = "-9999px"
+        document.body.appendChild(el)
+        const selected =
+            document.getSelection().rangeCount > 0
+            ?
+            document.getSelection().getRangeAt(0)
+            :
+            false
+        el.select()
+        document.execCommand("copy")
+        document.body.removeChild(el)
+        if (selected) {
+            document.getSelection().removeAllRanges()
+            document.getSelection().addRange(selected)
+        }
+    }
+
+    function handleCopyClick(evt) {
+        const { children } = evt.target.parentElement
+        const { innerText } = Array.from(children)[0]
+        copyToClipboard(innerText)
+
+        const parent = evt.target.parentElement
+        var x = parent.getElementsByClassName('custom-tooltip')[0].style.display = 'block'
+        setTimeout(function() {
+            parent.getElementsByClassName('custom-tooltip')[0].style.display = "none";
+        }, 1000);
+    }
+</script>
+
+
+<script>
+    
+    (function () {
+        var bar = document.getElementById('scroll-progress');
+        if (!bar) return;
+        function update() {
+            var scrollTop = window.scrollY || document.documentElement.scrollTop;
+            var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            bar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+        }
+        var ticking = false;
+        window.addEventListener('scroll', function () {
+            if (!ticking) {
+                requestAnimationFrame(function () { update(); ticking = false; });
+                ticking = true;
+            }
+        }, { passive: true });
+        update();
+    })();
+</script>
+
+
+<script>
+    const mobileMenuButton = document.querySelector('.mobile-menu-button')
+    const mobileMenu = document.querySelector('.mobile-menu')
+
+    function toggleMenu() {
+        mobileMenu.classList.toggle('hidden');
+        mobileMenu.classList.toggle('flex');
+    }
+    if (mobileMenu && mobileMenuButton) {
+        mobileMenuButton.addEventListener('click', toggleMenu)
+    }
+</script>
+<button id="back-to-top" aria-label="Back to top">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
+    </button>
+    <script>
+    (function () {
+      var btn = document.getElementById('back-to-top');
+      window.addEventListener('scroll', function () {
+        btn.classList.toggle('back-to-top--visible', window.scrollY > 400);
+      }, { passive: true });
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+    </script>
+</body>
+
+</html>

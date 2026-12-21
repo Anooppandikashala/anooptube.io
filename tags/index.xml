@@ -6,7 +6,52 @@
     <description>Recent content in Tags on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Mon, 21 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Mon, 21 Dec 2026 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>ai</title>
+      <link>https://anooptube.in/tags/ai/</link>
+      <pubDate>Mon, 21 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/ai/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>llm</title>
+      <link>https://anooptube.in/tags/llm/</link>
+      <pubDate>Mon, 21 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/llm/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>local llm</title>
+      <link>https://anooptube.in/tags/local-llm/</link>
+      <pubDate>Mon, 21 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/local-llm/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>muse glimmer</title>
+      <link>https://anooptube.in/tags/muse-glimmer/</link>
+      <pubDate>Mon, 21 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/muse-glimmer/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>opensource</title>
+      <link>https://anooptube.in/tags/opensource/</link>
+      <pubDate>Mon, 21 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/opensource/</guid>
+      <description></description>
+    </item>
+    
     <item>
       <title>devops</title>
       <link>https://anooptube.in/tags/devops/</link>
@@ -53,29 +98,11 @@
     </item>
     
     <item>
-      <title>ai</title>
-      <link>https://anooptube.in/tags/ai/</link>
-      <pubDate>Sun, 20 Dec 2026 20:10:59 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/ai/</guid>
-      <description></description>
-    </item>
-    
-    <item>
       <title>formal verification</title>
       <link>https://anooptube.in/tags/formal-verification/</link>
       <pubDate>Sun, 20 Dec 2026 20:10:59 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/formal-verification/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>opensource</title>
-      <link>https://anooptube.in/tags/opensource/</link>
-      <pubDate>Sun, 20 Dec 2026 20:10:59 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/opensource/</guid>
       <description></description>
     </item>
     
@@ -553,15 +580,6 @@
       <pubDate>Wed, 02 Dec 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/gemma/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>llm</title>
-      <link>https://anooptube.in/tags/llm/</link>
-      <pubDate>Wed, 02 Dec 2026 09:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/llm/</guid>
       <description></description>
     </item>
     
