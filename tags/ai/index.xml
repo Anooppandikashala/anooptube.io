@@ -6,7 +6,17 @@
     <description>Recent content in ai on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Mon, 21 Dec 2026 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/ai/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Tue, 22 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/ai/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Three Bugs in Rattle&#39;s Verified Parser: What Formal Verification Can&#39;t Prove</title>
+      <link>https://anooptube.in/blog/rattle-verified-parser-bugs-formal-verification-limits/</link>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/rattle-verified-parser-bugs-formal-verification-limits/</guid>
+      <description>Two days ago I wrote about Rattle, Anthropic&amp;amp;rsquo;s Rust-like language that proves code down to x86 . One of the caveats I pointed out was that Rattle&amp;rsquo;s front end is trusted, and that &amp;ldquo;proved&amp;rdquo; always means &amp;ldquo;proved against a specification&amp;rdquo;. Within a day of the release, someone showed exactly what that means in practice.
+Modestas Valauskas published &amp;ldquo;Three bugs in Anthropic&amp;rsquo;s verified Rattle parser&amp;rdquo;, and it made the Hacker News front page.</description>
+    </item>
+    
     <item>
       <title>How to Run Muse Glimmer 1.5 Locally: Meta&#39;s 30B Open Model on One GPU</title>
       <link>https://anooptube.in/blog/run-muse-glimmer-1-5-locally/</link>

@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
+
+    <link rel="icon" href="https://anooptube.in/favicon.svg">
+    <link rel="canonical" href="https://anooptube.in/blog/rattle-verified-parser-bugs-formal-verification-limits/" />
+
+    <title>Three Bugs in Rattle&#39;s Verified Parser: What Formal Verification Can&#39;t Prove | #anooptube</title>
+
+    <script>
+     
+    try { if (localStorage.getItem('darkmode') !== 'light') document.documentElement.classList.add('dark'); }
+    catch (e) { document.documentElement.classList.add('dark'); }
+    </script><meta name="description" content="A researcher found three bugs in Anthropic&#39;s formally verified Rattle parser, yet the proofs still hold. Here&#39;s why, and what it teaches about specs." />
+    <meta name="keywords" content="rattle parser bugs, three bugs in anthropic&#39;s verified rattle parser, formally verified parser bugs, formal verification limits, verification vs validation, specification bugs, rattle language parser, contextual keywords parser, parser round trip testing, can formal verification prove correctness, rattle anthropic research preview" />
+    <meta name="author" content="ANOOP P" /><link rel="stylesheet" href="https://anooptube.in/css/styles.min.cbd5e7222b04ee6ec4b2adf221d658e42b8448faaeb693a28763b13501115360.css" integrity="sha256-y9XnIisE7m7Esq3yIdZY5CuESPqutpOih2OxNQERU2A=" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet" />
+
+    
+    
+
+    <meta property="og:title" content="Three Bugs in Rattle&#39;s Verified Parser: What Formal Verification Can&#39;t Prove" />
+<meta property="og:description" content="A researcher found three bugs in Anthropic&#39;s formally verified Rattle parser, yet the proofs still hold. Here&#39;s why, and what it teaches about specs." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://anooptube.in/blog/rattle-verified-parser-bugs-formal-verification-limits/" /><meta property="article:section" content="blog" />
+<meta property="article:published_time" content="2026-12-22T09:00:00+05:30" />
+<meta property="article:modified_time" content="2026-12-22T09:00:00+05:30" />
+
+
+
+
+    
+
+    
+    <meta property="og:image" content="https://anooptube.in/thumbs/rattle-verified-parser-bugs.webp" />
+    <meta property="og:image:width" content="1536" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:alt" content="Three Bugs in Rattle&#39;s Verified Parser: What Formal Verification Can&#39;t Prove" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Three Bugs in Rattle&#39;s Verified Parser: What Formal Verification Can&#39;t Prove" />
+    <meta name="twitter:description" content="A researcher found three bugs in Anthropic&#39;s formally verified Rattle parser, yet the proofs still hold. Here&#39;s why, and what it teaches about specs." />
+    <meta name="twitter:image" content="https://anooptube.in/thumbs/rattle-verified-parser-bugs.webp" />
+    <link rel="preload" as="image" href="/thumbs/rattle-verified-parser-bugs.webp" fetchpriority="high" />
+
+    
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    
+
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CT7Q0CNLC2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-CT7Q0CNLC2', { 'anonymize_ip': true });
+    </script>
+
+    
+    <script data-goatcounter="https://anooptube.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9749303862760552" crossorigin="anonymous"></script>
+
+    
+    <script>
+    (function () {
+      function scaleAd(container) {
+        var iframe = container.querySelector('iframe');
+        if (!iframe) return;
+        var adW = parseInt(iframe.getAttribute('width') || iframe.offsetWidth || 728, 10);
+        var adH = parseInt(iframe.getAttribute('height') || iframe.offsetHeight || 90, 10);
+        var cW = container.offsetWidth;
+        if (cW > 0 && cW < adW) {
+          var ratio = cW / adW;
+          iframe.style.transform = 'scale(' + ratio + ')';
+          iframe.style.transformOrigin = 'left top';
+          container.style.height = Math.ceil(adH * ratio) + 'px';
+        } else {
+          iframe.style.transform = '';
+          container.style.height = '';
+        }
+      }
+
+      function initAdScaling() {
+        var containers = document.querySelectorAll('.ad-container');
+        if (!containers.length) return;
+        var observer = new MutationObserver(function (mutations) {
+          mutations.forEach(function (m) {
+            m.addedNodes.forEach(function (node) {
+              if (node.nodeType === 1) {
+                var iframe = node.tagName === 'IFRAME' ? node : node.querySelector('iframe');
+                if (iframe) scaleAd(iframe.closest('.ad-container') || iframe.parentElement);
+              }
+            });
+          });
+        });
+        containers.forEach(function (c) {
+          observer.observe(c, { childList: true, subtree: true });
+        });
+        window.addEventListener('resize', function () {
+          containers.forEach(scaleAd);
+        }, { passive: true });
+      }
+
+      document.addEventListener('DOMContentLoaded', initAdScaling);
+    })();
+    </script>
+
+</head><body class="dark:bg-gray-800 dark:text-white relative flex flex-col min-h-screen"><div id="scroll-progress"></div>
+<header class="anooptube-sticky">
+    <div class="container flex max-w-6xl justify-between gap-4 flex-wrap px-6 py-4 mx-auto relative">
+        <a href="https://anooptube.in/" class="capitalize font-extrabold text-2xl flex items-center" aria-label="#anooptube home">
+            <img src="/logo.webp" alt="#anooptube" width="691" height="160" class="max-w-full anooptube-logo logo-light" />
+            <img src="/logo_dark.webp" alt="#anooptube" width="691" height="160" class="max-w-full anooptube-logo logo-dark" />
+        </a>
+
+        <button class="mobile-menu-button md:hidden" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                <line x1="4" y1="8" x2="20" y2="8" />
+                <line x1="4" y1="16" x2="20" y2="16" />
+            </svg>
+        </button>
+
+        <ul id="mobile-menu" class="mobile-menu absolute z-10 px-6 pb-6 md:p-0 top-full left-0 w-full md:w-auto md:relative hidden md:flex flex-col md:flex-row items-end md:items-center gap-4 lg:gap-7 bg-white dark:bg-gray-900">
+
+            
+            <li>
+                <a href="/"
+                  
+                  >
+                  Home
+                </a>
+            </li>
+            
+            <li>
+                <a href="/blog/"
+                  
+                  >
+                  Blogs
+                </a>
+            </li>
+            
+            <li>
+                <a href="/page/about/"
+                  
+                  >
+                  About
+                </a>
+            </li>
+            
+            <li>
+                <a href="https://anooppandikashala.github.io/"
+                  target="_blank"
+                  rel="noopener">
+                  Portfolio
+                </a>
+            </li>
+            
+
+            
+
+
+            <li class="grid place-items-center">
+                <a href="/blog/?q=" class="header-search-btn" aria-label="Search articles">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><line x1="21" y1="21" x2="15" y2="15"/></svg>
+                    <span class="md:hidden">Search</span>
+                </a>
+            </li>
+            
+            <li class="grid place-items-center">
+                <button class="toggle-dark-mode cursor-pointer opacity-60 hover:opacity-100 transition-opacity bg-transparent border-0 p-0 leading-none" id="anooptube-dark-mode-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+                </button>
+            </li>
+            
+        </ul>
+    </div>
+</header>
+<main class="flex-1">   
+
+
+
+<div class="container px-4 md:px-6 mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-6">
+    <div class="col-span-3">
+
+        <article class="prose lg:prose-lg anooptube-bg mx-auto my-8 dark:prose-dark px-2 md:px-4"><nav class="post-breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <a href="/blog/">Blog</a>
+    
+    
+    
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <a href="/playlists/modern-cpp-and-systems-programming/">Modern CPP and Systems Programming</a>
+    
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <span class="post-breadcrumbs-current" title="Three Bugs in Rattle&#39;s Verified Parser: What Formal Verification Can&#39;t Prove">Three Bugs in Rattle&#39;s Verified Parser: What Formal Verification Can&#39;t Prove</span>
+</nav>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://anooptube.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://anooptube.in/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Modern CPP and Systems Programming",
+      "item": "https://anooptube.in/playlists/modern-cpp-and-systems-programming/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Three Bugs in Rattle's Verified Parser: What Formal Verification Can't Prove",
+      "item": "https://anooptube.in/blog/rattle-verified-parser-bugs-formal-verification-limits/"
+    }
+    
+  ]
+}
+</script>
+<h1 class="post-title">Three Bugs in Rattle&#39;s Verified Parser: What Formal Verification Can&#39;t Prove</h1>
+                <p class="post-lead">A researcher found three bugs in Anthropic&#39;s formally verified Rattle parser, yet the proofs still hold. Here&#39;s why, and what it teaches about specs.</p>
+                
+                <div class="post-meta-strip">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <rect x="4" y="5" width="16" height="16" rx="2"/>
+                            <line x1="16" y1="3" x2="16" y2="7"/>
+                            <line x1="8" y1="3" x2="8" y2="7"/>
+                            <line x1="4" y1="11" x2="20" y2="11"/>
+                        </svg>
+                        
+  
+    December 22, 2026
+  
+
+
+                    </span>
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        8 min read
+                    </span>
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/>
+                            <path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/>
+                            <line x1="3" y1="6" x2="3" y2="19"/>
+                            <line x1="12" y1="6" x2="12" y2="19"/>
+                            <line x1="21" y1="6" x2="21" y2="19"/>
+                        </svg>
+                        1631 words
+                    </span>
+                    
+                    <span class="flex items-center gap-1" id="post-view-count" style="display:none!important">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="2"/>
+                            <path d="M22 12c-2.667 4.667-6 7-10 7s-7.333-2.333-10-7c2.667-4.667 6-7 10-7s7.333 2.333 10 7"/>
+                        </svg>
+                        <span id="post-view-count-text"></span>
+                    </span>
+                    <script>
+                    (window.requestIdleCallback || function(fn){ setTimeout(fn, 200); })(function () {
+                        fetch('https://anooptube.goatcounter.com/counter/' + encodeURIComponent(window.location.pathname) + '.json')
+                            .then(function (r) { return r.ok ? r.json() : null; })
+                            .then(function (d) {
+                                if (d && parseInt(d.count, 10) > 0) {
+                                    document.getElementById('post-view-count-text').textContent = d.count + ' views';
+                                    document.getElementById('post-view-count').style.removeProperty('display');
+                                }
+                            })
+                            .catch(function () {});
+                    });
+                    </script>
+                    
+                      
+                </div>
+                
+                
+                <figure class="post-hero">
+                    <img src="/thumbs/rattle-verified-parser-bugs.webp" alt="Three Bugs in Rattle&#39;s Verified Parser: What Formal Verification Can&#39;t Prove" fetchpriority="high" decoding="async" width="1536" height="1024" />
+                </figure>
+                
+                <div id="ad-post-top" class="ad-container"></div>
+                <script>
+                window.addEventListener('load', function () {
+                    window.atOptions = {
+                        'key': '502480a173cea121c3fa59819e26fc88',
+                        'format': 'iframe',
+                        'height': 90,
+                        'width': 728,
+                        'params': {}
+                    };
+                    var s = document.createElement('script');
+                    s.type = 'text/javascript';
+                    s.src = '//www.highperformanceformat.com/502480a173cea121c3fa59819e26fc88/invoke.js';
+                    document.getElementById('ad-post-top').appendChild(s);
+                });
+                </script>
+
+  
+  
+  
+  
+    
+    
+
+    
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+        
+      
+    
+
+    <div class="series-nav" role="navigation" aria-label="Series navigation">
+      
+      <details class="series-nav-details" >
+        <summary class="series-nav-summary">
+          <span class="series-nav-summary-left">
+            <svg class="series-nav-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+            <span class="series-nav-title">Modern CPP and Systems Programming</span>
+          </span>
+          <span class="series-nav-badge">8 / 8</span>
+        </summary>
+
+        <ol class="series-nav-list">
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp-vs-rust-vs-go-2026/" class="series-nav-link">
+                <span class="series-nav-num">1</span>
+                <span class="series-nav-name">C&#43;&#43; vs Rust vs Go in 2026: Which One Should You Actually Learn?</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp26-reflection-contracts/" class="series-nav-link">
+                <span class="series-nav-num">2</span>
+                <span class="series-nav-name">What&#39;s Coming in C&#43;&#43;26: Reflection, Contracts, and the Biggest Standard Update in Years</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/modern-cpp-smart-pointers-memory-management/" class="series-nav-link">
+                <span class="series-nav-num">3</span>
+                <span class="series-nav-name">Modern C&#43;&#43; Memory Management in 2026: unique_ptr, shared_ptr, and When You Still Need Raw Pointers</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/zig-1-0-c-alternative/" class="series-nav-link">
+                <span class="series-nav-num">4</span>
+                <span class="series-nav-name">Zig 1.0 in 2026: The C Alternative Systems Programmers Are Embracing</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp26-reflection-gcc-16-tutorial/" class="series-nav-link">
+                <span class="series-nav-num">5</span>
+                <span class="series-nav-name">C&#43;&#43;26 Reflection Hands-On with GCC 16: Enum to String, Struct Iteration and More</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp23-std-expected-error-handling-tutorial/" class="series-nav-link">
+                <span class="series-nav-num">6</span>
+                <span class="series-nav-name">std::expected in C&#43;&#43;23: Error Handling Without Exceptions (With Examples)</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/rattle-programming-language-anthropic/" class="series-nav-link">
+                <span class="series-nav-num">7</span>
+                <span class="series-nav-name">Rattle Programming Language: Anthropic&#39;s Rust-Like Language That Proves Code Down to x86</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item series-nav-item--active">
+              
+              <span class="series-nav-link series-nav-link--active" aria-current="page">
+                <span class="series-nav-num">8</span>
+                <span class="series-nav-name">Three Bugs in Rattle&#39;s Verified Parser: What Formal Verification Can&#39;t Prove</span>
+                <span class="series-nav-here">← here</span>
+              </span>
+              
+            </li>
+          
+        </ol>
+
+        <a href="https://anooptube.in/playlists/modern-cpp-and-systems-programming/" class="series-nav-footer-link">
+          View all in "Modern CPP and Systems Programming" →
+        </a>
+
+      </details>
+    </div>
+
+    <script>
+    (function () {
+      var details = document.querySelector('.series-nav-details');
+      if (!details) return;
+      function scrollActive() {
+        var active = details.querySelector('.series-nav-item--active');
+        var list   = details.querySelector('.series-nav-list');
+        if (!active || !list) return;
+        var itemTop    = active.offsetTop;
+        var listHeight = list.clientHeight;
+        list.scrollTop = itemTop - listHeight / 2 + active.clientHeight / 2;
+      }
+      if (details.open) {
+        scrollActive();
+      } else {
+        details.addEventListener('toggle', function () {
+          if (details.open) scrollActive();
+        }, { once: true });
+      }
+    })();
+    </script>
+  
+
+
+
+                <details class="toc-mobile lg:hidden">
+                    <summary>On this page</summary>
+                    <nav >
+  <ul>
+    <li><a href="#background-what-does-rattles-verified-parser-prove">Background: What Does Rattle&rsquo;s Verified Parser Prove?</a></li>
+    <li><a href="#bug-1-a-hint-before-a-literal-pattern">Bug 1: A Hint Before a Literal Pattern</a></li>
+    <li><a href="#bug-2-a-trait-named-like-a-contract-keyword">Bug 2: A Trait Named Like a Contract Keyword</a></li>
+    <li><a href="#bug-3-a-target-clause-after-impl-bounds">Bug 3: A Target Clause After impl Bounds</a></li>
+    <li><a href="#why-the-proofs-still-hold">Why the Proofs Still Hold</a>
+      <ul>
+        <li><a href="#verification-vs-validation">Verification vs validation</a></li>
+        <li><a href="#rejecting-valid-code-vs-accepting-invalid-code">Rejecting valid code vs accepting invalid code</a></li>
+      </ul>
+    </li>
+    <li><a href="#what-this-means-for-rattle-and-its-trusted-front-end">What This Means for Rattle (and Its Trusted Front End)</a></li>
+    <li><a href="#lessons-for-anyone-writing-parsers-or-specs">Lessons for Anyone Writing Parsers or Specs</a>
+      <ul>
+        <li><a href="#1-be-careful-with-contextual-keywords">1. Be careful with contextual keywords</a></li>
+        <li><a href="#2-test-your-parser-with-a-round-trip-property">2. Test your parser with a round-trip property</a></li>
+        <li><a href="#3-write-down-intent-not-just-rules">3. Write down intent, not just rules</a></li>
+        <li><a href="#4-look-for-orthogonality-violations">4. Look for orthogonality violations</a></li>
+      </ul>
+    </li>
+    <li><a href="#rattle-parser-bugs-faq">Rattle Parser Bugs FAQ</a>
+      <ul>
+        <li><a href="#does-this-mean-rattles-verification-is-broken">Does this mean Rattle&rsquo;s verification is broken?</a></li>
+        <li><a href="#can-these-bugs-cause-unsafe-code-to-compile">Can these bugs cause unsafe code to compile?</a></li>
+        <li><a href="#who-found-the-rattle-parser-bugs">Who found the Rattle parser bugs?</a></li>
+        <li><a href="#can-formal-verification-ever-prove-that-a-spec-is-right">Can formal verification ever prove that a spec is right?</a></li>
+      </ul>
+    </li>
+    <li><a href="#final-thoughts">Final Thoughts</a></li>
+    <li><a href="#further-reading">Further Reading</a></li>
+  </ul>
+</nav>
+                </details>
+                
+                <p>Two days ago I wrote about <a href="/blog/rattle-programming-language-anthropic/">Rattle, Anthropic&amp;rsquo;s Rust-like language that proves code down to x86</a>
+. One of the caveats I pointed out was that Rattle&rsquo;s front end is trusted, and that &ldquo;proved&rdquo; always means &ldquo;proved against a specification&rdquo;. Within a day of the release, someone showed exactly what that means in practice.</p>
+<p>Modestas Valauskas published <strong>&ldquo;Three bugs in Anthropic&rsquo;s verified Rattle parser&rdquo;</strong>, and it made the Hacker News front page. He found three short, valid-looking programs that Rattle&rsquo;s parser wrongly rejects. The twist: the parser is formally verified, and the proofs still hold. In this post I&rsquo;ll walk through each bug, explain why a verified parser can still be wrong, and what this teaches anyone writing specs or tests.</p>
+<h2 id="background-what-does-rattles-verified-parser-prove">Background: What Does Rattle&rsquo;s Verified Parser Prove?</h2>
+<p>Rattle is a research-preview language from Anthropic. Its syntax follows Rust, and its big idea is end-to-end verification: contracts on your functions become proof obligations, and the compiler&rsquo;s backends prove that the generated x86 code preserves the program&rsquo;s meaning.</p>
+<p>According to Valauskas&rsquo;s article, Rattle&rsquo;s parser is <strong>proved to agree with its specification</strong>, and that specification is a grammar written as an executable program. In his words, &ldquo;The proof checks, and the parser appears to do exactly what the specification says.&rdquo;</p>
+<p>So where do the bugs come from? From the specification itself: &ldquo;The specification just says something slightly different from what its authors probably meant.&rdquo;</p>
+<h2 id="bug-1-a-hint-before-a-literal-pattern">Bug 1: A Hint Before a Literal Pattern</h2>
+<p>Rattle lets you put hints, like <code>#[allow(...)]</code> attributes, before match arms, parameters and statements, and it simply drops them. Here&rsquo;s the first program that Rattle rejects:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-rust" data-lang="rust"><span style="color:#ff79c6">fn</span> <span style="color:#50fa7b">f</span>(c: <span style="color:#8be9fd">char</span>) -&gt; <span style="color:#8be9fd">u8</span> {
+    <span style="color:#ff79c6">match</span> c {
+        <span style="color:#ff79c6">#[allow(unreachable_patterns)]</span>
+        <span style="color:#f1fa8c">&#39;a&#39;</span> <span style="color:#ff79c6">=&gt;</span> <span style="color:#bd93f9">1</span>,
+        _ <span style="color:#ff79c6">=&gt;</span> <span style="color:#bd93f9">0</span>,
+    }
+}
+</code></pre></div><p>If you replace <code>'a'</code> with <code>1</code> (and match on a number), it&rsquo;s accepted. So the attribute itself isn&rsquo;t the problem. The literal after it is.</p>
+<p><strong>Why it&rsquo;s rejected:</strong> Rattle checks every token of a hint for stray tokens, and that check also looks at the token right after the closing <code>]</code>. When that token is a string, char or byte literal, the hint is refused. A user who built the compiler reported the error message on Hacker News: <code>error: expected a pattern</code>.</p>
+<p>This is a classic off-by-one in a lookahead rule. It&rsquo;s not a crash or a security issue, just a grammar rule that is slightly too eager.</p>
+<h2 id="bug-2-a-trait-named-like-a-contract-keyword">Bug 2: A Trait Named Like a Contract Keyword</h2>
+<p>Rattle adds contract clauses to Rust syntax, and some of them start with words like <code>always</code>, <code>canceled</code>, <code>panics_only_if</code>, <code>spec</code> and <code>total_if</code>. These are <strong>contextual keywords</strong>: they start clauses in some positions but are ordinary names elsewhere.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-rust" data-lang="rust"><span style="color:#ff79c6">trait</span> Shown: <span style="color:#50fa7b">spec</span> {}           <span style="color:#6272a4">// falsely rejected
+</span><span style="color:#6272a4"></span><span style="color:#ff79c6">trait</span> Shown: <span style="color:#50fa7b">spec</span> <span style="color:#ff79c6">+</span> <span style="color:#8be9fd;font-style:italic">Sized</span> {}   <span style="color:#6272a4">// rightly accepted
+</span></code></pre></div><p><strong>Why it&rsquo;s rejected:</strong> after a list of bounds, the parser stops when it sees one of those words followed by <code>{</code>. That&rsquo;s needed so that something like <code>-&gt; impl Tr always {..}</code> works, where <code>always { ... }</code> is a contract clause after a return type. But the parser applies the same rule after <strong>trait bounds</strong>, where no contract clause can appear. So a trait named <code>spec</code> followed by the trait body <code>{}</code> looks like the start of a clause. The reported error: <code>error: expected `{` </code>.</p>
+<p><picture><source srcset="/blogs-images/rattle-parser-three-bugs.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/rattle-parser-three-bugs.jpg" alt="Three bugs in Anthropic&amp;rsquo;s verified Rattle parser: hint before a char literal, a trait bound named spec, and a for target clause after impl bounds, with the error each one produces"></picture></p>
+<h2 id="bug-3-a-target-clause-after-impl-bounds">Bug 3: A Target Clause After impl Bounds</h2>
+<p>In Rattle, <code>for</code> can start two different things:</p>
+<ul>
+<li>a <strong>higher-ranked bound</strong>, like <code>for&lt;'a&gt; Fn(&amp;'a u8)</code> (this comes from Rust);</li>
+<li>a <strong>per-target contract clause</strong>, like <code>for &quot;x86-64-v3&quot; { .. }</code> (this is new in Rattle).</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-rust" data-lang="rust"><span style="color:#ff79c6">fn</span> <span style="color:#50fa7b">f</span>() -&gt; <span style="color:#50fa7b">impl</span> <span style="color:#8be9fd;font-style:italic">Copy</span> <span style="color:#ff79c6">for</span> <span style="color:#f1fa8c">&#34;x86-64-v3&#34;</span> { <span style="color:#ff79c6">..</span> } { <span style="color:#bd93f9">1</span> }  <span style="color:#6272a4">// falsely rejected
+</span><span style="color:#6272a4"></span><span style="color:#ff79c6">fn</span> <span style="color:#50fa7b">f</span>() -&gt; <span style="color:#50fa7b">impl</span> <span style="color:#8be9fd;font-style:italic">Copy</span> ensures { <span style="color:#ff79c6">..</span> } { <span style="color:#bd93f9">1</span> }          <span style="color:#6272a4">// rightly accepted
+</span><span style="color:#6272a4"></span><span style="color:#ff79c6">fn</span> <span style="color:#50fa7b">f</span>() -&gt; <span style="color:#8be9fd">u8</span> <span style="color:#50fa7b">for</span> <span style="color:#f1fa8c">&#34;x86-64-v3&#34;</span> { <span style="color:#ff79c6">..</span> } { <span style="color:#bd93f9">1</span> }         <span style="color:#6272a4">// rightly accepted
+</span></code></pre></div><p><strong>Why it&rsquo;s rejected:</strong> after a list of bounds, the parser treats any <code>for</code> as the start of another bound. With <code>-&gt; u8</code> there&rsquo;s no bound list, so the target clause works. With <code>-&gt; impl Copy</code>, the parser expects a higher-ranked bound and fails with <code>error: expected another token</code>. Valauskas notes that checking for the <code>&lt;</code> after <code>for</code> would have been enough to tell the two apart.</p>
+<h2 id="why-the-proofs-still-hold">Why the Proofs Still Hold</h2>
+<p>This is the key insight, and it&rsquo;s worth spelling out. A formal proof about a parser usually says: <strong>&ldquo;this parser accepts exactly the programs the grammar specification describes.&quot;</strong> It doesn&rsquo;t say: &ldquo;the grammar describes exactly the programs the language designers had in mind.&rdquo;</p>
+<p>Valauskas&rsquo;s conclusion is the line I keep thinking about:</p>
+<blockquote>
+<p>&ldquo;Formal verification proves that a parser does what its specification says. It can&rsquo;t prove that the specification says what its authors meant.&rdquo;</p>
+</blockquote>
+<p>He even points out that, strictly speaking, the parser is correct by definition: the programs it rejects are &ldquo;formally, not Rattle.&rdquo; He still calls them bugs because nobody designed the language that way. The rejections come from how the spec happens to be written.</p>
+<p><picture><source srcset="/blogs-images/rattle-verification-vs-validation.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/rattle-verification-vs-validation.jpg" alt="Verification vs validation: the proof connects Rattle&amp;rsquo;s parser to its grammar specification, but nothing formal connects the specification to the designers&#39; intent"></picture></p>
+<h3 id="verification-vs-validation">Verification vs validation</h3>
+<p>Software engineers have a name for this gap:</p>
+<ul>
+<li><strong>Verification</strong>: did we build the thing right? (Does the parser match the spec?)</li>
+<li><strong>Validation</strong>: did we build the right thing? (Does the spec match what we wanted?)</li>
+</ul>
+<p>Formal methods are extremely good at verification. Validation still needs humans, tests, users and time. Many Hacker News commenters made the same point, and some noted that unit tests have the exact same limitation: a test only checks what you thought to write down.</p>
+<h3 id="rejecting-valid-code-vs-accepting-invalid-code">Rejecting valid code vs accepting invalid code</h3>
+<p>It&rsquo;s also worth noticing the <em>direction</em> of these bugs. All three cause the parser to <strong>reject</strong> programs it should accept. None of them causes it to accept something dangerous. For a language whose goal is safety, that&rsquo;s the less harmful failure: you get an error message and rewrite your code, rather than shipping something the proofs don&rsquo;t cover. That&rsquo;s not an excuse for the bugs, but it does explain why the verification story isn&rsquo;t broken by them.</p>
+<h2 id="what-this-means-for-rattle-and-its-trusted-front-end">What This Means for Rattle (and Its Trusted Front End)</h2>
+<p>In my Rattle post I quoted the README&rsquo;s security section: the front end that lowers source to MIR is trusted, and the surface language doesn&rsquo;t have formally defined semantics yet. These bugs live right at that boundary. They don&rsquo;t affect the proofs about compiled programs, because a program the parser rejects never gets compiled.</p>
+<p>As of 20 December 2026, I didn&rsquo;t find an official Anthropic response or a GitHub issue for these specific bugs on the first page of the repo&rsquo;s issue tracker. Remember too that the README describes Rattle as &ldquo;not maintained and not accepting contributions&rdquo;, so fixes may never land upstream.</p>
+<h2 id="lessons-for-anyone-writing-parsers-or-specs">Lessons for Anyone Writing Parsers or Specs</h2>
+<p>You don&rsquo;t need a proof assistant to take something useful from this. Here&rsquo;s what I&rsquo;d apply to my own parsers and DSLs.</p>
+<h3 id="1-be-careful-with-contextual-keywords">1. Be careful with contextual keywords</h3>
+<p>Two of the three bugs come from words that mean different things in different positions (<code>spec</code>, <code>for</code>). Every contextual keyword multiplies the number of grammar interactions you need to think about. Some commenters argued a brand-new language shouldn&rsquo;t use contextual keywords at all. Whether or not you agree, they&rsquo;re a known source of edge cases.</p>
+<h3 id="2-test-your-parser-with-a-round-trip-property">2. Test your parser with a round-trip property</h3>
+<p>One suggestion from the HN discussion was a <strong>parse/print round-trip</strong> property: generate or collect programs, pretty-print the AST, parse it again, and check you get the same AST back. A property like this, run over a large corpus of valid-looking programs, is good at finding &ldquo;valid code rejected&rdquo; bugs, because it exercises combinations a human wouldn&rsquo;t think to write.</p>
+<h3 id="3-write-down-intent-not-just-rules">3. Write down intent, not just rules</h3>
+<p>A grammar says what&rsquo;s legal. It doesn&rsquo;t explain <em>why</em>. A short list of &ldquo;programs that must parse&rdquo; next to the grammar (including weird ones like <code>trait Shown: spec {}</code>) works as a validation test suite. It catches the gap between what the spec says and what you meant.</p>
+<h3 id="4-look-for-orthogonality-violations">4. Look for orthogonality violations</h3>
+<p>All three bugs share a pattern: a feature works in one position and breaks in a closely related one (<code>1</code> vs <code>'a'</code>, <code>spec + Sized</code> vs <code>spec</code>, <code>-&gt; u8</code> vs <code>-&gt; impl Copy</code>). When you add a feature, test it in every position where similar syntax is allowed.</p>
+<h2 id="rattle-parser-bugs-faq">Rattle Parser Bugs FAQ</h2>
+<h3 id="does-this-mean-rattles-verification-is-broken">Does this mean Rattle&rsquo;s verification is broken?</h3>
+<p>No. The parser does exactly what its specification says, so the proofs hold. The bugs are in the specification, which is a validation problem, not a verification failure.</p>
+<h3 id="can-these-bugs-cause-unsafe-code-to-compile">Can these bugs cause unsafe code to compile?</h3>
+<p>Based on the article, no. All three bugs make the parser reject valid programs. Rejected programs never reach the verified parts of the compiler.</p>
+<h3 id="who-found-the-rattle-parser-bugs">Who found the Rattle parser bugs?</h3>
+<p>Modestas Valauskas (modulovalue), in an article published on 19 December 2026. A Hacker News user later built the compiler and reproduced all three errors.</p>
+<h3 id="can-formal-verification-ever-prove-that-a-spec-is-right">Can formal verification ever prove that a spec is right?</h3>
+<p>Not in general. You can prove properties <em>about</em> a spec (for example, that the grammar is unambiguous or that parse and print round-trip), but whether it matches human intent is something you check with examples, tests and review.</p>
+<h2 id="final-thoughts">Final Thoughts</h2>
+<p>I love this story because it&rsquo;s such a clean example of something we all know but forget: a proof is only as good as the statement it proves. Rattle&rsquo;s parser is verified, and it still has bugs, because humans wrote the spec.</p>
+<p>That doesn&rsquo;t make formal verification less valuable. It moves the hard question from &ldquo;is the code right?&rdquo; to &ldquo;is the spec right?&rdquo;, which is a smaller, more reviewable question. If AI is going to write more and more of our code, as Anthropic&rsquo;s Rattle README argues, that&rsquo;s where human attention needs to go.</p>
+<h2 id="further-reading">Further Reading</h2>
+<ul>
+<li><a href="https://modulovalue.com/blog/bugs-in-a-verified-parser/" target="_blank" rel="noopener">Modestas Valauskas: Three bugs in Anthropic&amp;rsquo;s verified Rattle parser</a>
+</li>
+<li><a href="https://news.ycombinator.com/item?id=50958822" target="_blank" rel="noopener">Hacker News discussion</a>
+</li>
+<li><a href="https://github.com/anthropics/rattle" target="_blank" rel="noopener">Rattle on GitHub</a>
+</li>
+<li><a href="/blog/rattle-programming-language-anthropic/">My introduction to the Rattle programming language</a>
+</li>
+</ul>
+<div class="post-share-strip">
+    <span class="post-share-label">Share</span>
+
+    
+    <button id="post-copy-btn" class="post-share-btn" onclick="postCopyLink(this)" title="Copy link to clipboard">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+            <path d="M10 13a5 5 0 0 0 7.54 .54l3 -3a5 5 0 0 0 -7.07 -7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0 -7.54 -.54l-3 3a5 5 0 0 0 7.07 7.07l1.71 -1.71"/>
+        </svg>
+        <span id="post-copy-label">Copy link</span>
+    </button>
+
+    
+    <a href="https://twitter.com/intent/tweet?text=Three&#43;Bugs&#43;in&#43;Rattle%27s&#43;Verified&#43;Parser%3A&#43;What&#43;Formal&#43;Verification&#43;Can%27t&#43;Prove&url=https%3A%2F%2Fanooptube.in%2Fblog%2Frattle-verified-parser-bugs-formal-verification-limits%2F"
+       target="_blank" rel="noopener" class="post-share-btn" title="Share on X / Twitter">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        X / Twitter
+    </a>
+
+    
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fanooptube.in%2Fblog%2Frattle-verified-parser-bugs-formal-verification-limits%2F"
+       target="_blank" rel="noopener" class="post-share-btn" title="Share on LinkedIn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        LinkedIn
+    </a>
+</div>
+
+<script>
+function postCopyLink(btn) {
+    navigator.clipboard.writeText(window.location.href).then(function () {
+        var label = document.getElementById('post-copy-label');
+        btn.classList.add('share-copied');
+        label.textContent = 'Copied!';
+        setTimeout(function () {
+            btn.classList.remove('share-copied');
+            label.textContent = 'Copy link';
+        }, 2000);
+    });
+}
+</script>
+
+
+
+    
+    
+    
+        
+        
+        
+        
+        
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+                
+            
+            
+        
+
+        
+        <div class="post-nav">
+
+            
+            <a href="/blog/rattle-programming-language-anthropic/" class="post-nav-link">
+                <span class="post-nav-label">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <line x1="19" y1="12" x2="5" y2="12"/>
+                        <polyline points="12 19 5 12 12 5"/>
+                    </svg>
+                    Previous
+                </span>
+                <span class="post-nav-playlist">Modern CPP and Systems Programming</span>
+                <span class="post-nav-title">Rattle Programming Language: Anthropic&#39;s Rust-Like Language That Proves Code Down to x86</span>
+            </a>
+            
+
+            
+
+        </div>
+        
+    
+
+</article>
+
+
+    </div>
+
+    
+    <div class="hidden lg:block lg:col-span-1">
+
+        
+        <div class="toc-widget">
+            <div class="toc-widget-header">
+                <span class="toc-widget-title anooptube-blogtitle-fontFamily-Michroma">Contents</span>
+                <div class="toc-widget-line"></div>
+            </div>
+            <nav id="TableOfContents">
+  <ul>
+    <li><a href="#background-what-does-rattles-verified-parser-prove">Background: What Does Rattle&rsquo;s Verified Parser Prove?</a></li>
+    <li><a href="#bug-1-a-hint-before-a-literal-pattern">Bug 1: A Hint Before a Literal Pattern</a></li>
+    <li><a href="#bug-2-a-trait-named-like-a-contract-keyword">Bug 2: A Trait Named Like a Contract Keyword</a></li>
+    <li><a href="#bug-3-a-target-clause-after-impl-bounds">Bug 3: A Target Clause After impl Bounds</a></li>
+    <li><a href="#why-the-proofs-still-hold">Why the Proofs Still Hold</a>
+      <ul>
+        <li><a href="#verification-vs-validation">Verification vs validation</a></li>
+        <li><a href="#rejecting-valid-code-vs-accepting-invalid-code">Rejecting valid code vs accepting invalid code</a></li>
+      </ul>
+    </li>
+    <li><a href="#what-this-means-for-rattle-and-its-trusted-front-end">What This Means for Rattle (and Its Trusted Front End)</a></li>
+    <li><a href="#lessons-for-anyone-writing-parsers-or-specs">Lessons for Anyone Writing Parsers or Specs</a>
+      <ul>
+        <li><a href="#1-be-careful-with-contextual-keywords">1. Be careful with contextual keywords</a></li>
+        <li><a href="#2-test-your-parser-with-a-round-trip-property">2. Test your parser with a round-trip property</a></li>
+        <li><a href="#3-write-down-intent-not-just-rules">3. Write down intent, not just rules</a></li>
+        <li><a href="#4-look-for-orthogonality-violations">4. Look for orthogonality violations</a></li>
+      </ul>
+    </li>
+    <li><a href="#rattle-parser-bugs-faq">Rattle Parser Bugs FAQ</a>
+      <ul>
+        <li><a href="#does-this-mean-rattles-verification-is-broken">Does this mean Rattle&rsquo;s verification is broken?</a></li>
+        <li><a href="#can-these-bugs-cause-unsafe-code-to-compile">Can these bugs cause unsafe code to compile?</a></li>
+        <li><a href="#who-found-the-rattle-parser-bugs">Who found the Rattle parser bugs?</a></li>
+        <li><a href="#can-formal-verification-ever-prove-that-a-spec-is-right">Can formal verification ever prove that a spec is right?</a></li>
+      </ul>
+    </li>
+    <li><a href="#final-thoughts">Final Thoughts</a></li>
+    <li><a href="#further-reading">Further Reading</a></li>
+  </ul>
+</nav>
+        </div>
+        
+
+        
+        
+                
+                
+
+<div class="recent-widget">
+
+    <div class="recent-widget-header">
+        <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
+        <div class="recent-widget-line"></div>
+    </div>
+    <a href="/blog/rattle-verified-parser-bugs-formal-verification-limits/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/rattle-verified-parser-bugs.webp" alt="Three Bugs in Rattle&#39;s Verified Parser: What Formal Verification Can&#39;t Prove" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Three Bugs in Rattle&#39;s Verified Parser: What Formal Verification Can&#39;t Prove</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 22, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/run-muse-glimmer-1-5-locally/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/muse-glimmer-1-5-local.webp" alt="How to Run Muse Glimmer 1.5 Locally: Meta&#39;s 30B Open Model on One GPU" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">How to Run Muse Glimmer 1.5 Locally: Meta&#39;s 30B Open Model on One GPU</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 21, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/orjson-vulnerabilities-check-and-migrate/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/orjson-vulnerabilities-migration.webp" alt="orjson Vulnerabilities: How to Check If Your Python App Is Affected and Migrate" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">orjson Vulnerabilities: How to Check If Your Python App Is Affected and Migrate</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 21, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/rattle-programming-language-anthropic/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/rattle-programming-language.webp" alt="Rattle Programming Language: Anthropic&#39;s Rust-Like Language That Proves Code Down to x86" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Rattle Programming Language: Anthropic&#39;s Rust-Like Language That Proves Code Down to x86</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 20, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/cpp-strategy-design-pattern/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/cpp-strategy-design-pattern.webp" alt="Strategy Design Pattern in C&#43;&#43;: Classic, std::function and Template Versions" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Strategy Design Pattern in C&#43;&#43;: Classic, std::function and Template Versions</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 20, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+
+</div>
+
+<div class="ad-container">
+<script type="text/javascript">
+    atOptions = {
+        'key' : '7bcf1a30bafb5e9c097af1c911fd1119',
+        'format' : 'iframe',
+        'height' : 250,
+        'width' : 300,
+        'params' : {}
+    };
+</script>
+<script async type="text/javascript" src="//www.highperformanceformat.com/7bcf1a30bafb5e9c097af1c911fd1119/invoke.js"></script>
+</div>
+
+            
+        
+
+    </div>
+
+</div>
+
+<script>
+(function () {
+    var tocLinks = document.querySelectorAll('.toc-widget #TableOfContents a');
+    if (!tocLinks.length) return;
+
+    var headings = [];
+    tocLinks.forEach(function (link) {
+        var id = decodeURIComponent(link.getAttribute('href').substring(1));
+        var el = document.getElementById(id);
+        if (el) headings.push({ el: el, link: link });
+    });
+    if (!headings.length) return;
+
+    var activeLink = null;
+    function setActive(link) {
+        if (activeLink === link) return;
+        if (activeLink) activeLink.classList.remove('toc-active');
+        activeLink = link;
+        if (activeLink) {
+            activeLink.classList.add('toc-active');
+            
+            var widget = document.querySelector('.toc-widget');
+            if (widget) {
+                var linkTop = activeLink.offsetTop;
+                var widgetScroll = widget.scrollTop;
+                var widgetHeight = widget.clientHeight;
+                if (linkTop < widgetScroll + 48 || linkTop > widgetScroll + widgetHeight - 48) {
+                    widget.scrollTo({ top: linkTop - widgetHeight / 2, behavior: 'smooth' });
+                }
+            }
+        }
+    }
+
+    
+    setActive(headings[0].link);
+
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                var found = headings.find(function (h) { return h.el === entry.target; });
+                if (found) setActive(found.link);
+            }
+        });
+    }, { rootMargin: '-64px 0px -55% 0px', threshold: 0 });
+
+    headings.forEach(function (h) { observer.observe(h.el); });
+})();
+</script>
+
+
+
+
+
+<div class="container px-4 md:px-6 mx-auto max-w-6xl py-10">
+
+    <div class="section-header mb-6">
+        <h2 class="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 anooptube-blogtitle-fontFamily-Michroma anooptube-letter-spacing-for-michroma whitespace-nowrap">Keep reading</h2>
+        <div class="section-header-line"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/rattle-programming-language-anthropic/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/rattle-programming-language.webp" alt="Rattle Programming Language: Anthropic&#39;s Rust-Like Language That Proves Code Down to x86" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 20, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/rattle/" class="card-tag">rattle</a>
+            
+            <a href="/tags/rust/" class="card-tag">rust</a>
+            
+            <a href="/tags/formal-verification/" class="card-tag">formal verification</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/rattle-programming-language-anthropic/" class="card-content-link">
+            <h3 class="card-title">Rattle Programming Language: Anthropic&#39;s Rust-Like Language That Proves Code Down to x86</h3>
+
+            
+            <div class="card-desc">What is Rattle, Anthropic&#39;s new Rust-like, dependently typed language? Contracts, AnTT proofs, the verified x86 backend, setup steps and caveats.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        15 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/cpp23-std-expected-error-handling-tutorial/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/cpp23-std-expected-2026.webp" alt="std::expected in C&#43;&#43;23: Error Handling Without Exceptions (With Examples)" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 16, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/cpp/" class="card-tag">cpp</a>
+            
+            <a href="/tags/c&#43;&#43;/" class="card-tag">c&#43;&#43;</a>
+            
+            <a href="/tags/c&#43;&#43;23/" class="card-tag">c&#43;&#43;23</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/cpp23-std-expected-error-handling-tutorial/" class="card-content-link">
+            <h3 class="card-title">std::expected in C&#43;&#43;23: Error Handling Without Exceptions (With Examples)</h3>
+
+            
+            <div class="card-desc">A hands-on guide to C&#43;&#43;23 std::expected: return values or errors, chain and_then, transform and or_else, and compare to exceptions and error codes.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        9 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/cpp-vs-rust-vs-go-2026/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/cpp_rust_go.webp" alt="C&#43;&#43; vs Rust vs Go in 2026: Which One Should You Actually Learn?" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Aug 15, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/cpp/" class="card-tag">cpp</a>
+            
+            <a href="/tags/c&#43;&#43;/" class="card-tag">c&#43;&#43;</a>
+            
+            <a href="/tags/rust/" class="card-tag">rust</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/cpp-vs-rust-vs-go-2026/" class="card-content-link">
+            <h3 class="card-title">C&#43;&#43; vs Rust vs Go in 2026: Which One Should You Actually Learn?</h3>
+
+            
+            <div class="card-desc">C&#43;&#43; vs Rust vs Go in 2026 compared for performance, memory safety, and real use cases — which systems language is worth learning right now.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        10 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/run-muse-glimmer-1-5-locally/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/muse-glimmer-1-5-local.webp" alt="How to Run Muse Glimmer 1.5 Locally: Meta&#39;s 30B Open Model on One GPU" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 21, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/ai/" class="card-tag">ai</a>
+            
+            <a href="/tags/llm/" class="card-tag">llm</a>
+            
+            <a href="/tags/local-llm/" class="card-tag">local llm</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/run-muse-glimmer-1-5-locally/" class="card-content-link">
+            <h3 class="card-title">How to Run Muse Glimmer 1.5 Locally: Meta&#39;s 30B Open Model on One GPU</h3>
+
+            
+            <div class="card-desc">Run Meta&#39;s Muse Glimmer 1.5 locally: hardware and VRAM needs, INT4 vs NVFP4, muse-inference, vLLM and SGLang setup, and what changed from 1.0.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        9 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/python-3-15-lazy-imports-pep-810-tutorial/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/python-3-15-lazy-imports-2026.webp" alt="Python 3.15 Lazy Imports Tutorial: How the New lazy Keyword (PEP 810) Speeds Up Startup" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 13, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/python/" class="card-tag">python</a>
+            
+            <a href="/tags/python3.15/" class="card-tag">python3.15</a>
+            
+            <a href="/tags/performance/" class="card-tag">performance</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/python-3-15-lazy-imports-pep-810-tutorial/" class="card-content-link">
+            <h3 class="card-title">Python 3.15 Lazy Imports Tutorial: How the New lazy Keyword (PEP 810) Speeds Up Startup</h3>
+
+            
+            <div class="card-desc">A hands-on guide to Python 3.15 lazy imports (PEP 810): the lazy keyword, __lazy_modules__, -X lazy_imports, the rules, error behavior and real pitfalls.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        11 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/android-appfunctions-tutorial-ai-agents/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/android-appfunctions-2026.webp" alt="Android AppFunctions Tutorial: Expose Your App to On-Device AI Agents in Android 17" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 8, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/android/" class="card-tag">android</a>
+            
+            <a href="/tags/kotlin/" class="card-tag">kotlin</a>
+            
+            <a href="/tags/ai/" class="card-tag">ai</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/android-appfunctions-tutorial-ai-agents/" class="card-content-link">
+            <h3 class="card-title">Android AppFunctions Tutorial: Expose Your App to On-Device AI Agents in Android 17</h3>
+
+            
+            <div class="card-desc">Android AppFunctions let AI agents like Gemini call your app&#39;s features. A Kotlin tutorial: setup, @AppFunctionDeclaration, manifest and testing.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        8 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+
+    </div>
+
+</div>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "inLanguage": "en-us",
+  "wordCount":  1631 ,
+  "keywords": "rattle, formal verification, rust, programming, ai",
+  "articleSection": "Modern CPP and Systems Programming",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://anooptube.in/blog/rattle-verified-parser-bugs-formal-verification-limits/"
+  },
+  "headline": "Three Bugs in Rattle's Verified Parser: What Formal Verification Can't Prove",
+  "description": "A researcher found three bugs in Anthropic's formally verified Rattle parser, yet the proofs still hold. Here's why, and what it teaches about specs.",
+  "datePublished": "2026-12-22T09:00:00\u002b05:30",
+  "dateModified": "2026-12-22T09:00:00\u002b05:30",
+  "author": {
+    "@type": "Person",
+    "@id": "https://anooptube.in/#person",
+    "name": "ANOOP P",
+    "url": "https://anooptube.in/page/about/",
+    "sameAs": [
+      "https://www.youtube.com/anooptube",
+      "https://github.com/Anooppandikashala",
+      "https://www.linkedin.com/in/anooppandikashala/"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "#anooptube",
+    "url": "https://anooptube.in/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://anooptube.in/logo.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://anooptube.in/thumbs/rattle-verified-parser-bugs.webp",
+    "width":  1536 ,
+    "height":  1024 
+  },
+  "url": "https://anooptube.in/blog/rattle-verified-parser-bugs-formal-verification-limits/"
+}
+</script>
+
+
+
+
+    </main>
+<footer class="site-footer mt-12">
+    <div class="container mx-auto max-w-6xl px-6 pt-12 pb-8 grid gap-10 md:grid-cols-4">
+        <div class="md:col-span-2">
+            <a href="https://anooptube.in/" class="inline-block mb-3" aria-label="#anooptube home">
+                <img src="/logo.webp" alt="#anooptube" width="691" height="160" loading="lazy" class="footer-logo logo-light" />
+                <img src="/logo_dark.webp" alt="#anooptube" width="691" height="160" loading="lazy" class="footer-logo logo-dark" />
+            </a>
+            <p class="footer-blurb">Practical programming tutorials on C&#43;&#43;, Python, Flutter, Android, Linux, PostgreSQL, Rust and software design, with free video lessons on YouTube.</p>
+            <ul class="footer-social">
+                <li><a href="https://www.youtube.com/anooptube" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a></li>
+                <li><a href="https://github.com/Anooppandikashala" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a></li>
+                <li><a href="https://www.linkedin.com/in/anooppandikashala/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a></li>
+                <li><a href="https://www.instagram.com/anoop_p_krishnan/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+                <li><a href="https://anooppandikashala.github.io/anoop/" target="_blank" rel="noopener" aria-label="Portfolio"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></a></li>
+                <li><a href="https://www.buymeacoffee.com/anoopp" target="_blank" rel="noopener" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg></a></li>
+            </ul>
+        </div>
+        <nav aria-label="Topics">
+            <h2 class="footer-head">Topics</h2>
+            <ul class="footer-links">
+                
+                <li><a href="/playlists/basics-of-cpp-development/">Basics of CPP Development</a></li>
+                
+                <li><a href="/playlists/python/">Python</a></li>
+                
+                <li><a href="/playlists/linux/">Linux</a></li>
+                
+                <li><a href="/playlists/flutter/">Flutter</a></li>
+                
+                <li><a href="/playlists/android/">Android</a></li>
+                
+                <li><a href="/playlists/modern-cpp-and-systems-programming/">Modern CPP and Systems Programming</a></li>
+                
+                <li><a href="/playlists/postgresql/">PostgreSQL</a></li>
+                
+            </ul>
+        </nav>
+        <nav aria-label="Site">
+            <h2 class="footer-head">Site</h2>
+            <ul class="footer-links">
+                <li><a href="/blog/">All articles</a></li>
+                <li><a href="/tags/">Tags</a></li>
+                <li><a href="/page/about/#projects">Projects</a></li>
+                <li><a href="/page/about/">About</a></li>
+                <li><a href="https://anooptube.in/privacy/">Privacy Policy</a></li>
+                <li><a href="/index.xml">RSS feed</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="footer-bottom">
+        <div class="container mx-auto max-w-6xl px-6 py-5 text-sm">
+            Copyright © 2026 - #anooptube · All rights reserved
+        </div>
+    </div>
+</footer>
+
+<div class="search-ui absolute top-4 left-0 w-full h-full bg-white dark:bg-gray-800 hidden">
+  <div class="container max-w-3xl mx-auto p-12">
+    <div class="relative">
+      <div class="my-4 text-center text-2xl font-bold">Search</div>
+
+      <button class="p-2 absolute right-0 top-0 cursor-pointer close-search bg-transparent border-0" aria-label="Close search">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"
+          stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <label for="search-query" class="sr-only">Search posts</label>
+    <input id="search-query" type="search" class="py-2 px-3 w-full anooptube-corner-rad dark:text-black border dark:border-transparent"
+      placeholder="Enter search query" />
+
+    <div class="search-results text-lg font-medium my-4 hidden">Results</div>
+    <ul class="search-list my-2">
+
+    </ul>
+
+    <div class="no-results text-center my-8 hidden">
+      <div class="text-xl font-semibold mb-2">No results found</div>
+      <p class="font-light text-sm">Try adjusting your search query</p>
+    </div>
+  </div>
+</div>
+
+
+<span class="open-search" style="display:none" aria-hidden="true"></span>
+
+
+
+
+
+<script src="https://anooptube.in/js/scripts.min.js"></script>   
+<script>
+    
+    const darkmode = document.querySelector('.toggle-dark-mode');
+
+    const darkModeIcon = '<svg class="svg-icon" style="width: 1em; height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="M623.709091 46.545455C826.181818 97.745455 977.454545 283.927273 977.454545 505.018182 977.454545 765.672727 768 977.454545 512 977.454545 267.636364 977.454545 67.490909 786.618182 48.872727 542.254545c-2.327273-2.327273-2.327273-4.654545-2.327272-9.30909 0-16.290909 11.636364-27.927273 27.927272-27.927273 13.963636 0 23.272727 9.309091 27.927273 20.945454 51.2 123.345455 172.218182 209.454545 311.854545 209.454546 186.181818 0 337.454545-153.6 337.454546-344.436364 0-121.018182-60.509091-225.745455-153.6-288.581818-9.309091-4.654545-16.290909-16.290909-16.290909-25.6 0-16.290909 13.963636-30.254545 27.927273-30.254545h13.963636z"  /></svg>';
+    const lightModeIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"> <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <circle cx="12" cy="12" r="3" /> <line x1="12" y1="5" x2="12" y2="5.01" /> <line x1="17" y1="7" x2="17" y2="7.01" /> <line x1="19" y1="12" x2="19" y2="12.01" /> <line x1="17" y1="17" x2="17" y2="17.01" /> <line x1="12" y1="19" x2="12" y2="19.01" /> <line x1="7" y1="17" x2="7" y2="7.01" /> <line x1="5" y1="12" x2="5" y2="12.01" /> <line x1="7" y1="7" x2="7" y2="7.01" /> </svg>';
+
+    function syncDarkIcon() {
+        var btn = document.getElementById("anooptube-dark-mode-toggle");
+        var isDark = document.documentElement.classList.contains('dark');
+        btn.innerHTML = isDark ? lightModeIcon : darkModeIcon;
+        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    }
+
+    function toggleDarkMode() {
+        var isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('darkmode', isDark ? 'dark' : 'light'); } catch (e) {}
+        syncDarkIcon();
+    }
+    if (darkmode) {
+        darkmode.addEventListener('click', toggleDarkMode);
+        syncDarkIcon();
+    }
+
+    const highlights = document.querySelectorAll("div.highlight")
+
+    highlights.forEach(div => {
+        const copy = document.createElement("button")
+        copy.innerHTML = 'Copy'
+        copy.addEventListener("click", handleCopyClick)
+
+        const spanCopy = document.createElement("span")
+        spanCopy.innerHTML = 'Copied'
+        spanCopy.setAttribute("class", "custom-tooltip")
+
+        div.append(spanCopy)
+        div.append(copy)
+    });
+
+    const copyToClipboard = str => {
+        const el = document.createElement("textarea")
+        el.value = str
+        el.setAttribute("readonly", "")
+        el.style.position = "absolute"
+        el.style.left = "-9999px"
+        document.body.appendChild(el)
+        const selected =
+            document.getSelection().rangeCount > 0
+            ?
+            document.getSelection().getRangeAt(0)
+            :
+            false
+        el.select()
+        document.execCommand("copy")
+        document.body.removeChild(el)
+        if (selected) {
+            document.getSelection().removeAllRanges()
+            document.getSelection().addRange(selected)
+        }
+    }
+
+    function handleCopyClick(evt) {
+        const { children } = evt.target.parentElement
+        const { innerText } = Array.from(children)[0]
+        copyToClipboard(innerText)
+
+        const parent = evt.target.parentElement
+        var x = parent.getElementsByClassName('custom-tooltip')[0].style.display = 'block'
+        setTimeout(function() {
+            parent.getElementsByClassName('custom-tooltip')[0].style.display = "none";
+        }, 1000);
+    }
+</script>
+
+
+<script>
+    
+    (function () {
+        var bar = document.getElementById('scroll-progress');
+        if (!bar) return;
+        function update() {
+            var scrollTop = window.scrollY || document.documentElement.scrollTop;
+            var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            bar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+        }
+        var ticking = false;
+        window.addEventListener('scroll', function () {
+            if (!ticking) {
+                requestAnimationFrame(function () { update(); ticking = false; });
+                ticking = true;
+            }
+        }, { passive: true });
+        update();
+    })();
+</script>
+
+
+<script>
+    const mobileMenuButton = document.querySelector('.mobile-menu-button')
+    const mobileMenu = document.querySelector('.mobile-menu')
+
+    function toggleMenu() {
+        mobileMenu.classList.toggle('hidden');
+        mobileMenu.classList.toggle('flex');
+    }
+    if (mobileMenu && mobileMenuButton) {
+        mobileMenuButton.addEventListener('click', toggleMenu)
+    }
+</script>
+<button id="back-to-top" aria-label="Back to top">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
+    </button>
+    <script>
+    (function () {
+      var btn = document.getElementById('back-to-top');
+      window.addEventListener('scroll', function () {
+        btn.classList.toggle('back-to-top--visible', window.scrollY > 400);
+      }, { passive: true });
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+    </script>
+</body>
+
+</html>
