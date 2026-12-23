@@ -6,7 +6,17 @@
     <description>Recent content in All Articles on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Wed, 23 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/blog/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Wed, 23 Dec 2026 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/blog/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Is Semantic Versioning Dead? SemVer vs CalVer vs DateVer in the Age of AI</title>
+      <link>https://anooptube.in/blog/semantic-versioning-dead-semver-vs-calver/</link>
+      <pubDate>Wed, 23 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/semantic-versioning-dead-semver-vs-calver/</guid>
+      <description>Version numbers are one of those things we rarely question. You bump the patch for a fix, the minor for a feature and the major when you break something. That&amp;rsquo;s Semantic Versioning, and the whole package ecosystem, from npm to Cargo, is built on it.
+So when Mike Dalessio, a maintainer of Nokogiri, the popular Ruby XML/HTML library,, published a post on 18 December 2026 titled &amp;ldquo;Semantic Versioning is Dead&amp;rdquo;, it got a lot of attention.</description>
+    </item>
+    
     <item>
       <title>Mojo 1.3 for Python Developers: Enums, Python Interop and How to Get Started</title>
       <link>https://anooptube.in/blog/mojo-1-3-for-python-developers/</link>

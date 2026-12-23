@@ -2,15 +2,35 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://anooptube.in/</loc>
-    <lastmod>2026-12-23T09:00:00+05:30</lastmod>
+    <lastmod>2026-12-23T17:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/tags/ai/</loc>
-    <lastmod>2026-12-23T09:00:00+05:30</lastmod>
+    <lastmod>2026-12-23T17:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/</loc>
-    <lastmod>2026-12-23T09:00:00+05:30</lastmod>
+    <lastmod>2026-12-23T17:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/devops/</loc>
+    <lastmod>2026-12-23T17:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/blog/semantic-versioning-dead-semver-vs-calver/</loc>
+    <lastmod>2026-12-23T17:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/opensource/</loc>
+    <lastmod>2026-12-23T17:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/programming/</loc>
+    <lastmod>2026-12-23T17:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/</loc>
+    <lastmod>2026-12-23T17:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/mojo-1-3-for-python-developers/</loc>
@@ -21,19 +41,11 @@
     <lastmod>2026-12-23T09:00:00+05:30</lastmod>
   </url>
   <url>
-    <loc>https://anooptube.in/tags/programming/</loc>
-    <lastmod>2026-12-23T09:00:00+05:30</lastmod>
-  </url>
-  <url>
     <loc>https://anooptube.in/playlists/python/</loc>
     <lastmod>2026-12-23T09:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/tags/python/</loc>
-    <lastmod>2026-12-23T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/</loc>
     <lastmod>2026-12-23T09:00:00+05:30</lastmod>
   </url>
   <url>
@@ -58,10 +70,6 @@
   </url>
   <url>
     <loc>https://anooptube.in/tags/llm/</loc>
-    <lastmod>2026-12-21T17:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/opensource/</loc>
     <lastmod>2026-12-21T17:00:00+05:30</lastmod>
   </url>
   <url>
