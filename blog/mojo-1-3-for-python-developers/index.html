@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
+
+    <link rel="icon" href="https://anooptube.in/favicon.svg">
+    <link rel="canonical" href="https://anooptube.in/blog/mojo-1-3-for-python-developers/" />
+
+    <title>Mojo 1.3 for Python Developers: Enums, Python Interop and How to Get Started | #anooptube</title>
+
+    <script>
+     
+    try { if (localStorage.getItem('darkmode') !== 'light') document.documentElement.classList.add('dark'); }
+    catch (e) { document.documentElement.classList.add('dark'); }
+    </script><meta name="description" content="Mojo 1.3 brings enums, unions, guard statements and typed exceptions. Learn Mojo basics as a Python developer: install, syntax, ownership and interop." />
+    <meta name="keywords" content="mojo 1.3, mojo programming language, mojo for python developers, mojo vs python, mojo 1.3 release, install mojo with uv, mojo enums and unions, mojo python interop, call mojo from python, mojo tutorial 2026, mojo ownership, is mojo open source" />
+    <meta name="author" content="ANOOP P" /><link rel="stylesheet" href="https://anooptube.in/css/styles.min.cbd5e7222b04ee6ec4b2adf221d658e42b8448faaeb693a28763b13501115360.css" integrity="sha256-y9XnIisE7m7Esq3yIdZY5CuESPqutpOih2OxNQERU2A=" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet" />
+
+    
+    
+
+    <meta property="og:title" content="Mojo 1.3 for Python Developers: Enums, Python Interop and How to Get Started" />
+<meta property="og:description" content="Mojo 1.3 brings enums, unions, guard statements and typed exceptions. Learn Mojo basics as a Python developer: install, syntax, ownership and interop." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://anooptube.in/blog/mojo-1-3-for-python-developers/" /><meta property="article:section" content="blog" />
+<meta property="article:published_time" content="2026-12-23T09:00:00+05:30" />
+<meta property="article:modified_time" content="2026-12-23T09:00:00+05:30" />
+
+
+
+
+    
+
+    
+    <meta property="og:image" content="https://anooptube.in/thumbs/mojo-1-3-python-developers.webp" />
+    <meta property="og:image:width" content="1536" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:alt" content="Mojo 1.3 for Python Developers: Enums, Python Interop and How to Get Started" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mojo 1.3 for Python Developers: Enums, Python Interop and How to Get Started" />
+    <meta name="twitter:description" content="Mojo 1.3 brings enums, unions, guard statements and typed exceptions. Learn Mojo basics as a Python developer: install, syntax, ownership and interop." />
+    <meta name="twitter:image" content="https://anooptube.in/thumbs/mojo-1-3-python-developers.webp" />
+    <link rel="preload" as="image" href="/thumbs/mojo-1-3-python-developers.webp" fetchpriority="high" />
+
+    
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    
+
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CT7Q0CNLC2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-CT7Q0CNLC2', { 'anonymize_ip': true });
+    </script>
+
+    
+    <script data-goatcounter="https://anooptube.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9749303862760552" crossorigin="anonymous"></script>
+
+    
+    <script>
+    (function () {
+      function scaleAd(container) {
+        var iframe = container.querySelector('iframe');
+        if (!iframe) return;
+        var adW = parseInt(iframe.getAttribute('width') || iframe.offsetWidth || 728, 10);
+        var adH = parseInt(iframe.getAttribute('height') || iframe.offsetHeight || 90, 10);
+        var cW = container.offsetWidth;
+        if (cW > 0 && cW < adW) {
+          var ratio = cW / adW;
+          iframe.style.transform = 'scale(' + ratio + ')';
+          iframe.style.transformOrigin = 'left top';
+          container.style.height = Math.ceil(adH * ratio) + 'px';
+        } else {
+          iframe.style.transform = '';
+          container.style.height = '';
+        }
+      }
+
+      function initAdScaling() {
+        var containers = document.querySelectorAll('.ad-container');
+        if (!containers.length) return;
+        var observer = new MutationObserver(function (mutations) {
+          mutations.forEach(function (m) {
+            m.addedNodes.forEach(function (node) {
+              if (node.nodeType === 1) {
+                var iframe = node.tagName === 'IFRAME' ? node : node.querySelector('iframe');
+                if (iframe) scaleAd(iframe.closest('.ad-container') || iframe.parentElement);
+              }
+            });
+          });
+        });
+        containers.forEach(function (c) {
+          observer.observe(c, { childList: true, subtree: true });
+        });
+        window.addEventListener('resize', function () {
+          containers.forEach(scaleAd);
+        }, { passive: true });
+      }
+
+      document.addEventListener('DOMContentLoaded', initAdScaling);
+    })();
+    </script>
+
+</head><body class="dark:bg-gray-800 dark:text-white relative flex flex-col min-h-screen"><div id="scroll-progress"></div>
+<header class="anooptube-sticky">
+    <div class="container flex max-w-6xl justify-between gap-4 flex-wrap px-6 py-4 mx-auto relative">
+        <a href="https://anooptube.in/" class="capitalize font-extrabold text-2xl flex items-center" aria-label="#anooptube home">
+            <img src="/logo.webp" alt="#anooptube" width="691" height="160" class="max-w-full anooptube-logo logo-light" />
+            <img src="/logo_dark.webp" alt="#anooptube" width="691" height="160" class="max-w-full anooptube-logo logo-dark" />
+        </a>
+
+        <button class="mobile-menu-button md:hidden" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                <line x1="4" y1="8" x2="20" y2="8" />
+                <line x1="4" y1="16" x2="20" y2="16" />
+            </svg>
+        </button>
+
+        <ul id="mobile-menu" class="mobile-menu absolute z-10 px-6 pb-6 md:p-0 top-full left-0 w-full md:w-auto md:relative hidden md:flex flex-col md:flex-row items-end md:items-center gap-4 lg:gap-7 bg-white dark:bg-gray-900">
+
+            
+            <li>
+                <a href="/"
+                  
+                  >
+                  Home
+                </a>
+            </li>
+            
+            <li>
+                <a href="/blog/"
+                  
+                  >
+                  Blogs
+                </a>
+            </li>
+            
+            <li>
+                <a href="/page/about/"
+                  
+                  >
+                  About
+                </a>
+            </li>
+            
+            <li>
+                <a href="https://anooppandikashala.github.io/"
+                  target="_blank"
+                  rel="noopener">
+                  Portfolio
+                </a>
+            </li>
+            
+
+            
+
+
+            <li class="grid place-items-center">
+                <a href="/blog/?q=" class="header-search-btn" aria-label="Search articles">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><line x1="21" y1="21" x2="15" y2="15"/></svg>
+                    <span class="md:hidden">Search</span>
+                </a>
+            </li>
+            
+            <li class="grid place-items-center">
+                <button class="toggle-dark-mode cursor-pointer opacity-60 hover:opacity-100 transition-opacity bg-transparent border-0 p-0 leading-none" id="anooptube-dark-mode-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+                </button>
+            </li>
+            
+        </ul>
+    </div>
+</header>
+<main class="flex-1">   
+
+
+
+<div class="container px-4 md:px-6 mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-6">
+    <div class="col-span-3">
+
+        <article class="prose lg:prose-lg anooptube-bg mx-auto my-8 dark:prose-dark px-2 md:px-4"><nav class="post-breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <a href="/blog/">Blog</a>
+    
+    
+    
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <a href="/playlists/python/">Python</a>
+    
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <span class="post-breadcrumbs-current" title="Mojo 1.3 for Python Developers: Enums, Python Interop and How to Get Started">Mojo 1.3 for Python Developers: Enums, Python Interop and How to Get Started</span>
+</nav>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://anooptube.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://anooptube.in/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Python",
+      "item": "https://anooptube.in/playlists/python/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Mojo 1.3 for Python Developers: Enums, Python Interop and How to Get Started",
+      "item": "https://anooptube.in/blog/mojo-1-3-for-python-developers/"
+    }
+    
+  ]
+}
+</script>
+<h1 class="post-title">Mojo 1.3 for Python Developers: Enums, Python Interop and How to Get Started</h1>
+                <p class="post-lead">Mojo 1.3 brings enums, unions, guard statements and typed exceptions. Learn Mojo basics as a Python developer: install, syntax, ownership and interop.</p>
+                
+                <div class="post-meta-strip">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <rect x="4" y="5" width="16" height="16" rx="2"/>
+                            <line x1="16" y1="3" x2="16" y2="7"/>
+                            <line x1="8" y1="3" x2="8" y2="7"/>
+                            <line x1="4" y1="11" x2="20" y2="11"/>
+                        </svg>
+                        
+  
+    December 23, 2026
+  
+
+
+                    </span>
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        8 min read
+                    </span>
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/>
+                            <path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/>
+                            <line x1="3" y1="6" x2="3" y2="19"/>
+                            <line x1="12" y1="6" x2="12" y2="19"/>
+                            <line x1="21" y1="6" x2="21" y2="19"/>
+                        </svg>
+                        1676 words
+                    </span>
+                    
+                    <span class="flex items-center gap-1" id="post-view-count" style="display:none!important">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="2"/>
+                            <path d="M22 12c-2.667 4.667-6 7-10 7s-7.333-2.333-10-7c2.667-4.667 6-7 10-7s7.333 2.333 10 7"/>
+                        </svg>
+                        <span id="post-view-count-text"></span>
+                    </span>
+                    <script>
+                    (window.requestIdleCallback || function(fn){ setTimeout(fn, 200); })(function () {
+                        fetch('https://anooptube.goatcounter.com/counter/' + encodeURIComponent(window.location.pathname) + '.json')
+                            .then(function (r) { return r.ok ? r.json() : null; })
+                            .then(function (d) {
+                                if (d && parseInt(d.count, 10) > 0) {
+                                    document.getElementById('post-view-count-text').textContent = d.count + ' views';
+                                    document.getElementById('post-view-count').style.removeProperty('display');
+                                }
+                            })
+                            .catch(function () {});
+                    });
+                    </script>
+                    
+                      
+                </div>
+                
+                
+                <figure class="post-hero">
+                    <img src="/thumbs/mojo-1-3-python-developers.webp" alt="Mojo 1.3 for Python Developers: Enums, Python Interop and How to Get Started" fetchpriority="high" decoding="async" width="1536" height="1024" />
+                </figure>
+                
+                <div id="ad-post-top" class="ad-container"></div>
+                <script>
+                window.addEventListener('load', function () {
+                    window.atOptions = {
+                        'key': '502480a173cea121c3fa59819e26fc88',
+                        'format': 'iframe',
+                        'height': 90,
+                        'width': 728,
+                        'params': {}
+                    };
+                    var s = document.createElement('script');
+                    s.type = 'text/javascript';
+                    s.src = '//www.highperformanceformat.com/502480a173cea121c3fa59819e26fc88/invoke.js';
+                    document.getElementById('ad-post-top').appendChild(s);
+                });
+                </script>
+
+  
+  
+  
+  
+    
+    
+
+    
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+        
+      
+    
+
+    <div class="series-nav" role="navigation" aria-label="Series navigation">
+      
+      <details class="series-nav-details" >
+        <summary class="series-nav-summary">
+          <span class="series-nav-summary-left">
+            <svg class="series-nav-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+            <span class="series-nav-title">Python</span>
+          </span>
+          <span class="series-nav-badge">15 / 15</span>
+        </summary>
+
+        <ol class="series-nav-list">
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/python-todo-list-cli-app/" class="series-nav-link">
+                <span class="series-nav-num">1</span>
+                <span class="series-nav-name">Build a To-Do List CLI App in Python</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/python-youtube-thumbnail-automation/" class="series-nav-link">
+                <span class="series-nav-num">2</span>
+                <span class="series-nav-name">Automate YouTube Thumbnail Changes with Python</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/install-python3-pycharm-ubuntu/" class="series-nav-link">
+                <span class="series-nav-num">3</span>
+                <span class="series-nav-name">Install Python 3 and PyCharm Community Edition on Ubuntu</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/python-enumerate-zip-filter-map-lambda/" class="series-nav-link">
+                <span class="series-nav-num">4</span>
+                <span class="series-nav-name">5 Powerful Python Functions: enumerate, zip, filter, map and lambda</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/python-ai-agent-from-scratch/" class="series-nav-link">
+                <span class="series-nav-num">5</span>
+                <span class="series-nav-name">Build a Simple AI Agent in Python (No Framework Needed)</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/python-3-14-new-features/" class="series-nav-link">
+                <span class="series-nav-num">6</span>
+                <span class="series-nav-name">Python 3.14: New Features Every Developer Should Know in 2026</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/python-asyncio-guide/" class="series-nav-link">
+                <span class="series-nav-num">7</span>
+                <span class="series-nav-name">Python asyncio in 2026: A Practical Guide to Async/Await</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/claude-opus-5-terminal-ai-agents/" class="series-nav-link">
+                <span class="series-nav-num">8</span>
+                <span class="series-nav-name">Claude Opus 5 and Terminal AI Agents: What Changed for Coding in 2026</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/run-gemma-4-locally/" class="series-nav-link">
+                <span class="series-nav-num">9</span>
+                <span class="series-nav-name">Running Gemma 4 Locally: Open-Source AI On Your Own Hardware in 2026</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/rust-in-cpython-python-3-16/" class="series-nav-link">
+                <span class="series-nav-num">10</span>
+                <span class="series-nav-name">Rust Is Coming to CPython: The Python 3.16 Roadmap Explained</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/ty-python-type-checker-vs-mypy-pyright/" class="series-nav-link">
+                <span class="series-nav-num">11</span>
+                <span class="series-nav-name">ty 1.0 Is Here: Astral&#39;s Python Type Checker vs mypy vs Pyright</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/python-3-15-lazy-imports-pep-810-tutorial/" class="series-nav-link">
+                <span class="series-nav-num">12</span>
+                <span class="series-nav-name">Python 3.15 Lazy Imports Tutorial: How the New lazy Keyword (PEP 810) Speeds Up Startup</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/uv-python-package-manager-tutorial/" class="series-nav-link">
+                <span class="series-nav-num">13</span>
+                <span class="series-nav-name">uv Python Tutorial: Replace pip, venv and pyenv with One Fast Tool</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/orjson-vulnerabilities-check-and-migrate/" class="series-nav-link">
+                <span class="series-nav-num">14</span>
+                <span class="series-nav-name">orjson Vulnerabilities: How to Check If Your Python App Is Affected and Migrate</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item series-nav-item--active">
+              
+              <span class="series-nav-link series-nav-link--active" aria-current="page">
+                <span class="series-nav-num">15</span>
+                <span class="series-nav-name">Mojo 1.3 for Python Developers: Enums, Python Interop and How to Get Started</span>
+                <span class="series-nav-here">← here</span>
+              </span>
+              
+            </li>
+          
+        </ol>
+
+        <a href="https://anooptube.in/playlists/python/" class="series-nav-footer-link">
+          View all in "Python" →
+        </a>
+
+      </details>
+    </div>
+
+    <script>
+    (function () {
+      var details = document.querySelector('.series-nav-details');
+      if (!details) return;
+      function scrollActive() {
+        var active = details.querySelector('.series-nav-item--active');
+        var list   = details.querySelector('.series-nav-list');
+        if (!active || !list) return;
+        var itemTop    = active.offsetTop;
+        var listHeight = list.clientHeight;
+        list.scrollTop = itemTop - listHeight / 2 + active.clientHeight / 2;
+      }
+      if (details.open) {
+        scrollActive();
+      } else {
+        details.addEventListener('toggle', function () {
+          if (details.open) scrollActive();
+        }, { once: true });
+      }
+    })();
+    </script>
+  
+
+
+
+                <details class="toc-mobile lg:hidden">
+                    <summary>On this page</summary>
+                    <nav >
+  <ul>
+    <li><a href="#what-is-mojo">What Is Mojo?</a>
+      <ul>
+        <li><a href="#mojo-version-history">Mojo version history</a></li>
+      </ul>
+    </li>
+    <li><a href="#whats-new-in-mojo-13">What&rsquo;s New in Mojo 1.3</a>
+      <ul>
+        <li><a href="#enums-in-mojo-13">Enums in Mojo 1.3</a></li>
+        <li><a href="#unions-enums-with-data">Unions: enums with data</a></li>
+        <li><a href="#multiple-typed-exception-handlers">Multiple typed exception handlers</a></li>
+        <li><a href="#lambda-type-inference">Lambda type inference</a></li>
+        <li><a href="#interior-origins-catching-dangling-pointers">Interior origins: catching dangling pointers</a></li>
+      </ul>
+    </li>
+    <li><a href="#how-to-install-mojo-with-uv-or-pixi">How to Install Mojo with uv or pixi</a>
+      <ul>
+        <li><a href="#mojo-system-requirements">Mojo system requirements</a></li>
+      </ul>
+    </li>
+    <li><a href="#mojo-syntax-basics-for-python-developers">Mojo Syntax Basics for Python Developers</a>
+      <ul>
+        <li><a href="#functions-with-def-and-types">Functions with def and types</a></li>
+        <li><a href="#argument-conventions-mut-and-var">Argument conventions: mut and var</a></li>
+        <li><a href="#structs-instead-of-classes">Structs instead of classes</a></li>
+        <li><a href="#ownership-moving-and-copying-values">Ownership: moving and copying values</a></li>
+      </ul>
+    </li>
+    <li><a href="#calling-python-from-mojo">Calling Python from Mojo</a></li>
+    <li><a href="#calling-mojo-from-python-fast-extension-modules">Calling Mojo from Python: Fast Extension Modules</a></li>
+    <li><a href="#mojo-vs-python-when-is-mojo-worth-it">Mojo vs Python: When Is Mojo Worth It?</a></li>
+    <li><a href="#mojo-13-faq">Mojo 1.3 FAQ</a>
+      <ul>
+        <li><a href="#is-mojo-a-superset-of-python">Is Mojo a superset of Python?</a></li>
+        <li><a href="#is-mojo-open-source">Is Mojo open source?</a></li>
+        <li><a href="#does-mojo-run-on-windows">Does Mojo run on Windows?</a></li>
+        <li><a href="#should-i-still-use-fn-in-mojo">Should I still use fn in Mojo?</a></li>
+        <li><a href="#do-i-need-a-gpu-to-use-mojo">Do I need a GPU to use Mojo?</a></li>
+      </ul>
+    </li>
+    <li><a href="#final-thoughts">Final Thoughts</a></li>
+    <li><a href="#further-reading">Further Reading</a></li>
+  </ul>
+</nav>
+                </details>
+                
+                <p>Every Python developer has hit the moment where a loop is just too slow, and the options are NumPy tricks, Cython, or rewriting the hot part in C++ or Rust. <strong>Mojo</strong> is Modular&rsquo;s answer to that problem: a language with Python-like syntax that compiles to fast native code and can talk to your existing Python.</p>
+<p>Mojo hit 1.0 in August 2026, and <strong>Mojo 1.3.0</strong> came out on 17 December 2026 with enums, unions, guard statements and better error handling. In this post I&rsquo;ll look at Mojo from a Python developer&rsquo;s point of view: what&rsquo;s new in 1.3, how to install it, the syntax you need to know, and how to call Mojo from Python (and Python from Mojo).</p>
+<h2 id="what-is-mojo">What Is Mojo?</h2>
+<p>Mojo is a programming language from Modular. It looks a lot like Python, but it&rsquo;s compiled, statically typed and designed for performance, including GPU programming through Modular&rsquo;s MAX platform. The big selling point for Python developers is that you can keep your Python code and move only the slow parts to Mojo.</p>
+<p>A few facts to set expectations:</p>
+<ul>
+<li><strong>License</strong>: the repo&rsquo;s LICENSE file says &ldquo;Mojo and its contributions are licensed under the Apache License v2.0&rdquo; with LLVM Exceptions, while portions of MAX are under a separate MAX License. Since 1.1, Modular says it&rsquo;s accepting contributions to the Mojo compiler.</li>
+<li><strong>Platforms</strong>: macOS on Apple silicon and Linux. Windows works only through WSL.</li>
+<li><strong>Releases</strong>: Mojo ships together with MAX. Mojo 1.3.0 is part of the &ldquo;MAX 26.8 / Mojo 1.3.0&rdquo; release on GitHub.</li>
+</ul>
+<h3 id="mojo-version-history">Mojo version history</h3>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.0.0</td>
+<td>11 August 2026</td>
+</tr>
+<tr>
+<td>1.1.0</td>
+<td>17 September 2026</td>
+</tr>
+<tr>
+<td>1.2.0</td>
+<td>22 October 2026</td>
+</tr>
+<tr>
+<td>1.3.0</td>
+<td>17 December 2026</td>
+</tr>
+</tbody>
+</table>
+<p>With 1.0, Modular promised: &ldquo;During the 1.x timeframe, changes should mostly be additive. We may still make breaking changes, but they&rsquo;ll be managed with care.&rdquo; That&rsquo;s a big deal if you tried Mojo in 2024 or 2025 and gave up because things kept changing.</p>
+<h2 id="whats-new-in-mojo-13">What&rsquo;s New in Mojo 1.3</h2>
+<p>The 1.3 release highlights are:</p>
+<ul>
+<li>Enums and unions</li>
+<li>Guard statements</li>
+<li>Multiple typed exception handlers</li>
+<li>Lambda type inference</li>
+<li>Interior origin support in the standard library</li>
+<li>Standard library and compiler performance improvements</li>
+</ul>
+<h3 id="enums-in-mojo-13">Enums in Mojo 1.3</h3>
+<p>Mojo now has real enums, and they work with <code>match</code>:</p>
+<pre tabindex="0"><code class="language-mojo" data-lang="mojo">enum Level(Writable):
+    case low
+    case high
+</code></pre><p>You match on them with a leading dot, and when the type is known you can pass a case the same way:</p>
+<pre tabindex="0"><code class="language-mojo" data-lang="mojo">match level:
+    case .low:
+        ...
+    case .high:
+        ...
+
+print(describe(.high))  # `.case` where the type is known
+</code></pre><p>If you&rsquo;ve used Python&rsquo;s <code>enum.Enum</code> with <code>match</code>, this feels familiar, but it&rsquo;s checked at compile time.</p>
+<h3 id="unions-enums-with-data">Unions: enums with data</h3>
+<p>Unions are like enums whose cases can carry values. If you know Rust enums or Swift enums with associated values, this is the same idea:</p>
+<pre tabindex="0"><code class="language-mojo" data-lang="mojo">union Shape(Copyable):
+    case empty()
+    case rect(Int, Int)
+</code></pre><p>And you unpack the values in <code>match</code>:</p>
+<pre tabindex="0"><code class="language-mojo" data-lang="mojo">match shape:
+    case .rect(w, h):
+        ...
+</code></pre><p><picture><source srcset="/blogs-images/mojo-1-3-new-features.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/mojo-1-3-new-features.jpg" alt="Mojo 1.3 new features for Python developers: enums, unions with match, guard statements, multiple typed except clauses, lambda type inference and interior origins"></picture></p>
+<h3 id="multiple-typed-exception-handlers">Multiple typed exception handlers</h3>
+<p>Mojo 1.3 lets you catch different error types in separate <code>except</code> clauses, like Python:</p>
+<pre tabindex="0"><code class="language-mojo" data-lang="mojo">try:
+    read_input()
+    parse_input()
+except IOError as error:
+    recover_io(error)
+except ParseError as error:
+    report_parse_error(error)
+except as error:
+    report_other_error(error)
+</code></pre><p>Note the last clause: <code>except as error:</code> is Mojo&rsquo;s catch-all, the equivalent of Python&rsquo;s <code>except Exception as error:</code>.</p>
+<h3 id="lambda-type-inference">Lambda type inference</h3>
+<p>Lambdas no longer need type annotations when the compiler can infer them:</p>
+<pre tabindex="0"><code class="language-mojo" data-lang="mojo">sort(list, lambda (a, b): a &gt; b)
+</code></pre><h3 id="interior-origins-catching-dangling-pointers">Interior origins: catching dangling pointers</h3>
+<p>This one shows the difference between Mojo and Python nicely. Mojo tracks where references come from (their &ldquo;origins&rdquo;). In 1.3, the standard library supports interior origins, so the compiler catches this bug:</p>
+<pre tabindex="0"><code class="language-mojo" data-lang="mojo">var p = list.unsafe_ptr()
+list.append(4)
+print(p[])  # error: use of invalidated interior reference
+</code></pre><p>Appending can reallocate the list&rsquo;s buffer, so <code>p</code> might point to freed memory. In C++ this is undefined behaviour you find with a sanitizer. In Mojo it&rsquo;s a compile error.</p>
+<p>Other 1.3 changes include <code>String.find()</code> returning <code>Optional[Int]</code>, <code>Optional</code> taking no extra space for types like <code>String</code> and <code>List</code>, support for Apple M6 GPUs, a new Tour of Mojo in the docs, and removal of legacy closures.</p>
+<h2 id="how-to-install-mojo-with-uv-or-pixi">How to Install Mojo with uv or pixi</h2>
+<p>Modular says Mojo installs &ldquo;exactly like a Python or Conda package on macOS and Linux&rdquo;. If you already use <a href="/blog/uv-python-package-manager-tutorial/">uv</a>
+, it&rsquo;s the easiest route:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">curl -LsSf https://astral.sh/uv/install.sh | sh
+uv init hello-world
+<span style="color:#8be9fd;font-style:italic">cd</span> hello-world
+uv add mojo
+</code></pre></div><p>Or, in an existing environment, <code>uv pip install mojo</code>. With pixi:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">curl -fsSL https://pixi.sh/install.sh | sh
+pixi init hello-world <span style="color:#f1fa8c">\
+</span><span style="color:#f1fa8c"></span>  -c https://conda.modular.com/max/ -c conda-forge
+<span style="color:#8be9fd;font-style:italic">cd</span> hello-world
+pixi add mojo
+</code></pre></div><p>There&rsquo;s also a VS Code extension (<code>modular-mojotools.vscode-mojo</code>) for syntax highlighting and language server support.</p>
+<h3 id="mojo-system-requirements">Mojo system requirements</h3>
+<ul>
+<li><strong>Linux</strong>: glibc 2.34 or later. Ubuntu 22.04 LTS is the officially tested distro. x86-64-v3 CPUs (AVX2) or ARM64 Neoverse N1 and newer.</li>
+<li><strong>macOS</strong>: Sequoia (15) or later on Apple silicon, with Xcode 16 or later.</li>
+<li><strong>Windows</strong>: through WSL only.</li>
+<li><strong>RAM</strong>: at least 8 GiB.</li>
+<li><strong>GPU programming</strong> requires MAX.</li>
+</ul>
+<h2 id="mojo-syntax-basics-for-python-developers">Mojo Syntax Basics for Python Developers</h2>
+<p>If you tried Mojo early on, forget <code>fn</code>: it&rsquo;s gone. Modular unified all function declarations under <strong><code>def</code></strong>, and <code>fn</code> is now a hard compile error. Everything below comes from the official Tour of Mojo for 1.3.</p>
+<h3 id="functions-with-def-and-types">Functions with def and types</h3>
+<pre tabindex="0"><code class="language-mojo" data-lang="mojo">def add(left: Int, right: Int) -&gt; Int:
+    return left + right
+</code></pre><p>It looks like Python with type hints, but here the types are enforced by the compiler.</p>
+<h3 id="argument-conventions-mut-and-var">Argument conventions: mut and var</h3>
+<p>By default, arguments are read-only. To modify an argument in place, mark it <code>mut</code>:</p>
+<pre tabindex="0"><code class="language-mojo" data-lang="mojo">def step_down(mut number: Int) -&gt; Bool:
+    ...
+</code></pre><p>To take ownership of an argument, mark it <code>var</code>. The tour says &ldquo;A <code>var</code> argument owns its value&rdquo;:</p>
+<pre tabindex="0"><code class="language-mojo" data-lang="mojo">def run_all(var jobs: List[String]):
+    ...
+</code></pre><h3 id="structs-instead-of-classes">Structs instead of classes</h3>
+<p>Mojo uses <code>struct</code> for types with fields. The constructor takes <code>out self</code>:</p>
+<pre tabindex="0"><code class="language-mojo" data-lang="mojo">struct Point:
+    var x: Int
+    var y: Int
+
+    def __init__(out self, x: Int, y: Int):
+        self.x = x
+        self.y = y
+</code></pre><p>The <code>@fieldwise_init</code> decorator generates that constructor for you, and methods that change fields take <code>mut self</code>, like <code>def move(mut self, dx: Int, dy: Int):</code>. Structs can conform to traits like <code>Equatable</code> and <code>Writable</code>, so <code>print(point)</code> prints <code>Point(x=1, y=2)</code>.</p>
+<h3 id="ownership-moving-and-copying-values">Ownership: moving and copying values</h3>
+<p>Python never makes you think about who owns a list. Mojo does. You <strong>transfer ownership</strong> with <code>^</code>:</p>
+<pre tabindex="0"><code class="language-mojo" data-lang="mojo">var queue = jobs^      # jobs is moved into queue
+</code></pre><p>And because <code>List</code> doesn&rsquo;t conform to <code>ImplicitlyCopyable</code>, copying is explicit:</p>
+<pre tabindex="0"><code class="language-mojo" data-lang="mojo">var backup = jobs.copy()
+</code></pre><p>This is the main mental shift coming from Python. In exchange you get no garbage collector pauses and predictable performance. If you&rsquo;ve read my post on <a href="/blog/modern-cpp-smart-pointers-memory-management/">modern C&#43;&#43; memory management</a>
+, Mojo&rsquo;s model will feel familiar.</p>
+<p><picture><source srcset="/blogs-images/mojo-syntax-for-python-developers.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/mojo-syntax-for-python-developers.jpg" alt="Mojo syntax for Python developers: def functions with types, mut and var arguments, struct with out self, ownership transfer with caret and explicit copy"></picture></p>
+<h2 id="calling-python-from-mojo">Calling Python from Mojo</h2>
+<p>Mojo can import any Python module available in your environment. It doesn&rsquo;t bundle its own interpreter: it &ldquo;uses the CPython interpreter provided by your environment&rsquo;s default Python version.&rdquo;</p>
+<pre tabindex="0"><code class="language-mojo" data-lang="mojo">from std.python import Python
+
+def main() raises:
+    var np = Python.import_module(&quot;numpy&quot;)
+    var plt = Python.import_module(&quot;matplotlib.pyplot&quot;)
+</code></pre><p>A couple of gotchas from the docs:</p>
+<ul>
+<li>Mojo doesn&rsquo;t type-check Python code: &ldquo;A misspelled attribute compiles successfully and fails at runtime.&rdquo;</li>
+<li>When a Python exception crosses into Mojo, the <code>Error</code> &ldquo;preserves the exception&rsquo;s message, but not its Python type.&rdquo;</li>
+</ul>
+<h2 id="calling-mojo-from-python-fast-extension-modules">Calling Mojo from Python: Fast Extension Modules</h2>
+<p>This is the part I find most useful. You can write a hot function in Mojo and import it from Python like a normal module. The official example counts primes. The Mojo side (<code>fast_primes.mojo</code>) defines the function, a Python-facing wrapper, and a module entry point:</p>
+<pre tabindex="0"><code class="language-mojo" data-lang="mojo">def count_primes(limit: Int) -&gt; Int:
+    ...
+
+def py_count_primes(limit: PythonObject) raises -&gt; PythonObject:
+    ...
+
+@export
+def PyInit_fast_primes() abi(.c) -&gt; PythonObject:
+    ...  # uses PythonModuleBuilder(&quot;fast_primes&quot;)
+         # and module.def_function[py_count_primes](&quot;count_primes&quot;)
+</code></pre><p>The Python side just imports it. The docs say the <code>mojo.importer</code> import must come first:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#ff79c6">import</span> mojo.importer
+<span style="color:#ff79c6">import</span> fast_primes
+
+<span style="color:#8be9fd;font-style:italic">print</span>(fast_primes<span style="color:#ff79c6">.</span>count_primes(<span style="color:#bd93f9">2_000_000</span>))
+</code></pre></div><p>You can also build a shared library ahead of time:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">mojo build fast_primes.mojo --emit shared-lib -o fast_primes.so
+</code></pre></div><p>In the docs' example on a 2024 MacBook Pro, the Mojo version found 148,933 primes in 0.06 seconds versus 2.91 seconds for the pure Python version. That&rsquo;s one example on one machine, not a benchmark, but it shows the kind of win you can get on tight loops. You can expose structs too, with <code>add_type</code>, though the docs note that &ldquo;Python sees methods, not fields.&rdquo;</p>
+<h2 id="mojo-vs-python-when-is-mojo-worth-it">Mojo vs Python: When Is Mojo Worth It?</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Python</th>
+<th>Mojo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Typing</td>
+<td>Dynamic, optional hints</td>
+<td>Static, enforced</td>
+</tr>
+<tr>
+<td>Execution</td>
+<td>Interpreted (CPython)</td>
+<td>Compiled to native code</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>Garbage collected</td>
+<td>Ownership, <code>^</code> moves, explicit copies</td>
+</tr>
+<tr>
+<td>Ecosystem</td>
+<td>Huge</td>
+<td>Small, but can import Python modules</td>
+</tr>
+<tr>
+<td>GPU</td>
+<td>Through libraries</td>
+<td>Built in, through MAX</td>
+</tr>
+<tr>
+<td>Platforms</td>
+<td>Everywhere</td>
+<td>macOS (Apple silicon), Linux, WSL</td>
+</tr>
+</tbody>
+</table>
+<p>I&rsquo;d reach for Mojo when you have a specific CPU- or GPU-bound hot path in a Python project and you&rsquo;d otherwise write a C++ or Rust extension. For general scripting and web apps, Python is still the better tool, and newer Python releases like <a href="/blog/python-3-15-lazy-imports-pep-810-tutorial/">3.15 with lazy imports</a>
+ keep improving it.</p>
+<h2 id="mojo-13-faq">Mojo 1.3 FAQ</h2>
+<h3 id="is-mojo-a-superset-of-python">Is Mojo a superset of Python?</h3>
+<p>No. Mojo&rsquo;s syntax is Python-like, but it&rsquo;s a different, statically typed language. It can import and call Python modules, and Python can import Mojo modules.</p>
+<h3 id="is-mojo-open-source">Is Mojo open source?</h3>
+<p>The LICENSE file says Mojo is under Apache 2.0 with LLVM Exceptions, and Modular accepts contributions to the compiler. Parts of MAX use a separate MAX License.</p>
+<h3 id="does-mojo-run-on-windows">Does Mojo run on Windows?</h3>
+<p>Only through WSL. Mojo doesn&rsquo;t natively support Windows.</p>
+<h3 id="should-i-still-use-fn-in-mojo">Should I still use fn in Mojo?</h3>
+<p>No. <code>fn</code> was deprecated and is now a compile error. Use <code>def</code> for all functions.</p>
+<h3 id="do-i-need-a-gpu-to-use-mojo">Do I need a GPU to use Mojo?</h3>
+<p>No. Mojo runs on regular CPUs. GPU programming is optional and requires MAX.</p>
+<h2 id="final-thoughts">Final Thoughts</h2>
+<p>Mojo 1.3 feels like the release where the language starts to look complete: enums, unions and typed exceptions are things you expect from a modern language, and the 1.x stability promise means what you learn now won&rsquo;t be thrown away next year.</p>
+<p>For Python developers, the best way to start is small. Pick one slow function, rewrite it in Mojo, import it with <code>mojo.importer</code>, and measure. If the speedup is worth the extra complexity, you&rsquo;ll know.</p>
+<h2 id="further-reading">Further Reading</h2>
+<ul>
+<li><a href="https://mojolang.org/releases/v1.3.0/" target="_blank" rel="noopener">Mojo 1.3.0 release notes</a>
+</li>
+<li><a href="https://mojolang.org/docs/changelog" target="_blank" rel="noopener">Mojo changelog</a>
+</li>
+<li><a href="https://mojolang.org/install/" target="_blank" rel="noopener">Install Mojo</a>
+</li>
+<li><a href="https://mojolang.org/docs/manual/python/mojo-from-python/" target="_blank" rel="noopener">Calling Mojo from Python</a>
+</li>
+<li><a href="https://mojolang.org/docs/manual/python/python-from-mojo/" target="_blank" rel="noopener">Calling Python from Mojo</a>
+</li>
+<li><a href="https://mojolang.org/docs/requirements/" target="_blank" rel="noopener">Mojo system requirements</a>
+</li>
+</ul>
+<div class="post-share-strip">
+    <span class="post-share-label">Share</span>
+
+    
+    <button id="post-copy-btn" class="post-share-btn" onclick="postCopyLink(this)" title="Copy link to clipboard">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+            <path d="M10 13a5 5 0 0 0 7.54 .54l3 -3a5 5 0 0 0 -7.07 -7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0 -7.54 -.54l-3 3a5 5 0 0 0 7.07 7.07l1.71 -1.71"/>
+        </svg>
+        <span id="post-copy-label">Copy link</span>
+    </button>
+
+    
+    <a href="https://twitter.com/intent/tweet?text=Mojo&#43;1.3&#43;for&#43;Python&#43;Developers%3A&#43;Enums%2C&#43;Python&#43;Interop&#43;and&#43;How&#43;to&#43;Get&#43;Started&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fmojo-1-3-for-python-developers%2F"
+       target="_blank" rel="noopener" class="post-share-btn" title="Share on X / Twitter">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        X / Twitter
+    </a>
+
+    
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fanooptube.in%2Fblog%2Fmojo-1-3-for-python-developers%2F"
+       target="_blank" rel="noopener" class="post-share-btn" title="Share on LinkedIn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        LinkedIn
+    </a>
+</div>
+
+<script>
+function postCopyLink(btn) {
+    navigator.clipboard.writeText(window.location.href).then(function () {
+        var label = document.getElementById('post-copy-label');
+        btn.classList.add('share-copied');
+        label.textContent = 'Copied!';
+        setTimeout(function () {
+            btn.classList.remove('share-copied');
+            label.textContent = 'Copy link';
+        }, 2000);
+    });
+}
+</script>
+
+
+
+    
+    
+    
+        
+        
+        
+        
+        
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+                
+            
+            
+        
+
+        
+        <div class="post-nav">
+
+            
+            <a href="/blog/orjson-vulnerabilities-check-and-migrate/" class="post-nav-link">
+                <span class="post-nav-label">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <line x1="19" y1="12" x2="5" y2="12"/>
+                        <polyline points="12 19 5 12 12 5"/>
+                    </svg>
+                    Previous
+                </span>
+                <span class="post-nav-playlist">Python</span>
+                <span class="post-nav-title">orjson Vulnerabilities: How to Check If Your Python App Is Affected and Migrate</span>
+            </a>
+            
+
+            
+
+        </div>
+        
+    
+
+</article>
+
+
+    </div>
+
+    
+    <div class="hidden lg:block lg:col-span-1">
+
+        
+        <div class="toc-widget">
+            <div class="toc-widget-header">
+                <span class="toc-widget-title anooptube-blogtitle-fontFamily-Michroma">Contents</span>
+                <div class="toc-widget-line"></div>
+            </div>
+            <nav id="TableOfContents">
+  <ul>
+    <li><a href="#what-is-mojo">What Is Mojo?</a>
+      <ul>
+        <li><a href="#mojo-version-history">Mojo version history</a></li>
+      </ul>
+    </li>
+    <li><a href="#whats-new-in-mojo-13">What&rsquo;s New in Mojo 1.3</a>
+      <ul>
+        <li><a href="#enums-in-mojo-13">Enums in Mojo 1.3</a></li>
+        <li><a href="#unions-enums-with-data">Unions: enums with data</a></li>
+        <li><a href="#multiple-typed-exception-handlers">Multiple typed exception handlers</a></li>
+        <li><a href="#lambda-type-inference">Lambda type inference</a></li>
+        <li><a href="#interior-origins-catching-dangling-pointers">Interior origins: catching dangling pointers</a></li>
+      </ul>
+    </li>
+    <li><a href="#how-to-install-mojo-with-uv-or-pixi">How to Install Mojo with uv or pixi</a>
+      <ul>
+        <li><a href="#mojo-system-requirements">Mojo system requirements</a></li>
+      </ul>
+    </li>
+    <li><a href="#mojo-syntax-basics-for-python-developers">Mojo Syntax Basics for Python Developers</a>
+      <ul>
+        <li><a href="#functions-with-def-and-types">Functions with def and types</a></li>
+        <li><a href="#argument-conventions-mut-and-var">Argument conventions: mut and var</a></li>
+        <li><a href="#structs-instead-of-classes">Structs instead of classes</a></li>
+        <li><a href="#ownership-moving-and-copying-values">Ownership: moving and copying values</a></li>
+      </ul>
+    </li>
+    <li><a href="#calling-python-from-mojo">Calling Python from Mojo</a></li>
+    <li><a href="#calling-mojo-from-python-fast-extension-modules">Calling Mojo from Python: Fast Extension Modules</a></li>
+    <li><a href="#mojo-vs-python-when-is-mojo-worth-it">Mojo vs Python: When Is Mojo Worth It?</a></li>
+    <li><a href="#mojo-13-faq">Mojo 1.3 FAQ</a>
+      <ul>
+        <li><a href="#is-mojo-a-superset-of-python">Is Mojo a superset of Python?</a></li>
+        <li><a href="#is-mojo-open-source">Is Mojo open source?</a></li>
+        <li><a href="#does-mojo-run-on-windows">Does Mojo run on Windows?</a></li>
+        <li><a href="#should-i-still-use-fn-in-mojo">Should I still use fn in Mojo?</a></li>
+        <li><a href="#do-i-need-a-gpu-to-use-mojo">Do I need a GPU to use Mojo?</a></li>
+      </ul>
+    </li>
+    <li><a href="#final-thoughts">Final Thoughts</a></li>
+    <li><a href="#further-reading">Further Reading</a></li>
+  </ul>
+</nav>
+        </div>
+        
+
+        
+        
+                
+                
+
+<div class="recent-widget">
+
+    <div class="recent-widget-header">
+        <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
+        <div class="recent-widget-line"></div>
+    </div>
+    <a href="/blog/mojo-1-3-for-python-developers/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/mojo-1-3-python-developers.webp" alt="Mojo 1.3 for Python Developers: Enums, Python Interop and How to Get Started" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Mojo 1.3 for Python Developers: Enums, Python Interop and How to Get Started</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 23, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/go-1-28-new-features/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/go-1-28-whats-new.webp" alt="What&#39;s New in Go 1.28: Faster Builds, SIMD, Composite Literal Inference and More" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">What&#39;s New in Go 1.28: Faster Builds, SIMD, Composite Literal Inference and More</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 22, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/rattle-verified-parser-bugs-formal-verification-limits/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/rattle-verified-parser-bugs.webp" alt="Three Bugs in Rattle&#39;s Verified Parser: What Formal Verification Can&#39;t Prove" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Three Bugs in Rattle&#39;s Verified Parser: What Formal Verification Can&#39;t Prove</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 22, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/run-muse-glimmer-1-5-locally/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/muse-glimmer-1-5-local.webp" alt="How to Run Muse Glimmer 1.5 Locally: Meta&#39;s 30B Open Model on One GPU" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">How to Run Muse Glimmer 1.5 Locally: Meta&#39;s 30B Open Model on One GPU</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 21, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/orjson-vulnerabilities-check-and-migrate/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/orjson-vulnerabilities-migration.webp" alt="orjson Vulnerabilities: How to Check If Your Python App Is Affected and Migrate" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">orjson Vulnerabilities: How to Check If Your Python App Is Affected and Migrate</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 21, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+
+</div>
+
+<div class="ad-container">
+<script type="text/javascript">
+    atOptions = {
+        'key' : '7bcf1a30bafb5e9c097af1c911fd1119',
+        'format' : 'iframe',
+        'height' : 250,
+        'width' : 300,
+        'params' : {}
+    };
+</script>
+<script async type="text/javascript" src="//www.highperformanceformat.com/7bcf1a30bafb5e9c097af1c911fd1119/invoke.js"></script>
+</div>
+
+            
+        
+
+    </div>
+
+</div>
+
+<script>
+(function () {
+    var tocLinks = document.querySelectorAll('.toc-widget #TableOfContents a');
+    if (!tocLinks.length) return;
+
+    var headings = [];
+    tocLinks.forEach(function (link) {
+        var id = decodeURIComponent(link.getAttribute('href').substring(1));
+        var el = document.getElementById(id);
+        if (el) headings.push({ el: el, link: link });
+    });
+    if (!headings.length) return;
+
+    var activeLink = null;
+    function setActive(link) {
+        if (activeLink === link) return;
+        if (activeLink) activeLink.classList.remove('toc-active');
+        activeLink = link;
+        if (activeLink) {
+            activeLink.classList.add('toc-active');
+            
+            var widget = document.querySelector('.toc-widget');
+            if (widget) {
+                var linkTop = activeLink.offsetTop;
+                var widgetScroll = widget.scrollTop;
+                var widgetHeight = widget.clientHeight;
+                if (linkTop < widgetScroll + 48 || linkTop > widgetScroll + widgetHeight - 48) {
+                    widget.scrollTo({ top: linkTop - widgetHeight / 2, behavior: 'smooth' });
+                }
+            }
+        }
+    }
+
+    
+    setActive(headings[0].link);
+
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                var found = headings.find(function (h) { return h.el === entry.target; });
+                if (found) setActive(found.link);
+            }
+        });
+    }, { rootMargin: '-64px 0px -55% 0px', threshold: 0 });
+
+    headings.forEach(function (h) { observer.observe(h.el); });
+})();
+</script>
+
+
+
+
+
+<div class="container px-4 md:px-6 mx-auto max-w-6xl py-10">
+
+    <div class="section-header mb-6">
+        <h2 class="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 anooptube-blogtitle-fontFamily-Michroma anooptube-letter-spacing-for-michroma whitespace-nowrap">Keep reading</h2>
+        <div class="section-header-line"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/python-3-15-lazy-imports-pep-810-tutorial/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/python-3-15-lazy-imports-2026.webp" alt="Python 3.15 Lazy Imports Tutorial: How the New lazy Keyword (PEP 810) Speeds Up Startup" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 13, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/python/" class="card-tag">python</a>
+            
+            <a href="/tags/python3.15/" class="card-tag">python3.15</a>
+            
+            <a href="/tags/performance/" class="card-tag">performance</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/python-3-15-lazy-imports-pep-810-tutorial/" class="card-content-link">
+            <h3 class="card-title">Python 3.15 Lazy Imports Tutorial: How the New lazy Keyword (PEP 810) Speeds Up Startup</h3>
+
+            
+            <div class="card-desc">A hands-on guide to Python 3.15 lazy imports (PEP 810): the lazy keyword, __lazy_modules__, -X lazy_imports, the rules, error behavior and real pitfalls.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        11 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/python-asyncio-guide/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/python-asyncio.webp" alt="Python asyncio in 2026: A Practical Guide to Async/Await" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Nov 23, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/python/" class="card-tag">python</a>
+            
+            <a href="/tags/asyncio/" class="card-tag">asyncio</a>
+            
+            <a href="/tags/concurrency/" class="card-tag">concurrency</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/python-asyncio-guide/" class="card-content-link">
+            <h3 class="card-title">Python asyncio in 2026: A Practical Guide to Async/Await</h3>
+
+            
+            <div class="card-desc">A practical guide to Python asyncio in 2026 — how the event loop actually works, async/await syntax, tasks, gather, common pitfalls, and when to pick asyncio over threading or multiprocessing.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        10 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/python-3-14-new-features/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/python314.webp" alt="Python 3.14: New Features Every Developer Should Know in 2026" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Aug 19, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/python/" class="card-tag">python</a>
+            
+            <a href="/tags/python3.14/" class="card-tag">python3.14</a>
+            
+            <a href="/tags/programming/" class="card-tag">programming</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/python-3-14-new-features/" class="card-content-link">
+            <h3 class="card-title">Python 3.14: New Features Every Developer Should Know in 2026</h3>
+
+            
+            <div class="card-desc">Python 3.14&#39;s biggest language and runtime changes explained — template strings, free-threaded Python, subinterpreters, lazy annotations, and more.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        9 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/python-ai-agent-from-scratch/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/simple_ai_agent.webp" alt="Build a Simple AI Agent in Python (No Framework Needed)" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Aug 15, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/python/" class="card-tag">python</a>
+            
+            <a href="/tags/ai/" class="card-tag">ai</a>
+            
+            <a href="/tags/agent/" class="card-tag">agent</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/python-ai-agent-from-scratch/" class="card-content-link">
+            <h3 class="card-title">Build a Simple AI Agent in Python (No Framework Needed)</h3>
+
+            
+            <div class="card-desc">Step-by-step guide to building an AI agent in Python from scratch using the ReAct pattern — no LangChain, no LangGraph, just Python and an LLM API.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        15 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/go-1-28-new-features/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/go-1-28-whats-new.webp" alt="What&#39;s New in Go 1.28: Faster Builds, SIMD, Composite Literal Inference and More" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 22, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/go/" class="card-tag">go</a>
+            
+            <a href="/tags/golang/" class="card-tag">golang</a>
+            
+            <a href="/tags/programming/" class="card-tag">programming</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/go-1-28-new-features/" class="card-content-link">
+            <h3 class="card-title">What&#39;s New in Go 1.28: Faster Builds, SIMD, Composite Literal Inference and More</h3>
+
+            
+            <div class="card-desc">Go 1.28 RC1 is out: 20% faster builds, SIMD packages, composite literal type inference, the procmem profile, sync.Counter and how to try it today.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        9 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/rattle-verified-parser-bugs-formal-verification-limits/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/rattle-verified-parser-bugs.webp" alt="Three Bugs in Rattle&#39;s Verified Parser: What Formal Verification Can&#39;t Prove" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 22, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/rattle/" class="card-tag">rattle</a>
+            
+            <a href="/tags/formal-verification/" class="card-tag">formal verification</a>
+            
+            <a href="/tags/rust/" class="card-tag">rust</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/rattle-verified-parser-bugs-formal-verification-limits/" class="card-content-link">
+            <h3 class="card-title">Three Bugs in Rattle&#39;s Verified Parser: What Formal Verification Can&#39;t Prove</h3>
+
+            
+            <div class="card-desc">A researcher found three bugs in Anthropic&#39;s formally verified Rattle parser, yet the proofs still hold. Here&#39;s why, and what it teaches about specs.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        8 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+
+    </div>
+
+</div>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "inLanguage": "en-us",
+  "wordCount":  1676 ,
+  "keywords": "python, mojo, performance, programming, ai",
+  "articleSection": "Python",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://anooptube.in/blog/mojo-1-3-for-python-developers/"
+  },
+  "headline": "Mojo 1.3 for Python Developers: Enums, Python Interop and How to Get Started",
+  "description": "Mojo 1.3 brings enums, unions, guard statements and typed exceptions. Learn Mojo basics as a Python developer: install, syntax, ownership and interop.",
+  "datePublished": "2026-12-23T09:00:00\u002b05:30",
+  "dateModified": "2026-12-23T09:00:00\u002b05:30",
+  "author": {
+    "@type": "Person",
+    "@id": "https://anooptube.in/#person",
+    "name": "ANOOP P",
+    "url": "https://anooptube.in/page/about/",
+    "sameAs": [
+      "https://www.youtube.com/anooptube",
+      "https://github.com/Anooppandikashala",
+      "https://www.linkedin.com/in/anooppandikashala/"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "#anooptube",
+    "url": "https://anooptube.in/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://anooptube.in/logo.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://anooptube.in/thumbs/mojo-1-3-python-developers.webp",
+    "width":  1536 ,
+    "height":  1024 
+  },
+  "url": "https://anooptube.in/blog/mojo-1-3-for-python-developers/"
+}
+</script>
+
+
+
+
+    </main>
+<footer class="site-footer mt-12">
+    <div class="container mx-auto max-w-6xl px-6 pt-12 pb-8 grid gap-10 md:grid-cols-4">
+        <div class="md:col-span-2">
+            <a href="https://anooptube.in/" class="inline-block mb-3" aria-label="#anooptube home">
+                <img src="/logo.webp" alt="#anooptube" width="691" height="160" loading="lazy" class="footer-logo logo-light" />
+                <img src="/logo_dark.webp" alt="#anooptube" width="691" height="160" loading="lazy" class="footer-logo logo-dark" />
+            </a>
+            <p class="footer-blurb">Practical programming tutorials on C&#43;&#43;, Python, Flutter, Android, Linux, PostgreSQL, Rust and software design, with free video lessons on YouTube.</p>
+            <ul class="footer-social">
+                <li><a href="https://www.youtube.com/anooptube" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a></li>
+                <li><a href="https://github.com/Anooppandikashala" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a></li>
+                <li><a href="https://www.linkedin.com/in/anooppandikashala/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a></li>
+                <li><a href="https://www.instagram.com/anoop_p_krishnan/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+                <li><a href="https://anooppandikashala.github.io/anoop/" target="_blank" rel="noopener" aria-label="Portfolio"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></a></li>
+                <li><a href="https://www.buymeacoffee.com/anoopp" target="_blank" rel="noopener" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg></a></li>
+            </ul>
+        </div>
+        <nav aria-label="Topics">
+            <h2 class="footer-head">Topics</h2>
+            <ul class="footer-links">
+                
+                <li><a href="/playlists/basics-of-cpp-development/">Basics of CPP Development</a></li>
+                
+                <li><a href="/playlists/python/">Python</a></li>
+                
+                <li><a href="/playlists/linux/">Linux</a></li>
+                
+                <li><a href="/playlists/flutter/">Flutter</a></li>
+                
+                <li><a href="/playlists/android/">Android</a></li>
+                
+                <li><a href="/playlists/modern-cpp-and-systems-programming/">Modern CPP and Systems Programming</a></li>
+                
+                <li><a href="/playlists/postgresql/">PostgreSQL</a></li>
+                
+            </ul>
+        </nav>
+        <nav aria-label="Site">
+            <h2 class="footer-head">Site</h2>
+            <ul class="footer-links">
+                <li><a href="/blog/">All articles</a></li>
+                <li><a href="/tags/">Tags</a></li>
+                <li><a href="/page/about/#projects">Projects</a></li>
+                <li><a href="/page/about/">About</a></li>
+                <li><a href="https://anooptube.in/privacy/">Privacy Policy</a></li>
+                <li><a href="/index.xml">RSS feed</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="footer-bottom">
+        <div class="container mx-auto max-w-6xl px-6 py-5 text-sm">
+            Copyright © 2026 - #anooptube · All rights reserved
+        </div>
+    </div>
+</footer>
+
+<div class="search-ui absolute top-4 left-0 w-full h-full bg-white dark:bg-gray-800 hidden">
+  <div class="container max-w-3xl mx-auto p-12">
+    <div class="relative">
+      <div class="my-4 text-center text-2xl font-bold">Search</div>
+
+      <button class="p-2 absolute right-0 top-0 cursor-pointer close-search bg-transparent border-0" aria-label="Close search">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"
+          stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <label for="search-query" class="sr-only">Search posts</label>
+    <input id="search-query" type="search" class="py-2 px-3 w-full anooptube-corner-rad dark:text-black border dark:border-transparent"
+      placeholder="Enter search query" />
+
+    <div class="search-results text-lg font-medium my-4 hidden">Results</div>
+    <ul class="search-list my-2">
+
+    </ul>
+
+    <div class="no-results text-center my-8 hidden">
+      <div class="text-xl font-semibold mb-2">No results found</div>
+      <p class="font-light text-sm">Try adjusting your search query</p>
+    </div>
+  </div>
+</div>
+
+
+<span class="open-search" style="display:none" aria-hidden="true"></span>
+
+
+
+
+
+<script src="https://anooptube.in/js/scripts.min.js"></script>   
+<script>
+    
+    const darkmode = document.querySelector('.toggle-dark-mode');
+
+    const darkModeIcon = '<svg class="svg-icon" style="width: 1em; height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="M623.709091 46.545455C826.181818 97.745455 977.454545 283.927273 977.454545 505.018182 977.454545 765.672727 768 977.454545 512 977.454545 267.636364 977.454545 67.490909 786.618182 48.872727 542.254545c-2.327273-2.327273-2.327273-4.654545-2.327272-9.30909 0-16.290909 11.636364-27.927273 27.927272-27.927273 13.963636 0 23.272727 9.309091 27.927273 20.945454 51.2 123.345455 172.218182 209.454545 311.854545 209.454546 186.181818 0 337.454545-153.6 337.454546-344.436364 0-121.018182-60.509091-225.745455-153.6-288.581818-9.309091-4.654545-16.290909-16.290909-16.290909-25.6 0-16.290909 13.963636-30.254545 27.927273-30.254545h13.963636z"  /></svg>';
+    const lightModeIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"> <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <circle cx="12" cy="12" r="3" /> <line x1="12" y1="5" x2="12" y2="5.01" /> <line x1="17" y1="7" x2="17" y2="7.01" /> <line x1="19" y1="12" x2="19" y2="12.01" /> <line x1="17" y1="17" x2="17" y2="17.01" /> <line x1="12" y1="19" x2="12" y2="19.01" /> <line x1="7" y1="17" x2="7" y2="7.01" /> <line x1="5" y1="12" x2="5" y2="12.01" /> <line x1="7" y1="7" x2="7" y2="7.01" /> </svg>';
+
+    function syncDarkIcon() {
+        var btn = document.getElementById("anooptube-dark-mode-toggle");
+        var isDark = document.documentElement.classList.contains('dark');
+        btn.innerHTML = isDark ? lightModeIcon : darkModeIcon;
+        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    }
+
+    function toggleDarkMode() {
+        var isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('darkmode', isDark ? 'dark' : 'light'); } catch (e) {}
+        syncDarkIcon();
+    }
+    if (darkmode) {
+        darkmode.addEventListener('click', toggleDarkMode);
+        syncDarkIcon();
+    }
+
+    const highlights = document.querySelectorAll("div.highlight")
+
+    highlights.forEach(div => {
+        const copy = document.createElement("button")
+        copy.innerHTML = 'Copy'
+        copy.addEventListener("click", handleCopyClick)
+
+        const spanCopy = document.createElement("span")
+        spanCopy.innerHTML = 'Copied'
+        spanCopy.setAttribute("class", "custom-tooltip")
+
+        div.append(spanCopy)
+        div.append(copy)
+    });
+
+    const copyToClipboard = str => {
+        const el = document.createElement("textarea")
+        el.value = str
+        el.setAttribute("readonly", "")
+        el.style.position = "absolute"
+        el.style.left = "-9999px"
+        document.body.appendChild(el)
+        const selected =
+            document.getSelection().rangeCount > 0
+            ?
+            document.getSelection().getRangeAt(0)
+            :
+            false
+        el.select()
+        document.execCommand("copy")
+        document.body.removeChild(el)
+        if (selected) {
+            document.getSelection().removeAllRanges()
+            document.getSelection().addRange(selected)
+        }
+    }
+
+    function handleCopyClick(evt) {
+        const { children } = evt.target.parentElement
+        const { innerText } = Array.from(children)[0]
+        copyToClipboard(innerText)
+
+        const parent = evt.target.parentElement
+        var x = parent.getElementsByClassName('custom-tooltip')[0].style.display = 'block'
+        setTimeout(function() {
+            parent.getElementsByClassName('custom-tooltip')[0].style.display = "none";
+        }, 1000);
+    }
+</script>
+
+
+<script>
+    
+    (function () {
+        var bar = document.getElementById('scroll-progress');
+        if (!bar) return;
+        function update() {
+            var scrollTop = window.scrollY || document.documentElement.scrollTop;
+            var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            bar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+        }
+        var ticking = false;
+        window.addEventListener('scroll', function () {
+            if (!ticking) {
+                requestAnimationFrame(function () { update(); ticking = false; });
+                ticking = true;
+            }
+        }, { passive: true });
+        update();
+    })();
+</script>
+
+
+<script>
+    const mobileMenuButton = document.querySelector('.mobile-menu-button')
+    const mobileMenu = document.querySelector('.mobile-menu')
+
+    function toggleMenu() {
+        mobileMenu.classList.toggle('hidden');
+        mobileMenu.classList.toggle('flex');
+    }
+    if (mobileMenu && mobileMenuButton) {
+        mobileMenuButton.addEventListener('click', toggleMenu)
+    }
+</script>
+<button id="back-to-top" aria-label="Back to top">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
+    </button>
+    <script>
+    (function () {
+      var btn = document.getElementById('back-to-top');
+      window.addEventListener('scroll', function () {
+        btn.classList.toggle('back-to-top--visible', window.scrollY > 400);
+      }, { passive: true });
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+    </script>
+</body>
+
+</html>

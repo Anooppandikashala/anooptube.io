@@ -6,7 +6,17 @@
     <description>Recent content in go on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Sat, 15 Aug 2026 19:48:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/go/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Tue, 22 Dec 2026 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/go/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>What&#39;s New in Go 1.28: Faster Builds, SIMD, Composite Literal Inference and More</title>
+      <link>https://anooptube.in/blog/go-1-28-new-features/</link>
+      <pubDate>Tue, 22 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/go-1-28-new-features/</guid>
+      <description>Go releases don&amp;rsquo;t usually make headlines, which is kind of the point. But Go 1.28 is shaping up to be one of the more interesting ones in a while: builds around 20% faster, portable SIMD in the standard library, and a long-requested language change that lets you drop the type from composite literals.
+The first release candidate, go1.28rc1, is now available, and the final release is expected in February 2027. In this post I&amp;rsquo;ll go through the Go 1.</description>
+    </item>
+    
     <item>
       <title>C&#43;&#43; vs Rust vs Go in 2026: Which One Should You Actually Learn?</title>
       <link>https://anooptube.in/blog/cpp-vs-rust-vs-go-2026/</link>

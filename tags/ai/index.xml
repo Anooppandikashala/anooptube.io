@@ -6,7 +6,17 @@
     <description>Recent content in ai on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Tue, 22 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/ai/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Wed, 23 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/ai/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Mojo 1.3 for Python Developers: Enums, Python Interop and How to Get Started</title>
+      <link>https://anooptube.in/blog/mojo-1-3-for-python-developers/</link>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/mojo-1-3-for-python-developers/</guid>
+      <description>Every Python developer has hit the moment where a loop is just too slow, and the options are NumPy tricks, Cython, or rewriting the hot part in C++ or Rust. Mojo is Modular&amp;rsquo;s answer to that problem: a language with Python-like syntax that compiles to fast native code and can talk to your existing Python.
+Mojo hit 1.0 in August 2026, and Mojo 1.3.0 came out on 17 December 2026 with enums, unions, guard statements and better error handling.</description>
+    </item>
+    
     <item>
       <title>Three Bugs in Rattle&#39;s Verified Parser: What Formal Verification Can&#39;t Prove</title>
       <link>https://anooptube.in/blog/rattle-verified-parser-bugs-formal-verification-limits/</link>

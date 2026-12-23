@@ -6,13 +6,76 @@
     <description>Recent content in Tags on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Tue, 22 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Wed, 23 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>ai</title>
       <link>https://anooptube.in/tags/ai/</link>
-      <pubDate>Tue, 22 Dec 2026 09:00:00 +0530</pubDate>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/ai/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>mojo</title>
+      <link>https://anooptube.in/tags/mojo/</link>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/mojo/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>performance</title>
+      <link>https://anooptube.in/tags/performance/</link>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/performance/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>programming</title>
+      <link>https://anooptube.in/tags/programming/</link>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/programming/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>python</title>
+      <link>https://anooptube.in/tags/python/</link>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/python/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>backend</title>
+      <link>https://anooptube.in/tags/backend/</link>
+      <pubDate>Tue, 22 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/backend/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>go</title>
+      <link>https://anooptube.in/tags/go/</link>
+      <pubDate>Tue, 22 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/go/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>golang</title>
+      <link>https://anooptube.in/tags/golang/</link>
+      <pubDate>Tue, 22 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/golang/</guid>
       <description></description>
     </item>
     
@@ -22,15 +85,6 @@
       <pubDate>Tue, 22 Dec 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/formal-verification/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>programming</title>
-      <link>https://anooptube.in/tags/programming/</link>
-      <pubDate>Tue, 22 Dec 2026 09:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/programming/</guid>
       <description></description>
     </item>
     
@@ -112,15 +166,6 @@
       <pubDate>Mon, 21 Dec 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/orjson/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>python</title>
-      <link>https://anooptube.in/tags/python/</link>
-      <pubDate>Mon, 21 Dec 2026 09:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/python/</guid>
       <description></description>
     </item>
     
@@ -283,15 +328,6 @@
       <pubDate>Thu, 17 Dec 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/isolates/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>performance</title>
-      <link>https://anooptube.in/tags/performance/</link>
-      <pubDate>Thu, 17 Dec 2026 09:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/performance/</guid>
       <description></description>
     </item>
     
@@ -701,15 +737,6 @@
     </item>
     
     <item>
-      <title>backend</title>
-      <link>https://anooptube.in/tags/backend/</link>
-      <pubDate>Fri, 27 Nov 2026 09:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/backend/</guid>
-      <description></description>
-    </item>
-    
-    <item>
       <title>cqrs</title>
       <link>https://anooptube.in/tags/cqrs/</link>
       <pubDate>Fri, 27 Nov 2026 09:00:00 +0530</pubDate>
@@ -1075,15 +1102,6 @@
       <pubDate>Mon, 17 Aug 2026 14:59:57 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/webdev/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>go</title>
-      <link>https://anooptube.in/tags/go/</link>
-      <pubDate>Sat, 15 Aug 2026 19:48:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/go/</guid>
       <description></description>
     </item>
     
