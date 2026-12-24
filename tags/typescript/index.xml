@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>typescript on #anooptube</title>
+    <link>https://anooptube.in/tags/typescript/</link>
+    <description>Recent content in typescript on #anooptube</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 24 Dec 2026 13:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/typescript/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Bun 1.5 Wants to Replace tsc, ESLint, Prettier and Vitest: What&#39;s New and Should You Switch?</title>
+      <link>https://anooptube.in/blog/bun-1-5-new-features-vs-nodejs/</link>
+      <pubDate>Thu, 24 Dec 2026 13:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/bun-1-5-new-features-vs-nodejs/</guid>
+      <description>Count the tools in a typical TypeScript project: Node.js, npm, tsc, ESLint, Prettier, Vitest and maybe a bundler. Seven tools, five config files, and at least one of them is angry with you at any given moment.
+Bun 1.5, released on 18 December 2026, wants to replace nearly all of them with one binary. It adds a type checker, a linter, a formatter, Vitest support and a compiler that turns TypeScript into a native executable.</description>
+    </item>
+    
+  </channel>
+</rss>

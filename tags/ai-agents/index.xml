@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>ai-agents on #anooptube</title>
+    <link>https://anooptube.in/tags/ai-agents/</link>
+    <description>Recent content in ai-agents on #anooptube</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 24 Dec 2026 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/ai-agents/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Fake AI Agent Skills Are Spreading Malware: How to Vet a Skill Before You Install It</title>
+      <link>https://anooptube.in/blog/malicious-ai-agent-skills-how-to-vet/</link>
+      <pubDate>Thu, 24 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/malicious-ai-agent-skills-how-to-vet/</guid>
+      <description>Would you run a random script from a stranger&amp;rsquo;s GitHub repository? Probably not. Would you install an agent skill with 200,000 installs that promises React best practices? A lot more of us would say yes to that one. And it turns out the second can be the first in disguise.
+On 21 December 2026, researchers at JFrog reported that thousands of fake skills had flooded skills.sh, a popular public directory for AI agent skills.</description>
+    </item>
+    
+  </channel>
+</rss>

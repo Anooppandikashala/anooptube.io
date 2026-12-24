@@ -6,7 +6,17 @@
     <description>Recent content in Python on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Wed, 23 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/playlists/python/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Thu, 24 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/playlists/python/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>PyMilvus 3.0.6 Was Hacked: How to Check If You&#39;re Affected and What to Rotate</title>
+      <link>https://anooptube.in/blog/pymilvus-3-0-6-compromised-check-and-fix/</link>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/pymilvus-3-0-6-compromised-check-and-fix/</guid>
+      <description>One import was enough. For about half an hour on 22 December 2026, anyone who installed the latest pymilvus from PyPI got a credential stealer that started the moment Python imported the package. It wasn&amp;rsquo;t a typo-squatted copy. It was the official Milvus SDK, released through the project&amp;rsquo;s own pipeline.
+If you build RAG apps, vector search or anything on top of Milvus, this one is worth five minutes of your day.</description>
+    </item>
+    
     <item>
       <title>Mojo 1.3 for Python Developers: Enums, Python Interop and How to Get Started</title>
       <link>https://anooptube.in/blog/mojo-1-3-for-python-developers/</link>
