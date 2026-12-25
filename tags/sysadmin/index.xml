@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>sysadmin on #anooptube</title>
+    <link>https://anooptube.in/tags/sysadmin/</link>
+    <description>Recent content in sysadmin on #anooptube</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 25 Dec 2026 13:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/sysadmin/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>PHP2Shell: Is Your PHP Server Vulnerable? How to Check and Update (CVE-2026-109618)</title>
+      <link>https://anooptube.in/blog/php2shell-cve-2026-109618-check-and-update/</link>
+      <pubDate>Fri, 25 Dec 2026 13:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/php2shell-cve-2026-109618-check-and-update/</guid>
+      <description>If you run a website, there&amp;rsquo;s a good chance PHP runs it. And if you haven&amp;rsquo;t updated PHP since October, please read this before the year ends.
+PHP2Shell is the nickname for two critical flaws, CVE-2026-109618 and CVE-2026-109619. An attacker can run their own code on your server without logging in. PHP fixed them on 21 October 2026, and there have been two more rounds of security fixes since then, in November and on 17 December.</description>
+    </item>
+    
+  </channel>
+</rss>

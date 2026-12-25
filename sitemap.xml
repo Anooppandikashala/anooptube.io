@@ -2,26 +2,50 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://anooptube.in/</loc>
-    <lastmod>2026-12-24T17:00:00+05:30</lastmod>
+    <lastmod>2026-12-25T17:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/tags/ai/</loc>
-    <lastmod>2026-12-24T17:00:00+05:30</lastmod>
+    <lastmod>2026-12-25T17:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/</loc>
-    <lastmod>2026-12-24T17:00:00+05:30</lastmod>
+    <lastmod>2026-12-25T17:00:00+05:30</lastmod>
   </url>
   <url>
-    <loc>https://anooptube.in/blog/malicious-ai-agent-skills-how-to-vet/</loc>
-    <lastmod>2026-12-24T17:00:00+05:30</lastmod>
+    <loc>https://anooptube.in/tags/opensource/</loc>
+    <lastmod>2026-12-25T17:00:00+05:30</lastmod>
   </url>
   <url>
-    <loc>https://anooptube.in/tags/security/</loc>
-    <lastmod>2026-12-24T17:00:00+05:30</lastmod>
+    <loc>https://anooptube.in/blog/google-spannercg-code-graph-token-savings/</loc>
+    <lastmod>2026-12-25T17:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/tags/</loc>
+    <lastmod>2026-12-25T17:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/linux/</loc>
+    <lastmod>2026-12-25T13:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/blog/php2shell-cve-2026-109618-check-and-update/</loc>
+    <lastmod>2026-12-25T13:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/security/</loc>
+    <lastmod>2026-12-25T13:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/playlists/linux/</loc>
+    <lastmod>2026-12-25T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/blog/linux-on-apple-silicon-mac-aurora-vs-asahi/</loc>
+    <lastmod>2026-12-25T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/blog/malicious-ai-agent-skills-how-to-vet/</loc>
     <lastmod>2026-12-24T17:00:00+05:30</lastmod>
   </url>
   <url>
@@ -46,10 +70,6 @@
   </url>
   <url>
     <loc>https://anooptube.in/blog/semantic-versioning-dead-semver-vs-calver/</loc>
-    <lastmod>2026-12-23T17:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/opensource/</loc>
     <lastmod>2026-12-23T17:00:00+05:30</lastmod>
   </url>
   <url>
@@ -171,14 +191,6 @@
   <url>
     <loc>https://anooptube.in/tags/postgresql/</loc>
     <lastmod>2026-12-15T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/playlists/linux/</loc>
-    <lastmod>2026-12-14T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/linux/</loc>
-    <lastmod>2026-12-14T09:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/systemd-timers-vs-cron-linux-tutorial/</loc>

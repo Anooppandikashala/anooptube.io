@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
+
+    <link rel="icon" href="https://anooptube.in/favicon.svg">
+    <link rel="canonical" href="https://anooptube.in/blog/google-spannercg-code-graph-token-savings/" />
+
+    <title>SpannerCG: Does Google&#39;s Code Graph Really Cut Claude Code and Codex Tokens by 50%? | #anooptube</title>
+
+    <script>
+     
+    try { if (localStorage.getItem('darkmode') !== 'light') document.documentElement.classList.add('dark'); }
+    catch (e) { document.documentElement.classList.add('dark'); }
+    </script><meta name="description" content="Google says SpannerCG cuts AI coding agent tokens by up to 50%. An independent test found the opposite on most tasks. Setup, numbers and who needs it." />
+    <meta name="keywords" content="spannercg, google spannercg, spannercg claude code, spannercg setup, code graph mcp server, reduce claude code tokens, reduce ai coding agent token cost, codex code graph, spanner omni local, code graph vs grep, spannercg benchmark, mcp server for codebase" />
+    <meta name="author" content="ANOOP P" /><link rel="stylesheet" href="https://anooptube.in/css/styles.min.cbd5e7222b04ee6ec4b2adf221d658e42b8448faaeb693a28763b13501115360.css" integrity="sha256-y9XnIisE7m7Esq3yIdZY5CuESPqutpOih2OxNQERU2A=" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet" />
+
+    
+    
+
+    <meta property="og:title" content="SpannerCG: Does Google&#39;s Code Graph Really Cut Claude Code and Codex Tokens by 50%?" />
+<meta property="og:description" content="Google says SpannerCG cuts AI coding agent tokens by up to 50%. An independent test found the opposite on most tasks. Setup, numbers and who needs it." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://anooptube.in/blog/google-spannercg-code-graph-token-savings/" /><meta property="article:section" content="blog" />
+<meta property="article:published_time" content="2026-12-25T17:00:00+05:30" />
+<meta property="article:modified_time" content="2026-12-25T17:00:00+05:30" />
+
+
+
+
+    
+
+    
+    <meta property="og:image" content="https://anooptube.in/thumbs/google-spannercg-code-graph.webp" />
+    <meta property="og:image:width" content="1536" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:alt" content="SpannerCG: Does Google&#39;s Code Graph Really Cut Claude Code and Codex Tokens by 50%?" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SpannerCG: Does Google&#39;s Code Graph Really Cut Claude Code and Codex Tokens by 50%?" />
+    <meta name="twitter:description" content="Google says SpannerCG cuts AI coding agent tokens by up to 50%. An independent test found the opposite on most tasks. Setup, numbers and who needs it." />
+    <meta name="twitter:image" content="https://anooptube.in/thumbs/google-spannercg-code-graph.webp" />
+    <link rel="preload" as="image" href="/thumbs/google-spannercg-code-graph.webp" fetchpriority="high" />
+
+    
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    
+
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CT7Q0CNLC2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-CT7Q0CNLC2', { 'anonymize_ip': true });
+    </script>
+
+    
+    <script data-goatcounter="https://anooptube.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9749303862760552" crossorigin="anonymous"></script>
+
+    
+    <script>
+    (function () {
+      function scaleAd(container) {
+        var iframe = container.querySelector('iframe');
+        if (!iframe) return;
+        var adW = parseInt(iframe.getAttribute('width') || iframe.offsetWidth || 728, 10);
+        var adH = parseInt(iframe.getAttribute('height') || iframe.offsetHeight || 90, 10);
+        var cW = container.offsetWidth;
+        if (cW > 0 && cW < adW) {
+          var ratio = cW / adW;
+          iframe.style.transform = 'scale(' + ratio + ')';
+          iframe.style.transformOrigin = 'left top';
+          container.style.height = Math.ceil(adH * ratio) + 'px';
+        } else {
+          iframe.style.transform = '';
+          container.style.height = '';
+        }
+      }
+
+      function initAdScaling() {
+        var containers = document.querySelectorAll('.ad-container');
+        if (!containers.length) return;
+        var observer = new MutationObserver(function (mutations) {
+          mutations.forEach(function (m) {
+            m.addedNodes.forEach(function (node) {
+              if (node.nodeType === 1) {
+                var iframe = node.tagName === 'IFRAME' ? node : node.querySelector('iframe');
+                if (iframe) scaleAd(iframe.closest('.ad-container') || iframe.parentElement);
+              }
+            });
+          });
+        });
+        containers.forEach(function (c) {
+          observer.observe(c, { childList: true, subtree: true });
+        });
+        window.addEventListener('resize', function () {
+          containers.forEach(scaleAd);
+        }, { passive: true });
+      }
+
+      document.addEventListener('DOMContentLoaded', initAdScaling);
+    })();
+    </script>
+
+</head><body class="dark:bg-gray-800 dark:text-white relative flex flex-col min-h-screen"><div id="scroll-progress"></div>
+<header class="anooptube-sticky">
+    <div class="container flex max-w-6xl justify-between gap-4 flex-wrap px-6 py-4 mx-auto relative">
+        <a href="https://anooptube.in/" class="capitalize font-extrabold text-2xl flex items-center" aria-label="#anooptube home">
+            <img src="/logo.webp" alt="#anooptube" width="691" height="160" class="max-w-full anooptube-logo logo-light" />
+            <img src="/logo_dark.webp" alt="#anooptube" width="691" height="160" class="max-w-full anooptube-logo logo-dark" />
+        </a>
+
+        <button class="mobile-menu-button md:hidden" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                <line x1="4" y1="8" x2="20" y2="8" />
+                <line x1="4" y1="16" x2="20" y2="16" />
+            </svg>
+        </button>
+
+        <ul id="mobile-menu" class="mobile-menu absolute z-10 px-6 pb-6 md:p-0 top-full left-0 w-full md:w-auto md:relative hidden md:flex flex-col md:flex-row items-end md:items-center gap-4 lg:gap-7 bg-white dark:bg-gray-900">
+
+            
+            <li>
+                <a href="/"
+                  
+                  >
+                  Home
+                </a>
+            </li>
+            
+            <li>
+                <a href="/blog/"
+                  
+                  >
+                  Blogs
+                </a>
+            </li>
+            
+            <li>
+                <a href="/page/about/"
+                  
+                  >
+                  About
+                </a>
+            </li>
+            
+            <li>
+                <a href="https://anooppandikashala.github.io/"
+                  target="_blank"
+                  rel="noopener">
+                  Portfolio
+                </a>
+            </li>
+            
+
+            
+
+
+            <li class="grid place-items-center">
+                <a href="/blog/?q=" class="header-search-btn" aria-label="Search articles">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><line x1="21" y1="21" x2="15" y2="15"/></svg>
+                    <span class="md:hidden">Search</span>
+                </a>
+            </li>
+            
+            <li class="grid place-items-center">
+                <button class="toggle-dark-mode cursor-pointer opacity-60 hover:opacity-100 transition-opacity bg-transparent border-0 p-0 leading-none" id="anooptube-dark-mode-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+                </button>
+            </li>
+            
+        </ul>
+    </div>
+</header>
+<main class="flex-1">   
+
+
+
+<div class="container px-4 md:px-6 mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-6">
+    <div class="col-span-3">
+
+        <article class="prose lg:prose-lg anooptube-bg mx-auto my-8 dark:prose-dark px-2 md:px-4"><nav class="post-breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <a href="/blog/">Blog</a>
+    
+    
+    
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <span class="post-breadcrumbs-current" title="SpannerCG: Does Google&#39;s Code Graph Really Cut Claude Code and Codex Tokens by 50%?">SpannerCG: Does Google&#39;s Code Graph Really Cut Claude Code and Codex Tokens by 50%?</span>
+</nav>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://anooptube.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://anooptube.in/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "SpannerCG: Does Google's Code Graph Really Cut Claude Code and Codex Tokens by 50%?",
+      "item": "https://anooptube.in/blog/google-spannercg-code-graph-token-savings/"
+    }
+    
+  ]
+}
+</script>
+<h1 class="post-title">SpannerCG: Does Google&#39;s Code Graph Really Cut Claude Code and Codex Tokens by 50%?</h1>
+                <p class="post-lead">Google says SpannerCG cuts AI coding agent tokens by up to 50%. An independent test found the opposite on most tasks. Setup, numbers and who needs it.</p>
+                
+                <div class="post-meta-strip">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <rect x="4" y="5" width="16" height="16" rx="2"/>
+                            <line x1="16" y1="3" x2="16" y2="7"/>
+                            <line x1="8" y1="3" x2="8" y2="7"/>
+                            <line x1="4" y1="11" x2="20" y2="11"/>
+                        </svg>
+                        
+  
+    December 25, 2026
+  
+
+
+                    </span>
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        9 min read
+                    </span>
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/>
+                            <path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/>
+                            <line x1="3" y1="6" x2="3" y2="19"/>
+                            <line x1="12" y1="6" x2="12" y2="19"/>
+                            <line x1="21" y1="6" x2="21" y2="19"/>
+                        </svg>
+                        1849 words
+                    </span>
+                    
+                    <span class="flex items-center gap-1" id="post-view-count" style="display:none!important">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="2"/>
+                            <path d="M22 12c-2.667 4.667-6 7-10 7s-7.333-2.333-10-7c2.667-4.667 6-7 10-7s7.333 2.333 10 7"/>
+                        </svg>
+                        <span id="post-view-count-text"></span>
+                    </span>
+                    <script>
+                    (window.requestIdleCallback || function(fn){ setTimeout(fn, 200); })(function () {
+                        fetch('https://anooptube.goatcounter.com/counter/' + encodeURIComponent(window.location.pathname) + '.json')
+                            .then(function (r) { return r.ok ? r.json() : null; })
+                            .then(function (d) {
+                                if (d && parseInt(d.count, 10) > 0) {
+                                    document.getElementById('post-view-count-text').textContent = d.count + ' views';
+                                    document.getElementById('post-view-count').style.removeProperty('display');
+                                }
+                            })
+                            .catch(function () {});
+                    });
+                    </script>
+                    
+                      
+                </div>
+                
+                
+                <figure class="post-hero">
+                    <img src="/thumbs/google-spannercg-code-graph.webp" alt="SpannerCG: Does Google&#39;s Code Graph Really Cut Claude Code and Codex Tokens by 50%?" fetchpriority="high" decoding="async" width="1536" height="1024" />
+                </figure>
+                
+                <div id="ad-post-top" class="ad-container"></div>
+                <script>
+                window.addEventListener('load', function () {
+                    window.atOptions = {
+                        'key': '502480a173cea121c3fa59819e26fc88',
+                        'format': 'iframe',
+                        'height': 90,
+                        'width': 728,
+                        'params': {}
+                    };
+                    var s = document.createElement('script');
+                    s.type = 'text/javascript';
+                    s.src = '//www.highperformanceformat.com/502480a173cea121c3fa59819e26fc88/invoke.js';
+                    document.getElementById('ad-post-top').appendChild(s);
+                });
+                </script>
+
+
+
+                <details class="toc-mobile lg:hidden">
+                    <summary>On this page</summary>
+                    <nav >
+  <ul>
+    <li><a href="#what-is-spannercg">What Is SpannerCG?</a></li>
+    <li><a href="#does-spannercg-really-save-50-of-tokens">Does SpannerCG Really Save 50% of Tokens?</a>
+      <ul>
+        <li><a href="#what-the-independent-spannercg-test-found">What the independent SpannerCG test found</a></li>
+        <li><a href="#why-fewer-tool-calls-can-mean-more-tokens">Why fewer tool calls can mean more tokens</a></li>
+      </ul>
+    </li>
+    <li><a href="#the-stale-code-problem-you-should-know-about">The Stale Code Problem You Should Know About</a></li>
+    <li><a href="#how-to-set-up-spannercg-locally-with-spanner-omni">How to Set Up SpannerCG Locally With Spanner Omni</a>
+      <ul>
+        <li><a href="#add-spannercg-to-claude-code">Add SpannerCG to Claude Code</a></li>
+        <li><a href="#add-spannercg-to-codex">Add SpannerCG to Codex</a></li>
+        <li><a href="#improve-accuracy-with-scip">Improve accuracy with SCIP</a></li>
+      </ul>
+    </li>
+    <li><a href="#what-does-spannercg-cost">What Does SpannerCG Cost?</a></li>
+    <li><a href="#should-you-use-spannercg">Should You Use SpannerCG?</a>
+      <ul>
+        <li><a href="#cheaper-ways-to-reduce-ai-coding-agent-tokens">Cheaper ways to reduce AI coding agent tokens</a></li>
+        <li><a href="#how-to-test-it-on-your-own-code">How to test it on your own code</a></li>
+      </ul>
+    </li>
+    <li><a href="#spannercg-faq">SpannerCG FAQ</a>
+      <ul>
+        <li><a href="#is-spannercg-free">Is SpannerCG free?</a></li>
+        <li><a href="#does-spannercg-work-with-cursor">Does SpannerCG work with Cursor?</a></li>
+        <li><a href="#does-spannercg-upload-my-source-code-to-google">Does SpannerCG upload my source code to Google?</a></li>
+        <li><a href="#is-a-code-graph-better-than-grep-for-ai-agents">Is a code graph better than grep for AI agents?</a></li>
+      </ul>
+    </li>
+    <li><a href="#final-thoughts">Final Thoughts</a></li>
+    <li><a href="#further-reading">Further Reading</a></li>
+  </ul>
+</nav>
+                </details>
+                
+                <p>&ldquo;Up to 50% fewer tokens.&rdquo; If you pay for an AI coding agent, that sentence is hard to scroll past.</p>
+<p>It comes from Google&rsquo;s announcement of <strong>SpannerCG</strong>, an open-source tool that turns your repository into a graph, so that agents like Claude Code and Codex can ask questions about the code instead of searching through files. It was published on 19 December 2026, and it spread quickly.</p>
+<p>Two days later, a developer named Max Nardit ran 72 agent sessions to check the claim. In his test, the graph used <strong>more</strong> tokens on five out of six tasks.</p>
+<p>So who&rsquo;s right? Possibly both, and the reason is worth understanding before you install yet another MCP server. In this post I&rsquo;ll cover how SpannerCG works, how to set it up, what the numbers say and who should actually use it. I haven&rsquo;t benchmarked it myself. The figures below come from the sources linked at the end.</p>
+<h2 id="what-is-spannercg">What Is SpannerCG?</h2>
+<p>When you ask a coding agent &ldquo;what happens when an order is cancelled?&rdquo;, it usually does what you would do: <code>grep</code>, open a file, <code>grep</code> again, open three more files. Every file it reads costs tokens, and it carries them along for the rest of the conversation.</p>
+<p>SpannerCG does that exploration in advance. It parses your repository and stores a <strong>code graph</strong>: which functions exist, who calls them and what depends on what. The agent then asks one question through <a href="/blog/what-is-mcp-model-context-protocol/">MCP</a>
+ and gets back the relevant source, the call paths and the dependents.</p>
+<p>The basics:</p>
+<ul>
+<li><strong>Licence:</strong> MIT, and it&rsquo;s derived from an earlier open-source project called CodeGraph</li>
+<li><strong>Requires:</strong> Node.js 22.16 or later</li>
+<li><strong>Storage:</strong> Google Cloud Spanner, or Spanner Omni in a local container</li>
+<li><strong>Agents:</strong> plugins for Claude Code, Codex and Antigravity, plus a config command for others such as Cursor and Gemini CLI</li>
+<li><strong>Languages:</strong> more than 30, including Python, TypeScript, Go, Rust, Java, Kotlin, C++ and Dart</li>
+</ul>
+<p>The &ldquo;Spanner&rdquo; part is what makes it different from most code graph tools. The idea is that a platform team indexes the code <strong>once</strong> in CI, and every engineer&rsquo;s agent then queries the same shared graph.</p>
+<p><picture><source srcset="/blogs-images/code-graph-vs-grep-agents.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/code-graph-vs-grep-agents.jpg" alt="Code graph vs grep for AI coding agents: repeated file searches compared with a single SpannerCG MCP query that returns source, call paths and dependents"></picture></p>
+<h2 id="does-spannercg-really-save-50-of-tokens">Does SpannerCG Really Save 50% of Tokens?</h2>
+<p>Here&rsquo;s Google&rsquo;s claim in full: &ldquo;Based on benchmarks with large multi-file repositories, SpannerCG allows AI coding agents to use up to 50% fewer tokens and make up to 65% fewer tool calls.&rdquo;</p>
+<p>Notice &ldquo;up to&rdquo;, and &ldquo;large multi-file repositories&rdquo;. Google calls these internal A/B tests on open-source repositories, but doesn&rsquo;t name the repositories, the tasks or the models. It also says that savings varied with the code structure, language, reasoning effort and agent.</p>
+<h3 id="what-the-independent-spannercg-test-found">What the independent SpannerCG test found</h3>
+<p>Max Nardit tested version 0.1.19 with Claude Code and Sonnet 5.5, using six tasks on three public repositories. Each task ran six times with the graph and six times without. These are the medians he reports:</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Tool calls</th>
+<th>Tokens</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Excalidraw: element rendering</td>
+<td>7.5 → 1</td>
+<td><strong>−52%</strong></td>
+<td>$0.086 → $0.074</td>
+</tr>
+<tr>
+<td>Django: admin save trace</td>
+<td>10.5 → 4.5</td>
+<td>+3%</td>
+<td>$0.167 → $0.148</td>
+</tr>
+<tr>
+<td>Django: QuerySet question</td>
+<td>3 → 2</td>
+<td>+79%</td>
+<td>$0.057 → $0.110</td>
+</tr>
+<tr>
+<td>Click: command to callback</td>
+<td>8 → 4.5</td>
+<td>+34%</td>
+<td>$0.077 → $0.102</td>
+</tr>
+<tr>
+<td>Django: fix a planted bug</td>
+<td>3 → 2</td>
+<td>+27%</td>
+<td>$0.035 → $0.066</td>
+</tr>
+<tr>
+<td>Click: fix a planted bug</td>
+<td>3 → 7</td>
+<td>+268%</td>
+<td>$0.032 → $0.087</td>
+</tr>
+</tbody>
+</table>
+<p>Some fair warnings before you quote this table. The last row is inflated, because his permission settings blocked shell commands in four of the six graph runs. The Excalidraw question, which gave the best result, is the one used in CodeGraph&rsquo;s own benchmark. And this is one person, one model and three repositories.</p>
+<p>Still, there&rsquo;s a pattern. <strong>Tool calls dropped on five of six tasks. Tokens dropped on one.</strong></p>
+<h3 id="why-fewer-tool-calls-can-mean-more-tokens">Why fewer tool calls can mean more tokens</h3>
+<p>This confused me at first, but it makes sense. A <code>grep</code> returns a few matching lines. A graph query returns a generous bundle: source code, callers and dependents. If the agent needed all of it, that&rsquo;s a bargain. If it only needed one function, you&rsquo;ve paid for a lot of context you didn&rsquo;t use.</p>
+<p>So it depends on the question:</p>
+<ul>
+<li><strong>&ldquo;Trace how X flows through the system&rdquo;</strong> needs many files. The graph helps.</li>
+<li><strong>&ldquo;Fix this bug in this function&rdquo;</strong> needs one or two files. Plain search is already cheap.</li>
+</ul>
+<p>Look at the cost column too. The Django admin trace used slightly <em>more</em> tokens but cost <em>less</em>, because cached input is much cheaper than new input. If you compare tools, <strong>compare dollars, not tokens</strong>.</p>
+<p><picture><source srcset="/blogs-images/spannercg-token-benchmark-results.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/spannercg-token-benchmark-results.jpg" alt="SpannerCG independent benchmark results by task showing token change compared with plain search across Excalidraw, Django and Click"></picture></p>
+<h2 id="the-stale-code-problem-you-should-know-about">The Stale Code Problem You Should Know About</h2>
+<p>For me, this is the most important finding in Nardit&rsquo;s article, and it has nothing to do with cost.</p>
+<p>He edited a function locally without committing, then asked the agent about it. The graph had been indexed with the <code>--store-source</code> option, which keeps a copy of the source text in the database. The tool returned the <strong>old</strong> code without any warning. Five of the six runs relied on that answer, and all five were wrong.</p>
+<p>Think about how you work with an agent: you edit, ask, edit, ask. Your working copy is nearly always ahead of the last index.</p>
+<p>The good news is that source storage is <strong>off by default</strong>, and his other two setups either flagged the changed file or answered correctly. So the practical advice is:</p>
+<ul>
+<li>Index with <code>--no-store-source</code> unless you have a strong reason not to.</li>
+<li>Run <code>spannercg sync</code> after large changes.</li>
+<li>If an answer looks odd, tell the agent to read the actual file.</li>
+</ul>
+<p>A tool that costs a bit more is annoying. A tool that confidently shows you yesterday&rsquo;s code is a bug factory.</p>
+<h2 id="how-to-set-up-spannercg-locally-with-spanner-omni">How to Set Up SpannerCG Locally With Spanner Omni</h2>
+<p>You don&rsquo;t need a Google Cloud bill to try it. Spanner Omni runs in a container on your own machine. The README describes this mode as being for local experiments and development.</p>
+<p><strong>1. Start the database</strong> (Linux):</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">docker run -d --name spannercg-omni --network host --cpus<span style="color:#ff79c6">=</span><span style="color:#bd93f9">4</span> <span style="color:#f1fa8c">\
+</span><span style="color:#f1fa8c"></span>  -v spannercg-omni:/spanner <span style="color:#f1fa8c">\
+</span><span style="color:#f1fa8c"></span>  us-docker.pkg.dev/spanner-omni/images/spanner-omni:2026.r4-lts.1 <span style="color:#f1fa8c">\
+</span><span style="color:#f1fa8c"></span>  start-single-server
+</code></pre></div><p>Check your memory first. The README suggests 16 GB for four CPUs, while Nardit reports that about 5 GB was enough for his run.</p>
+<p><strong>2. Install the CLI and connect it:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">npm i -g @google-cloud/spannercg
+spannercg setup --backend omni
+</code></pre></div><p><strong>3. Index a repository:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash"><span style="color:#8be9fd;font-style:italic">cd</span> your-project
+spannercg census                    <span style="color:#6272a4"># works out what to exclude</span>
+spannercg index --no-store-source
+spannercg status
+</code></pre></div><p>The README&rsquo;s local example uses <code>--store-source</code>. I&rsquo;ve changed it here because of the stale code problem above. Nardit also had to create a small <code>spannercg.json</code> with a repository ID before a local-only repo showed up properly:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash"><span style="color:#8be9fd;font-style:italic">echo</span> <span style="color:#f1fa8c">&#39;{ &#34;repoId&#34;: &#34;local/myrepo&#34; }&#39;</span> &gt; spannercg.json
+</code></pre></div><p><strong>4. Try it without an agent first:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">spannercg explore <span style="color:#f1fa8c">&#34;how does a stock reservation get released&#34;</span>
+</code></pre></div><p>If that answer isn&rsquo;t useful to you, it won&rsquo;t be useful to your agent either.</p>
+<h3 id="add-spannercg-to-claude-code">Add SpannerCG to Claude Code</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">claude plugin marketplace add cloudspannerecosystem/spannercg
+claude plugin install spannercg@spannercg
+</code></pre></div><h3 id="add-spannercg-to-codex">Add SpannerCG to Codex</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">codex plugin marketplace add cloudspannerecosystem/spannercg
+codex plugin add spannercg@spannercg
+</code></pre></div><p>Then ask the agent to &ldquo;Set up SpannerCG&rdquo;. If you previously used <code>spannercg install</code>, run <code>spannercg uninstall</code> first, otherwise you&rsquo;ll end up with two copies of the server.</p>
+<h3 id="improve-accuracy-with-scip">Improve accuracy with SCIP</h3>
+<p>By default, references are matched by name, which is a best guess. If your build can produce a <strong>SCIP</strong> index (compiler-verified references), pass it in:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">spannercg index --scip path/to/index.scip
+</code></pre></div><p>It matters a lot. On Django, Nardit saw 59% of references resolved by parsing alone, and 97% with SCIP. It&rsquo;s supported for TypeScript and JavaScript, Python, Java, Kotlin, C#, Go, Rust, Ruby and C/C++.</p>
+<h2 id="what-does-spannercg-cost">What Does SpannerCG Cost?</h2>
+<p>The tool is free. The shared setup isn&rsquo;t, because it needs a running Spanner instance. The setup command offers an <strong>Enterprise edition instance that autoscales from one to three nodes</strong>. Google&rsquo;s announcement gives no price for that, so put it into the Google Cloud pricing calculator before you run <code>spannercg setup</code> against a real project.</p>
+<p>For Spanner Omni, sources disagree on the terms. Google&rsquo;s blog mentions a 90-day Developer edition, while Nardit reads the terms as having no expiry on a single server with up to four vCPUs. Check the current licence page if you plan to rely on it.</p>
+<p>On privacy, Google says your source stays in your environment and only graph metadata goes to your own Spanner instance. With <code>--store-source</code>, the source text goes there as well.</p>
+<h2 id="should-you-use-spannercg">Should You Use SpannerCG?</h2>
+<p><strong>It&rsquo;s worth a trial if:</strong></p>
+<ul>
+<li>You have a large codebase, or many services that call each other</li>
+<li>Several engineers use agents on the same repositories</li>
+<li>Your questions are mostly &ldquo;how does this work?&rdquo; and &ldquo;what breaks if I change this?&rdquo;</li>
+<li>You&rsquo;re already on Google Cloud</li>
+</ul>
+<p><strong>I&rsquo;d skip it for now if:</strong></p>
+<ul>
+<li>You work alone on small or medium repositories</li>
+<li>Your agent work is mostly small, focused edits</li>
+<li>You&rsquo;d be paying for a Spanner instance just for this</li>
+</ul>
+<h3 id="cheaper-ways-to-reduce-ai-coding-agent-tokens">Cheaper ways to reduce AI coding agent tokens</h3>
+<p>Before adding infrastructure, try the free things:</p>
+<ol>
+<li><strong>Name the file.</strong> &ldquo;Fix the retry logic in <code>src/api/client.py</code>&rdquo; skips the whole search.</li>
+<li><strong>Write a short project guide</strong> (<code>CLAUDE.md</code> or <code>AGENTS.md</code>) that explains where things live.</li>
+<li><strong>Start a new session for a new task.</strong> Old context is carried along and paid for again.</li>
+<li><strong>Turn off MCP servers you don&rsquo;t use.</strong> Their tool descriptions can take up context too.</li>
+<li><strong>Use a smaller model</strong> for simple edits.</li>
+</ol>
+<p>These cost nothing, and they help with every agent.</p>
+<h3 id="how-to-test-it-on-your-own-code">How to test it on your own code</h3>
+<p>Don&rsquo;t trust Google&rsquo;s number, and don&rsquo;t trust Nardit&rsquo;s either. Pick three real questions from last week. Run each one a few times with the graph and a few times without, in fresh sessions, and compare the <strong>cost</strong> and whether the <strong>answer was right</strong>. An hour of that tells you more than any benchmark.</p>
+<h2 id="spannercg-faq">SpannerCG FAQ</h2>
+<h3 id="is-spannercg-free">Is SpannerCG free?</h3>
+<p>The software is MIT-licensed and free. A shared team setup needs a paid Cloud Spanner instance. Local use is possible with Spanner Omni.</p>
+<h3 id="does-spannercg-work-with-cursor">Does SpannerCG work with Cursor?</h3>
+<p>Yes. Running <code>spannercg install</code> detects and configures several agents, including Cursor, Gemini CLI and Kiro.</p>
+<h3 id="does-spannercg-upload-my-source-code-to-google">Does SpannerCG upload my source code to Google?</h3>
+<p>By default it stores graph metadata, not source text, in a Spanner instance that you control. The <code>--store-source</code> option changes that.</p>
+<h3 id="is-a-code-graph-better-than-grep-for-ai-agents">Is a code graph better than grep for AI agents?</h3>
+<p>For questions that span many files, it can be. For small, targeted edits, the independent results suggest plain search is as good or cheaper.</p>
+<h2 id="final-thoughts">Final Thoughts</h2>
+<p>I like the idea of a shared code graph. Having every agent on a team rediscover the same architecture from zero, every morning, is wasteful. But &ldquo;up to 50%&rdquo; was measured on big repositories with questions that suit a graph, and most of my prompts are &ldquo;fix this thing right here&rdquo;.</p>
+<p>So for now it&rsquo;s a tool for large teams with large codebases, and an interesting weekend experiment for everyone else.</p>
+<p>What do you do to keep your agent&rsquo;s token bill under control? Have you tried a code graph? <strong>Share your numbers in the comments</strong>, especially if they disagree with these.</p>
+<h2 id="further-reading">Further Reading</h2>
+<ul>
+<li><a href="https://github.com/cloudspannerecosystem/spannercg" target="_blank" rel="noopener">SpannerCG on GitHub</a>
+</li>
+<li><a href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner" target="_blank" rel="noopener">Google Cloud: Cut AI coding agent token costs with code graphs on Spanner</a>
+</li>
+<li><a href="https://max.nardit.com/articles/spannercg-code-graph-claude-code-token-test" target="_blank" rel="noopener">Max Nardit: SpannerCG token test with Claude Code</a>
+</li>
+</ul>
+<div class="post-share-strip">
+    <span class="post-share-label">Share</span>
+
+    
+    <button id="post-copy-btn" class="post-share-btn" onclick="postCopyLink(this)" title="Copy link to clipboard">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+            <path d="M10 13a5 5 0 0 0 7.54 .54l3 -3a5 5 0 0 0 -7.07 -7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0 -7.54 -.54l-3 3a5 5 0 0 0 7.07 7.07l1.71 -1.71"/>
+        </svg>
+        <span id="post-copy-label">Copy link</span>
+    </button>
+
+    
+    <a href="https://twitter.com/intent/tweet?text=SpannerCG%3A&#43;Does&#43;Google%27s&#43;Code&#43;Graph&#43;Really&#43;Cut&#43;Claude&#43;Code&#43;and&#43;Codex&#43;Tokens&#43;by&#43;50%25%3F&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fgoogle-spannercg-code-graph-token-savings%2F"
+       target="_blank" rel="noopener" class="post-share-btn" title="Share on X / Twitter">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        X / Twitter
+    </a>
+
+    
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fanooptube.in%2Fblog%2Fgoogle-spannercg-code-graph-token-savings%2F"
+       target="_blank" rel="noopener" class="post-share-btn" title="Share on LinkedIn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        LinkedIn
+    </a>
+</div>
+
+<script>
+function postCopyLink(btn) {
+    navigator.clipboard.writeText(window.location.href).then(function () {
+        var label = document.getElementById('post-copy-label');
+        btn.classList.add('share-copied');
+        label.textContent = 'Copied!';
+        setTimeout(function () {
+            btn.classList.remove('share-copied');
+            label.textContent = 'Copy link';
+        }, 2000);
+    });
+}
+</script>
+
+
+
+</article>
+
+
+    </div>
+
+    
+    <div class="hidden lg:block lg:col-span-1">
+
+        
+        <div class="toc-widget">
+            <div class="toc-widget-header">
+                <span class="toc-widget-title anooptube-blogtitle-fontFamily-Michroma">Contents</span>
+                <div class="toc-widget-line"></div>
+            </div>
+            <nav id="TableOfContents">
+  <ul>
+    <li><a href="#what-is-spannercg">What Is SpannerCG?</a></li>
+    <li><a href="#does-spannercg-really-save-50-of-tokens">Does SpannerCG Really Save 50% of Tokens?</a>
+      <ul>
+        <li><a href="#what-the-independent-spannercg-test-found">What the independent SpannerCG test found</a></li>
+        <li><a href="#why-fewer-tool-calls-can-mean-more-tokens">Why fewer tool calls can mean more tokens</a></li>
+      </ul>
+    </li>
+    <li><a href="#the-stale-code-problem-you-should-know-about">The Stale Code Problem You Should Know About</a></li>
+    <li><a href="#how-to-set-up-spannercg-locally-with-spanner-omni">How to Set Up SpannerCG Locally With Spanner Omni</a>
+      <ul>
+        <li><a href="#add-spannercg-to-claude-code">Add SpannerCG to Claude Code</a></li>
+        <li><a href="#add-spannercg-to-codex">Add SpannerCG to Codex</a></li>
+        <li><a href="#improve-accuracy-with-scip">Improve accuracy with SCIP</a></li>
+      </ul>
+    </li>
+    <li><a href="#what-does-spannercg-cost">What Does SpannerCG Cost?</a></li>
+    <li><a href="#should-you-use-spannercg">Should You Use SpannerCG?</a>
+      <ul>
+        <li><a href="#cheaper-ways-to-reduce-ai-coding-agent-tokens">Cheaper ways to reduce AI coding agent tokens</a></li>
+        <li><a href="#how-to-test-it-on-your-own-code">How to test it on your own code</a></li>
+      </ul>
+    </li>
+    <li><a href="#spannercg-faq">SpannerCG FAQ</a>
+      <ul>
+        <li><a href="#is-spannercg-free">Is SpannerCG free?</a></li>
+        <li><a href="#does-spannercg-work-with-cursor">Does SpannerCG work with Cursor?</a></li>
+        <li><a href="#does-spannercg-upload-my-source-code-to-google">Does SpannerCG upload my source code to Google?</a></li>
+        <li><a href="#is-a-code-graph-better-than-grep-for-ai-agents">Is a code graph better than grep for AI agents?</a></li>
+      </ul>
+    </li>
+    <li><a href="#final-thoughts">Final Thoughts</a></li>
+    <li><a href="#further-reading">Further Reading</a></li>
+  </ul>
+</nav>
+        </div>
+        
+
+        
+        
+                
+                
+
+<div class="recent-widget">
+
+    <div class="recent-widget-header">
+        <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
+        <div class="recent-widget-line"></div>
+    </div>
+    <a href="/blog/google-spannercg-code-graph-token-savings/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/google-spannercg-code-graph.webp" alt="SpannerCG: Does Google&#39;s Code Graph Really Cut Claude Code and Codex Tokens by 50%?" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">SpannerCG: Does Google&#39;s Code Graph Really Cut Claude Code and Codex Tokens by 50%?</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 25, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/php2shell-cve-2026-109618-check-and-update/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/php2shell-check-update.webp" alt="PHP2Shell: Is Your PHP Server Vulnerable? How to Check and Update (CVE-2026-109618)" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">PHP2Shell: Is Your PHP Server Vulnerable? How to Check and Update (CVE-2026-109618)</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 25, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/linux-on-apple-silicon-mac-aurora-vs-asahi/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/linux-on-apple-silicon-aurora-asahi.webp" alt="Linux on M1 to M6 Macs: Aurora Silicon vs Asahi Linux, and Which One to Install" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Linux on M1 to M6 Macs: Aurora Silicon vs Asahi Linux, and Which One to Install</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 25, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/malicious-ai-agent-skills-how-to-vet/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/fake-ai-agent-skills-malware.webp" alt="Fake AI Agent Skills Are Spreading Malware: How to Vet a Skill Before You Install It" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Fake AI Agent Skills Are Spreading Malware: How to Vet a Skill Before You Install It</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 24, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/bun-1-5-new-features-vs-nodejs/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/bun-1-5-whats-new.webp" alt="Bun 1.5 Wants to Replace tsc, ESLint, Prettier and Vitest: What&#39;s New and Should You Switch?" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Bun 1.5 Wants to Replace tsc, ESLint, Prettier and Vitest: What&#39;s New and Should You Switch?</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 24, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+
+</div>
+
+<div class="ad-container">
+<script type="text/javascript">
+    atOptions = {
+        'key' : '7bcf1a30bafb5e9c097af1c911fd1119',
+        'format' : 'iframe',
+        'height' : 250,
+        'width' : 300,
+        'params' : {}
+    };
+</script>
+<script async type="text/javascript" src="//www.highperformanceformat.com/7bcf1a30bafb5e9c097af1c911fd1119/invoke.js"></script>
+</div>
+
+            
+        
+
+    </div>
+
+</div>
+
+<script>
+(function () {
+    var tocLinks = document.querySelectorAll('.toc-widget #TableOfContents a');
+    if (!tocLinks.length) return;
+
+    var headings = [];
+    tocLinks.forEach(function (link) {
+        var id = decodeURIComponent(link.getAttribute('href').substring(1));
+        var el = document.getElementById(id);
+        if (el) headings.push({ el: el, link: link });
+    });
+    if (!headings.length) return;
+
+    var activeLink = null;
+    function setActive(link) {
+        if (activeLink === link) return;
+        if (activeLink) activeLink.classList.remove('toc-active');
+        activeLink = link;
+        if (activeLink) {
+            activeLink.classList.add('toc-active');
+            
+            var widget = document.querySelector('.toc-widget');
+            if (widget) {
+                var linkTop = activeLink.offsetTop;
+                var widgetScroll = widget.scrollTop;
+                var widgetHeight = widget.clientHeight;
+                if (linkTop < widgetScroll + 48 || linkTop > widgetScroll + widgetHeight - 48) {
+                    widget.scrollTo({ top: linkTop - widgetHeight / 2, behavior: 'smooth' });
+                }
+            }
+        }
+    }
+
+    
+    setActive(headings[0].link);
+
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                var found = headings.find(function (h) { return h.el === entry.target; });
+                if (found) setActive(found.link);
+            }
+        });
+    }, { rootMargin: '-64px 0px -55% 0px', threshold: 0 });
+
+    headings.forEach(function (h) { observer.observe(h.el); });
+})();
+</script>
+
+
+
+
+
+<div class="container px-4 md:px-6 mx-auto max-w-6xl py-10">
+
+    <div class="section-header mb-6">
+        <h2 class="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 anooptube-blogtitle-fontFamily-Michroma anooptube-letter-spacing-for-michroma whitespace-nowrap">Keep reading</h2>
+        <div class="section-header-line"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/malicious-ai-agent-skills-how-to-vet/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/fake-ai-agent-skills-malware.webp" alt="Fake AI Agent Skills Are Spreading Malware: How to Vet a Skill Before You Install It" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 24, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/ai/" class="card-tag">ai</a>
+            
+            <a href="/tags/security/" class="card-tag">security</a>
+            
+            <a href="/tags/claude-code/" class="card-tag">claude-code</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/malicious-ai-agent-skills-how-to-vet/" class="card-content-link">
+            <h3 class="card-title">Fake AI Agent Skills Are Spreading Malware: How to Vet a Skill Before You Install It</h3>
+
+            
+            <div class="card-desc">Thousands of fake skills on skills.sh told Claude Code, Cursor and Codex to run a Windows stealer. Check your machine and vet skills safely in 6 steps.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        8 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/semantic-versioning-dead-semver-vs-calver/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/semver-vs-calver-datever.webp" alt="Is Semantic Versioning Dead? SemVer vs CalVer vs DateVer in the Age of AI" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 23, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/devops/" class="card-tag">devops</a>
+            
+            <a href="/tags/opensource/" class="card-tag">opensource</a>
+            
+            <a href="/tags/versioning/" class="card-tag">versioning</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/semantic-versioning-dead-semver-vs-calver/" class="card-content-link">
+            <h3 class="card-title">Is Semantic Versioning Dead? SemVer vs CalVer vs DateVer in the Age of AI</h3>
+
+            
+            <div class="card-desc">A Nokogiri maintainer says Semantic Versioning is dead and is moving to date versions. SemVer vs CalVer vs DateVer: the arguments, trade-offs and tools.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        8 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/run-muse-glimmer-1-5-locally/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/muse-glimmer-1-5-local.webp" alt="How to Run Muse Glimmer 1.5 Locally: Meta&#39;s 30B Open Model on One GPU" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 21, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/ai/" class="card-tag">ai</a>
+            
+            <a href="/tags/llm/" class="card-tag">llm</a>
+            
+            <a href="/tags/local-llm/" class="card-tag">local llm</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/run-muse-glimmer-1-5-locally/" class="card-content-link">
+            <h3 class="card-title">How to Run Muse Glimmer 1.5 Locally: Meta&#39;s 30B Open Model on One GPU</h3>
+
+            
+            <div class="card-desc">Run Meta&#39;s Muse Glimmer 1.5 locally: hardware and VRAM needs, INT4 vs NVFP4, muse-inference, vLLM and SGLang setup, and what changed from 1.0.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        9 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/rattle-programming-language-anthropic/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/rattle-programming-language.webp" alt="Rattle Programming Language: Anthropic&#39;s Rust-Like Language That Proves Code Down to x86" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 20, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/rattle/" class="card-tag">rattle</a>
+            
+            <a href="/tags/rust/" class="card-tag">rust</a>
+            
+            <a href="/tags/formal-verification/" class="card-tag">formal verification</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/rattle-programming-language-anthropic/" class="card-content-link">
+            <h3 class="card-title">Rattle Programming Language: Anthropic&#39;s Rust-Like Language That Proves Code Down to x86</h3>
+
+            
+            <div class="card-desc">What is Rattle, Anthropic&#39;s new Rust-like, dependently typed language? Contracts, AnTT proofs, the verified x86 backend, setup steps and caveats.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        15 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/run-gemma-4-locally/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/gemma-4-local-2026.webp" alt="Running Gemma 4 Locally: Open-Source AI On Your Own Hardware in 2026" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 2, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/ai/" class="card-tag">ai</a>
+            
+            <a href="/tags/opensource/" class="card-tag">opensource</a>
+            
+            <a href="/tags/llm/" class="card-tag">llm</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/run-gemma-4-locally/" class="card-content-link">
+            <h3 class="card-title">Running Gemma 4 Locally: Open-Source AI On Your Own Hardware in 2026</h3>
+
+            
+            <div class="card-desc">A practical guide to running Google&#39;s Gemma 4 locally in 2026 — hardware requirements, setup with Ollama, picking the right model size, and when local AI beats an API.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        7 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/what-is-mcp-model-context-protocol/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/mcp-explainer.webp" alt="What Is MCP (Model Context Protocol) and Why It Became AI&#39;s Most Important Protocol in 2026" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Aug 18, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/ai/" class="card-tag">ai</a>
+            
+            <a href="/tags/mcp/" class="card-tag">mcp</a>
+            
+            <a href="/tags/llm/" class="card-tag">llm</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/what-is-mcp-model-context-protocol/" class="card-content-link">
+            <h3 class="card-title">What Is MCP (Model Context Protocol) and Why It Became AI&#39;s Most Important Protocol in 2026</h3>
+
+            
+            <div class="card-desc">MCP explained plainly: what the Model Context Protocol is, how it connects AI models to real data and tools, and why it became the standard every major AI product adopted.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        10 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+
+    </div>
+
+</div>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "inLanguage": "en-us",
+  "wordCount":  1849 ,
+  "keywords": "ai, claude-code, mcp, ai-agents, opensource",
+  
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://anooptube.in/blog/google-spannercg-code-graph-token-savings/"
+  },
+  "headline": "SpannerCG: Does Google's Code Graph Really Cut Claude Code and Codex Tokens by 50%?",
+  "description": "Google says SpannerCG cuts AI coding agent tokens by up to 50%. An independent test found the opposite on most tasks. Setup, numbers and who needs it.",
+  "datePublished": "2026-12-25T17:00:00\u002b05:30",
+  "dateModified": "2026-12-25T17:00:00\u002b05:30",
+  "author": {
+    "@type": "Person",
+    "@id": "https://anooptube.in/#person",
+    "name": "ANOOP P",
+    "url": "https://anooptube.in/page/about/",
+    "sameAs": [
+      "https://www.youtube.com/anooptube",
+      "https://github.com/Anooppandikashala",
+      "https://www.linkedin.com/in/anooppandikashala/"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "#anooptube",
+    "url": "https://anooptube.in/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://anooptube.in/logo.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://anooptube.in/thumbs/google-spannercg-code-graph.webp",
+    "width":  1536 ,
+    "height":  1024 
+  },
+  "url": "https://anooptube.in/blog/google-spannercg-code-graph-token-savings/"
+}
+</script>
+
+
+
+
+    </main>
+<footer class="site-footer mt-12">
+    <div class="container mx-auto max-w-6xl px-6 pt-12 pb-8 grid gap-10 md:grid-cols-4">
+        <div class="md:col-span-2">
+            <a href="https://anooptube.in/" class="inline-block mb-3" aria-label="#anooptube home">
+                <img src="/logo.webp" alt="#anooptube" width="691" height="160" loading="lazy" class="footer-logo logo-light" />
+                <img src="/logo_dark.webp" alt="#anooptube" width="691" height="160" loading="lazy" class="footer-logo logo-dark" />
+            </a>
+            <p class="footer-blurb">Practical programming tutorials on C&#43;&#43;, Python, Flutter, Android, Linux, PostgreSQL, Rust and software design, with free video lessons on YouTube.</p>
+            <ul class="footer-social">
+                <li><a href="https://www.youtube.com/anooptube" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a></li>
+                <li><a href="https://github.com/Anooppandikashala" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a></li>
+                <li><a href="https://www.linkedin.com/in/anooppandikashala/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a></li>
+                <li><a href="https://www.instagram.com/anoop_p_krishnan/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+                <li><a href="https://anooppandikashala.github.io/anoop/" target="_blank" rel="noopener" aria-label="Portfolio"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></a></li>
+                <li><a href="https://www.buymeacoffee.com/anoopp" target="_blank" rel="noopener" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg></a></li>
+            </ul>
+        </div>
+        <nav aria-label="Topics">
+            <h2 class="footer-head">Topics</h2>
+            <ul class="footer-links">
+                
+                <li><a href="/playlists/basics-of-cpp-development/">Basics of CPP Development</a></li>
+                
+                <li><a href="/playlists/python/">Python</a></li>
+                
+                <li><a href="/playlists/linux/">Linux</a></li>
+                
+                <li><a href="/playlists/flutter/">Flutter</a></li>
+                
+                <li><a href="/playlists/android/">Android</a></li>
+                
+                <li><a href="/playlists/modern-cpp-and-systems-programming/">Modern CPP and Systems Programming</a></li>
+                
+                <li><a href="/playlists/postgresql/">PostgreSQL</a></li>
+                
+            </ul>
+        </nav>
+        <nav aria-label="Site">
+            <h2 class="footer-head">Site</h2>
+            <ul class="footer-links">
+                <li><a href="/blog/">All articles</a></li>
+                <li><a href="/tags/">Tags</a></li>
+                <li><a href="/page/about/#projects">Projects</a></li>
+                <li><a href="/page/about/">About</a></li>
+                <li><a href="https://anooptube.in/privacy/">Privacy Policy</a></li>
+                <li><a href="/index.xml">RSS feed</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="footer-bottom">
+        <div class="container mx-auto max-w-6xl px-6 py-5 text-sm">
+            Copyright © 2026 - #anooptube · All rights reserved
+        </div>
+    </div>
+</footer>
+
+<div class="search-ui absolute top-4 left-0 w-full h-full bg-white dark:bg-gray-800 hidden">
+  <div class="container max-w-3xl mx-auto p-12">
+    <div class="relative">
+      <div class="my-4 text-center text-2xl font-bold">Search</div>
+
+      <button class="p-2 absolute right-0 top-0 cursor-pointer close-search bg-transparent border-0" aria-label="Close search">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"
+          stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <label for="search-query" class="sr-only">Search posts</label>
+    <input id="search-query" type="search" class="py-2 px-3 w-full anooptube-corner-rad dark:text-black border dark:border-transparent"
+      placeholder="Enter search query" />
+
+    <div class="search-results text-lg font-medium my-4 hidden">Results</div>
+    <ul class="search-list my-2">
+
+    </ul>
+
+    <div class="no-results text-center my-8 hidden">
+      <div class="text-xl font-semibold mb-2">No results found</div>
+      <p class="font-light text-sm">Try adjusting your search query</p>
+    </div>
+  </div>
+</div>
+
+
+<span class="open-search" style="display:none" aria-hidden="true"></span>
+
+
+
+
+
+<script src="https://anooptube.in/js/scripts.min.js"></script>   
+<script>
+    
+    const darkmode = document.querySelector('.toggle-dark-mode');
+
+    const darkModeIcon = '<svg class="svg-icon" style="width: 1em; height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="M623.709091 46.545455C826.181818 97.745455 977.454545 283.927273 977.454545 505.018182 977.454545 765.672727 768 977.454545 512 977.454545 267.636364 977.454545 67.490909 786.618182 48.872727 542.254545c-2.327273-2.327273-2.327273-4.654545-2.327272-9.30909 0-16.290909 11.636364-27.927273 27.927272-27.927273 13.963636 0 23.272727 9.309091 27.927273 20.945454 51.2 123.345455 172.218182 209.454545 311.854545 209.454546 186.181818 0 337.454545-153.6 337.454546-344.436364 0-121.018182-60.509091-225.745455-153.6-288.581818-9.309091-4.654545-16.290909-16.290909-16.290909-25.6 0-16.290909 13.963636-30.254545 27.927273-30.254545h13.963636z"  /></svg>';
+    const lightModeIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"> <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <circle cx="12" cy="12" r="3" /> <line x1="12" y1="5" x2="12" y2="5.01" /> <line x1="17" y1="7" x2="17" y2="7.01" /> <line x1="19" y1="12" x2="19" y2="12.01" /> <line x1="17" y1="17" x2="17" y2="17.01" /> <line x1="12" y1="19" x2="12" y2="19.01" /> <line x1="7" y1="17" x2="7" y2="7.01" /> <line x1="5" y1="12" x2="5" y2="12.01" /> <line x1="7" y1="7" x2="7" y2="7.01" /> </svg>';
+
+    function syncDarkIcon() {
+        var btn = document.getElementById("anooptube-dark-mode-toggle");
+        var isDark = document.documentElement.classList.contains('dark');
+        btn.innerHTML = isDark ? lightModeIcon : darkModeIcon;
+        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    }
+
+    function toggleDarkMode() {
+        var isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('darkmode', isDark ? 'dark' : 'light'); } catch (e) {}
+        syncDarkIcon();
+    }
+    if (darkmode) {
+        darkmode.addEventListener('click', toggleDarkMode);
+        syncDarkIcon();
+    }
+
+    const highlights = document.querySelectorAll("div.highlight")
+
+    highlights.forEach(div => {
+        const copy = document.createElement("button")
+        copy.innerHTML = 'Copy'
+        copy.addEventListener("click", handleCopyClick)
+
+        const spanCopy = document.createElement("span")
+        spanCopy.innerHTML = 'Copied'
+        spanCopy.setAttribute("class", "custom-tooltip")
+
+        div.append(spanCopy)
+        div.append(copy)
+    });
+
+    const copyToClipboard = str => {
+        const el = document.createElement("textarea")
+        el.value = str
+        el.setAttribute("readonly", "")
+        el.style.position = "absolute"
+        el.style.left = "-9999px"
+        document.body.appendChild(el)
+        const selected =
+            document.getSelection().rangeCount > 0
+            ?
+            document.getSelection().getRangeAt(0)
+            :
+            false
+        el.select()
+        document.execCommand("copy")
+        document.body.removeChild(el)
+        if (selected) {
+            document.getSelection().removeAllRanges()
+            document.getSelection().addRange(selected)
+        }
+    }
+
+    function handleCopyClick(evt) {
+        const { children } = evt.target.parentElement
+        const { innerText } = Array.from(children)[0]
+        copyToClipboard(innerText)
+
+        const parent = evt.target.parentElement
+        var x = parent.getElementsByClassName('custom-tooltip')[0].style.display = 'block'
+        setTimeout(function() {
+            parent.getElementsByClassName('custom-tooltip')[0].style.display = "none";
+        }, 1000);
+    }
+</script>
+
+
+<script>
+    
+    (function () {
+        var bar = document.getElementById('scroll-progress');
+        if (!bar) return;
+        function update() {
+            var scrollTop = window.scrollY || document.documentElement.scrollTop;
+            var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            bar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+        }
+        var ticking = false;
+        window.addEventListener('scroll', function () {
+            if (!ticking) {
+                requestAnimationFrame(function () { update(); ticking = false; });
+                ticking = true;
+            }
+        }, { passive: true });
+        update();
+    })();
+</script>
+
+
+<script>
+    const mobileMenuButton = document.querySelector('.mobile-menu-button')
+    const mobileMenu = document.querySelector('.mobile-menu')
+
+    function toggleMenu() {
+        mobileMenu.classList.toggle('hidden');
+        mobileMenu.classList.toggle('flex');
+    }
+    if (mobileMenu && mobileMenuButton) {
+        mobileMenuButton.addEventListener('click', toggleMenu)
+    }
+</script>
+<button id="back-to-top" aria-label="Back to top">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
+    </button>
+    <script>
+    (function () {
+      var btn = document.getElementById('back-to-top');
+      window.addEventListener('scroll', function () {
+        btn.classList.toggle('back-to-top--visible', window.scrollY > 400);
+      }, { passive: true });
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+    </script>
+</body>
+
+</html>

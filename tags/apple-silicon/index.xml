@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>apple-silicon on #anooptube</title>
+    <link>https://anooptube.in/tags/apple-silicon/</link>
+    <description>Recent content in apple-silicon on #anooptube</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 25 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/apple-silicon/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Linux on M1 to M6 Macs: Aurora Silicon vs Asahi Linux, and Which One to Install</title>
+      <link>https://anooptube.in/blog/linux-on-apple-silicon-mac-aurora-vs-asahi/</link>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/linux-on-apple-silicon-mac-aurora-vs-asahi/</guid>
+      <description>If you own an M4 or newer Mac and ever searched for &amp;ldquo;how to install Linux on it&amp;rdquo;, you know the answer so far: you can&amp;rsquo;t, not natively. Asahi Linux did incredible work on M1 and M2, but everyone with a newer chip has been waiting.
+On 22 December 2026 that changed. A project called Aurora Silicon released a public beta that runs Linux natively on M1 to M6 Macs, and even on the A18 Pro-powered MacBook Neo.</description>
+    </item>
+    
+  </channel>
+</rss>

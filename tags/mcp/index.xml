@@ -6,7 +6,18 @@
     <description>Recent content in mcp on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Tue, 18 Aug 2026 15:00:34 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/mcp/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 25 Dec 2026 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/mcp/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>SpannerCG: Does Google&#39;s Code Graph Really Cut Claude Code and Codex Tokens by 50%?</title>
+      <link>https://anooptube.in/blog/google-spannercg-code-graph-token-savings/</link>
+      <pubDate>Fri, 25 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/google-spannercg-code-graph-token-savings/</guid>
+      <description>&amp;ldquo;Up to 50% fewer tokens.&amp;rdquo; If you pay for an AI coding agent, that sentence is hard to scroll past.
+It comes from Google&amp;rsquo;s announcement of SpannerCG, an open-source tool that turns your repository into a graph, so that agents like Claude Code and Codex can ask questions about the code instead of searching through files. It was published on 19 December 2026, and it spread quickly.
+Two days later, a developer named Max Nardit ran 72 agent sessions to check the claim.</description>
+    </item>
+    
     <item>
       <title>What Is MCP (Model Context Protocol) and Why It Became AI&#39;s Most Important Protocol in 2026</title>
       <link>https://anooptube.in/blog/what-is-mcp-model-context-protocol/</link>

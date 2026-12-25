@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
+
+    <link rel="icon" href="https://anooptube.in/favicon.svg">
+    <link rel="canonical" href="https://anooptube.in/blog/linux-on-apple-silicon-mac-aurora-vs-asahi/" />
+
+    <title>Linux on M1 to M6 Macs: Aurora Silicon vs Asahi Linux, and Which One to Install | #anooptube</title>
+
+    <script>
+     
+    try { if (localStorage.getItem('darkmode') !== 'light') document.documentElement.classList.add('dark'); }
+    catch (e) { document.documentElement.classList.add('dark'); }
+    </script><meta name="description" content="Aurora Silicon&#39;s beta brings native Linux to M1-M6 Macs and the MacBook Neo. See what works, what&#39;s broken, and whether to pick Aurora or Asahi Linux." />
+    <meta name="keywords" content="linux on m4 mac, linux on m5 macbook, linux on m6 mac, aurora silicon linux, aurora vs asahi linux, asahi linux m3 support, install linux on apple silicon, linux on macbook neo, omarchy on mac, fedora on macbook, steam on linux mac, aurora silicon beta" />
+    <meta name="author" content="ANOOP P" /><link rel="stylesheet" href="https://anooptube.in/css/styles.min.cbd5e7222b04ee6ec4b2adf221d658e42b8448faaeb693a28763b13501115360.css" integrity="sha256-y9XnIisE7m7Esq3yIdZY5CuESPqutpOih2OxNQERU2A=" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet" />
+
+    
+    
+
+    <meta property="og:title" content="Linux on M1 to M6 Macs: Aurora Silicon vs Asahi Linux, and Which One to Install" />
+<meta property="og:description" content="Aurora Silicon&#39;s beta brings native Linux to M1-M6 Macs and the MacBook Neo. See what works, what&#39;s broken, and whether to pick Aurora or Asahi Linux." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://anooptube.in/blog/linux-on-apple-silicon-mac-aurora-vs-asahi/" /><meta property="article:section" content="blog" />
+<meta property="article:published_time" content="2026-12-25T09:00:00+05:30" />
+<meta property="article:modified_time" content="2026-12-25T09:00:00+05:30" />
+
+
+
+
+    
+
+    
+    <meta property="og:image" content="https://anooptube.in/thumbs/linux-on-apple-silicon-aurora-asahi.webp" />
+    <meta property="og:image:width" content="1536" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:alt" content="Linux on M1 to M6 Macs: Aurora Silicon vs Asahi Linux, and Which One to Install" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Linux on M1 to M6 Macs: Aurora Silicon vs Asahi Linux, and Which One to Install" />
+    <meta name="twitter:description" content="Aurora Silicon&#39;s beta brings native Linux to M1-M6 Macs and the MacBook Neo. See what works, what&#39;s broken, and whether to pick Aurora or Asahi Linux." />
+    <meta name="twitter:image" content="https://anooptube.in/thumbs/linux-on-apple-silicon-aurora-asahi.webp" />
+    <link rel="preload" as="image" href="/thumbs/linux-on-apple-silicon-aurora-asahi.webp" fetchpriority="high" />
+
+    
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    
+
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CT7Q0CNLC2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-CT7Q0CNLC2', { 'anonymize_ip': true });
+    </script>
+
+    
+    <script data-goatcounter="https://anooptube.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9749303862760552" crossorigin="anonymous"></script>
+
+    
+    <script>
+    (function () {
+      function scaleAd(container) {
+        var iframe = container.querySelector('iframe');
+        if (!iframe) return;
+        var adW = parseInt(iframe.getAttribute('width') || iframe.offsetWidth || 728, 10);
+        var adH = parseInt(iframe.getAttribute('height') || iframe.offsetHeight || 90, 10);
+        var cW = container.offsetWidth;
+        if (cW > 0 && cW < adW) {
+          var ratio = cW / adW;
+          iframe.style.transform = 'scale(' + ratio + ')';
+          iframe.style.transformOrigin = 'left top';
+          container.style.height = Math.ceil(adH * ratio) + 'px';
+        } else {
+          iframe.style.transform = '';
+          container.style.height = '';
+        }
+      }
+
+      function initAdScaling() {
+        var containers = document.querySelectorAll('.ad-container');
+        if (!containers.length) return;
+        var observer = new MutationObserver(function (mutations) {
+          mutations.forEach(function (m) {
+            m.addedNodes.forEach(function (node) {
+              if (node.nodeType === 1) {
+                var iframe = node.tagName === 'IFRAME' ? node : node.querySelector('iframe');
+                if (iframe) scaleAd(iframe.closest('.ad-container') || iframe.parentElement);
+              }
+            });
+          });
+        });
+        containers.forEach(function (c) {
+          observer.observe(c, { childList: true, subtree: true });
+        });
+        window.addEventListener('resize', function () {
+          containers.forEach(scaleAd);
+        }, { passive: true });
+      }
+
+      document.addEventListener('DOMContentLoaded', initAdScaling);
+    })();
+    </script>
+
+</head><body class="dark:bg-gray-800 dark:text-white relative flex flex-col min-h-screen"><div id="scroll-progress"></div>
+<header class="anooptube-sticky">
+    <div class="container flex max-w-6xl justify-between gap-4 flex-wrap px-6 py-4 mx-auto relative">
+        <a href="https://anooptube.in/" class="capitalize font-extrabold text-2xl flex items-center" aria-label="#anooptube home">
+            <img src="/logo.webp" alt="#anooptube" width="691" height="160" class="max-w-full anooptube-logo logo-light" />
+            <img src="/logo_dark.webp" alt="#anooptube" width="691" height="160" class="max-w-full anooptube-logo logo-dark" />
+        </a>
+
+        <button class="mobile-menu-button md:hidden" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                <line x1="4" y1="8" x2="20" y2="8" />
+                <line x1="4" y1="16" x2="20" y2="16" />
+            </svg>
+        </button>
+
+        <ul id="mobile-menu" class="mobile-menu absolute z-10 px-6 pb-6 md:p-0 top-full left-0 w-full md:w-auto md:relative hidden md:flex flex-col md:flex-row items-end md:items-center gap-4 lg:gap-7 bg-white dark:bg-gray-900">
+
+            
+            <li>
+                <a href="/"
+                  
+                  >
+                  Home
+                </a>
+            </li>
+            
+            <li>
+                <a href="/blog/"
+                  
+                  >
+                  Blogs
+                </a>
+            </li>
+            
+            <li>
+                <a href="/page/about/"
+                  
+                  >
+                  About
+                </a>
+            </li>
+            
+            <li>
+                <a href="https://anooppandikashala.github.io/"
+                  target="_blank"
+                  rel="noopener">
+                  Portfolio
+                </a>
+            </li>
+            
+
+            
+
+
+            <li class="grid place-items-center">
+                <a href="/blog/?q=" class="header-search-btn" aria-label="Search articles">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><line x1="21" y1="21" x2="15" y2="15"/></svg>
+                    <span class="md:hidden">Search</span>
+                </a>
+            </li>
+            
+            <li class="grid place-items-center">
+                <button class="toggle-dark-mode cursor-pointer opacity-60 hover:opacity-100 transition-opacity bg-transparent border-0 p-0 leading-none" id="anooptube-dark-mode-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+                </button>
+            </li>
+            
+        </ul>
+    </div>
+</header>
+<main class="flex-1">   
+
+
+
+<div class="container px-4 md:px-6 mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-6">
+    <div class="col-span-3">
+
+        <article class="prose lg:prose-lg anooptube-bg mx-auto my-8 dark:prose-dark px-2 md:px-4"><nav class="post-breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <a href="/blog/">Blog</a>
+    
+    
+    
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <a href="/playlists/linux/">Linux</a>
+    
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <span class="post-breadcrumbs-current" title="Linux on M1 to M6 Macs: Aurora Silicon vs Asahi Linux, and Which One to Install">Linux on M1 to M6 Macs: Aurora Silicon vs Asahi Linux, and Which One to Install</span>
+</nav>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://anooptube.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://anooptube.in/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Linux",
+      "item": "https://anooptube.in/playlists/linux/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Linux on M1 to M6 Macs: Aurora Silicon vs Asahi Linux, and Which One to Install",
+      "item": "https://anooptube.in/blog/linux-on-apple-silicon-mac-aurora-vs-asahi/"
+    }
+    
+  ]
+}
+</script>
+<h1 class="post-title">Linux on M1 to M6 Macs: Aurora Silicon vs Asahi Linux, and Which One to Install</h1>
+                <p class="post-lead">Aurora Silicon&#39;s beta brings native Linux to M1-M6 Macs and the MacBook Neo. See what works, what&#39;s broken, and whether to pick Aurora or Asahi Linux.</p>
+                
+                <div class="post-meta-strip">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <rect x="4" y="5" width="16" height="16" rx="2"/>
+                            <line x1="16" y1="3" x2="16" y2="7"/>
+                            <line x1="8" y1="3" x2="8" y2="7"/>
+                            <line x1="4" y1="11" x2="20" y2="11"/>
+                        </svg>
+                        
+  
+    December 25, 2026
+  
+
+
+                    </span>
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        9 min read
+                    </span>
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/>
+                            <path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/>
+                            <line x1="3" y1="6" x2="3" y2="19"/>
+                            <line x1="12" y1="6" x2="12" y2="19"/>
+                            <line x1="21" y1="6" x2="21" y2="19"/>
+                        </svg>
+                        1777 words
+                    </span>
+                    
+                    <span class="flex items-center gap-1" id="post-view-count" style="display:none!important">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="2"/>
+                            <path d="M22 12c-2.667 4.667-6 7-10 7s-7.333-2.333-10-7c2.667-4.667 6-7 10-7s7.333 2.333 10 7"/>
+                        </svg>
+                        <span id="post-view-count-text"></span>
+                    </span>
+                    <script>
+                    (window.requestIdleCallback || function(fn){ setTimeout(fn, 200); })(function () {
+                        fetch('https://anooptube.goatcounter.com/counter/' + encodeURIComponent(window.location.pathname) + '.json')
+                            .then(function (r) { return r.ok ? r.json() : null; })
+                            .then(function (d) {
+                                if (d && parseInt(d.count, 10) > 0) {
+                                    document.getElementById('post-view-count-text').textContent = d.count + ' views';
+                                    document.getElementById('post-view-count').style.removeProperty('display');
+                                }
+                            })
+                            .catch(function () {});
+                    });
+                    </script>
+                    
+                      
+                </div>
+                
+                
+                <figure class="post-hero">
+                    <img src="/thumbs/linux-on-apple-silicon-aurora-asahi.webp" alt="Linux on M1 to M6 Macs: Aurora Silicon vs Asahi Linux, and Which One to Install" fetchpriority="high" decoding="async" width="1536" height="1024" />
+                </figure>
+                
+                <div id="ad-post-top" class="ad-container"></div>
+                <script>
+                window.addEventListener('load', function () {
+                    window.atOptions = {
+                        'key': '502480a173cea121c3fa59819e26fc88',
+                        'format': 'iframe',
+                        'height': 90,
+                        'width': 728,
+                        'params': {}
+                    };
+                    var s = document.createElement('script');
+                    s.type = 'text/javascript';
+                    s.src = '//www.highperformanceformat.com/502480a173cea121c3fa59819e26fc88/invoke.js';
+                    document.getElementById('ad-post-top').appendChild(s);
+                });
+                </script>
+
+  
+  
+  
+  
+    
+    
+
+    
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+        
+      
+    
+
+    <div class="series-nav" role="navigation" aria-label="Series navigation">
+      
+      <details class="series-nav-details" >
+        <summary class="series-nav-summary">
+          <span class="series-nav-summary-left">
+            <svg class="series-nav-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+            <span class="series-nav-title">Linux</span>
+          </span>
+          <span class="series-nav-badge">11 / 11</span>
+        </summary>
+
+        <ol class="series-nav-list">
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/linux-commands-guide/" class="series-nav-link">
+                <span class="series-nav-num">1</span>
+                <span class="series-nav-name">Essential Linux Commands for Beginners, Exams and Interviews</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/linux-awk-command-guide/" class="series-nav-link">
+                <span class="series-nav-num">2</span>
+                <span class="series-nav-name">AWK Command in Linux: Beginner&#39;s Guide with Examples</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/linux-kernel-7-postgresql-performance/" class="series-nav-link">
+                <span class="series-nav-num">3</span>
+                <span class="series-nav-name">Linux Kernel 7.0 Didn&#39;t Halve PostgreSQL Throughput — Here&#39;s What Actually Happened</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/run-local-llm-ollama/" class="series-nav-link">
+                <span class="series-nav-num">4</span>
+                <span class="series-nav-name">How to Run a Local LLM in 2026: Ollama, Hardware Requirements, and Picking the Right Model</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/ebpf-linux-guide/" class="series-nav-link">
+                <span class="series-nav-num">5</span>
+                <span class="series-nav-name">eBPF in 2026: The Linux Superpower Every Backend Developer Should Understand</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/podman-rootless-containers/" class="series-nav-link">
+                <span class="series-nav-num">6</span>
+                <span class="series-nav-name">Podman and Rootless Containers in 2026: The Docker Alternative Sysadmins Are Switching To</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/tmux-vs-zellij/" class="series-nav-link">
+                <span class="series-nav-num">7</span>
+                <span class="series-nav-name">tmux vs Zellij: Modern Terminal Multiplexers for Linux in 2026</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/openssh-post-quantum-key-exchange-warning-fix/" class="series-nav-link">
+                <span class="series-nav-num">8</span>
+                <span class="series-nav-name">Fix &#34;connection is not using a post-quantum key exchange algorithm&#34; in OpenSSH</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/openssh-default-ssh-keygen-key-ecdsa-p384/" class="series-nav-link">
+                <span class="series-nav-num">9</span>
+                <span class="series-nav-name">OpenSSH Is Switching the Default ssh-keygen Key from Ed25519 to ECDSA P-384: What Changes for You</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/systemd-timers-vs-cron-linux-tutorial/" class="series-nav-link">
+                <span class="series-nav-num">10</span>
+                <span class="series-nav-name">systemd Timers vs Cron: How to Schedule Jobs on Linux the Modern Way</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item series-nav-item--active">
+              
+              <span class="series-nav-link series-nav-link--active" aria-current="page">
+                <span class="series-nav-num">11</span>
+                <span class="series-nav-name">Linux on M1 to M6 Macs: Aurora Silicon vs Asahi Linux, and Which One to Install</span>
+                <span class="series-nav-here">← here</span>
+              </span>
+              
+            </li>
+          
+        </ol>
+
+        <a href="https://anooptube.in/playlists/linux/" class="series-nav-footer-link">
+          View all in "Linux" →
+        </a>
+
+      </details>
+    </div>
+
+    <script>
+    (function () {
+      var details = document.querySelector('.series-nav-details');
+      if (!details) return;
+      function scrollActive() {
+        var active = details.querySelector('.series-nav-item--active');
+        var list   = details.querySelector('.series-nav-list');
+        if (!active || !list) return;
+        var itemTop    = active.offsetTop;
+        var listHeight = list.clientHeight;
+        list.scrollTop = itemTop - listHeight / 2 + active.clientHeight / 2;
+      }
+      if (details.open) {
+        scrollActive();
+      } else {
+        details.addEventListener('toggle', function () {
+          if (details.open) scrollActive();
+        }, { once: true });
+      }
+    })();
+    </script>
+  
+
+
+
+                <details class="toc-mobile lg:hidden">
+                    <summary>On this page</summary>
+                    <nav >
+  <ul>
+    <li><a href="#what-is-aurora-silicon">What Is Aurora Silicon?</a></li>
+    <li><a href="#aurora-vs-asahi-linux-the-main-differences">Aurora vs Asahi Linux: The Main Differences</a></li>
+    <li><a href="#which-macs-can-run-aurora-linux">Which Macs Can Run Aurora Linux?</a>
+      <ul>
+        <li><a href="#macs-you-should-not-install-aurora-on-yet">Macs you should not install Aurora on yet</a></li>
+      </ul>
+    </li>
+    <li><a href="#what-works-on-linux-on-apple-silicon-and-what-doesnt">What Works on Linux on Apple Silicon, and What Doesn&rsquo;t</a></li>
+    <li><a href="#can-you-play-games-on-linux-on-a-mac">Can You Play Games on Linux on a Mac?</a></li>
+    <li><a href="#how-to-install-aurora-linux-on-a-mac">How to Install Aurora Linux on a Mac</a>
+      <ul>
+        <li><a href="#moving-from-asahi-to-aurora">Moving from Asahi to Aurora</a></li>
+        <li><a href="#installing-asahi-linux-instead">Installing Asahi Linux instead</a></li>
+      </ul>
+    </li>
+    <li><a href="#how-do-you-remove-linux-from-a-mac-again">How Do You Remove Linux From a Mac Again?</a></li>
+    <li><a href="#the-asahi-and-aurora-licence-question">The Asahi and Aurora Licence Question</a></li>
+    <li><a href="#linux-on-apple-silicon-faq">Linux on Apple Silicon FAQ</a>
+      <ul>
+        <li><a href="#can-i-install-linux-on-an-m4-macbook-air-or-pro">Can I install Linux on an M4 MacBook Air or Pro?</a></li>
+        <li><a href="#does-asahi-linux-support-m4-m5-or-m6">Does Asahi Linux support M4, M5 or M6?</a></li>
+        <li><a href="#does-installing-linux-delete-macos">Does installing Linux delete macOS?</a></li>
+        <li><a href="#is-aurora-linux-stable-enough-for-daily-use">Is Aurora Linux stable enough for daily use?</a></li>
+        <li><a href="#can-i-just-use-a-virtual-machine">Can I just use a virtual machine?</a></li>
+      </ul>
+    </li>
+    <li><a href="#final-thoughts">Final Thoughts</a></li>
+    <li><a href="#further-reading">Further Reading</a></li>
+  </ul>
+</nav>
+                </details>
+                
+                <p>If you own an M4 or newer Mac and ever searched for &ldquo;how to install Linux on it&rdquo;, you know the answer so far: you can&rsquo;t, not natively. Asahi Linux did incredible work on M1 and M2, but everyone with a newer chip has been waiting.</p>
+<p>On 22 December 2026 that changed. A project called <strong>Aurora Silicon</strong> released a public beta that runs Linux natively on <strong>M1 to M6 Macs</strong>, and even on the A18 Pro-powered MacBook Neo. The news quickly climbed Hacker News, with hundreds of comments.</p>
+<p>So should you install it? I don&rsquo;t have a stack of Macs to test, so this isn&rsquo;t a hands-on review. I went through Aurora&rsquo;s announcement, its very long list of known issues, its hardware test board and Asahi&rsquo;s own pages, to work out what is ready and what isn&rsquo;t.</p>
+<p><strong>The short answer:</strong></p>
+<ul>
+<li><strong>M1 or M2 Mac, and you want it to just work:</strong> Asahi Linux.</li>
+<li><strong>M4, M5, M6 or MacBook Neo:</strong> Aurora is the option, if you accept beta problems.</li>
+<li><strong>M3:</strong> Asahi has initial support, Aurora goes further. Read the known issues for your exact model first.</li>
+<li><strong>Your only computer, needed for work on Monday:</strong> wait.</li>
+</ul>
+<h2 id="what-is-aurora-silicon">What Is Aurora Silicon?</h2>
+<p>Aurora Silicon is an open-source project that brings Linux to Apple silicon Macs. It isn&rsquo;t a virtual machine. It installs <strong>next to macOS</strong> and boots directly on the hardware, and you choose between the two at startup.</p>
+<p>It&rsquo;s not a from-scratch effort. Aurora&rsquo;s own site says it&rsquo;s &ldquo;Built on Asahi Linux&rdquo;, and the project credits Asahi as its foundation. On top of that, Aurora develops its own pieces, including GPU and audio drivers. It isn&rsquo;t affiliated with Apple.</p>
+<p>You get a choice of six systems that share one kernel:</p>
+<table>
+<thead>
+<tr>
+<th>Distro</th>
+<th>Desktop options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Omarchy</td>
+<td>Hyprland (the flagship, made with the Omarchy team)</td>
+</tr>
+<tr>
+<td>Fedora 45</td>
+<td>GNOME, KDE Plasma, minimal</td>
+</tr>
+<tr>
+<td>Arch Linux ARM</td>
+<td>GNOME, KDE Plasma, minimal</td>
+</tr>
+<tr>
+<td>Debian</td>
+<td>GNOME, KDE Plasma, minimal</td>
+</tr>
+<tr>
+<td>NixOS</td>
+<td>GNOME, KDE Plasma, minimal</td>
+</tr>
+<tr>
+<td>Ubuntu-based edition</td>
+<td>GNOME, minimal (not endorsed by Canonical)</td>
+</tr>
+</tbody>
+</table>
+<p>Omarchy is a separate download from its own website. At the time of writing, the release notes also say the installer has stopped offering Debian with GNOME, because first-time setup could leave an account without a password.</p>
+<h2 id="aurora-vs-asahi-linux-the-main-differences">Aurora vs Asahi Linux: The Main Differences</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Asahi Linux</th>
+<th>Aurora Silicon</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Status</td>
+<td>Established</td>
+<td>Public beta since 22 Dec 2026</td>
+</tr>
+<tr>
+<td>M1 and M2</td>
+<td>Supported</td>
+<td>Supported</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>Initial support (M3, Pro, Max)</td>
+<td>Supported, some models paused</td>
+</tr>
+<tr>
+<td>M4, M5, M6</td>
+<td>No</td>
+<td>Yes, with model-specific gaps</td>
+</tr>
+<tr>
+<td>MacBook Neo</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Distros</td>
+<td>Fedora Asahi Remix is the flagship</td>
+<td>Six options</td>
+</tr>
+<tr>
+<td>Graphics</td>
+<td>OpenGL 4.6, Vulkan 1.4</td>
+<td>OpenGL 4.6, Vulkan 1.4, ray tracing on most M3 or newer</td>
+</tr>
+<tr>
+<td>ProMotion and HDR</td>
+<td>Not yet, per its Fedora page</td>
+<td>Claimed on MacBook Pro screens</td>
+</tr>
+<tr>
+<td>Installer</td>
+<td>Terminal script</td>
+<td>Native Mac app</td>
+</tr>
+</tbody>
+</table>
+<p>The important word in that table is <em>claimed</em>. Aurora&rsquo;s feature list comes from Aurora. It&rsquo;s a few days old, and I haven&rsquo;t found independent benchmarks yet.</p>
+<p><picture><source srcset="/blogs-images/aurora-vs-asahi-linux-comparison.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/aurora-vs-asahi-linux-comparison.jpg" alt="Aurora Silicon vs Asahi Linux comparison for Apple silicon Macs showing chip support from M1 to M6, distros and project status"></picture></p>
+<h2 id="which-macs-can-run-aurora-linux">Which Macs Can Run Aurora Linux?</h2>
+<p>Aurora says &ldquo;most Macs&rdquo; with M1 to M6 chips. <em>Most</em> is doing some work there, so check your exact model.</p>
+<p>The team keeps a public hardware board that records what real people tested on real machines. I like how honest it is. When I read it on 23 December, it covered 66 Macs and 4,259 combinations of model and feature, and <strong>2,812 of them were still untested</strong>.</p>
+<p>It also shows, for each chip, how many features work on at least one Mac:</p>
+<table>
+<thead>
+<tr>
+<th>Chip</th>
+<th>Features working on at least one Mac</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M5</td>
+<td>90%</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>87%</td>
+</tr>
+<tr>
+<td>M1</td>
+<td>86%</td>
+</tr>
+<tr>
+<td>A18 Pro (MacBook Neo)</td>
+<td>82%</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>81%</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>74%</td>
+</tr>
+<tr>
+<td>M6</td>
+<td>59%</td>
+</tr>
+</tbody>
+</table>
+<p>Read these carefully. &ldquo;At least one Mac&rdquo; doesn&rsquo;t mean <em>your</em> Mac.</p>
+<h3 id="macs-you-should-not-install-aurora-on-yet">Macs you should not install Aurora on yet</h3>
+<p>The release notes list several models that are blocked, paused or known to have serious gaps:</p>
+<ul>
+<li><strong>Mac Studio with M3 Ultra or M5 Ultra:</strong> don&rsquo;t install yet, or it doesn&rsquo;t start.</li>
+<li><strong>iMac M6:</strong> Linux doesn&rsquo;t recognise the internal disk.</li>
+<li><strong>Mac mini M5 Pro:</strong> doesn&rsquo;t start, or the screen stays dark.</li>
+<li><strong>MacBook Pro with M2 Max:</strong> keyboard and trackpad may not work, new installs paused.</li>
+<li><strong>MacBook Pro with M3 Max:</strong> new installs paused until a boot loader update.</li>
+<li><strong>14-inch MacBook Pro M6:</strong> no speakers, headphone jack, microphones or camera yet, and only the minimal install is offered.</li>
+</ul>
+<p>A beta changes daily, so check the current notes before you decide.</p>
+<h2 id="what-works-on-linux-on-apple-silicon-and-what-doesnt">What Works on Linux on Apple Silicon, and What Doesn&rsquo;t</h2>
+<p>Aurora&rsquo;s announcement claims a long list of working hardware: Wi-Fi, Bluetooth, speakers, webcam, Touch ID, external displays, Thunderbolt, hardware video decoding and proper deep sleep. If you&rsquo;ve followed Linux on Macs for a while, that list is remarkable.</p>
+<p>The known issues give the other half of the picture:</p>
+<ul>
+<li><strong>Sleep:</strong> the area with the most reports. Some M1 Pro, M4 Pro and M4 mini setups restart instead of waking up. The M6 mini refuses deep sleep. Hibernation is off.</li>
+<li><strong>USB-C around sleep:</strong> plugging or unplugging something just before sleep can restart the Mac. The notes say to wait about ten seconds.</li>
+<li><strong>Touch ID:</strong> can&rsquo;t be enrolled after a fresh install on the 13-inch M4 Air.</li>
+<li><strong>Wi-Fi:</strong> no WPA2-Enterprise on M5 and M6 Macs with Apple&rsquo;s N1 chip. That means <strong>no eduroam</strong>, so students should take note.</li>
+<li><strong>External monitors:</strong> can stay dark after waking up on some models.</li>
+<li><strong>Speakers:</strong> may stay silent until a protection step has run, which needs internet access.</li>
+</ul>
+<p>Aurora&rsquo;s own advice is to save your work often, especially before closing the lid. I&rsquo;d take that literally.</p>
+<h2 id="can-you-play-games-on-linux-on-a-mac">Can You Play Games on Linux on a Mac?</h2>
+<p>Yes, and this is one of the more exciting parts. Aurora says Steam, Proton and Windows games run without a virtual machine. Most of those games are built for x86 processors, so they run through a translation layer called FEX, helped by the same processor features Apple uses for Rosetta.</p>
+<p>What&rsquo;s missing is numbers. I haven&rsquo;t found frame rates or a compatibility list, and the notes mention wrong textures in some games on M4 Pro and Max, which a later Mesa update fixes. Treat it as &ldquo;promising&rdquo; and not as a reason to buy a Mac for gaming.</p>
+<h2 id="how-to-install-aurora-linux-on-a-mac">How to Install Aurora Linux on a Mac</h2>
+<p>The process is friendlier than you might expect, because the installer is a normal Mac app:</p>
+<ol>
+<li><strong>Make a full backup.</strong> Time Machine to an external disk is fine. Every source repeats this one, including Aurora.</li>
+<li><strong>Update macOS.</strong> The announcement asks for <strong>macOS 27.2 or later</strong>. The download page mentions macOS 15 as the minimum to <em>run the installer</em>, then asks you to update if your firmware is too old. Being on 27.2 avoids the question.</li>
+<li><strong>Check free space.</strong> I found no official minimum. The installer warns you if there isn&rsquo;t enough.</li>
+<li><strong>Download the installer</strong> from <a href="https://aurorasilicon.org/docs/download/" target="_blank" rel="noopener">aurorasilicon.org</a>
+ and open it. It checks your model, macOS version, power, FileVault and storage before it changes anything.</li>
+<li><strong>Choose a distro and let it run.</strong> It creates the partition, copies the system and prepares the boot entry.</li>
+<li><strong>Shut down. Then hold the power button</strong> until the startup options appear, and choose Aurora.</li>
+</ol>
+<p>You go back to macOS through the same startup menu.</p>
+<h3 id="moving-from-asahi-to-aurora">Moving from Asahi to Aurora</h3>
+<p>If you already run Fedora Asahi Remix or another Asahi-based system, there&rsquo;s an upgrade script. Do a dry run first. It shows what would happen without changing anything:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">curl -fsSL https://aurorasilicon.org/upgrade.sh | sh -s -- --dry-run
+</code></pre></div><p>Better still, download the script and read it before running it. Aurora&rsquo;s own page tells you to do that.</p>
+<p>If Asahi works well on your M1 or M2, though, I see little reason to switch in the first week of a beta.</p>
+<h3 id="installing-asahi-linux-instead">Installing Asahi Linux instead</h3>
+<p>For M1 and M2 Macs, run this from the macOS Terminal and follow the prompts:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">curl https://alx.sh | sh
+</code></pre></div><p><picture><source srcset="/blogs-images/install-aurora-linux-mac-steps.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/install-aurora-linux-mac-steps.jpg" alt="How to install Linux on an Apple silicon Mac with Aurora: back up, update macOS, run the installer, choose a distro and boot from startup options"></picture></p>
+<h2 id="how-do-you-remove-linux-from-a-mac-again">How Do You Remove Linux From a Mac Again?</h2>
+<p>Ask this <em>before</em> you install. The Aurora installer has an &ldquo;Erase Linux&rdquo; feature that removes the Linux startup container and gives the space back to macOS.</p>
+<p>However, heise points out that there&rsquo;s no complete guide yet for removing Linux and the boot loader by hand. So don&rsquo;t start deleting partitions in Disk Utility on your own. A wrong step there can leave you with a Mac that doesn&rsquo;t boot.</p>
+<h2 id="the-asahi-and-aurora-licence-question">The Asahi and Aurora Licence Question</h2>
+<p>There&rsquo;s some tension in the background. According to heise, Asahi started moving its repositories from the permissive MIT licence to <strong>GPLv2 or later</strong> in early November, saying that its code had been used without proper attribution. Asahi didn&rsquo;t name anyone. heise reads the remarks as aimed at forks such as Aurora.</p>
+<p>I won&rsquo;t pick a side based on one report. But it matters to users, because most of the hard reverse engineering that makes any of this possible was done by Asahi&rsquo;s volunteers. If you end up enjoying Linux on your Mac, through either project, consider supporting them.</p>
+<h2 id="linux-on-apple-silicon-faq">Linux on Apple Silicon FAQ</h2>
+<h3 id="can-i-install-linux-on-an-m4-macbook-air-or-pro">Can I install Linux on an M4 MacBook Air or Pro?</h3>
+<p>Yes, with Aurora&rsquo;s beta. The 13-inch M4 Air and the 16-inch M4 Pro are among the eight Macs in Aurora&rsquo;s own installer tests.</p>
+<h3 id="does-asahi-linux-support-m4-m5-or-m6">Does Asahi Linux support M4, M5 or M6?</h3>
+<p>No. Its Fedora page lists all M1 and M2 Macs, plus initial support for M3, M3 Pro and M3 Max.</p>
+<h3 id="does-installing-linux-delete-macos">Does installing Linux delete macOS?</h3>
+<p>No. Both projects install next to macOS. You still need a backup, because the installer resizes your disk.</p>
+<h3 id="is-aurora-linux-stable-enough-for-daily-use">Is Aurora Linux stable enough for daily use?</h3>
+<p>Aurora itself calls it a beta and warns of bugs, regressions and rare boot problems. I wouldn&rsquo;t use it on my only work machine yet.</p>
+<h3 id="can-i-just-use-a-virtual-machine">Can I just use a virtual machine?</h3>
+<p>Yes. If you only need a Linux shell and some development tools, a VM or <a href="/blog/podman-rootless-containers/">containers</a>
+ on macOS are far less risky. Native Linux makes sense when you want the full desktop, the GPU or the battery life.</p>
+<h2 id="final-thoughts">Final Thoughts</h2>
+<p>A year ago, &ldquo;Linux on an M5 Mac&rdquo; was a wish. Now it&rsquo;s a download with a list of known issues, and that&rsquo;s a huge step. The hardware board impressed me more than the feature list, because a project that publishes 2,812 untested boxes is a project I&rsquo;m inclined to trust.</p>
+<p>My plan would be simple: Asahi on an old M1, Aurora on a spare newer Mac, and macOS on the machine that pays the bills.</p>
+<p>Have you tried Aurora already? <strong>Tell me your Mac model and what works in the comments.</strong> With so many untested combinations, your report could really help the next person.</p>
+<h2 id="further-reading">Further Reading</h2>
+<ul>
+<li><a href="https://aurorasilicon.org/blog/aurora-beta/" target="_blank" rel="noopener">Aurora Silicon: The Aurora Beta is here</a>
+</li>
+<li><a href="https://github.com/aurora-silicon/hardware-validation" target="_blank" rel="noopener">Aurora hardware validation board</a>
+</li>
+<li><a href="https://github.com/aurora-silicon/aurora-installer/releases/tag/v0.2.0-beta.3" target="_blank" rel="noopener">Aurora Installer release notes and known issues</a>
+</li>
+<li><a href="https://asahilinux.org/fedora/" target="_blank" rel="noopener">Fedora Asahi Remix</a>
+</li>
+<li><a href="https://www.heise.de/en/news/Linux-on-Apple-Silicon-Aurora-beta-supports-Macs-with-M1-to-M6-and-A18-Pro-11570020.html" target="_blank" rel="noopener">heise: Linux on Apple Silicon, Aurora beta</a>
+</li>
+</ul>
+<div class="post-share-strip">
+    <span class="post-share-label">Share</span>
+
+    
+    <button id="post-copy-btn" class="post-share-btn" onclick="postCopyLink(this)" title="Copy link to clipboard">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+            <path d="M10 13a5 5 0 0 0 7.54 .54l3 -3a5 5 0 0 0 -7.07 -7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0 -7.54 -.54l-3 3a5 5 0 0 0 7.07 7.07l1.71 -1.71"/>
+        </svg>
+        <span id="post-copy-label">Copy link</span>
+    </button>
+
+    
+    <a href="https://twitter.com/intent/tweet?text=Linux&#43;on&#43;M1&#43;to&#43;M6&#43;Macs%3A&#43;Aurora&#43;Silicon&#43;vs&#43;Asahi&#43;Linux%2C&#43;and&#43;Which&#43;One&#43;to&#43;Install&url=https%3A%2F%2Fanooptube.in%2Fblog%2Flinux-on-apple-silicon-mac-aurora-vs-asahi%2F"
+       target="_blank" rel="noopener" class="post-share-btn" title="Share on X / Twitter">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        X / Twitter
+    </a>
+
+    
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fanooptube.in%2Fblog%2Flinux-on-apple-silicon-mac-aurora-vs-asahi%2F"
+       target="_blank" rel="noopener" class="post-share-btn" title="Share on LinkedIn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        LinkedIn
+    </a>
+</div>
+
+<script>
+function postCopyLink(btn) {
+    navigator.clipboard.writeText(window.location.href).then(function () {
+        var label = document.getElementById('post-copy-label');
+        btn.classList.add('share-copied');
+        label.textContent = 'Copied!';
+        setTimeout(function () {
+            btn.classList.remove('share-copied');
+            label.textContent = 'Copy link';
+        }, 2000);
+    });
+}
+</script>
+
+
+
+    
+    
+    
+        
+        
+        
+        
+        
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+                
+            
+            
+        
+
+        
+        <div class="post-nav">
+
+            
+            <a href="/blog/systemd-timers-vs-cron-linux-tutorial/" class="post-nav-link">
+                <span class="post-nav-label">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <line x1="19" y1="12" x2="5" y2="12"/>
+                        <polyline points="12 19 5 12 12 5"/>
+                    </svg>
+                    Previous
+                </span>
+                <span class="post-nav-playlist">Linux</span>
+                <span class="post-nav-title">systemd Timers vs Cron: How to Schedule Jobs on Linux the Modern Way</span>
+            </a>
+            
+
+            
+
+        </div>
+        
+    
+
+</article>
+
+
+    </div>
+
+    
+    <div class="hidden lg:block lg:col-span-1">
+
+        
+        <div class="toc-widget">
+            <div class="toc-widget-header">
+                <span class="toc-widget-title anooptube-blogtitle-fontFamily-Michroma">Contents</span>
+                <div class="toc-widget-line"></div>
+            </div>
+            <nav id="TableOfContents">
+  <ul>
+    <li><a href="#what-is-aurora-silicon">What Is Aurora Silicon?</a></li>
+    <li><a href="#aurora-vs-asahi-linux-the-main-differences">Aurora vs Asahi Linux: The Main Differences</a></li>
+    <li><a href="#which-macs-can-run-aurora-linux">Which Macs Can Run Aurora Linux?</a>
+      <ul>
+        <li><a href="#macs-you-should-not-install-aurora-on-yet">Macs you should not install Aurora on yet</a></li>
+      </ul>
+    </li>
+    <li><a href="#what-works-on-linux-on-apple-silicon-and-what-doesnt">What Works on Linux on Apple Silicon, and What Doesn&rsquo;t</a></li>
+    <li><a href="#can-you-play-games-on-linux-on-a-mac">Can You Play Games on Linux on a Mac?</a></li>
+    <li><a href="#how-to-install-aurora-linux-on-a-mac">How to Install Aurora Linux on a Mac</a>
+      <ul>
+        <li><a href="#moving-from-asahi-to-aurora">Moving from Asahi to Aurora</a></li>
+        <li><a href="#installing-asahi-linux-instead">Installing Asahi Linux instead</a></li>
+      </ul>
+    </li>
+    <li><a href="#how-do-you-remove-linux-from-a-mac-again">How Do You Remove Linux From a Mac Again?</a></li>
+    <li><a href="#the-asahi-and-aurora-licence-question">The Asahi and Aurora Licence Question</a></li>
+    <li><a href="#linux-on-apple-silicon-faq">Linux on Apple Silicon FAQ</a>
+      <ul>
+        <li><a href="#can-i-install-linux-on-an-m4-macbook-air-or-pro">Can I install Linux on an M4 MacBook Air or Pro?</a></li>
+        <li><a href="#does-asahi-linux-support-m4-m5-or-m6">Does Asahi Linux support M4, M5 or M6?</a></li>
+        <li><a href="#does-installing-linux-delete-macos">Does installing Linux delete macOS?</a></li>
+        <li><a href="#is-aurora-linux-stable-enough-for-daily-use">Is Aurora Linux stable enough for daily use?</a></li>
+        <li><a href="#can-i-just-use-a-virtual-machine">Can I just use a virtual machine?</a></li>
+      </ul>
+    </li>
+    <li><a href="#final-thoughts">Final Thoughts</a></li>
+    <li><a href="#further-reading">Further Reading</a></li>
+  </ul>
+</nav>
+        </div>
+        
+
+        
+        
+                
+                
+
+<div class="recent-widget">
+
+    <div class="recent-widget-header">
+        <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
+        <div class="recent-widget-line"></div>
+    </div>
+    <a href="/blog/google-spannercg-code-graph-token-savings/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/google-spannercg-code-graph.webp" alt="SpannerCG: Does Google&#39;s Code Graph Really Cut Claude Code and Codex Tokens by 50%?" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">SpannerCG: Does Google&#39;s Code Graph Really Cut Claude Code and Codex Tokens by 50%?</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 25, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/php2shell-cve-2026-109618-check-and-update/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/php2shell-check-update.webp" alt="PHP2Shell: Is Your PHP Server Vulnerable? How to Check and Update (CVE-2026-109618)" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">PHP2Shell: Is Your PHP Server Vulnerable? How to Check and Update (CVE-2026-109618)</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 25, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/linux-on-apple-silicon-mac-aurora-vs-asahi/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/linux-on-apple-silicon-aurora-asahi.webp" alt="Linux on M1 to M6 Macs: Aurora Silicon vs Asahi Linux, and Which One to Install" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Linux on M1 to M6 Macs: Aurora Silicon vs Asahi Linux, and Which One to Install</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 25, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/malicious-ai-agent-skills-how-to-vet/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/fake-ai-agent-skills-malware.webp" alt="Fake AI Agent Skills Are Spreading Malware: How to Vet a Skill Before You Install It" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Fake AI Agent Skills Are Spreading Malware: How to Vet a Skill Before You Install It</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 24, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/bun-1-5-new-features-vs-nodejs/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/bun-1-5-whats-new.webp" alt="Bun 1.5 Wants to Replace tsc, ESLint, Prettier and Vitest: What&#39;s New and Should You Switch?" loading="lazy" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Bun 1.5 Wants to Replace tsc, ESLint, Prettier and Vitest: What&#39;s New and Should You Switch?</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 24, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+
+</div>
+
+<div class="ad-container">
+<script type="text/javascript">
+    atOptions = {
+        'key' : '7bcf1a30bafb5e9c097af1c911fd1119',
+        'format' : 'iframe',
+        'height' : 250,
+        'width' : 300,
+        'params' : {}
+    };
+</script>
+<script async type="text/javascript" src="//www.highperformanceformat.com/7bcf1a30bafb5e9c097af1c911fd1119/invoke.js"></script>
+</div>
+
+            
+        
+
+    </div>
+
+</div>
+
+<script>
+(function () {
+    var tocLinks = document.querySelectorAll('.toc-widget #TableOfContents a');
+    if (!tocLinks.length) return;
+
+    var headings = [];
+    tocLinks.forEach(function (link) {
+        var id = decodeURIComponent(link.getAttribute('href').substring(1));
+        var el = document.getElementById(id);
+        if (el) headings.push({ el: el, link: link });
+    });
+    if (!headings.length) return;
+
+    var activeLink = null;
+    function setActive(link) {
+        if (activeLink === link) return;
+        if (activeLink) activeLink.classList.remove('toc-active');
+        activeLink = link;
+        if (activeLink) {
+            activeLink.classList.add('toc-active');
+            
+            var widget = document.querySelector('.toc-widget');
+            if (widget) {
+                var linkTop = activeLink.offsetTop;
+                var widgetScroll = widget.scrollTop;
+                var widgetHeight = widget.clientHeight;
+                if (linkTop < widgetScroll + 48 || linkTop > widgetScroll + widgetHeight - 48) {
+                    widget.scrollTo({ top: linkTop - widgetHeight / 2, behavior: 'smooth' });
+                }
+            }
+        }
+    }
+
+    
+    setActive(headings[0].link);
+
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                var found = headings.find(function (h) { return h.el === entry.target; });
+                if (found) setActive(found.link);
+            }
+        });
+    }, { rootMargin: '-64px 0px -55% 0px', threshold: 0 });
+
+    headings.forEach(function (h) { observer.observe(h.el); });
+})();
+</script>
+
+
+
+
+
+<div class="container px-4 md:px-6 mx-auto max-w-6xl py-10">
+
+    <div class="section-header mb-6">
+        <h2 class="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 anooptube-blogtitle-fontFamily-Michroma anooptube-letter-spacing-for-michroma whitespace-nowrap">Keep reading</h2>
+        <div class="section-header-line"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/systemd-timers-vs-cron-linux-tutorial/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/systemd-timers-vs-cron-2026.webp" alt="systemd Timers vs Cron: How to Schedule Jobs on Linux the Modern Way" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 14, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/linux/" class="card-tag">linux</a>
+            
+            <a href="/tags/systemd/" class="card-tag">systemd</a>
+            
+            <a href="/tags/cron/" class="card-tag">cron</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/systemd-timers-vs-cron-linux-tutorial/" class="card-content-link">
+            <h3 class="card-title">systemd Timers vs Cron: How to Schedule Jobs on Linux the Modern Way</h3>
+
+            
+            <div class="card-desc">A practical systemd timers tutorial: write .timer and .service units, use OnCalendar and Persistent, debug with journalctl, and see when cron still wins.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        11 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/openssh-default-ssh-keygen-key-ecdsa-p384/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/openssh-ecdsa-p384-default-key-2026.webp" alt="OpenSSH Is Switching the Default ssh-keygen Key from Ed25519 to ECDSA P-384: What Changes for You" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 11, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/linux/" class="card-tag">linux</a>
+            
+            <a href="/tags/ssh/" class="card-tag">ssh</a>
+            
+            <a href="/tags/openssh/" class="card-tag">openssh</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/openssh-default-ssh-keygen-key-ecdsa-p384/" class="card-content-link">
+            <h3 class="card-title">OpenSSH Is Switching the Default ssh-keygen Key from Ed25519 to ECDSA P-384: What Changes for You</h3>
+
+            
+            <div class="card-desc">OpenSSH is changing the default ssh-keygen key type from Ed25519 to ECDSA P-384. What changed, what breaks in scripts, and how to stay in control.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        9 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/openssh-post-quantum-key-exchange-warning-fix/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/openssh-post-quantum-2026.webp" alt="Fix &#34;connection is not using a post-quantum key exchange algorithm&#34; in OpenSSH" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 9, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/linux/" class="card-tag">linux</a>
+            
+            <a href="/tags/ssh/" class="card-tag">ssh</a>
+            
+            <a href="/tags/openssh/" class="card-tag">openssh</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/openssh-post-quantum-key-exchange-warning-fix/" class="card-content-link">
+            <h3 class="card-title">Fix &#34;connection is not using a post-quantum key exchange algorithm&#34; in OpenSSH</h3>
+
+            
+            <div class="card-desc">Seeing OpenSSH&#39;s post-quantum key exchange warning? What it means, how to check which kex your SSH connection uses, and how to fix it on Linux.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        8 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/tmux-vs-zellij/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/tmux-zellij.webp" alt="tmux vs Zellij: Modern Terminal Multiplexers for Linux in 2026" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Nov 24, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/linux/" class="card-tag">linux</a>
+            
+            <a href="/tags/tmux/" class="card-tag">tmux</a>
+            
+            <a href="/tags/zellij/" class="card-tag">zellij</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/tmux-vs-zellij/" class="card-content-link">
+            <h3 class="card-title">tmux vs Zellij: Modern Terminal Multiplexers for Linux in 2026</h3>
+
+            
+            <div class="card-desc">tmux vs Zellij compared for 2026 — classic pane/session workflow versus WASM plugins, built-in layouts, and session persistence. Which terminal multiplexer to pick.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        11 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/podman-rootless-containers/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/podman-rootless.webp" alt="Podman and Rootless Containers in 2026: The Docker Alternative Sysadmins Are Switching To" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Nov 19, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/linux/" class="card-tag">linux</a>
+            
+            <a href="/tags/podman/" class="card-tag">podman</a>
+            
+            <a href="/tags/containers/" class="card-tag">containers</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/podman-rootless-containers/" class="card-content-link">
+            <h3 class="card-title">Podman and Rootless Containers in 2026: The Docker Alternative Sysadmins Are Switching To</h3>
+
+            
+            <div class="card-desc">Why sysadmins are migrating to Podman in 2026 — rootless containers, a daemonless architecture, Docker CLI compatibility, and systemd quadlets for production.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        10 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/ebpf-linux-guide/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/ebpf-linux.webp" alt="eBPF in 2026: The Linux Superpower Every Backend Developer Should Understand" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Aug 22, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/linux/" class="card-tag">linux</a>
+            
+            <a href="/tags/ebpf/" class="card-tag">ebpf</a>
+            
+            <a href="/tags/performance/" class="card-tag">performance</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/ebpf-linux-guide/" class="card-content-link">
+            <h3 class="card-title">eBPF in 2026: The Linux Superpower Every Backend Developer Should Understand</h3>
+
+            
+            <div class="card-desc">What eBPF actually is, how it lets you trace and observe a running Linux kernel safely, and why every backend developer should have at least one bpftrace one-liner in their toolkit.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        12 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+
+    </div>
+
+</div>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "inLanguage": "en-us",
+  "wordCount":  1777 ,
+  "keywords": "linux, apple-silicon, asahi-linux, macos, opensource",
+  "articleSection": "Linux",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://anooptube.in/blog/linux-on-apple-silicon-mac-aurora-vs-asahi/"
+  },
+  "headline": "Linux on M1 to M6 Macs: Aurora Silicon vs Asahi Linux, and Which One to Install",
+  "description": "Aurora Silicon's beta brings native Linux to M1-M6 Macs and the MacBook Neo. See what works, what's broken, and whether to pick Aurora or Asahi Linux.",
+  "datePublished": "2026-12-25T09:00:00\u002b05:30",
+  "dateModified": "2026-12-25T09:00:00\u002b05:30",
+  "author": {
+    "@type": "Person",
+    "@id": "https://anooptube.in/#person",
+    "name": "ANOOP P",
+    "url": "https://anooptube.in/page/about/",
+    "sameAs": [
+      "https://www.youtube.com/anooptube",
+      "https://github.com/Anooppandikashala",
+      "https://www.linkedin.com/in/anooppandikashala/"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "#anooptube",
+    "url": "https://anooptube.in/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://anooptube.in/logo.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://anooptube.in/thumbs/linux-on-apple-silicon-aurora-asahi.webp",
+    "width":  1536 ,
+    "height":  1024 
+  },
+  "url": "https://anooptube.in/blog/linux-on-apple-silicon-mac-aurora-vs-asahi/"
+}
+</script>
+
+
+
+
+    </main>
+<footer class="site-footer mt-12">
+    <div class="container mx-auto max-w-6xl px-6 pt-12 pb-8 grid gap-10 md:grid-cols-4">
+        <div class="md:col-span-2">
+            <a href="https://anooptube.in/" class="inline-block mb-3" aria-label="#anooptube home">
+                <img src="/logo.webp" alt="#anooptube" width="691" height="160" loading="lazy" class="footer-logo logo-light" />
+                <img src="/logo_dark.webp" alt="#anooptube" width="691" height="160" loading="lazy" class="footer-logo logo-dark" />
+            </a>
+            <p class="footer-blurb">Practical programming tutorials on C&#43;&#43;, Python, Flutter, Android, Linux, PostgreSQL, Rust and software design, with free video lessons on YouTube.</p>
+            <ul class="footer-social">
+                <li><a href="https://www.youtube.com/anooptube" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a></li>
+                <li><a href="https://github.com/Anooppandikashala" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a></li>
+                <li><a href="https://www.linkedin.com/in/anooppandikashala/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a></li>
+                <li><a href="https://www.instagram.com/anoop_p_krishnan/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+                <li><a href="https://anooppandikashala.github.io/anoop/" target="_blank" rel="noopener" aria-label="Portfolio"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></a></li>
+                <li><a href="https://www.buymeacoffee.com/anoopp" target="_blank" rel="noopener" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg></a></li>
+            </ul>
+        </div>
+        <nav aria-label="Topics">
+            <h2 class="footer-head">Topics</h2>
+            <ul class="footer-links">
+                
+                <li><a href="/playlists/basics-of-cpp-development/">Basics of CPP Development</a></li>
+                
+                <li><a href="/playlists/python/">Python</a></li>
+                
+                <li><a href="/playlists/linux/">Linux</a></li>
+                
+                <li><a href="/playlists/flutter/">Flutter</a></li>
+                
+                <li><a href="/playlists/android/">Android</a></li>
+                
+                <li><a href="/playlists/modern-cpp-and-systems-programming/">Modern CPP and Systems Programming</a></li>
+                
+                <li><a href="/playlists/postgresql/">PostgreSQL</a></li>
+                
+            </ul>
+        </nav>
+        <nav aria-label="Site">
+            <h2 class="footer-head">Site</h2>
+            <ul class="footer-links">
+                <li><a href="/blog/">All articles</a></li>
+                <li><a href="/tags/">Tags</a></li>
+                <li><a href="/page/about/#projects">Projects</a></li>
+                <li><a href="/page/about/">About</a></li>
+                <li><a href="https://anooptube.in/privacy/">Privacy Policy</a></li>
+                <li><a href="/index.xml">RSS feed</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="footer-bottom">
+        <div class="container mx-auto max-w-6xl px-6 py-5 text-sm">
+            Copyright © 2026 - #anooptube · All rights reserved
+        </div>
+    </div>
+</footer>
+
+<div class="search-ui absolute top-4 left-0 w-full h-full bg-white dark:bg-gray-800 hidden">
+  <div class="container max-w-3xl mx-auto p-12">
+    <div class="relative">
+      <div class="my-4 text-center text-2xl font-bold">Search</div>
+
+      <button class="p-2 absolute right-0 top-0 cursor-pointer close-search bg-transparent border-0" aria-label="Close search">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"
+          stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <label for="search-query" class="sr-only">Search posts</label>
+    <input id="search-query" type="search" class="py-2 px-3 w-full anooptube-corner-rad dark:text-black border dark:border-transparent"
+      placeholder="Enter search query" />
+
+    <div class="search-results text-lg font-medium my-4 hidden">Results</div>
+    <ul class="search-list my-2">
+
+    </ul>
+
+    <div class="no-results text-center my-8 hidden">
+      <div class="text-xl font-semibold mb-2">No results found</div>
+      <p class="font-light text-sm">Try adjusting your search query</p>
+    </div>
+  </div>
+</div>
+
+
+<span class="open-search" style="display:none" aria-hidden="true"></span>
+
+
+
+
+
+<script src="https://anooptube.in/js/scripts.min.js"></script>   
+<script>
+    
+    const darkmode = document.querySelector('.toggle-dark-mode');
+
+    const darkModeIcon = '<svg class="svg-icon" style="width: 1em; height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="M623.709091 46.545455C826.181818 97.745455 977.454545 283.927273 977.454545 505.018182 977.454545 765.672727 768 977.454545 512 977.454545 267.636364 977.454545 67.490909 786.618182 48.872727 542.254545c-2.327273-2.327273-2.327273-4.654545-2.327272-9.30909 0-16.290909 11.636364-27.927273 27.927272-27.927273 13.963636 0 23.272727 9.309091 27.927273 20.945454 51.2 123.345455 172.218182 209.454545 311.854545 209.454546 186.181818 0 337.454545-153.6 337.454546-344.436364 0-121.018182-60.509091-225.745455-153.6-288.581818-9.309091-4.654545-16.290909-16.290909-16.290909-25.6 0-16.290909 13.963636-30.254545 27.927273-30.254545h13.963636z"  /></svg>';
+    const lightModeIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"> <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <circle cx="12" cy="12" r="3" /> <line x1="12" y1="5" x2="12" y2="5.01" /> <line x1="17" y1="7" x2="17" y2="7.01" /> <line x1="19" y1="12" x2="19" y2="12.01" /> <line x1="17" y1="17" x2="17" y2="17.01" /> <line x1="12" y1="19" x2="12" y2="19.01" /> <line x1="7" y1="17" x2="7" y2="7.01" /> <line x1="5" y1="12" x2="5" y2="12.01" /> <line x1="7" y1="7" x2="7" y2="7.01" /> </svg>';
+
+    function syncDarkIcon() {
+        var btn = document.getElementById("anooptube-dark-mode-toggle");
+        var isDark = document.documentElement.classList.contains('dark');
+        btn.innerHTML = isDark ? lightModeIcon : darkModeIcon;
+        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    }
+
+    function toggleDarkMode() {
+        var isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('darkmode', isDark ? 'dark' : 'light'); } catch (e) {}
+        syncDarkIcon();
+    }
+    if (darkmode) {
+        darkmode.addEventListener('click', toggleDarkMode);
+        syncDarkIcon();
+    }
+
+    const highlights = document.querySelectorAll("div.highlight")
+
+    highlights.forEach(div => {
+        const copy = document.createElement("button")
+        copy.innerHTML = 'Copy'
+        copy.addEventListener("click", handleCopyClick)
+
+        const spanCopy = document.createElement("span")
+        spanCopy.innerHTML = 'Copied'
+        spanCopy.setAttribute("class", "custom-tooltip")
+
+        div.append(spanCopy)
+        div.append(copy)
+    });
+
+    const copyToClipboard = str => {
+        const el = document.createElement("textarea")
+        el.value = str
+        el.setAttribute("readonly", "")
+        el.style.position = "absolute"
+        el.style.left = "-9999px"
+        document.body.appendChild(el)
+        const selected =
+            document.getSelection().rangeCount > 0
+            ?
+            document.getSelection().getRangeAt(0)
+            :
+            false
+        el.select()
+        document.execCommand("copy")
+        document.body.removeChild(el)
+        if (selected) {
+            document.getSelection().removeAllRanges()
+            document.getSelection().addRange(selected)
+        }
+    }
+
+    function handleCopyClick(evt) {
+        const { children } = evt.target.parentElement
+        const { innerText } = Array.from(children)[0]
+        copyToClipboard(innerText)
+
+        const parent = evt.target.parentElement
+        var x = parent.getElementsByClassName('custom-tooltip')[0].style.display = 'block'
+        setTimeout(function() {
+            parent.getElementsByClassName('custom-tooltip')[0].style.display = "none";
+        }, 1000);
+    }
+</script>
+
+
+<script>
+    
+    (function () {
+        var bar = document.getElementById('scroll-progress');
+        if (!bar) return;
+        function update() {
+            var scrollTop = window.scrollY || document.documentElement.scrollTop;
+            var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            bar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+        }
+        var ticking = false;
+        window.addEventListener('scroll', function () {
+            if (!ticking) {
+                requestAnimationFrame(function () { update(); ticking = false; });
+                ticking = true;
+            }
+        }, { passive: true });
+        update();
+    })();
+</script>
+
+
+<script>
+    const mobileMenuButton = document.querySelector('.mobile-menu-button')
+    const mobileMenu = document.querySelector('.mobile-menu')
+
+    function toggleMenu() {
+        mobileMenu.classList.toggle('hidden');
+        mobileMenu.classList.toggle('flex');
+    }
+    if (mobileMenu && mobileMenuButton) {
+        mobileMenuButton.addEventListener('click', toggleMenu)
+    }
+</script>
+<button id="back-to-top" aria-label="Back to top">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
+    </button>
+    <script>
+    (function () {
+      var btn = document.getElementById('back-to-top');
+      window.addEventListener('scroll', function () {
+        btn.classList.toggle('back-to-top--visible', window.scrollY > 400);
+      }, { passive: true });
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+    </script>
+</body>
+
+</html>

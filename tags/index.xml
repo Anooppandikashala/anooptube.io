@@ -6,11 +6,11 @@
     <description>Recent content in Tags on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Thu, 24 Dec 2026 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 25 Dec 2026 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>ai</title>
       <link>https://anooptube.in/tags/ai/</link>
-      <pubDate>Thu, 24 Dec 2026 17:00:00 +0530</pubDate>
+      <pubDate>Fri, 25 Dec 2026 17:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/ai/</guid>
       <description></description>
@@ -19,7 +19,7 @@
     <item>
       <title>ai-agents</title>
       <link>https://anooptube.in/tags/ai-agents/</link>
-      <pubDate>Thu, 24 Dec 2026 17:00:00 +0530</pubDate>
+      <pubDate>Fri, 25 Dec 2026 17:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/ai-agents/</guid>
       <description></description>
@@ -28,18 +28,99 @@
     <item>
       <title>claude-code</title>
       <link>https://anooptube.in/tags/claude-code/</link>
-      <pubDate>Thu, 24 Dec 2026 17:00:00 +0530</pubDate>
+      <pubDate>Fri, 25 Dec 2026 17:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/claude-code/</guid>
       <description></description>
     </item>
     
     <item>
+      <title>mcp</title>
+      <link>https://anooptube.in/tags/mcp/</link>
+      <pubDate>Fri, 25 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/mcp/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>opensource</title>
+      <link>https://anooptube.in/tags/opensource/</link>
+      <pubDate>Fri, 25 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/opensource/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>linux</title>
+      <link>https://anooptube.in/tags/linux/</link>
+      <pubDate>Fri, 25 Dec 2026 13:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/linux/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>php</title>
+      <link>https://anooptube.in/tags/php/</link>
+      <pubDate>Fri, 25 Dec 2026 13:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/php/</guid>
+      <description></description>
+    </item>
+    
+    <item>
       <title>security</title>
       <link>https://anooptube.in/tags/security/</link>
-      <pubDate>Thu, 24 Dec 2026 17:00:00 +0530</pubDate>
+      <pubDate>Fri, 25 Dec 2026 13:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/security/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>sysadmin</title>
+      <link>https://anooptube.in/tags/sysadmin/</link>
+      <pubDate>Fri, 25 Dec 2026 13:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/sysadmin/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>web</title>
+      <link>https://anooptube.in/tags/web/</link>
+      <pubDate>Fri, 25 Dec 2026 13:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/web/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>apple-silicon</title>
+      <link>https://anooptube.in/tags/apple-silicon/</link>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/apple-silicon/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>asahi-linux</title>
+      <link>https://anooptube.in/tags/asahi-linux/</link>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/asahi-linux/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>macos</title>
+      <link>https://anooptube.in/tags/macos/</link>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/macos/</guid>
       <description></description>
     </item>
     
@@ -121,15 +202,6 @@
       <pubDate>Thu, 24 Dec 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/python/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>opensource</title>
-      <link>https://anooptube.in/tags/opensource/</link>
-      <pubDate>Wed, 23 Dec 2026 17:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/opensource/</guid>
       <description></description>
     </item>
     
@@ -490,15 +562,6 @@
       <pubDate>Mon, 14 Dec 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/cron/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>linux</title>
-      <link>https://anooptube.in/tags/linux/</link>
-      <pubDate>Mon, 14 Dec 2026 09:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/linux/</guid>
       <description></description>
     </item>
     
@@ -1129,15 +1192,6 @@
       <pubDate>Tue, 18 Aug 2026 15:00:45 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/ollama/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>mcp</title>
-      <link>https://anooptube.in/tags/mcp/</link>
-      <pubDate>Tue, 18 Aug 2026 15:00:34 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/mcp/</guid>
       <description></description>
     </item>
     

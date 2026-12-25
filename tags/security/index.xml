@@ -6,7 +6,17 @@
     <description>Recent content in security on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Thu, 24 Dec 2026 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/security/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 25 Dec 2026 13:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/security/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>PHP2Shell: Is Your PHP Server Vulnerable? How to Check and Update (CVE-2026-109618)</title>
+      <link>https://anooptube.in/blog/php2shell-cve-2026-109618-check-and-update/</link>
+      <pubDate>Fri, 25 Dec 2026 13:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/php2shell-cve-2026-109618-check-and-update/</guid>
+      <description>If you run a website, there&amp;rsquo;s a good chance PHP runs it. And if you haven&amp;rsquo;t updated PHP since October, please read this before the year ends.
+PHP2Shell is the nickname for two critical flaws, CVE-2026-109618 and CVE-2026-109619. An attacker can run their own code on your server without logging in. PHP fixed them on 21 October 2026, and there have been two more rounds of security fixes since then, in November and on 17 December.</description>
+    </item>
+    
     <item>
       <title>Fake AI Agent Skills Are Spreading Malware: How to Vet a Skill Before You Install It</title>
       <link>https://anooptube.in/blog/malicious-ai-agent-skills-how-to-vet/</link>

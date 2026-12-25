@@ -6,7 +6,38 @@
     <description>Recent content on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Thu, 24 Dec 2026 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 25 Dec 2026 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>SpannerCG: Does Google&#39;s Code Graph Really Cut Claude Code and Codex Tokens by 50%?</title>
+      <link>https://anooptube.in/blog/google-spannercg-code-graph-token-savings/</link>
+      <pubDate>Fri, 25 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/google-spannercg-code-graph-token-savings/</guid>
+      <description>&amp;ldquo;Up to 50% fewer tokens.&amp;rdquo; If you pay for an AI coding agent, that sentence is hard to scroll past.
+It comes from Google&amp;rsquo;s announcement of SpannerCG, an open-source tool that turns your repository into a graph, so that agents like Claude Code and Codex can ask questions about the code instead of searching through files. It was published on 19 December 2026, and it spread quickly.
+Two days later, a developer named Max Nardit ran 72 agent sessions to check the claim.</description>
+    </item>
+    
+    <item>
+      <title>PHP2Shell: Is Your PHP Server Vulnerable? How to Check and Update (CVE-2026-109618)</title>
+      <link>https://anooptube.in/blog/php2shell-cve-2026-109618-check-and-update/</link>
+      <pubDate>Fri, 25 Dec 2026 13:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/php2shell-cve-2026-109618-check-and-update/</guid>
+      <description>If you run a website, there&amp;rsquo;s a good chance PHP runs it. And if you haven&amp;rsquo;t updated PHP since October, please read this before the year ends.
+PHP2Shell is the nickname for two critical flaws, CVE-2026-109618 and CVE-2026-109619. An attacker can run their own code on your server without logging in. PHP fixed them on 21 October 2026, and there have been two more rounds of security fixes since then, in November and on 17 December.</description>
+    </item>
+    
+    <item>
+      <title>Linux on M1 to M6 Macs: Aurora Silicon vs Asahi Linux, and Which One to Install</title>
+      <link>https://anooptube.in/blog/linux-on-apple-silicon-mac-aurora-vs-asahi/</link>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/linux-on-apple-silicon-mac-aurora-vs-asahi/</guid>
+      <description>If you own an M4 or newer Mac and ever searched for &amp;ldquo;how to install Linux on it&amp;rdquo;, you know the answer so far: you can&amp;rsquo;t, not natively. Asahi Linux did incredible work on M1 and M2, but everyone with a newer chip has been waiting.
+On 22 December 2026 that changed. A project called Aurora Silicon released a public beta that runs Linux natively on M1 to M6 Macs, and even on the A18 Pro-powered MacBook Neo.</description>
+    </item>
+    
     <item>
       <title>Fake AI Agent Skills Are Spreading Malware: How to Vet a Skill Before You Install It</title>
       <link>https://anooptube.in/blog/malicious-ai-agent-skills-how-to-vet/</link>
