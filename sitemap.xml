@@ -2,15 +2,47 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://anooptube.in/</loc>
-    <lastmod>2026-12-26T09:00:00+05:30</lastmod>
+    <lastmod>2026-12-26T17:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/</loc>
-    <lastmod>2026-12-26T09:00:00+05:30</lastmod>
+    <lastmod>2026-12-26T17:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/playlists/python/</loc>
+    <lastmod>2026-12-26T17:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/python/</loc>
+    <lastmod>2026-12-26T17:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/blog/python-3-15-frozendict-tutorial/</loc>
+    <lastmod>2026-12-26T17:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/</loc>
+    <lastmod>2026-12-26T17:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/playlists/android/</loc>
+    <lastmod>2026-12-26T13:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/tags/android/</loc>
-    <lastmod>2026-12-26T09:00:00+05:30</lastmod>
+    <lastmod>2026-12-26T13:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/kotlin/</loc>
+    <lastmod>2026-12-26T13:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/blog/kotlin-2-5-0-new-features-android-upgrade/</loc>
+    <lastmod>2026-12-26T13:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/programming/</loc>
+    <lastmod>2026-12-26T13:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/flutter-agp-9-built-in-kotlin-migration-fix/</loc>
@@ -22,14 +54,6 @@
   </url>
   <url>
     <loc>https://anooptube.in/tags/flutter/</loc>
-    <lastmod>2026-12-26T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/kotlin/</loc>
-    <lastmod>2026-12-26T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/</loc>
     <lastmod>2026-12-26T09:00:00+05:30</lastmod>
   </url>
   <url>
@@ -81,19 +105,7 @@
     <lastmod>2026-12-24T09:00:00+05:30</lastmod>
   </url>
   <url>
-    <loc>https://anooptube.in/playlists/python/</loc>
-    <lastmod>2026-12-24T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/python/</loc>
-    <lastmod>2026-12-24T09:00:00+05:30</lastmod>
-  </url>
-  <url>
     <loc>https://anooptube.in/blog/semantic-versioning-dead-semver-vs-calver/</loc>
-    <lastmod>2026-12-23T17:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/programming/</loc>
     <lastmod>2026-12-23T17:00:00+05:30</lastmod>
   </url>
   <url>
@@ -159,10 +171,6 @@
   <url>
     <loc>https://anooptube.in/blog/uv-python-package-manager-tutorial/</loc>
     <lastmod>2026-12-19T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/playlists/android/</loc>
-    <lastmod>2026-12-18T09:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/android-workmanager-kotlin-tutorial/</loc>

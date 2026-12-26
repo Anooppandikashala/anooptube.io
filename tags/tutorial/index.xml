@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>tutorial on #anooptube</title>
+    <link>https://anooptube.in/tags/tutorial/</link>
+    <description>Recent content in tutorial on #anooptube</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Sat, 26 Dec 2026 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/tutorial/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install</title>
+      <link>https://anooptube.in/blog/python-3-15-frozendict-tutorial/</link>
+      <pubDate>Sat, 26 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/python-3-15-frozendict-tutorial/</guid>
+      <description>Every Python developer has met this error:
+TypeError: unhashable type: &amp;#39;dict&amp;#39; You tried to use a dictionary as a key, put it in a set or pass it to a cached function, and Python said no. We&amp;rsquo;ve had tuple as the immutable list and frozenset as the immutable set for years. The dictionary was always missing.
+Python 3.15 finally adds it. frozendict is a built-in type, defined in PEP 814, and you don&amp;rsquo;t need to import or install anything.</description>
+    </item>
+    
+    <item>
+      <title>Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects</title>
+      <link>https://anooptube.in/blog/kotlin-2-5-0-new-features-android-upgrade/</link>
+      <pubDate>Sat, 26 Dec 2026 13:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/kotlin-2-5-0-new-features-android-upgrade/</guid>
+      <description>I downloaded Kotlin 2.5.0, compiled a tiny file, and it failed immediately:
+error: running Kotlin compiler using JDK 11 will not be supported in future versions of Kotlin. Consider upgrading to at least JDK 17 or supplying &amp;#39;-Xallow-pre-17-runtime-jdk&amp;#39; (which will only work until Kotlin 2.5.20-Beta1). My terminal was still using an old JDK 11. If you&amp;rsquo;ve just updated and hit the same wall, you&amp;rsquo;re in the right place. The fix is below.</description>
+    </item>
+    
+  </channel>
+</rss>
