@@ -2,14 +2,38 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://anooptube.in/</loc>
-    <lastmod>2026-12-25T17:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/ai/</loc>
-    <lastmod>2026-12-25T17:00:00+05:30</lastmod>
+    <lastmod>2026-12-26T09:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/</loc>
+    <lastmod>2026-12-26T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/android/</loc>
+    <lastmod>2026-12-26T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/blog/flutter-agp-9-built-in-kotlin-migration-fix/</loc>
+    <lastmod>2026-12-26T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/playlists/flutter/</loc>
+    <lastmod>2026-12-26T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/flutter/</loc>
+    <lastmod>2026-12-26T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/kotlin/</loc>
+    <lastmod>2026-12-26T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/</loc>
+    <lastmod>2026-12-26T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/ai/</loc>
     <lastmod>2026-12-25T17:00:00+05:30</lastmod>
   </url>
   <url>
@@ -18,10 +42,6 @@
   </url>
   <url>
     <loc>https://anooptube.in/blog/google-spannercg-code-graph-token-savings/</loc>
-    <lastmod>2026-12-25T17:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/</loc>
     <lastmod>2026-12-25T17:00:00+05:30</lastmod>
   </url>
   <url>
@@ -145,24 +165,8 @@
     <lastmod>2026-12-18T09:00:00+05:30</lastmod>
   </url>
   <url>
-    <loc>https://anooptube.in/tags/android/</loc>
-    <lastmod>2026-12-18T09:00:00+05:30</lastmod>
-  </url>
-  <url>
     <loc>https://anooptube.in/blog/android-workmanager-kotlin-tutorial/</loc>
     <lastmod>2026-12-18T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/kotlin/</loc>
-    <lastmod>2026-12-18T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/playlists/flutter/</loc>
-    <lastmod>2026-12-17T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/flutter/</loc>
-    <lastmod>2026-12-17T09:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/flutter-isolates-isolate-run-compute-tutorial/</loc>

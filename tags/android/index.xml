@@ -6,7 +6,18 @@
     <description>Recent content in android on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Fri, 18 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/android/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sat, 26 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/android/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide</title>
+      <link>https://anooptube.in/blog/flutter-agp-9-built-in-kotlin-migration-fix/</link>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/flutter-agp-9-built-in-kotlin-migration-fix/</guid>
+      <description>You upgrade the Android Gradle Plugin, run flutter run, and get this:
+Failed to apply plugin &amp;#39;org.jetbrains.kotlin.android&amp;#39;. &amp;gt; Cannot add extension with name &amp;#39;kotlin&amp;#39;, as there is an extension already registered with that name. Or this version of it:
+&amp;gt; The &amp;#39;org.jetbrains.kotlin.android&amp;#39; plugin is no longer required for Kotlin support since AGP 9.0. Nothing is wrong with your code. Android Gradle Plugin (AGP) 9 now has Kotlin support built in, and your project is still adding the old Kotlin plugin on top.</description>
+    </item>
+    
     <item>
       <title>Android WorkManager Tutorial in Kotlin: Background Tasks That Survive App Restarts</title>
       <link>https://anooptube.in/blog/android-workmanager-kotlin-tutorial/</link>
