@@ -6,7 +6,18 @@
     <description>Recent content in ai on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Sun, 27 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/ai/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 27 Dec 2026 13:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/ai/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify</title>
+      <link>https://anooptube.in/blog/claude-code-hooks-tutorial-examples/</link>
+      <pubDate>Sun, 27 Dec 2026 13:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/claude-code-hooks-tutorial-examples/</guid>
+      <description>You write &amp;ldquo;always run Prettier after editing&amp;rdquo; in your CLAUDE.md. It works. And then, forty minutes into a long session, it doesn&amp;rsquo;t.
+That isn&amp;rsquo;t a bug. Instructions in a prompt are requests, and the model decides what to do with them. If something must happen every single time, you need a hook.
+Hooks are small commands that Claude Code runs automatically at fixed moments: before a tool runs, after a file is edited or when it&amp;rsquo;s waiting for you.</description>
+    </item>
+    
     <item>
       <title>Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp</title>
       <link>https://anooptube.in/blog/run-qwen4-35b-a3b-locally-ollama-llama-cpp/</link>

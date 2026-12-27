@@ -6,7 +6,18 @@
     <description>Recent content in claude-code on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Fri, 25 Dec 2026 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/claude-code/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 27 Dec 2026 13:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/claude-code/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify</title>
+      <link>https://anooptube.in/blog/claude-code-hooks-tutorial-examples/</link>
+      <pubDate>Sun, 27 Dec 2026 13:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/claude-code-hooks-tutorial-examples/</guid>
+      <description>You write &amp;ldquo;always run Prettier after editing&amp;rdquo; in your CLAUDE.md. It works. And then, forty minutes into a long session, it doesn&amp;rsquo;t.
+That isn&amp;rsquo;t a bug. Instructions in a prompt are requests, and the model decides what to do with them. If something must happen every single time, you need a hook.
+Hooks are small commands that Claude Code runs automatically at fixed moments: before a tool runs, after a file is edited or when it&amp;rsquo;s waiting for you.</description>
+    </item>
+    
     <item>
       <title>SpannerCG: Does Google&#39;s Code Graph Really Cut Claude Code and Codex Tokens by 50%?</title>
       <link>https://anooptube.in/blog/google-spannercg-code-graph-token-savings/</link>
