@@ -6,16 +6,14 @@
     <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
 
     <link rel="icon" href="https://anooptube.in/favicon.svg">
-    <link rel="canonical" href="https://anooptube.in/blog/linux-kernel-7-postgresql-performance/" />
-
-    <title>Linux Kernel 7.0 Didn&#39;t Halve PostgreSQL Throughput — Here&#39;s What Actually Happened | #anooptube</title>
+    <link rel="canonical" href="https://anooptube.in/blog/linux-kernel-7-postgresql-performance/" /><title>Did Linux 7.0 Halve PostgreSQL Throughput? What Really Happened</title>
 
     <script>
      
     try { if (localStorage.getItem('darkmode') !== 'light') document.documentElement.classList.add('dark'); }
     catch (e) { document.documentElement.classList.add('dark'); }
-    </script><meta name="description" content="Linux Kernel 7.0 shipped a stable Rust implementation in April 2026, then a viral claim said it halved PostgreSQL throughput. Here&#39;s what the benchmarks actually show." />
-    <meta name="keywords" content="Linux kernel 7.0 PostgreSQL performance, Linux 7.0 Rust kernel, PostgreSQL throughput regression, Ubuntu 26.04 LTS PostgreSQL performance, Linux kernel 7.0 release, Postgres performance regression 2026, kernel upgrade database performance, Rust for Linux stable, Linux kernel Rust memory safety, PostgreSQL 18 io_uring, PostgreSQL 18 async I/O, io scheduler NVMe Linux, postgresql.conf tuning after kernel upgrade, benchmark PostgreSQL before upgrading kernel, is Rust replacing C in Linux kernel, Linux kernel 7.0 stability" />
+    </script><meta name="description" content="Linux 7.0 cut one PostgreSQL benchmark to 0.51x. The cause was lazy preemption plus missing huge pages. Here is who is affected and the fix." />
+    <meta name="keywords" content="Linux 7.0 PostgreSQL performance, PostgreSQL throughput regression, PREEMPT_LAZY PostgreSQL, PREEMPT_NONE removed, PostgreSQL huge pages, huge_pages_status, vm.nr_hugepages PostgreSQL, Linux 7.0 lazy preemption, PostgreSQL spinlock contention, benchmark PostgreSQL kernel upgrade" />
     <meta name="author" content="ANOOP P" /><link rel="stylesheet" href="https://anooptube.in/css/styles.min.cbd5e7222b04ee6ec4b2adf221d658e42b8448faaeb693a28763b13501115360.css" integrity="sha256-y9XnIisE7m7Esq3yIdZY5CuESPqutpOih2OxNQERU2A=" />
     
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,12 +23,12 @@
     
     
 
-    <meta property="og:title" content="Linux Kernel 7.0 Didn&#39;t Halve PostgreSQL Throughput — Here&#39;s What Actually Happened" />
-<meta property="og:description" content="Linux Kernel 7.0 shipped a stable Rust implementation in April 2026, then a viral claim said it halved PostgreSQL throughput. Here&#39;s what the benchmarks actually show." />
+    <meta property="og:title" content="Did Linux 7.0 Halve PostgreSQL Throughput? What Really Happened" />
+<meta property="og:description" content="Linux 7.0 cut one PostgreSQL benchmark to 0.51x. The cause was lazy preemption plus missing huge pages. Here is who is affected and the fix." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://anooptube.in/blog/linux-kernel-7-postgresql-performance/" /><meta property="article:section" content="blog" />
 <meta property="article:published_time" content="2026-08-16T13:11:18+05:30" />
-<meta property="article:modified_time" content="2026-08-16T13:11:18+05:30" />
+<meta property="article:modified_time" content="2026-12-27T14:00:00+05:30" />
 
 
 
@@ -38,15 +36,15 @@
     
 
     
-    <meta property="og:image" content="https://anooptube.in/thumbs/linux_kernal.webp" />
+    <meta property="og:image" content="https://anooptube.in/thumbs/linux-7-postgresql-huge-pages.webp" />
     <meta property="og:image:width" content="1536" />
     <meta property="og:image:height" content="1024" />
-    <meta property="og:image:alt" content="Linux Kernel 7.0 Didn&#39;t Halve PostgreSQL Throughput — Here&#39;s What Actually Happened" />
+    <meta property="og:image:alt" content="Did Linux 7.0 Halve PostgreSQL Throughput? What Really Happened" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Linux Kernel 7.0 Didn&#39;t Halve PostgreSQL Throughput — Here&#39;s What Actually Happened" />
-    <meta name="twitter:description" content="Linux Kernel 7.0 shipped a stable Rust implementation in April 2026, then a viral claim said it halved PostgreSQL throughput. Here&#39;s what the benchmarks actually show." />
-    <meta name="twitter:image" content="https://anooptube.in/thumbs/linux_kernal.webp" />
-    <link rel="preload" as="image" href="/thumbs/linux_kernal.webp" fetchpriority="high" />
+    <meta name="twitter:title" content="Did Linux 7.0 Halve PostgreSQL Throughput? What Really Happened" />
+    <meta name="twitter:description" content="Linux 7.0 cut one PostgreSQL benchmark to 0.51x. The cause was lazy preemption plus missing huge pages. Here is who is affected and the fix." />
+    <meta name="twitter:image" content="https://anooptube.in/thumbs/linux-7-postgresql-huge-pages.webp" />
+    <link rel="preload" as="image" href="/thumbs/linux-7-postgresql-huge-pages.webp" fetchpriority="high" />
 
     
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -200,7 +198,7 @@
     <a href="/playlists/linux/">Linux</a>
     
     <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
-    <span class="post-breadcrumbs-current" title="Linux Kernel 7.0 Didn&#39;t Halve PostgreSQL Throughput — Here&#39;s What Actually Happened">Linux Kernel 7.0 Didn&#39;t Halve PostgreSQL Throughput — Here&#39;s What Actually Happened</span>
+    <span class="post-breadcrumbs-current" title="Did Linux 7.0 Halve PostgreSQL Throughput? What Really Happened">Did Linux 7.0 Halve PostgreSQL Throughput? What Really Happened</span>
 </nav>
 
 <script type="application/ld+json">
@@ -229,15 +227,15 @@
     {
       "@type": "ListItem",
       "position": 4,
-      "name": "Linux Kernel 7.0 Didn't Halve PostgreSQL Throughput — Here's What Actually Happened",
+      "name": "Did Linux 7.0 Halve PostgreSQL Throughput? What Really Happened",
       "item": "https://anooptube.in/blog/linux-kernel-7-postgresql-performance/"
     }
     
   ]
 }
 </script>
-<h1 class="post-title">Linux Kernel 7.0 Didn&#39;t Halve PostgreSQL Throughput — Here&#39;s What Actually Happened</h1>
-                <p class="post-lead">Linux Kernel 7.0 shipped a stable Rust implementation in April 2026, then a viral claim said it halved PostgreSQL throughput. Here&#39;s what the benchmarks actually show.</p>
+<h1 class="post-title">Did Linux 7.0 Halve PostgreSQL Throughput? What Really Happened</h1>
+                <p class="post-lead">Linux 7.0 cut one PostgreSQL benchmark to 0.51x. The cause was lazy preemption plus missing huge pages. Here is who is affected and the fix.</p>
                 
                 <div class="post-meta-strip">
                     
@@ -263,7 +261,7 @@
                             <circle cx="12" cy="12" r="9"/>
                             <polyline points="12 7 12 12 15 15"/>
                         </svg>
-                        13 min read
+                        6 min read
                     </span>
                     
                     <span class="flex items-center gap-1">
@@ -275,7 +273,7 @@
                             <line x1="12" y1="6" x2="12" y2="19"/>
                             <line x1="21" y1="6" x2="21" y2="19"/>
                         </svg>
-                        2731 words
+                        1231 words
                     </span>
                     
                     <span class="flex items-center gap-1" id="post-view-count" style="display:none!important">
@@ -300,12 +298,31 @@
                     });
                     </script>
                     
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z"/>
+                            <path d="M16 3v4"/>
+                            <path d="M8 3v4"/>
+                            <path d="M4 11h16"/>
+                            <path d="M11 15h1"/>
+                            <path d="M12 15v3"/>
+                        </svg>
+                        Updated 
+  
+    December 27, 2026
+  
+
+
+                    </span>
+                    
                       
                 </div>
                 
                 
                 <figure class="post-hero">
-                    <img src="/thumbs/linux_kernal.webp" alt="Linux Kernel 7.0 Didn&#39;t Halve PostgreSQL Throughput — Here&#39;s What Actually Happened" fetchpriority="high" decoding="async" width="1536" height="1024" />
+                    <img src="/thumbs/linux-7-postgresql-huge-pages.webp" alt="Did Linux 7.0 Halve PostgreSQL Throughput? What Really Happened" fetchpriority="high" decoding="async" width="1536" height="1024" />
                 </figure>
                 
                 <div id="ad-post-top" class="ad-container"></div>
@@ -401,7 +418,7 @@
               
               <span class="series-nav-link series-nav-link--active" aria-current="page">
                 <span class="series-nav-num">3</span>
-                <span class="series-nav-name">Linux Kernel 7.0 Didn&#39;t Halve PostgreSQL Throughput — Here&#39;s What Actually Happened</span>
+                <span class="series-nav-name">Did Linux 7.0 Halve PostgreSQL Throughput? What Really Happened</span>
                 <span class="series-nav-here">← here</span>
               </span>
               
@@ -412,7 +429,7 @@
               
               <a href="https://anooptube.in/blog/run-local-llm-ollama/" class="series-nav-link">
                 <span class="series-nav-num">4</span>
-                <span class="series-nav-name">How to Run a Local LLM in 2026: Ollama, Hardware Requirements, and Picking the Right Model</span>
+                <span class="series-nav-name">How to Run a Local LLM with Ollama: Hardware and Model Guide</span>
               </a>
               
             </li>
@@ -422,7 +439,7 @@
               
               <a href="https://anooptube.in/blog/ebpf-linux-guide/" class="series-nav-link">
                 <span class="series-nav-num">5</span>
-                <span class="series-nav-name">eBPF in 2026: The Linux Superpower Every Backend Developer Should Understand</span>
+                <span class="series-nav-name">What Is eBPF? A Practical Linux Guide for Backend Developers</span>
               </a>
               
             </li>
@@ -432,7 +449,7 @@
               
               <a href="https://anooptube.in/blog/podman-rootless-containers/" class="series-nav-link">
                 <span class="series-nav-num">6</span>
-                <span class="series-nav-name">Podman and Rootless Containers in 2026: The Docker Alternative Sysadmins Are Switching To</span>
+                <span class="series-nav-name">Podman and Rootless Containers: A Practical Docker Alternative</span>
               </a>
               
             </li>
@@ -442,7 +459,7 @@
               
               <a href="https://anooptube.in/blog/tmux-vs-zellij/" class="series-nav-link">
                 <span class="series-nav-num">7</span>
-                <span class="series-nav-name">tmux vs Zellij: Modern Terminal Multiplexers for Linux in 2026</span>
+                <span class="series-nav-name">tmux vs Zellij: Which Linux Terminal Multiplexer to Use</span>
               </a>
               
             </li>
@@ -462,7 +479,7 @@
               
               <a href="https://anooptube.in/blog/openssh-default-ssh-keygen-key-ecdsa-p384/" class="series-nav-link">
                 <span class="series-nav-num">9</span>
-                <span class="series-nav-name">OpenSSH Is Switching the Default ssh-keygen Key from Ed25519 to ECDSA P-384: What Changes for You</span>
+                <span class="series-nav-name">OpenSSH Default Key Is Switching from Ed25519 to ECDSA P-384</span>
               </a>
               
             </li>
@@ -482,7 +499,7 @@
               
               <a href="https://anooptube.in/blog/linux-on-apple-silicon-mac-aurora-vs-asahi/" class="series-nav-link">
                 <span class="series-nav-num">11</span>
-                <span class="series-nav-name">Linux on M1 to M6 Macs: Aurora Silicon vs Asahi Linux, and Which One to Install</span>
+                <span class="series-nav-name">Linux on M1 to M6 Macs: Aurora Silicon vs Asahi Linux</span>
               </a>
               
             </li>
@@ -525,108 +542,147 @@
                     <summary>On this page</summary>
                     <nav >
   <ul>
-    <li><a href="#what-actually-shipped-in-linux-kernel-70">What Actually Shipped in Linux Kernel 7.0</a>
+    <li><a href="#what-changed-in-linux-70-lazy-preemption-by-default">What Changed in Linux 7.0: Lazy Preemption by Default</a></li>
+    <li><a href="#the-benchmark-behind-the-halved-throughput-headline">The Benchmark Behind the &ldquo;Halved Throughput&rdquo; Headline</a></li>
+    <li><a href="#why-postgresql-slowed-down-page-faults-inside-a-spinlock">Why PostgreSQL Slowed Down: Page Faults Inside a Spinlock</a></li>
+    <li><a href="#are-you-affected-by-the-linux-70-postgresql-regression">Are You Affected by the Linux 7.0 PostgreSQL Regression?</a></li>
+    <li><a href="#how-to-check-and-fix-it-turn-on-huge-pages">How to Check and Fix It: Turn On Huge Pages</a></li>
+    <li><a href="#how-to-benchmark-a-kernel-upgrade-safely">How to Benchmark a Kernel Upgrade Safely</a></li>
+    <li><a href="#was-rust-in-the-kernel-to-blame">Was Rust in the Kernel to Blame?</a></li>
+    <li><a href="#linux-70-and-postgresql-faq">Linux 7.0 and PostgreSQL FAQ</a>
       <ul>
-        <li><a href="#a-decade-in-the-making">A Decade in the Making</a></li>
-        <li><a href="#which-subsystems-actually-got-rust">Which Subsystems Actually Got Rust</a></li>
-        <li><a href="#why-memory-safety-is-the-actual-point">Why Memory Safety Is the Actual Point</a></li>
+        <li><a href="#does-linux-70-slow-down-postgresql">Does Linux 7.0 slow down PostgreSQL?</a></li>
+        <li><a href="#should-i-delay-upgrading-to-linux-70-on-a-database-server">Should I delay upgrading to Linux 7.0 on a database server?</a></li>
+        <li><a href="#do-transparent-huge-pages-fix-it">Do transparent huge pages fix it?</a></li>
+        <li><a href="#will-postgresql-change-its-code-because-of-this">Will PostgreSQL change its code because of this?</a></li>
       </ul>
     </li>
-    <li><a href="#how-the-throughput-panic-started-and-spread">How the Throughput Panic Started and Spread</a></li>
-    <li><a href="#breaking-down-each-contributing-factor">Breaking Down Each Contributing Factor</a>
-      <ul>
-        <li><a href="#io-scheduler-defaults-per-storage-backend">I/O Scheduler Defaults Per Storage Backend</a></li>
-        <li><a href="#configuration-drift-postgresqlconf-tuning">Configuration Drift: postgresql.conf Tuning</a></li>
-        <li><a href="#postgresql-18s-new-io-subsystem-and-how-it-interacts-with-kernel-changes">PostgreSQL 18&rsquo;s New I/O Subsystem, and How It Interacts With Kernel Changes</a></li>
-      </ul>
-    </li>
-    <li><a href="#how-to-benchmark-your-own-kernel-upgrade-safely">How to Benchmark Your Own Kernel Upgrade Safely</a></li>
-    <li><a href="#what-rust-in-the-kernel-means-for-the-future-of-linux-stability">What Rust in the Kernel Means for the Future of Linux Stability</a></li>
-    <li><a href="#faq">FAQ</a></li>
-    <li><a href="#closing-thought">Closing Thought</a></li>
+    <li><a href="#key-takeaway">Key Takeaway</a></li>
   </ul>
 </nav>
                 </details>
                 
-                <p>A headline went around a few weeks ago claiming Linux Kernel 7.0 &ldquo;halved PostgreSQL throughput.&rdquo; If you run any kind of production database on Linux, that&rsquo;s the kind of sentence that ruins your afternoon. I dug into it because I was about to upgrade a few boxes myself, and the real story is a lot less scary than the headline. It&rsquo;s also a much better story if you actually care about where Linux is heading, because the headline buried the genuinely interesting part — stable Rust support landing in the kernel — under a benchmark scare that mostly wasn&rsquo;t about the kernel at all.</p>
-<p>This post is the long version of what I found: what Linux Kernel 7.0 actually shipped, how the PostgreSQL throughput panic started and spread, a factor-by-factor breakdown of what was really going on, a practical way to benchmark your own upgrade before you trust anyone&rsquo;s headline (including mine), and what Rust-in-the-kernel means for where Linux stability is headed next.</p>
-<h2 id="what-actually-shipped-in-linux-kernel-70">What Actually Shipped in Linux Kernel 7.0</h2>
-<p>Linux 7.0 landed in April 2026, and the headline feature — the one that actually matters for the next decade of kernel development — is a stable Rust implementation inside the kernel. Not a toy module bolted onto the side, not an experimental build flag you had to explicitly opt into. Production-grade Rust code sitting alongside C in core subsystems, with a stable-enough ABI and tooling story that distributions felt comfortable shipping it by default.</p>
-<h3 id="a-decade-in-the-making">A Decade in the Making</h3>
-<p>Rust-for-Linux wasn&rsquo;t a surprise. Linus Torvalds first entertained the idea publicly around 2020–2021, and the project spent years fighting through the unglamorous parts of getting a second language into a 30-million-line C codebase: build system integration, cross-architecture toolchain support, getting <code>bindgen</code> to generate usable bindings against a kernel API surface that was never designed to be language-agnostic, and — maybe hardest of all — convincing skeptical C maintainers that this wasn&rsquo;t going to fork the project&rsquo;s culture in half. Rust support merged experimentally around Linux 6.1 in late 2022, and for years afterward it lived behind a <code>CONFIG_RUST</code> flag that most distro kernels left off. Kernel 7.0 is the point where that flag effectively goes away for a growing set of subsystems — the abstractions matured, the maintainer review process solidified, and enough real drivers shipped in Rust that the &ldquo;is this actually going to happen&rdquo; question stopped being interesting.</p>
-<h3 id="which-subsystems-actually-got-rust">Which Subsystems Actually Got Rust</h3>
-<p>This is the part people skip past to get to the drama, but it matters for the throughput story later. Rust in Kernel 7.0 isn&rsquo;t rewriting the scheduler or the VFS in Rust. It&rsquo;s concentrated in places where memory-safety bugs have historically been the most expensive and the most exploitable: driver code. Network card drivers, some NVMe driver infrastructure, GPU driver components, and a chunk of the Android binder subsystem either shipped as new Rust code or gained Rust-based alternatives sitting next to the existing C implementations. Core hot paths — the block layer, the VFS, most of the network stack, process scheduling — are still C, and will be C for a very long time. That distinction turns out to be central to debunking the throughput claim, because if you&rsquo;re looking for a Rust-caused slowdown in PostgreSQL&rsquo;s actual I/O path, you&rsquo;re looking at code that, for the most part, wasn&rsquo;t rewritten in Rust at all.</p>
-<h3 id="why-memory-safety-is-the-actual-point">Why Memory Safety Is the Actual Point</h3>
-<p>The reason any of this matters isn&rsquo;t speed — Rust in the kernel isn&rsquo;t meaningfully faster than equivalent C in the paths that matter, and nobody serious claimed it would be. The point is that somewhere around 60-70% of historically disclosed Linux kernel CVEs trace back to memory-safety bugs: use-after-free, buffer overflows, double-frees, data races in code that&rsquo;s supposed to be careful about concurrency and mostly manages it, until it doesn&rsquo;t. Rust&rsquo;s ownership model catches entire categories of those bugs at compile time. Driver code is disproportionately where this bites, because drivers are written by a much wider pool of contributors with much less scrutiny than core subsystems, and drivers run in kernel context with full privileges. Moving new driver code to Rust doesn&rsquo;t eliminate the C surface area, but it stops the bleeding in the place that&rsquo;s bled the most.</p>
-<p><picture><source srcset="/blogs-images/linux-kernel-7-rust-subsystems-diagram.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/linux-kernel-7-rust-subsystems-diagram.jpg" alt="Linux kernel architecture diagram showing Rust driver subsystems alongside C core"></picture></p>
-<h2 id="how-the-throughput-panic-started-and-spread">How the Throughput Panic Started and Spread</h2>
-<p>The scare specifically hit people running PostgreSQL on Ubuntu 26.04 LTS after upgrading — Ubuntu&rsquo;s first LTS to ship Kernel 7.0 by default, which put it in front of a huge number of production database servers all at once. The pattern was depressingly familiar if you&rsquo;ve watched a viral tech claim propagate before:</p>
+                <p><strong>Short answer:</strong> Linux 7.0 did cut PostgreSQL throughput to 0.51x in one real benchmark, but only in a narrow setup: a 96-vCPU server, 1,024 clients, a very large buffer pool, and huge pages turned off. Turning huge pages on made the regression disappear. Most PostgreSQL servers don&rsquo;t need to hold back the upgrade.</p>
+<blockquote>
+<p><strong>Correction, December 27, 2026:</strong> An earlier version of this post blamed I/O scheduler defaults, old <code>postgresql.conf</code> settings and PostgreSQL 18&rsquo;s async I/O. That was wrong. The regression was traced to the kernel&rsquo;s new default preemption mode combined with small memory pages. I&rsquo;ve rewritten the post around the original report and the kernel and PostgreSQL developers' analysis, with sources linked.</p>
+</blockquote>
+<h2 id="what-changed-in-linux-70-lazy-preemption-by-default">What Changed in Linux 7.0: Lazy Preemption by Default</h2>
+<p>A CPU scheduler has to decide when it may take the CPU away from a running thread. Linux used to offer several modes for this, and servers traditionally used <code>PREEMPT_NONE</code>, which almost never interrupts a thread in the middle of its time slice.</p>
+<p>Linux 7.0 moved to <strong>lazy preemption</strong> (<code>PREEMPT_LAZY</code>) by default. According to <a href="https://lwn.net/Articles/1067029/" target="_blank" rel="noopener">LWN&rsquo;s write-up</a>, a task can still run for a while after the scheduler decides to replace it, but it can now lose the CPU at the next scheduler tick instead of only at the end of its time slice.</p>
+<p>For most workloads the difference is small. It matters when a thread is interrupted while holding a lock that many other threads are waiting for.</p>
+<h2 id="the-benchmark-behind-the-halved-throughput-headline">The Benchmark Behind the &ldquo;Halved Throughput&rdquo; Headline</h2>
+<p>The report came from Salvatore Dipietro, an engineer at Amazon, who posted it to the Linux kernel mailing list in April 2026. <a href="https://thebuild.com/blog/preempt_none-is-dead-your-postgres-probably-doesnt-care/" target="_blank" rel="noopener">The Build&rsquo;s analysis</a> lists the setup:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Machine</td>
+<td>m8g.24xlarge, 96 vCPU Graviton4</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td>17</td>
+</tr>
+<tr>
+<td>Workload</td>
+<td>pgbench <code>simple-update</code>, 1,024 clients, 96 threads</td>
+</tr>
+<tr>
+<td>Scale factor</td>
+<td>8,470</td>
+</tr>
+<tr>
+<td>Duration</td>
+<td>1,200 seconds per run, three runs</td>
+</tr>
+</tbody>
+</table>
+<p>And the averaged results:</p>
+<table>
+<thead>
+<tr>
+<th>Kernel</th>
+<th>Average TPS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lazy preemption (new default)</td>
+<td>50,751.96</td>
+</tr>
+<tr>
+<td>Preemption change reverted</td>
+<td>98,565.86</td>
+</tr>
+</tbody>
+</table>
+<p>So the number in the headline was real. It wasn&rsquo;t noise, and it wasn&rsquo;t caused by a careless config change between two test runs. The only difference was the kernel&rsquo;s preemption change.</p>
+<h2 id="why-postgresql-slowed-down-page-faults-inside-a-spinlock">Why PostgreSQL Slowed Down: Page Faults Inside a Spinlock</h2>
+<p>Profiling showed about 55% of CPU time going to a single PostgreSQL spinlock, the one that protects the choice of which buffer to reuse. A spinlock makes waiting threads loop until the lock is free, so it only works well if the lock is held very briefly.</p>
+<p>At first it looked like a pure scheduler problem. Then PostgreSQL developer Andres Freund couldn&rsquo;t reproduce it. The difference turned out to be his memory setup: he was using huge pages. When he turned them off, the regression appeared immediately.</p>
+<p>This is the chain of events:</p>
 <ol>
-<li>A handful of teams ran their existing benchmark suite against the new kernel post-upgrade and saw numbers that looked like roughly half the throughput of before.</li>
-<li>Someone posted the raw numbers to a forum/socials without much methodology detail — no storage backend noted, no PostgreSQL version pinned, no mention of whether <code>postgresql.conf</code> had been touched.</li>
-<li>The framing &ldquo;Linux Kernel 7.0 halved PostgreSQL throughput&rdquo; is a much better headline than &ldquo;our benchmark regressed and we haven&rsquo;t isolated why yet,&rdquo; so that&rsquo;s the version that got quoted, screenshotted, and reposted.</li>
-<li>By the time people with actual reproduction setups tried to confirm it, the claim had already hardened into &ldquo;received wisdom&rdquo; that Kernel 7.0 was bad for databases — and a lot of the pushback and nuance in replies never got the same reach as the original claim.</li>
+<li>Without huge pages, PostgreSQL&rsquo;s shared memory is mapped in 4 KB pages. A 120 GB buffer pool needs about 31 million of them.</li>
+<li>The first time a process touches each page, the kernel has to handle a small page fault.</li>
+<li>Some of those faults happen while the process is holding the spinlock, so the lock is held for much longer than intended.</li>
+<li>A longer hold gives lazy preemption more chances to pause the lock holder.</li>
+<li>Hundreds of other processes keep spinning and burn CPU while they wait.</li>
 </ol>
-<p>This is the standard shape of a benchmark panic: a real, measured regression on somebody&rsquo;s specific box, generalized into a universal claim, decoupled from the messy configuration details that would have explained it. None of that means nothing regressed anywhere — it means the causal story (&ldquo;the kernel did this&rdquo;) was wrong or at least badly incomplete.</p>
-<h2 id="breaking-down-each-contributing-factor">Breaking Down Each Contributing Factor</h2>
-<p>I went through as many of the public benchmark threads as I could find, plus reproduced a version of the setup myself on a couple of spare NVMe-backed VMs. Three things were tangled together, and disentangling them is most of the actual story.</p>
-<h3 id="io-scheduler-defaults-per-storage-backend">I/O Scheduler Defaults Per Storage Backend</h3>
-<p>Linux&rsquo;s block layer picks an I/O scheduler per block device, and the &ldquo;best&rdquo; choice has always depended heavily on the underlying storage. Kernel 7.0 changed some default scheduler selection heuristics — not the schedulers themselves, but which one gets auto-assigned to which device class on first boot. For NVMe devices, <code>none</code> (pure FIFO, letting the device&rsquo;s own internal queueing do the work) has been the sane default for years because NVMe hardware queues are deep and fast enough that software scheduling mostly just adds overhead. For rotational disks, <code>bfq</code> or <code>mq-deadline</code> still make sense because seek cost is real. For virtualized/cloud block storage (EBS-style volumes, Azure managed disks), the right answer is murkier and depends on the hypervisor&rsquo;s own queueing behavior.</p>
-<p>Some Ubuntu 26.04 images shipped with a scheduler auto-detection change that, on certain virtualized NVMe-emulated devices, picked a scheduler tuned for physical NVMe when the underlying cloud storage behaved more like network-attached storage with higher and more variable latency. That mismatch alone can produce a very real, very measurable throughput drop under high-concurrency write workloads — the kind PostgreSQL benchmarks specifically stress. Checking this is a one-liner:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash"><span style="color:#6272a4"># Current scheduler per block device (the one in brackets is active)</span>
-<span style="color:#ff79c6">for</span> dev in /sys/block/*/queue/scheduler; <span style="color:#ff79c6">do</span>
-  <span style="color:#8be9fd;font-style:italic">echo</span> <span style="color:#f1fa8c">&#34;</span><span style="color:#8be9fd;font-style:italic">$dev</span><span style="color:#f1fa8c">: </span><span style="color:#ff79c6">$(</span>cat <span style="color:#f1fa8c">&#34;</span><span style="color:#8be9fd;font-style:italic">$dev</span><span style="color:#f1fa8c">&#34;</span><span style="color:#ff79c6">)</span><span style="color:#f1fa8c">&#34;</span>
-<span style="color:#ff79c6">done</span>
-
-<span style="color:#6272a4"># Example output:</span>
-<span style="color:#6272a4"># /sys/block/nvme0n1/queue/scheduler: [none] mq-deadline</span>
-</code></pre></div><p>If you see a scheduler you didn&rsquo;t choose and don&rsquo;t recognize as appropriate for your storage, that&rsquo;s factor one, ruled in or out in about ten seconds.</p>
-<h3 id="configuration-drift-postgresqlconf-tuning">Configuration Drift: postgresql.conf Tuning</h3>
-<p>Several of the worst-looking numbers came from systems where <code>postgresql.conf</code> tuning simply hadn&rsquo;t been revisited after the OS upgrade. <code>work_mem</code>, <code>shared_buffers</code>, <code>effective_io_concurrency</code>, and <code>maintenance_work_mem</code> are all values people tune once, based on the I/O and memory characteristics of a specific kernel/storage combination, and then never touch again. When the underlying I/O path changes — new scheduler defaults, new async I/O behavior — those old values can stop being the right answer without anyone noticing, because nothing &ldquo;broke&rdquo; in an obvious way. The database still starts, queries still run, they&rsquo;re just slower, and the kernel upgrade is the most recent change so it gets blamed.</p>
-<p><code>effective_io_concurrency</code> in particular is exactly the kind of setting that quietly rots: it tells the planner how many concurrent I/O requests it can reasonably issue for bitmap heap scans, and the &ldquo;reasonable&rdquo; number is a function of how deep your storage&rsquo;s queue actually is. A value tuned for a spinning-disk-era default of <code>2</code> sitting untouched on hardware that can comfortably handle <code>200</code> under async I/O is real money left on the table — and it looks exactly like a mystery regression if you don&rsquo;t know to check it.</p>
-<h3 id="postgresql-18s-new-io-subsystem-and-how-it-interacts-with-kernel-changes">PostgreSQL 18&rsquo;s New I/O Subsystem, and How It Interacts With Kernel Changes</h3>
-<p>This is the part that got the most lost in the noise, and it&rsquo;s the most interesting one. PostgreSQL 18 shipped its own new asynchronous I/O subsystem around the same window as Kernel 7.0 — a rework that, depending on platform and <code>io_method</code> setting, can use <code>io_uring</code> on Linux to batch and pipeline reads instead of the traditional synchronous-per-backend read path. Under the right conditions this is a genuinely large win, with read-heavy workloads seeing up to roughly 3x improvement in some published benchmarks. Under the wrong conditions — a default <code>io_method</code> that doesn&rsquo;t match your kernel&rsquo;s io_uring support level, or a workload that doesn&rsquo;t benefit from batching the way sequential-scan-heavy benchmarks do — the new path can behave differently enough from the PG17-era synchronous behavior that a benchmark tuned for the old defaults regresses.</p>
-<p>Some of the &ldquo;kernel caused a 2x regression&rdquo; reports were, on closer inspection, PostgreSQL 18&rsquo;s new AIO path interacting badly with untuned settings, running on top of a kernel upgrade that happened at the same time — two independent changes, stacked, misattributed entirely to the one that made the news. Separating them means testing them independently:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-sql" data-lang="sql"><span style="color:#6272a4">-- Check current I/O method (PostgreSQL 18+)
-</span><span style="color:#6272a4"></span><span style="color:#ff79c6">SHOW</span> io_method;
-
-<span style="color:#6272a4">-- Options are typically: sync, worker, io_uring
-</span><span style="color:#6272a4">-- Try forcing the traditional synchronous path to isolate the variable
-</span><span style="color:#6272a4"></span><span style="color:#ff79c6">ALTER</span> <span style="color:#ff79c6">SYSTEM</span> <span style="color:#ff79c6">SET</span> io_method <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#39;sync&#39;</span>;
-<span style="color:#ff79c6">SELECT</span> pg_reload_conf();
-</code></pre></div><p>If your &ldquo;regression&rdquo; disappears when you pin <code>io_method</code> back to <code>sync</code>, you&rsquo;ve found a PostgreSQL 18 I/O tuning issue, not a kernel defect — and you can then re-enable <code>io_uring</code> deliberately and tune around it instead of reverting the whole upgrade out of fear.</p>
-<p><picture><source srcset="/blogs-images/postgresql-18-io-uring-benchmark-comparison.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/postgresql-18-io-uring-benchmark-comparison.jpg" alt="PostgreSQL benchmark graph comparing io_uring async I/O against synchronous I/O throughput"></picture></p>
-<h2 id="how-to-benchmark-your-own-kernel-upgrade-safely">How to Benchmark Your Own Kernel Upgrade Safely</h2>
-<p>Here&rsquo;s the process I&rsquo;d actually run before trusting any headline about a kernel upgrade breaking a database — mine included.</p>
-<p><strong>1. Baseline on the old kernel first, with your real workload.</strong> Generic <code>sysbench</code> numbers tell you about <code>sysbench</code>, not about your application. Use <code>pgbench</code> with a custom script built from your actual slow-query log if you have one, or at minimum a realistic mix of reads and writes at your real concurrency level.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash"><span style="color:#6272a4"># Initialize a scaled test database</span>
-pgbench -i -s <span style="color:#bd93f9">100</span> postgres_bench
-
-<span style="color:#6272a4"># Run a mixed read/write workload at realistic concurrency,</span>
-<span style="color:#6272a4"># 10 minutes, reporting per-transaction latency</span>
-pgbench -c <span style="color:#bd93f9">32</span> -j <span style="color:#bd93f9">8</span> -T <span style="color:#bd93f9">600</span> -P <span style="color:#bd93f9">30</span> --report-latencies postgres_bench
-</code></pre></div><p><strong>2. Record the environment, not just the numbers.</strong> Kernel version, I/O scheduler per device, PostgreSQL version, <code>io_method</code>, and the full output of <code>postgresql.conf</code> non-default settings (<code>SELECT name, setting FROM pg_settings WHERE source != 'default';</code>). A number without this context is not reproducible and shouldn&rsquo;t move anyone&rsquo;s decision, including your own next month.</p>
-<p><strong>3. Upgrade a canary node only.</strong> Not the fleet, not even the read replica everyone forgot mattered. One node, same hardware class as production, same data volume if at all feasible.</p>
-<p><strong>4. Re-run the identical benchmark on the canary, then diff the environment before you diff the numbers.</strong> Check the scheduler:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">cat /sys/block/nvme0n1/queue/scheduler
-</code></pre></div><p>Check <code>io_method</code> if you&rsquo;re on PostgreSQL 18+. Check whether any <code>postgresql.conf</code> values got reset to package defaults during the upgrade — this happens more often than people expect when a packaging script touches the config file.</p>
-<p><strong>5. Change one variable at a time.</strong> If the canary regresses, don&rsquo;t immediately roll back the kernel — first try reverting just the I/O scheduler to your old default, or just the <code>io_method</code>, and re-benchmark. This is the only way to actually attribute a regression instead of guessing.</p>
-<p><strong>6. Only then roll out fleet-wide</strong>, ideally with the same monitoring dashboards open that caught the regression in the first place, so a real problem doesn&rsquo;t hide behind &ldquo;it&rsquo;s probably fine now.&rdquo;</p>
-<p>This is boring advice. It&rsquo;s boring because it works, and because skipping it is exactly how a scheduler default and an untouched config file turn into a viral kernel-blaming headline.</p>
-<h2 id="what-rust-in-the-kernel-means-for-the-future-of-linux-stability">What Rust in the Kernel Means for the Future of Linux Stability</h2>
-<p>Stepping back from the PostgreSQL scare, the actually durable news in Kernel 7.0 is what stable Rust support signals for where Linux stability is headed. Kernel panics and security patches disproportionately trace back to driver bugs — and drivers are exactly where Rust adoption is concentrated right now. Every driver subsystem that moves to Rust, or gains a Rust-based alternative implementation, is a chunk of surface area where an entire bug class — use-after-free, buffer overrun, data race — becomes a compile-time error instead of a 2 a.m. page. That&rsquo;s not a performance story, it&rsquo;s a reliability story, and it compounds: fewer driver crashes means fewer kernel panics on exotic hardware, fewer emergency CVE patches, fewer distros needing to backport urgent fixes to LTS branches.</p>
-<p>It also changes who can safely contribute to the kernel. C kernel development has an infamously long on-ramp specifically because the failure modes are so unforgiving and so hard to catch in review. Rust&rsquo;s compiler catches a meaningful fraction of what used to require a maintainer&rsquo;s years of pattern-matched experience to spot in a diff. That doesn&rsquo;t make kernel development easy, but it lowers the floor for new driver contributors without lowering the safety bar — which, for a project that&rsquo;s always been bottlenecked on maintainer review bandwidth, is a genuinely big structural change, not just a language preference.</p>
-<h2 id="faq">FAQ</h2>
-<p><strong>Does Linux Kernel 7.0 slow down PostgreSQL?</strong>
-Not inherently, and not in the core kernel code path PostgreSQL actually exercises. The measured regressions people saw traced to I/O scheduler default mismatches on specific virtualized storage, stale <code>postgresql.conf</code> tuning left over from a previous kernel/storage combination, and PostgreSQL 18&rsquo;s own new async I/O subsystem interacting with untuned settings — not to anything in the kernel&rsquo;s new Rust code.</p>
-<p><strong>Is Rust replacing C in the Linux kernel?</strong>
-No, and nobody credible in the Rust-for-Linux effort is claiming that&rsquo;s the goal. Rust is being added alongside C, concentrated in new driver code and a handful of subsystems where memory-safety bugs have historically been costliest. Core hot paths — scheduler, VFS, most of the network stack, the block layer — remain C and will stay C for the foreseeable future. It&rsquo;s addition, not replacement.</p>
-<p><strong>Should I hold off upgrading to Kernel 7.0 on my database servers?</strong>
-Not on the basis of this claim specifically — the underlying regressions were configuration issues, not kernel defects, and they&rsquo;re fixable without reverting the kernel. That said, &ldquo;benchmark your own workload on a canary before a fleet-wide upgrade&rdquo; is good advice for every kernel upgrade, Rust or not, and doubly true right after a major PostgreSQL version bump that changes its own I/O behavior.</p>
-<p><strong>How do I tell if a slowdown is the kernel or PostgreSQL 18&rsquo;s new I/O subsystem?</strong>
-Isolate the variables. Check <code>SHOW io_method;</code> and try pinning it to <code>sync</code> to rule PostgreSQL&rsquo;s async I/O path in or out, and check <code>/sys/block/*/queue/scheduler</code> to rule the kernel&rsquo;s I/O scheduler in or out. If reverting one variable at a time fixes it, you&rsquo;ve found your actual cause instead of the convenient one.</p>
-<h2 id="closing-thought">Closing Thought</h2>
-<p>Rust-in-the-kernel is a real milestone, and it&rsquo;s worth paying attention to for entirely different reasons than the ones that made it trend — memory safety and long-term maintainer bandwidth, not raw throughput. The PostgreSQL throughput scare was mostly a configuration and timing coincidence: an I/O scheduler default that didn&rsquo;t fit certain virtualized storage, tuning values nobody revisited, and a brand-new PostgreSQL I/O subsystem landing in the same season and getting blamed on its neighbor. Upgrade, but benchmark your own workload on your own hardware before you trust a headline about what a kernel release did to a database — including this one.</p>
+<p>With 2 MB huge pages, the same 120 GB needs only about 61,000 pages, so nearly all of those faults go away.</p>
+<h2 id="are-you-affected-by-the-linux-70-postgresql-regression">Are You Affected by the Linux 7.0 PostgreSQL Regression?</h2>
+<p>You&rsquo;re only likely to notice it if <strong>all</strong> of these are true:</p>
+<ul>
+<li>You run Linux 7.0 or later with lazy preemption.</li>
+<li>Your <code>shared_buffers</code> is very large, around 100 GB in the reported case.</li>
+<li>Huge pages are off, or PostgreSQL silently fell back to small pages.</li>
+<li>You have a lot of CPU cores and very high concurrency.</li>
+</ul>
+<p>Freund&rsquo;s view, quoted by LWN, was that a buffer pool of around 100 GB without huge pages &ldquo;is not an interesting workload&rdquo;, and that a smaller buffer pool wouldn&rsquo;t show the problem.</p>
+<p>Large PostgreSQL containers deserve an extra look. Huge pages have to be reserved on the host and requested by the pod, which is easy to miss.</p>
+<h2 id="how-to-check-and-fix-it-turn-on-huge-pages">How to Check and Fix It: Turn On Huge Pages</h2>
+<p>First, see what your server is doing now:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-sql" data-lang="sql"><span style="color:#ff79c6">SHOW</span> shared_buffers;
+<span style="color:#ff79c6">SHOW</span> huge_pages;          <span style="color:#6272a4">-- off, on or try
+</span><span style="color:#6272a4"></span><span style="color:#ff79c6">SHOW</span> huge_pages_status;   <span style="color:#6272a4">-- PostgreSQL 17+: is it really using them?
+</span></code></pre></div><p>The default is <code>try</code>, which falls back to small pages without stopping the server. That&rsquo;s why the status check matters more than the setting.</p>
+<p>Next, find out how many huge pages PostgreSQL needs. Run this while the server is stopped:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">postgres -D <span style="color:#8be9fd;font-style:italic">$PGDATA</span> -C shared_memory_size_in_huge_pages
+</code></pre></div><p>Reserve that many, and check that they&rsquo;re available:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">sudo sysctl -w vm.nr_hugepages<span style="color:#ff79c6">=</span>&lt;N&gt;
+grep -E <span style="color:#f1fa8c">&#39;HugePages_Total|HugePages_Free&#39;</span> /proc/meminfo
+</code></pre></div><p>Add <code>vm.nr_hugepages</code> to a file in <code>/etc/sysctl.d/</code> so it survives a reboot. Then set this in <code>postgresql.conf</code> and restart:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-ini" data-lang="ini"><span style="color:#50fa7b">huge_pages</span> <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">on</span>
+</code></pre></div><p>With <code>on</code>, PostgreSQL refuses to start if it can&rsquo;t get the pages. That&rsquo;s a clear error during maintenance, which is better than a silent slowdown later. The <a href="https://www.postgresql.org/docs/current/kernel-resources.html#LINUX-HUGE-PAGES" target="_blank" rel="noopener">PostgreSQL documentation on huge pages</a> covers the details.</p>
+<h2 id="how-to-benchmark-a-kernel-upgrade-safely">How to Benchmark a Kernel Upgrade Safely</h2>
+<p>Huge pages or not, test a kernel upgrade with your own workload before rolling it out:</p>
+<ol>
+<li><strong>Measure the old kernel first</strong>, at your real concurrency.</li>
+<li><strong>Write down the environment</strong>: kernel version, PostgreSQL version, <code>shared_buffers</code>, <code>huge_pages_status</code> and other non-default settings.</li>
+<li><strong>Upgrade one test node</strong> with the same hardware and a similar amount of data.</li>
+<li><strong>Run the same benchmark again</strong>, and change only one thing at a time.</li>
+</ol>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">pgbench -i -s <span style="color:#bd93f9">100</span> bench
+pgbench -c <span style="color:#bd93f9">32</span> -j <span style="color:#bd93f9">8</span> -T <span style="color:#bd93f9">600</span> -P <span style="color:#bd93f9">30</span> --report-per-command bench
+</code></pre></div><p>If throughput drops, run <code>perf top</code> during the test. A large share of time in <code>s_lock</code> points to the kind of spinlock contention described above.</p>
+<h2 id="was-rust-in-the-kernel-to-blame">Was Rust in the Kernel to Blame?</h2>
+<p>No. Linux 7.0 is also the release where Rust support <a href="https://www.linux-magazine.com/Online/News/Kernel-7.0-Is-a-Bit-More-Rusty" target="_blank" rel="noopener">officially stopped being experimental</a>, so the two stories got mixed together. Rust in the kernel is mostly used for new device drivers. The PostgreSQL regression came from the scheduler&rsquo;s preemption change.</p>
+<h2 id="linux-70-and-postgresql-faq">Linux 7.0 and PostgreSQL FAQ</h2>
+<h3 id="does-linux-70-slow-down-postgresql">Does Linux 7.0 slow down PostgreSQL?</h3>
+<p>Not for most servers. It roughly halved throughput in one benchmark with 96 vCPUs, 1,024 clients and a very large buffer pool without huge pages. Enabling huge pages removed the regression.</p>
+<h3 id="should-i-delay-upgrading-to-linux-70-on-a-database-server">Should I delay upgrading to Linux 7.0 on a database server?</h3>
+<p>Not because of this issue, as long as huge pages are active on servers with a large <code>shared_buffers</code>. Test on one node first, as with any kernel upgrade.</p>
+<h3 id="do-transparent-huge-pages-fix-it">Do transparent huge pages fix it?</h3>
+<p>Don&rsquo;t rely on them. In the LWN comments, Freund said the regression still reproduces with transparent huge pages enabled if explicit huge pages aren&rsquo;t used. Use <code>huge_pages = on</code>.</p>
+<h3 id="will-postgresql-change-its-code-because-of-this">Will PostgreSQL change its code because of this?</h3>
+<p>Kernel developers suggested that PostgreSQL use a new time-slice extension feature. Freund pointed out that the feature only exists from Linux 7.0 onward, so backporting it to released PostgreSQL versions was unlikely.</p>
+<h2 id="key-takeaway">Key Takeaway</h2>
+<p>The headline number was correct, and the panic around it wasn&rsquo;t. A scheduler change exposed a memory setup that was already a bad idea at that size. If you run PostgreSQL with a large buffer pool, check <code>huge_pages_status</code> today, whichever kernel you&rsquo;re on.</p>
+<p><strong>Read next:</strong> <a href="/blog/postgresql-explain-analyze-how-to-read-query-plans/">How to Read PostgreSQL EXPLAIN ANALYZE: Query Plans Explained</a> · <a href="/blog/ebpf-linux-guide/">What Is eBPF? A Practical Linux Guide for Backend Developers</a> · <a href="/blog/postgresql-19-new-features-repack-upgrade/">PostgreSQL 19 for Developers: REPACK CONCURRENTLY and Upgrades</a></p>
 <div class="post-share-strip">
     <span class="post-share-label">Share</span>
 
@@ -641,7 +697,7 @@ Isolate the variables. Check <code>SHOW io_method;</code> and try pinning it to 
     </button>
 
     
-    <a href="https://twitter.com/intent/tweet?text=Linux&#43;Kernel&#43;7.0&#43;Didn%27t&#43;Halve&#43;PostgreSQL&#43;Throughput&#43;%E2%80%94&#43;Here%27s&#43;What&#43;Actually&#43;Happened&url=https%3A%2F%2Fanooptube.in%2Fblog%2Flinux-kernel-7-postgresql-performance%2F"
+    <a href="https://twitter.com/intent/tweet?text=Did&#43;Linux&#43;7.0&#43;Halve&#43;PostgreSQL&#43;Throughput%3F&#43;What&#43;Really&#43;Happened&url=https%3A%2F%2Fanooptube.in%2Fblog%2Flinux-kernel-7-postgresql-performance%2F"
        target="_blank" rel="noopener" class="post-share-btn" title="Share on X / Twitter">
         <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
@@ -780,7 +836,7 @@ function postCopyLink(btn) {
                     </svg>
                 </span>
                 <span class="post-nav-playlist">Linux</span>
-                <span class="post-nav-title">How to Run a Local LLM in 2026: Ollama, Hardware Requirements, and Picking the Right Model</span>
+                <span class="post-nav-title">How to Run a Local LLM with Ollama: Hardware and Model Guide</span>
             </a>
             
 
@@ -804,25 +860,22 @@ function postCopyLink(btn) {
             </div>
             <nav id="TableOfContents">
   <ul>
-    <li><a href="#what-actually-shipped-in-linux-kernel-70">What Actually Shipped in Linux Kernel 7.0</a>
+    <li><a href="#what-changed-in-linux-70-lazy-preemption-by-default">What Changed in Linux 7.0: Lazy Preemption by Default</a></li>
+    <li><a href="#the-benchmark-behind-the-halved-throughput-headline">The Benchmark Behind the &ldquo;Halved Throughput&rdquo; Headline</a></li>
+    <li><a href="#why-postgresql-slowed-down-page-faults-inside-a-spinlock">Why PostgreSQL Slowed Down: Page Faults Inside a Spinlock</a></li>
+    <li><a href="#are-you-affected-by-the-linux-70-postgresql-regression">Are You Affected by the Linux 7.0 PostgreSQL Regression?</a></li>
+    <li><a href="#how-to-check-and-fix-it-turn-on-huge-pages">How to Check and Fix It: Turn On Huge Pages</a></li>
+    <li><a href="#how-to-benchmark-a-kernel-upgrade-safely">How to Benchmark a Kernel Upgrade Safely</a></li>
+    <li><a href="#was-rust-in-the-kernel-to-blame">Was Rust in the Kernel to Blame?</a></li>
+    <li><a href="#linux-70-and-postgresql-faq">Linux 7.0 and PostgreSQL FAQ</a>
       <ul>
-        <li><a href="#a-decade-in-the-making">A Decade in the Making</a></li>
-        <li><a href="#which-subsystems-actually-got-rust">Which Subsystems Actually Got Rust</a></li>
-        <li><a href="#why-memory-safety-is-the-actual-point">Why Memory Safety Is the Actual Point</a></li>
+        <li><a href="#does-linux-70-slow-down-postgresql">Does Linux 7.0 slow down PostgreSQL?</a></li>
+        <li><a href="#should-i-delay-upgrading-to-linux-70-on-a-database-server">Should I delay upgrading to Linux 7.0 on a database server?</a></li>
+        <li><a href="#do-transparent-huge-pages-fix-it">Do transparent huge pages fix it?</a></li>
+        <li><a href="#will-postgresql-change-its-code-because-of-this">Will PostgreSQL change its code because of this?</a></li>
       </ul>
     </li>
-    <li><a href="#how-the-throughput-panic-started-and-spread">How the Throughput Panic Started and Spread</a></li>
-    <li><a href="#breaking-down-each-contributing-factor">Breaking Down Each Contributing Factor</a>
-      <ul>
-        <li><a href="#io-scheduler-defaults-per-storage-backend">I/O Scheduler Defaults Per Storage Backend</a></li>
-        <li><a href="#configuration-drift-postgresqlconf-tuning">Configuration Drift: postgresql.conf Tuning</a></li>
-        <li><a href="#postgresql-18s-new-io-subsystem-and-how-it-interacts-with-kernel-changes">PostgreSQL 18&rsquo;s New I/O Subsystem, and How It Interacts With Kernel Changes</a></li>
-      </ul>
-    </li>
-    <li><a href="#how-to-benchmark-your-own-kernel-upgrade-safely">How to Benchmark Your Own Kernel Upgrade Safely</a></li>
-    <li><a href="#what-rust-in-the-kernel-means-for-the-future-of-linux-stability">What Rust in the Kernel Means for the Future of Linux Stability</a></li>
-    <li><a href="#faq">FAQ</a></li>
-    <li><a href="#closing-thought">Closing Thought</a></li>
+    <li><a href="#key-takeaway">Key Takeaway</a></li>
   </ul>
 </nav>
         </div>
@@ -839,14 +892,33 @@ function postCopyLink(btn) {
         <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
         <div class="recent-widget-line"></div>
     </div>
-    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+    <a href="/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/cpp26-contracts-gcc-16.webp" alt="C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify</div>
+            <div class="recent-post-title">C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 27, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Examples" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Examples</div>
             <div class="recent-post-date">
                 
   
@@ -861,11 +933,11 @@ function postCopyLink(btn) {
     <a href="/blog/run-qwen4-35b-a3b-locally-ollama-llama-cpp/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp</div>
+            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup</div>
             <div class="recent-post-date">
                 
   
@@ -880,11 +952,11 @@ function postCopyLink(btn) {
     <a href="/blog/python-3-15-frozendict-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Built-In Immutable Dict" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install</div>
+            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Built-In Immutable Dict</div>
             <div class="recent-post-date">
                 
   
@@ -899,30 +971,11 @@ function postCopyLink(btn) {
     <a href="/blog/kotlin-2-5-0-new-features-android-upgrade/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects</div>
-            <div class="recent-post-date">
-                
-  
-    Dec 26, 26
-  
-
-
-            </div>
-        </div>
-
-    </a>
-    <a href="/blog/flutter-agp-9-built-in-kotlin-migration-fix/" class="recent-post-item">
-
-        
-        <img class="recent-post-thumb" src="/thumbs/flutter-agp-9-built-in-kotlin.webp" alt="Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide" loading="lazy" />
-        
-
-        <div class="recent-post-info">
-            <div class="recent-post-title">Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide</div>
+            <div class="recent-post-title">Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide</div>
             <div class="recent-post-date">
                 
   
@@ -1022,7 +1075,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/ebpf-linux-guide/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/ebpf-linux.webp" alt="eBPF in 2026: The Linux Superpower Every Backend Developer Should Understand" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/ebpf-linux.webp" alt="What Is eBPF? A Practical Linux Guide for Backend Developers" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1051,10 +1104,10 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/ebpf-linux-guide/" class="card-content-link">
-            <h3 class="card-title">eBPF in 2026: The Linux Superpower Every Backend Developer Should Understand</h3>
+            <h3 class="card-title">What Is eBPF? A Practical Linux Guide for Backend Developers</h3>
 
             
-            <div class="card-desc">What eBPF actually is, how it lets you trace and observe a running Linux kernel safely, and why every backend developer should have at least one bpftrace one-liner in their toolkit.</div>
+            <div class="card-desc">What eBPF is, how it traces a running Linux kernel safely, and the bpftrace basics every backend developer should have in their toolkit.</div>
             
 
             <div class="card-footer">
@@ -1086,7 +1139,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/postgresql-explain-analyze-how-to-read-query-plans/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/postgresql-explain-analyze-2026.webp" alt="How to Read PostgreSQL EXPLAIN ANALYZE: A Practical Guide to Query Plans" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/postgresql-explain-analyze-2026.webp" alt="How to Read PostgreSQL EXPLAIN ANALYZE: Query Plans Explained" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1115,7 +1168,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/postgresql-explain-analyze-how-to-read-query-plans/" class="card-content-link">
-            <h3 class="card-title">How to Read PostgreSQL EXPLAIN ANALYZE: A Practical Guide to Query Plans</h3>
+            <h3 class="card-title">How to Read PostgreSQL EXPLAIN ANALYZE: Query Plans Explained</h3>
 
             
             <div class="card-desc">Learn to read PostgreSQL EXPLAIN ANALYZE output: cost vs actual time, rows and loops, BUFFERS, scan and join nodes, and how to find slow parts of a query.</div>
@@ -1150,7 +1203,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/postgresql-19-new-features-repack-upgrade/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/postgresql-19-2026.webp" alt="PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/postgresql-19-2026.webp" alt="PostgreSQL 19 for Developers: REPACK CONCURRENTLY and Upgrades" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1179,7 +1232,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/postgresql-19-new-features-repack-upgrade/" class="card-content-link">
-            <h3 class="card-title">PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas</h3>
+            <h3 class="card-title">PostgreSQL 19 for Developers: REPACK CONCURRENTLY and Upgrades</h3>
 
             
             <div class="card-desc">PostgreSQL 19 is out. A hands-on look at REPACK CONCURRENTLY, faster foreign keys, sequence replication, pg_plan_advice and upgrade gotchas.</div>
@@ -1214,7 +1267,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/postgresql-indexing-btree-gin-brin-hash/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/postgresql-indexing.webp" alt="PostgreSQL Indexing Strategies in 2026: B-tree vs GIN vs BRIN vs Hash" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/postgresql-indexing.webp" alt="PostgreSQL Indexing: B-tree vs GIN vs BRIN vs Hash" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1243,7 +1296,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/postgresql-indexing-btree-gin-brin-hash/" class="card-content-link">
-            <h3 class="card-title">PostgreSQL Indexing Strategies in 2026: B-tree vs GIN vs BRIN vs Hash</h3>
+            <h3 class="card-title">PostgreSQL Indexing: B-tree vs GIN vs BRIN vs Hash</h3>
 
             
             <div class="card-desc">A practical guide to PostgreSQL index types in 2026 — when to reach for B-tree, GIN, GiST, BRIN, or Hash, with real query examples and EXPLAIN ANALYZE output.</div>
@@ -1278,7 +1331,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/linux-on-apple-silicon-mac-aurora-vs-asahi/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/linux-on-apple-silicon-aurora-asahi.webp" alt="Linux on M1 to M6 Macs: Aurora Silicon vs Asahi Linux, and Which One to Install" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/linux-on-apple-silicon-aurora-asahi.webp" alt="Linux on M1 to M6 Macs: Aurora Silicon vs Asahi Linux" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1307,7 +1360,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/linux-on-apple-silicon-mac-aurora-vs-asahi/" class="card-content-link">
-            <h3 class="card-title">Linux on M1 to M6 Macs: Aurora Silicon vs Asahi Linux, and Which One to Install</h3>
+            <h3 class="card-title">Linux on M1 to M6 Macs: Aurora Silicon vs Asahi Linux</h3>
 
             
             <div class="card-desc">Aurora Silicon&#39;s beta brings native Linux to M1-M6 Macs and the MacBook Neo. See what works, what&#39;s broken, and whether to pick Aurora or Asahi Linux.</div>
@@ -1413,17 +1466,17 @@ function postCopyLink(btn) {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "inLanguage": "en-us",
-  "wordCount":  2731 ,
+  "wordCount":  1231 ,
   "keywords": "linux, postgresql, performance",
   "articleSection": "Linux",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://anooptube.in/blog/linux-kernel-7-postgresql-performance/"
   },
-  "headline": "Linux Kernel 7.0 Didn't Halve PostgreSQL Throughput — Here's What Actually Happened",
-  "description": "Linux Kernel 7.0 shipped a stable Rust implementation in April 2026, then a viral claim said it halved PostgreSQL throughput. Here's what the benchmarks actually show.",
+  "headline": "Did Linux 7.0 Halve PostgreSQL Throughput? What Really Happened",
+  "description": "Linux 7.0 cut one PostgreSQL benchmark to 0.51x. The cause was lazy preemption plus missing huge pages. Here is who is affected and the fix.",
   "datePublished": "2026-08-16T13:11:18\u002b05:30",
-  "dateModified": "2026-08-16T13:11:18\u002b05:30",
+  "dateModified": "2026-12-27T14:00:00\u002b05:30",
   "author": {
     "@type": "Person",
     "@id": "https://anooptube.in/#person",
@@ -1446,7 +1499,7 @@ function postCopyLink(btn) {
   },
   "image": {
     "@type": "ImageObject",
-    "url": "https://anooptube.in/thumbs/linux_kernal.webp",
+    "url": "https://anooptube.in/thumbs/linux-7-postgresql-huge-pages.webp",
     "width":  1536 ,
     "height":  1024 
   },

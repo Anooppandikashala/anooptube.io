@@ -8,7 +8,7 @@
     <language>en-us</language>
     <lastBuildDate>Sat, 26 Dec 2026 13:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/android/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects</title>
+      <title>Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide</title>
       <link>https://anooptube.in/blog/kotlin-2-5-0-new-features-android-upgrade/</link>
       <pubDate>Sat, 26 Dec 2026 13:00:00 +0530</pubDate>
       
@@ -18,7 +18,7 @@ error: running Kotlin compiler using JDK 11 will not be supported in future vers
     </item>
     
     <item>
-      <title>Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide</title>
+      <title>Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter</title>
       <link>https://anooptube.in/blog/flutter-agp-9-built-in-kotlin-migration-fix/</link>
       <pubDate>Sat, 26 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -29,7 +29,7 @@ Failed to apply plugin &amp;#39;org.jetbrains.kotlin.android&amp;#39;. &amp;gt; 
     </item>
     
     <item>
-      <title>Android WorkManager Tutorial in Kotlin: Background Tasks That Survive App Restarts</title>
+      <title>Android WorkManager Tutorial in Kotlin: Background Tasks</title>
       <link>https://anooptube.in/blog/android-workmanager-kotlin-tutorial/</link>
       <pubDate>Fri, 18 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -38,17 +38,17 @@ Failed to apply plugin &amp;#39;org.jetbrains.kotlin.android&amp;#39;. &amp;gt; 
     </item>
     
     <item>
-      <title>Android AppFunctions Tutorial: Expose Your App to On-Device AI Agents in Android 17</title>
+      <title>Android AppFunctions Tutorial: Expose Your App to AI Agents</title>
       <link>https://anooptube.in/blog/android-appfunctions-tutorial-ai-agents/</link>
       <pubDate>Tue, 08 Dec 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/android-appfunctions-tutorial-ai-agents/</guid>
-      <description>A few months ago I wrote about MCP, the Model Context Protocol , and how it lets AI agents call tools on servers. The obvious follow-up question for Android developers was: what&amp;rsquo;s the equivalent on a phone? How does an assistant like Gemini actually do something inside my app, instead of just opening it?
+      <description>A few months ago I wrote about MCP, the Model Context Protocol, and how it lets AI agents call tools on servers. The obvious follow-up question for Android developers was: what&amp;rsquo;s the equivalent on a phone? How does an assistant like Gemini actually do something inside my app, instead of just opening it?
 Android&amp;rsquo;s answer is AppFunctions. The docs describe apps that use it as behaving &amp;ldquo;like on-device MCP servers&amp;rdquo;: your app declares functions, the system indexes them, and authorised agents can discover and call them.</description>
     </item>
     
     <item>
-      <title>Android 16 in 2026: Predictive Back, Material 3 Expressive, and What&#39;s New for Developers</title>
+      <title>Android 16: Predictive Back and Material 3 Expressive</title>
       <link>https://anooptube.in/blog/android-16-predictive-back-material-3-expressive/</link>
       <pubDate>Thu, 26 Nov 2026 09:00:00 +0530</pubDate>
       
@@ -57,7 +57,7 @@ Android&amp;rsquo;s answer is AppFunctions. The docs describe apps that use it a
     </item>
     
     <item>
-      <title>Kotlin Coroutines and Structured Concurrency in 2026: A Deep Dive for Android Developers</title>
+      <title>Kotlin Coroutines and Structured Concurrency: A Deep Dive</title>
       <link>https://anooptube.in/blog/kotlin-coroutines-structured-concurrency/</link>
       <pubDate>Tue, 17 Nov 2026 09:45:00 +0530</pubDate>
       
@@ -66,7 +66,7 @@ Android&amp;rsquo;s answer is AppFunctions. The docs describe apps that use it a
     </item>
     
     <item>
-      <title>Kotlin Multiplatform in 2026: Sharing Code Between Android and iOS Without Compromise</title>
+      <title>Kotlin Multiplatform: Share Code Between Android and iOS</title>
       <link>https://anooptube.in/blog/kotlin-multiplatform-android-ios/</link>
       <pubDate>Wed, 19 Aug 2026 09:44:53 +0530</pubDate>
       
@@ -75,12 +75,13 @@ Android&amp;rsquo;s answer is AppFunctions. The docs describe apps that use it a
     </item>
     
     <item>
-      <title>Jetpack Compose Goes Compose-First in 2026: What Android Developers Need to Know</title>
+      <title>Android Is Now Compose-First: What Changes for You</title>
       <link>https://anooptube.in/blog/jetpack-compose-first-2026/</link>
       <pubDate>Mon, 17 Aug 2026 15:00:04 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/jetpack-compose-first-2026/</guid>
-      <description>I spent last week migrating a legacy RecyclerView screen to Compose, and about halfway through I realized I wasn&amp;rsquo;t doing it because I felt like it anymore — I was doing it because Google just told the entire Android ecosystem that Views is no longer where new work happens. That&amp;rsquo;s a bigger deal than another Compose point release, so I want to walk through what actually changed at I/O 2026, what&amp;rsquo;s new in Compose 1.</description>
+      <description>Short answer: Since May 2026, Google builds new Android UI features for Jetpack Compose only. Views are in maintenance mode: they still work and get critical fixes, but no new features. Write new screens in Compose, and convert old screens when you have another reason to change them.
+ Correction, December 27, 2026: The earlier version had Grid and Credential Manager code that used APIs which don&amp;rsquo;t exist, and performance numbers I can&amp;rsquo;t find a source for.</description>
     </item>
     
     <item>

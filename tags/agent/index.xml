@@ -8,17 +8,17 @@
     <language>en-us</language>
     <lastBuildDate>Tue, 08 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/agent/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Android AppFunctions Tutorial: Expose Your App to On-Device AI Agents in Android 17</title>
+      <title>Android AppFunctions Tutorial: Expose Your App to AI Agents</title>
       <link>https://anooptube.in/blog/android-appfunctions-tutorial-ai-agents/</link>
       <pubDate>Tue, 08 Dec 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/android-appfunctions-tutorial-ai-agents/</guid>
-      <description>A few months ago I wrote about MCP, the Model Context Protocol , and how it lets AI agents call tools on servers. The obvious follow-up question for Android developers was: what&amp;rsquo;s the equivalent on a phone? How does an assistant like Gemini actually do something inside my app, instead of just opening it?
+      <description>A few months ago I wrote about MCP, the Model Context Protocol, and how it lets AI agents call tools on servers. The obvious follow-up question for Android developers was: what&amp;rsquo;s the equivalent on a phone? How does an assistant like Gemini actually do something inside my app, instead of just opening it?
 Android&amp;rsquo;s answer is AppFunctions. The docs describe apps that use it as behaving &amp;ldquo;like on-device MCP servers&amp;rdquo;: your app declares functions, the system indexes them, and authorised agents can discover and call them.</description>
     </item>
     
     <item>
-      <title>5 Agentic AI Design Patterns Every Developer Should Know in 2026</title>
+      <title>5 Agentic AI Design Patterns Every Developer Should Know</title>
       <link>https://anooptube.in/blog/agentic-ai-design-patterns/</link>
       <pubDate>Mon, 17 Aug 2026 15:00:17 +0530</pubDate>
       
@@ -27,13 +27,13 @@ Android&amp;rsquo;s answer is AppFunctions. The docs describe apps that use it a
     </item>
     
     <item>
-      <title>Best AI Coding Assistants in 2026: Claude Code vs Cursor vs Kilo Code</title>
+      <title>Claude Code vs Cursor (Now Grok Build) vs Kilo Code</title>
       <link>https://anooptube.in/blog/best-ai-coding-assistants-2026/</link>
       <pubDate>Sun, 16 Aug 2026 13:11:18 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/best-ai-coding-assistants-2026/</guid>
-      <description>I&amp;rsquo;ve been rotating between three AI coding tools for the past few weeks, and every time someone asks me &amp;ldquo;which one should I use,&amp;rdquo; my answer starts with &amp;ldquo;depends what you&amp;rsquo;re actually trying to do&amp;rdquo; — because these three aren&amp;rsquo;t really competing for the same job anymore.
-That answer used to annoy people. They wanted a single winner. But after using all three on real projects — not demos, not toy repos, actual client work and my own side projects — I&amp;rsquo;ve come around to the idea that the &amp;ldquo;best AI coding assistant&amp;rdquo; question is the wrong question.</description>
+      <description>Short answer: Choose Claude Code if you want to hand over whole tasks and are happy with Claude models. Choose Grok Build, the new name for Cursor, if you want an AI-focused editor with models from several companies. Choose Kilo Code if you want open source, your own API keys or a local model.
+ Update, December 27, 2026: Cursor was renamed Grok Build on 30 November 2026, and its plans changed.</description>
     </item>
     
     <item>

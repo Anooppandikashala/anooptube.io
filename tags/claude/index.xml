@@ -8,12 +8,13 @@
     <language>en-us</language>
     <lastBuildDate>Sun, 29 Nov 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/claude/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Claude Opus 5 and Terminal AI Agents: What Changed for Coding in 2026</title>
+      <title>Claude Opus 5 for Coding: Price, Effort and Security Scans</title>
       <link>https://anooptube.in/blog/claude-opus-5-terminal-ai-agents/</link>
       <pubDate>Sun, 29 Nov 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/claude-opus-5-terminal-ai-agents/</guid>
-      <description>I&amp;rsquo;ve been running Claude Code as my daily driver for over a year, and this month was the first time I noticed the tool itself change my workflow rather than just get incrementally better at autocomplete. Opus 5 shipped at half the price of the previous flagship, Claude Code picked up a built-in security scanner, and the whole terminal-agent category quietly matured from &amp;ldquo;impressive demo&amp;rdquo; to &amp;ldquo;thing I trust with a real refactor.</description>
+      <description>Short answer: Claude Opus 5 came out on 24 July 2026 at $5 per million input tokens and $25 per million output tokens. That is half the price of Claude Fable 5 and the same as Opus 4.8. If you&amp;rsquo;re choosing today, look at Opus 5.6 first: it&amp;rsquo;s newer and costs less, at $4 and $20.
+ Correction, December 27, 2026: An earlier version of this post said Opus 5 halved the price of the model it replaced, and that GPT-5.</description>
     </item>
     
   </channel>

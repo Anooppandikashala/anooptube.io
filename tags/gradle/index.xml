@@ -8,7 +8,7 @@
     <language>en-us</language>
     <lastBuildDate>Sat, 26 Dec 2026 13:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/gradle/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects</title>
+      <title>Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide</title>
       <link>https://anooptube.in/blog/kotlin-2-5-0-new-features-android-upgrade/</link>
       <pubDate>Sat, 26 Dec 2026 13:00:00 +0530</pubDate>
       
@@ -18,7 +18,7 @@ error: running Kotlin compiler using JDK 11 will not be supported in future vers
     </item>
     
     <item>
-      <title>Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide</title>
+      <title>Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter</title>
       <link>https://anooptube.in/blog/flutter-agp-9-built-in-kotlin-migration-fix/</link>
       <pubDate>Sat, 26 Dec 2026 09:00:00 +0530</pubDate>
       

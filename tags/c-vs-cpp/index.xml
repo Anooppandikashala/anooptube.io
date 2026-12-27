@@ -13,7 +13,8 @@
       <pubDate>Mon, 26 Dec 2022 19:07:45 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/c-vs-cpp-differences/</guid>
-      <description>1. File Extension:  C - Files are saved with .c extension. C++ - Files are saved with .cpp extension.  2. Area of usage:  C - Embedded devices And system-level code. C++ - Gaming,networking and server-side applications.  3. Compatibility:  C - The C compiler isn’t able to execute the C++ code. C++ - C++ is a superset of C so C++ is able to run most C code.</description>
+      <description>C is a procedural language, while C++ grew out of C and adds classes, function overloading, templates, references, exceptions and namespaces. Most C code can be adapted to compile as C++, but C++ is not a strict superset of C.
+1. File Extension:  C - Files are saved with .c extension. C++ - Files are saved with .cpp extension.  2. Area of usage:  C - Embedded devices And system-level code.</description>
     </item>
     
   </channel>

@@ -6,9 +6,7 @@
     <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
 
     <link rel="icon" href="https://anooptube.in/favicon.svg">
-    <link rel="canonical" href="https://anooptube.in/blog/copyduo-android-clipboard-manager/" />
-
-    <title>I Built an Android App Because Android Kept Deleting My Clipboard | #anooptube</title>
+    <link rel="canonical" href="https://anooptube.in/blog/copyduo-android-clipboard-manager/" /><title>I Built an Android App Because Android Kept Deleting My Clipboard</title>
 
     <script>
      
@@ -275,7 +273,7 @@
                             <line x1="12" y1="6" x2="12" y2="19"/>
                             <line x1="21" y1="6" x2="21" y2="19"/>
                         </svg>
-                        928 words
+                        949 words
                     </span>
                     
                     <span class="flex items-center gap-1" id="post-view-count" style="display:none!important">
@@ -398,7 +396,7 @@
               
               <a href="https://anooptube.in/blog/jetpack-compose-first-2026/" class="series-nav-link">
                 <span class="series-nav-num">3</span>
-                <span class="series-nav-name">Jetpack Compose Goes Compose-First in 2026: What Android Developers Need to Know</span>
+                <span class="series-nav-name">Android Is Now Compose-First: What Changes for You</span>
               </a>
               
             </li>
@@ -408,7 +406,7 @@
               
               <a href="https://anooptube.in/blog/kotlin-multiplatform-android-ios/" class="series-nav-link">
                 <span class="series-nav-num">4</span>
-                <span class="series-nav-name">Kotlin Multiplatform in 2026: Sharing Code Between Android and iOS Without Compromise</span>
+                <span class="series-nav-name">Kotlin Multiplatform: Share Code Between Android and iOS</span>
               </a>
               
             </li>
@@ -418,7 +416,7 @@
               
               <a href="https://anooptube.in/blog/kotlin-coroutines-structured-concurrency/" class="series-nav-link">
                 <span class="series-nav-num">5</span>
-                <span class="series-nav-name">Kotlin Coroutines and Structured Concurrency in 2026: A Deep Dive for Android Developers</span>
+                <span class="series-nav-name">Kotlin Coroutines and Structured Concurrency: A Deep Dive</span>
               </a>
               
             </li>
@@ -428,7 +426,7 @@
               
               <a href="https://anooptube.in/blog/android-16-predictive-back-material-3-expressive/" class="series-nav-link">
                 <span class="series-nav-num">6</span>
-                <span class="series-nav-name">Android 16 in 2026: Predictive Back, Material 3 Expressive, and What&#39;s New for Developers</span>
+                <span class="series-nav-name">Android 16: Predictive Back and Material 3 Expressive</span>
               </a>
               
             </li>
@@ -438,7 +436,7 @@
               
               <a href="https://anooptube.in/blog/android-appfunctions-tutorial-ai-agents/" class="series-nav-link">
                 <span class="series-nav-num">7</span>
-                <span class="series-nav-name">Android AppFunctions Tutorial: Expose Your App to On-Device AI Agents in Android 17</span>
+                <span class="series-nav-name">Android AppFunctions Tutorial: Expose Your App to AI Agents</span>
               </a>
               
             </li>
@@ -448,7 +446,7 @@
               
               <a href="https://anooptube.in/blog/android-workmanager-kotlin-tutorial/" class="series-nav-link">
                 <span class="series-nav-num">8</span>
-                <span class="series-nav-name">Android WorkManager Tutorial in Kotlin: Background Tasks That Survive App Restarts</span>
+                <span class="series-nav-name">Android WorkManager Tutorial in Kotlin: Background Tasks</span>
               </a>
               
             </li>
@@ -458,7 +456,7 @@
               
               <a href="https://anooptube.in/blog/kotlin-2-5-0-new-features-android-upgrade/" class="series-nav-link">
                 <span class="series-nav-num">9</span>
-                <span class="series-nav-name">Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects</span>
+                <span class="series-nav-name">Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide</span>
               </a>
               
             </li>
@@ -519,8 +517,7 @@
                 <p>Here&rsquo;s something that has happened to all of us.</p>
 <p>You copy a link. Then you copy someone&rsquo;s phone number. You go to paste the link - and it&rsquo;s gone. Replaced by the phone number. Android only remembers the last thing you copied. That&rsquo;s it. One item. Always.</p>
 <p>I kept running into this. Copying a piece of text, copying something else on top of it, then needing the first thing back with no way to get it. I&rsquo;d go back to the original source, find it again, copy it again. Every time. It was a small annoyance, but it happened constantly.</p>
-<p>So I built <a href="https://anooppandikashala.github.io/copyduo.app/" target="_blank" rel="noopener">CopyDuo</a>
-.</p>
+<p>So I built <a href="https://anooppandikashala.github.io/copyduo.app/" target="_blank" rel="noopener">CopyDuo</a>.</p>
 <hr>
 <h2 id="what-copyduo-does">What CopyDuo Does</h2>
 <p>CopyDuo runs quietly in the background and saves everything you copy - up to 50 items. Whenever you need something you copied earlier, you open the app, find it in the list, and tap it to copy it back to your clipboard.</p>
@@ -540,7 +537,7 @@
 <p>This is actually a good privacy decision. You don&rsquo;t want random apps reading everything you copy in the background. But it created a real problem for a clipboard manager.</p>
 <p>I had to find another way.</p>
 <p><strong>The solution:</strong> a button in the notification panel.</p>
-<p><img src="https://anooppandikashala.github.io/copyduo.app/notification.jpeg" alt="Notification Panel"></p>
+<p><img src="https://anooppandikashala.github.io/copyduo.app/notification.jpeg" alt="Notification Panel"  loading="lazy" decoding="async"></p>
 <p>When CopyDuo is running, it shows a persistent notification. That notification has a <strong>&ldquo;SAVE TEXT&rdquo;</strong> button. When you tap it, the app briefly comes to the foreground, reads your current clipboard content, saves it, and steps back. It&rsquo;s a one-tap action that takes less than a second.</p>
 <p>It&rsquo;s not the invisible magic I originally wanted, but it works reliably on every Android version - including the latest ones - without any workarounds that could break with future updates.</p>
 <hr>
@@ -556,7 +553,7 @@
 <h2 id="another-way-to-save-the-text-selection-menu">Another Way to Save: the Text Selection Menu</h2>
 <p>While working around the Android 10+ clipboard restriction, I found another clean solution that fits even more naturally into how people actually use their phones.</p>
 <p>When you long-press any text in any app — a browser, a PDF reader, a messaging app — Android shows a floating toolbar with options like Copy, Cut, and Share. CopyDuo adds its own button to that menu: <strong>&ldquo;Save to CopyDuo&rdquo;</strong>.</p>
-<p><img src="https://anooppandikashala.github.io/copyduo.app/save_to_copyduo.webp" alt="Save to Copyduo"></p>
+<p><img src="https://anooppandikashala.github.io/copyduo.app/save_to_copyduo.webp" alt="Save to Copyduo"  loading="lazy" decoding="async"></p>
 <p>Select any text → tap Save to CopyDuo → it&rsquo;s in your history. No need to copy first. No need to open the notification. No steps in between.</p>
 <p>This works everywhere Android shows the text selection menu. Reading an article and want to save a quote? Select it, tap Save to CopyDuo. Found a useful command in a tutorial? Same flow.</p>
 <p>Between the notification button and the text selection action, CopyDuo covers every scenario — whether you&rsquo;re copy-pasting quickly or deliberately saving something you just read.</p>
@@ -568,11 +565,11 @@
 <hr>
 <h2 id="download-copyduo">Download CopyDuo</h2>
 <p>It&rsquo;s free on the Google Play Store.</p>
-<p><a href="https://play.google.com/store/apps/details?id=com.anoop.myprojects.copyduo" target="_blank" rel="noopener"> Get CopyDuo on Google Play </a>
-</p>
+<p><a href="https://play.google.com/store/apps/details?id=com.anoop.myprojects.copyduo" target="_blank" rel="noopener"> Get CopyDuo on Google Play </a></p>
 <p>Works on Android 8.0 and above. No account required. No subscription.</p>
 <hr>
 <p>If you&rsquo;ve ever lost something you copied, give it a try. It solves exactly one problem - but it solves it well.</p>
+<p><strong>Read next:</strong> <a href="/blog/ctunes-android-soundboard-keyboard/">I built a free Android soundboard that works with an External keyboard</a> · <a href="/blog/android-workmanager-kotlin-tutorial/">Android WorkManager Tutorial in Kotlin: Background Tasks</a></p>
 <div class="post-share-strip">
     <span class="post-share-label">Share</span>
 
@@ -754,14 +751,33 @@ function postCopyLink(btn) {
         <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
         <div class="recent-widget-line"></div>
     </div>
-    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+    <a href="/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/cpp26-contracts-gcc-16.webp" alt="C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify</div>
+            <div class="recent-post-title">C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 27, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Examples" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Examples</div>
             <div class="recent-post-date">
                 
   
@@ -776,11 +792,11 @@ function postCopyLink(btn) {
     <a href="/blog/run-qwen4-35b-a3b-locally-ollama-llama-cpp/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp</div>
+            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup</div>
             <div class="recent-post-date">
                 
   
@@ -795,11 +811,11 @@ function postCopyLink(btn) {
     <a href="/blog/python-3-15-frozendict-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Built-In Immutable Dict" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install</div>
+            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Built-In Immutable Dict</div>
             <div class="recent-post-date">
                 
   
@@ -814,30 +830,11 @@ function postCopyLink(btn) {
     <a href="/blog/kotlin-2-5-0-new-features-android-upgrade/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects</div>
-            <div class="recent-post-date">
-                
-  
-    Dec 26, 26
-  
-
-
-            </div>
-        </div>
-
-    </a>
-    <a href="/blog/flutter-agp-9-built-in-kotlin-migration-fix/" class="recent-post-item">
-
-        
-        <img class="recent-post-thumb" src="/thumbs/flutter-agp-9-built-in-kotlin.webp" alt="Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide" loading="lazy" />
-        
-
-        <div class="recent-post-info">
-            <div class="recent-post-title">Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide</div>
+            <div class="recent-post-title">Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide</div>
             <div class="recent-post-date">
                 
   
@@ -937,7 +934,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/kotlin-2-5-0-new-features-android-upgrade/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -966,7 +963,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/kotlin-2-5-0-new-features-android-upgrade/" class="card-content-link">
-            <h3 class="card-title">Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects</h3>
+            <h3 class="card-title">Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide</h3>
 
             
             <div class="card-desc">Kotlin 2.5.0 warns about ignored results, adds name-based destructuring and stops building on JDK 11. See tested examples and Android upgrade steps.</div>
@@ -1001,7 +998,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/android-workmanager-kotlin-tutorial/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/android-workmanager-kotlin-tutorial.webp" alt="Android WorkManager Tutorial in Kotlin: Background Tasks That Survive App Restarts" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/android-workmanager-kotlin-tutorial.webp" alt="Android WorkManager Tutorial in Kotlin: Background Tasks" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1030,10 +1027,10 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/android-workmanager-kotlin-tutorial/" class="card-content-link">
-            <h3 class="card-title">Android WorkManager Tutorial in Kotlin: Background Tasks That Survive App Restarts</h3>
+            <h3 class="card-title">Android WorkManager Tutorial in Kotlin: Background Tasks</h3>
 
             
-            <div class="card-desc">A practical WorkManager tutorial in Kotlin: CoroutineWorker, constraints, retries, periodic and unique work, chaining, progress, Hilt and testing, with examples.</div>
+            <div class="card-desc">A practical WorkManager tutorial in Kotlin: CoroutineWorker, constraints, retries, periodic and unique work, chaining, Hilt and testing.</div>
             
 
             <div class="card-footer">
@@ -1065,7 +1062,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/android-appfunctions-tutorial-ai-agents/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/android-appfunctions-2026.webp" alt="Android AppFunctions Tutorial: Expose Your App to On-Device AI Agents in Android 17" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/android-appfunctions-2026.webp" alt="Android AppFunctions Tutorial: Expose Your App to AI Agents" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1094,7 +1091,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/android-appfunctions-tutorial-ai-agents/" class="card-content-link">
-            <h3 class="card-title">Android AppFunctions Tutorial: Expose Your App to On-Device AI Agents in Android 17</h3>
+            <h3 class="card-title">Android AppFunctions Tutorial: Expose Your App to AI Agents</h3>
 
             
             <div class="card-desc">Android AppFunctions let AI agents like Gemini call your app&#39;s features. A Kotlin tutorial: setup, @AppFunctionDeclaration, manifest and testing.</div>
@@ -1129,7 +1126,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/android-16-predictive-back-material-3-expressive/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/android-16.webp" alt="Android 16 in 2026: Predictive Back, Material 3 Expressive, and What&#39;s New for Developers" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/android-16.webp" alt="Android 16: Predictive Back and Material 3 Expressive" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1158,7 +1155,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/android-16-predictive-back-material-3-expressive/" class="card-content-link">
-            <h3 class="card-title">Android 16 in 2026: Predictive Back, Material 3 Expressive, and What&#39;s New for Developers</h3>
+            <h3 class="card-title">Android 16: Predictive Back and Material 3 Expressive</h3>
 
             
             <div class="card-desc">Android 16 brings predictive back navigation to every app, Material 3 Expressive theming, and stricter target SDK rules. Here&#39;s what changes for developers.</div>
@@ -1193,7 +1190,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/kotlin-coroutines-structured-concurrency/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/kotlin-coroutines.webp" alt="Kotlin Coroutines and Structured Concurrency in 2026: A Deep Dive for Android Developers" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/kotlin-coroutines.webp" alt="Kotlin Coroutines and Structured Concurrency: A Deep Dive" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1222,10 +1219,10 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/kotlin-coroutines-structured-concurrency/" class="card-content-link">
-            <h3 class="card-title">Kotlin Coroutines and Structured Concurrency in 2026: A Deep Dive for Android Developers</h3>
+            <h3 class="card-title">Kotlin Coroutines and Structured Concurrency: A Deep Dive</h3>
 
             
-            <div class="card-desc">A practical 2026 guide to Kotlin coroutines and structured concurrency — suspend functions, Flow, dispatchers, and the pitfalls that still trip up Android developers.</div>
+            <div class="card-desc">A practical guide to Kotlin coroutines and structured concurrency: suspend functions, Flow, dispatchers and common Android pitfalls.</div>
             
 
             <div class="card-footer">
@@ -1257,7 +1254,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/kotlin-multiplatform-android-ios/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/kotlin-multiplatform.webp" alt="Kotlin Multiplatform in 2026: Sharing Code Between Android and iOS Without Compromise" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/kotlin-multiplatform.webp" alt="Kotlin Multiplatform: Share Code Between Android and iOS" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1286,7 +1283,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/kotlin-multiplatform-android-ios/" class="card-content-link">
-            <h3 class="card-title">Kotlin Multiplatform in 2026: Sharing Code Between Android and iOS Without Compromise</h3>
+            <h3 class="card-title">Kotlin Multiplatform: Share Code Between Android and iOS</h3>
 
             
             <div class="card-desc">Kotlin Multiplatform in 2026 lets you share business logic between Android and iOS while keeping native UI or going fully shared with Compose Multiplatform.</div>
@@ -1328,7 +1325,7 @@ function postCopyLink(btn) {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "inLanguage": "en-us",
-  "wordCount":  928 ,
+  "wordCount":  949 ,
   "keywords": "android, productivity, invoice",
   "articleSection": "Android",
   "mainEntityOfPage": {

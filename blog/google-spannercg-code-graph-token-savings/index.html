@@ -6,9 +6,7 @@
     <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
 
     <link rel="icon" href="https://anooptube.in/favicon.svg">
-    <link rel="canonical" href="https://anooptube.in/blog/google-spannercg-code-graph-token-savings/" />
-
-    <title>SpannerCG: Does Google&#39;s Code Graph Really Cut Claude Code and Codex Tokens by 50%? | #anooptube</title>
+    <link rel="canonical" href="https://anooptube.in/blog/google-spannercg-code-graph-token-savings/" /><title>SpannerCG: Does It Really Cut Claude Code Tokens by 50%?</title>
 
     <script>
      
@@ -25,7 +23,7 @@
     
     
 
-    <meta property="og:title" content="SpannerCG: Does Google&#39;s Code Graph Really Cut Claude Code and Codex Tokens by 50%?" />
+    <meta property="og:title" content="SpannerCG: Does It Really Cut Claude Code Tokens by 50%?" />
 <meta property="og:description" content="Google says SpannerCG cuts AI coding agent tokens by up to 50%. An independent test found the opposite on most tasks. Setup, numbers and who needs it." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://anooptube.in/blog/google-spannercg-code-graph-token-savings/" /><meta property="article:section" content="blog" />
@@ -41,9 +39,9 @@
     <meta property="og:image" content="https://anooptube.in/thumbs/google-spannercg-code-graph.webp" />
     <meta property="og:image:width" content="1536" />
     <meta property="og:image:height" content="1024" />
-    <meta property="og:image:alt" content="SpannerCG: Does Google&#39;s Code Graph Really Cut Claude Code and Codex Tokens by 50%?" />
+    <meta property="og:image:alt" content="SpannerCG: Does It Really Cut Claude Code Tokens by 50%?" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="SpannerCG: Does Google&#39;s Code Graph Really Cut Claude Code and Codex Tokens by 50%?" />
+    <meta name="twitter:title" content="SpannerCG: Does It Really Cut Claude Code Tokens by 50%?" />
     <meta name="twitter:description" content="Google says SpannerCG cuts AI coding agent tokens by up to 50%. An independent test found the opposite on most tasks. Setup, numbers and who needs it." />
     <meta name="twitter:image" content="https://anooptube.in/thumbs/google-spannercg-code-graph.webp" />
     <link rel="preload" as="image" href="/thumbs/google-spannercg-code-graph.webp" fetchpriority="high" />
@@ -197,7 +195,7 @@
     
     
     <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
-    <span class="post-breadcrumbs-current" title="SpannerCG: Does Google&#39;s Code Graph Really Cut Claude Code and Codex Tokens by 50%?">SpannerCG: Does Google&#39;s Code Graph Really Cut Claude Code and Codex Tokens by 50%?</span>
+    <span class="post-breadcrumbs-current" title="SpannerCG: Does It Really Cut Claude Code Tokens by 50%?">SpannerCG: Does It Really Cut Claude Code Tokens by 50%?</span>
 </nav>
 
 <script type="application/ld+json">
@@ -220,14 +218,14 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "SpannerCG: Does Google's Code Graph Really Cut Claude Code and Codex Tokens by 50%?",
+      "name": "SpannerCG: Does It Really Cut Claude Code Tokens by 50%?",
       "item": "https://anooptube.in/blog/google-spannercg-code-graph-token-savings/"
     }
     
   ]
 }
 </script>
-<h1 class="post-title">SpannerCG: Does Google&#39;s Code Graph Really Cut Claude Code and Codex Tokens by 50%?</h1>
+<h1 class="post-title">SpannerCG: Does It Really Cut Claude Code Tokens by 50%?</h1>
                 <p class="post-lead">Google says SpannerCG cuts AI coding agent tokens by up to 50%. An independent test found the opposite on most tasks. Setup, numbers and who needs it.</p>
                 
                 <div class="post-meta-strip">
@@ -296,7 +294,7 @@
                 
                 
                 <figure class="post-hero">
-                    <img src="/thumbs/google-spannercg-code-graph.webp" alt="SpannerCG: Does Google&#39;s Code Graph Really Cut Claude Code and Codex Tokens by 50%?" fetchpriority="high" decoding="async" width="1536" height="1024" />
+                    <img src="/thumbs/google-spannercg-code-graph.webp" alt="SpannerCG: Does It Really Cut Claude Code Tokens by 50%?" fetchpriority="high" decoding="async" width="1536" height="1024" />
                 </figure>
                 
                 <div id="ad-post-top" class="ad-container"></div>
@@ -364,8 +362,7 @@
 <p>So who&rsquo;s right? Possibly both, and the reason is worth understanding before you install yet another MCP server. In this post I&rsquo;ll cover how SpannerCG works, how to set it up, what the numbers say and who should actually use it. I haven&rsquo;t benchmarked it myself. The figures below come from the sources linked at the end.</p>
 <h2 id="what-is-spannercg">What Is SpannerCG?</h2>
 <p>When you ask a coding agent &ldquo;what happens when an order is cancelled?&rdquo;, it usually does what you would do: <code>grep</code>, open a file, <code>grep</code> again, open three more files. Every file it reads costs tokens, and it carries them along for the rest of the conversation.</p>
-<p>SpannerCG does that exploration in advance. It parses your repository and stores a <strong>code graph</strong>: which functions exist, who calls them and what depends on what. The agent then asks one question through <a href="/blog/what-is-mcp-model-context-protocol/">MCP</a>
- and gets back the relevant source, the call paths and the dependents.</p>
+<p>SpannerCG does that exploration in advance. It parses your repository and stores a <strong>code graph</strong>: which functions exist, who calls them and what depends on what. The agent then asks one question through <a href="/blog/what-is-mcp-model-context-protocol/">MCP</a> and gets back the relevant source, the call paths and the dependents.</p>
 <p>The basics:</p>
 <ul>
 <li><strong>Licence:</strong> MIT, and it&rsquo;s derived from an earlier open-source project called CodeGraph</li>
@@ -375,7 +372,7 @@
 <li><strong>Languages:</strong> more than 30, including Python, TypeScript, Go, Rust, Java, Kotlin, C++ and Dart</li>
 </ul>
 <p>The &ldquo;Spanner&rdquo; part is what makes it different from most code graph tools. The idea is that a platform team indexes the code <strong>once</strong> in CI, and every engineer&rsquo;s agent then queries the same shared graph.</p>
-<p><picture><source srcset="/blogs-images/code-graph-vs-grep-agents.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/code-graph-vs-grep-agents.jpg" alt="Code graph vs grep for AI coding agents: repeated file searches compared with a single SpannerCG MCP query that returns source, call paths and dependents"></picture></p>
+<p><picture><source srcset="/blogs-images/code-graph-vs-grep-agents.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/code-graph-vs-grep-agents.jpg" alt="Code graph vs grep for AI coding agents: repeated file searches compared with a single SpannerCG MCP query that returns source, call paths and dependents"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
 <h2 id="does-spannercg-really-save-50-of-tokens">Does SpannerCG Really Save 50% of Tokens?</h2>
 <p>Here&rsquo;s Google&rsquo;s claim in full: &ldquo;Based on benchmarks with large multi-file repositories, SpannerCG allows AI coding agents to use up to 50% fewer tokens and make up to 65% fewer tool calls.&rdquo;</p>
 <p>Notice &ldquo;up to&rdquo;, and &ldquo;large multi-file repositories&rdquo;. Google calls these internal A/B tests on open-source repositories, but doesn&rsquo;t name the repositories, the tasks or the models. It also says that savings varied with the code structure, language, reasoning effort and agent.</p>
@@ -439,7 +436,7 @@
 <li><strong>&ldquo;Fix this bug in this function&rdquo;</strong> needs one or two files. Plain search is already cheap.</li>
 </ul>
 <p>Look at the cost column too. The Django admin trace used slightly <em>more</em> tokens but cost <em>less</em>, because cached input is much cheaper than new input. If you compare tools, <strong>compare dollars, not tokens</strong>.</p>
-<p><picture><source srcset="/blogs-images/spannercg-token-benchmark-results.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/spannercg-token-benchmark-results.jpg" alt="SpannerCG independent benchmark results by task showing token change compared with plain search across Excalidraw, Django and Click"></picture></p>
+<p><picture><source srcset="/blogs-images/spannercg-token-benchmark-results.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/spannercg-token-benchmark-results.jpg" alt="SpannerCG independent benchmark results by task showing token change compared with plain search across Excalidraw, Django and Click"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
 <h2 id="the-stale-code-problem-you-should-know-about">The Stale Code Problem You Should Know About</h2>
 <p>For me, this is the most important finding in Nardit&rsquo;s article, and it has nothing to do with cost.</p>
 <p>He edited a function locally without committing, then asked the agent about it. The graph had been indexed with the <code>--store-source</code> option, which keeps a copy of the source text in the database. The tool returned the <strong>old</strong> code without any warning. Five of the six runs relied on that answer, and all five were wrong.</p>
@@ -528,12 +525,9 @@ codex plugin add spannercg@spannercg
 <p>What do you do to keep your agent&rsquo;s token bill under control? Have you tried a code graph? <strong>Share your numbers in the comments</strong>, especially if they disagree with these.</p>
 <h2 id="further-reading">Further Reading</h2>
 <ul>
-<li><a href="https://github.com/cloudspannerecosystem/spannercg" target="_blank" rel="noopener">SpannerCG on GitHub</a>
-</li>
-<li><a href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner" target="_blank" rel="noopener">Google Cloud: Cut AI coding agent token costs with code graphs on Spanner</a>
-</li>
-<li><a href="https://max.nardit.com/articles/spannercg-code-graph-claude-code-token-test" target="_blank" rel="noopener">Max Nardit: SpannerCG token test with Claude Code</a>
-</li>
+<li><a href="https://github.com/cloudspannerecosystem/spannercg" target="_blank" rel="noopener">SpannerCG on GitHub</a></li>
+<li><a href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner" target="_blank" rel="noopener">Google Cloud: Cut AI coding agent token costs with code graphs on Spanner</a></li>
+<li><a href="https://max.nardit.com/articles/spannercg-code-graph-claude-code-token-test" target="_blank" rel="noopener">Max Nardit: SpannerCG token test with Claude Code</a></li>
 </ul>
 <div class="post-share-strip">
     <span class="post-share-label">Share</span>
@@ -549,7 +543,7 @@ codex plugin add spannercg@spannercg
     </button>
 
     
-    <a href="https://twitter.com/intent/tweet?text=SpannerCG%3A&#43;Does&#43;Google%27s&#43;Code&#43;Graph&#43;Really&#43;Cut&#43;Claude&#43;Code&#43;and&#43;Codex&#43;Tokens&#43;by&#43;50%25%3F&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fgoogle-spannercg-code-graph-token-savings%2F"
+    <a href="https://twitter.com/intent/tweet?text=SpannerCG%3A&#43;Does&#43;It&#43;Really&#43;Cut&#43;Claude&#43;Code&#43;Tokens&#43;by&#43;50%25%3F&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fgoogle-spannercg-code-graph-token-savings%2F"
        target="_blank" rel="noopener" class="post-share-btn" title="Share on X / Twitter">
         <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
@@ -647,14 +641,33 @@ function postCopyLink(btn) {
         <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
         <div class="recent-widget-line"></div>
     </div>
-    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+    <a href="/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/cpp26-contracts-gcc-16.webp" alt="C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify</div>
+            <div class="recent-post-title">C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 27, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Examples" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Examples</div>
             <div class="recent-post-date">
                 
   
@@ -669,11 +682,11 @@ function postCopyLink(btn) {
     <a href="/blog/run-qwen4-35b-a3b-locally-ollama-llama-cpp/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp</div>
+            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup</div>
             <div class="recent-post-date">
                 
   
@@ -688,11 +701,11 @@ function postCopyLink(btn) {
     <a href="/blog/python-3-15-frozendict-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Built-In Immutable Dict" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install</div>
+            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Built-In Immutable Dict</div>
             <div class="recent-post-date">
                 
   
@@ -707,30 +720,11 @@ function postCopyLink(btn) {
     <a href="/blog/kotlin-2-5-0-new-features-android-upgrade/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects</div>
-            <div class="recent-post-date">
-                
-  
-    Dec 26, 26
-  
-
-
-            </div>
-        </div>
-
-    </a>
-    <a href="/blog/flutter-agp-9-built-in-kotlin-migration-fix/" class="recent-post-item">
-
-        
-        <img class="recent-post-thumb" src="/thumbs/flutter-agp-9-built-in-kotlin.webp" alt="Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide" loading="lazy" />
-        
-
-        <div class="recent-post-info">
-            <div class="recent-post-title">Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide</div>
+            <div class="recent-post-title">Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide</div>
             <div class="recent-post-date">
                 
   
@@ -830,7 +824,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/claude-code-hooks-tutorial-examples/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Examples" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -859,7 +853,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/claude-code-hooks-tutorial-examples/" class="card-content-link">
-            <h3 class="card-title">Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify</h3>
+            <h3 class="card-title">Claude Code Hooks Tutorial: 5 Copy-Paste Examples</h3>
 
             
             <div class="card-desc">Learn Claude Code hooks with 5 ready examples: desktop alerts, auto-format, blocking rm -rf, protecting .env files and keeping context after compaction.</div>
@@ -894,7 +888,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/malicious-ai-agent-skills-how-to-vet/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/fake-ai-agent-skills-malware.webp" alt="Fake AI Agent Skills Are Spreading Malware: How to Vet a Skill Before You Install It" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/fake-ai-agent-skills-malware.webp" alt="Fake AI Agent Skills Spread Malware: How to Vet a Skill" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -923,7 +917,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/malicious-ai-agent-skills-how-to-vet/" class="card-content-link">
-            <h3 class="card-title">Fake AI Agent Skills Are Spreading Malware: How to Vet a Skill Before You Install It</h3>
+            <h3 class="card-title">Fake AI Agent Skills Spread Malware: How to Vet a Skill</h3>
 
             
             <div class="card-desc">Thousands of fake skills on skills.sh told Claude Code, Cursor and Codex to run a Windows stealer. Check your machine and vet skills safely in 6 steps.</div>
@@ -958,7 +952,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/semantic-versioning-dead-semver-vs-calver/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/semver-vs-calver-datever.webp" alt="Is Semantic Versioning Dead? SemVer vs CalVer vs DateVer in the Age of AI" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/semver-vs-calver-datever.webp" alt="Is Semantic Versioning Dead? SemVer vs CalVer vs DateVer" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -987,7 +981,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/semantic-versioning-dead-semver-vs-calver/" class="card-content-link">
-            <h3 class="card-title">Is Semantic Versioning Dead? SemVer vs CalVer vs DateVer in the Age of AI</h3>
+            <h3 class="card-title">Is Semantic Versioning Dead? SemVer vs CalVer vs DateVer</h3>
 
             
             <div class="card-desc">A Nokogiri maintainer says Semantic Versioning is dead and is moving to date versions. SemVer vs CalVer vs DateVer: the arguments, trade-offs and tools.</div>
@@ -1022,7 +1016,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/run-muse-glimmer-1-5-locally/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/muse-glimmer-1-5-local.webp" alt="How to Run Muse Glimmer 1.5 Locally: Meta&#39;s 30B Open Model on One GPU" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/muse-glimmer-1-5-local.webp" alt="How to Run Muse Glimmer 1.5 Locally: Meta&#39;s 30B Model on One GPU" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1051,7 +1045,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/run-muse-glimmer-1-5-locally/" class="card-content-link">
-            <h3 class="card-title">How to Run Muse Glimmer 1.5 Locally: Meta&#39;s 30B Open Model on One GPU</h3>
+            <h3 class="card-title">How to Run Muse Glimmer 1.5 Locally: Meta&#39;s 30B Model on One GPU</h3>
 
             
             <div class="card-desc">Run Meta&#39;s Muse Glimmer 1.5 locally: hardware and VRAM needs, INT4 vs NVFP4, muse-inference, vLLM and SGLang setup, and what changed from 1.0.</div>
@@ -1086,7 +1080,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/rattle-programming-language-anthropic/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/rattle-programming-language.webp" alt="Rattle Programming Language: Anthropic&#39;s Rust-Like Language That Proves Code Down to x86" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/rattle-programming-language.webp" alt="Rattle: Anthropic&#39;s Rust-Like Language That Proves Code to x86" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1115,7 +1109,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/rattle-programming-language-anthropic/" class="card-content-link">
-            <h3 class="card-title">Rattle Programming Language: Anthropic&#39;s Rust-Like Language That Proves Code Down to x86</h3>
+            <h3 class="card-title">Rattle: Anthropic&#39;s Rust-Like Language That Proves Code to x86</h3>
 
             
             <div class="card-desc">What is Rattle, Anthropic&#39;s new Rust-like, dependently typed language? Contracts, AnTT proofs, the verified x86 backend, setup steps and caveats.</div>
@@ -1150,7 +1144,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/run-gemma-4-locally/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/gemma-4-local-2026.webp" alt="Running Gemma 4 Locally: Open-Source AI On Your Own Hardware in 2026" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/gemma-4-local-2026.webp" alt="How to Run Gemma 4 Locally: Hardware, Model Sizes and Ollama" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1179,10 +1173,10 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/run-gemma-4-locally/" class="card-content-link">
-            <h3 class="card-title">Running Gemma 4 Locally: Open-Source AI On Your Own Hardware in 2026</h3>
+            <h3 class="card-title">How to Run Gemma 4 Locally: Hardware, Model Sizes and Ollama</h3>
 
             
-            <div class="card-desc">A practical guide to running Google&#39;s Gemma 4 locally in 2026 — hardware requirements, setup with Ollama, picking the right model size, and when local AI beats an API.</div>
+            <div class="card-desc">Run Google&#39;s Gemma 4 locally with Ollama: real model sizes from E2B to 31B, how much memory you need, setup commands, and when an API wins.</div>
             
 
             <div class="card-footer">
@@ -1194,7 +1188,7 @@ function postCopyLink(btn) {
                             <circle cx="12" cy="12" r="9"/>
                             <polyline points="12 7 12 12 15 15"/>
                         </svg>
-                        7 min read
+                        8 min read
                     </span>
                 </span>
                 <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -1228,7 +1222,7 @@ function postCopyLink(btn) {
     "@type": "WebPage",
     "@id": "https://anooptube.in/blog/google-spannercg-code-graph-token-savings/"
   },
-  "headline": "SpannerCG: Does Google's Code Graph Really Cut Claude Code and Codex Tokens by 50%?",
+  "headline": "SpannerCG: Does It Really Cut Claude Code Tokens by 50%?",
   "description": "Google says SpannerCG cuts AI coding agent tokens by up to 50%. An independent test found the opposite on most tasks. Setup, numbers and who needs it.",
   "datePublished": "2026-12-25T17:00:00\u002b05:30",
   "dateModified": "2026-12-25T17:00:00\u002b05:30",

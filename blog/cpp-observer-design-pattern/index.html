@@ -6,15 +6,13 @@
     <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
 
     <link rel="icon" href="https://anooptube.in/favicon.svg">
-    <link rel="canonical" href="https://anooptube.in/blog/cpp-observer-design-pattern/" />
-
-    <title>Observer Design Pattern in C&#43;&#43; | #anooptube</title>
+    <link rel="canonical" href="https://anooptube.in/blog/cpp-observer-design-pattern/" /><title>Observer Design Pattern in C&#43;&#43;</title>
 
     <script>
      
     try { if (localStorage.getItem('darkmode') !== 'light') document.documentElement.classList.add('dark'); }
     catch (e) { document.documentElement.classList.add('dark'); }
-    </script><meta name="description" content="Observer Design Pattern in C&#43;&#43; Explained with Examples" />
+    </script><meta name="description" content="Learn the Observer design pattern in C&#43;&#43;: how a subject notifies its observers when its state changes, with a complete code example." />
     <meta name="keywords" content="C&#43;&#43; observer pattern, design patterns in C&#43;&#43;, behavioral design pattern, observer design pattern tutorial, observer pattern example C&#43;&#43;, C&#43;&#43; weak_ptr observer, RAII signal slot C&#43;&#43;, thread safe observer pattern, publish subscribe C&#43;&#43;" />
     <meta name="author" content="ANOOP P" /><link rel="stylesheet" href="https://anooptube.in/css/styles.min.cbd5e7222b04ee6ec4b2adf221d658e42b8448faaeb693a28763b13501115360.css" integrity="sha256-y9XnIisE7m7Esq3yIdZY5CuESPqutpOih2OxNQERU2A=" />
     
@@ -26,7 +24,7 @@
     
 
     <meta property="og:title" content="Observer Design Pattern in C&#43;&#43;" />
-<meta property="og:description" content="Observer Design Pattern in C&#43;&#43; Explained with Examples" />
+<meta property="og:description" content="Learn the Observer design pattern in C&#43;&#43;: how a subject notifies its observers when its state changes, with a complete code example." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://anooptube.in/blog/cpp-observer-design-pattern/" /><meta property="article:section" content="blog" />
 <meta property="article:published_time" content="2025-08-29T09:35:43+05:30" />
@@ -44,7 +42,7 @@
     <meta property="og:image:alt" content="Observer Design Pattern in C&#43;&#43;" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Observer Design Pattern in C&#43;&#43;" />
-    <meta name="twitter:description" content="Observer Design Pattern in C&#43;&#43; Explained with Examples" />
+    <meta name="twitter:description" content="Learn the Observer design pattern in C&#43;&#43;: how a subject notifies its observers when its state changes, with a complete code example." />
     <meta name="twitter:image" content="https://anooptube.in/thumbs/observer_design_pattern.webp" />
     <link rel="preload" as="image" href="/thumbs/observer_design_pattern.webp" fetchpriority="high" />
 
@@ -237,7 +235,7 @@
 }
 </script>
 <h1 class="post-title">Observer Design Pattern in C&#43;&#43;</h1>
-                <p class="post-lead">Observer Design Pattern in C&#43;&#43; Explained with Examples</p>
+                <p class="post-lead">Learn the Observer design pattern in C&#43;&#43;: how a subject notifies its observers when its state changes, with a complete code example.</p>
                 
                 <div class="post-meta-strip">
                     
@@ -275,7 +273,7 @@
                             <line x1="12" y1="6" x2="12" y2="19"/>
                             <line x1="21" y1="6" x2="21" y2="19"/>
                         </svg>
-                        1035 words
+                        1051 words
                     </span>
                     
                     <span class="flex items-center gap-1" id="post-view-count" style="display:none!important">
@@ -343,6 +341,10 @@
         
       
     
+      
+    
+      
+    
 
     <div class="series-nav" role="navigation" aria-label="Series navigation">
       
@@ -355,7 +357,7 @@
             </svg>
             <span class="series-nav-title">Design Patterns</span>
           </span>
-          <span class="series-nav-badge">3 / 3</span>
+          <span class="series-nav-badge">3 / 5</span>
         </summary>
 
         <ol class="series-nav-list">
@@ -388,6 +390,26 @@
                 <span class="series-nav-name">Observer Design Pattern in C&#43;&#43;</span>
                 <span class="series-nav-here">← here</span>
               </span>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/hexagonal-architecture-ports-adapters/" class="series-nav-link">
+                <span class="series-nav-num">4</span>
+                <span class="series-nav-name">Hexagonal Architecture in Python: Ports and Adapters</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp-strategy-design-pattern/" class="series-nav-link">
+                <span class="series-nav-num">5</span>
+                <span class="series-nav-name">Strategy Design Pattern in C&#43;&#43;: Classic, std::function, Templates</span>
+              </a>
               
             </li>
           
@@ -514,7 +536,7 @@
 </ul>
 </li>
 </ol>
-<p><picture><source srcset="/blogs-images/observer-uml.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/observer-uml.jpg" alt="adapter"></picture></p>
+<p><picture><source srcset="/blogs-images/observer-uml.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/observer-uml.jpg" alt="adapter"  width="2109" height="1308" loading="lazy" decoding="async"></picture></p>
 <h3 id="basic-c-implementation">Basic C++ Implementation</h3>
 <p>Here’s a safe implementation using <code>weak_ptr</code> to avoid memory leaks and dangling pointers:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp"><span style="color:#ff79c6">#include</span> <span style="color:#ff79c6">&lt;iostream&gt;</span><span style="color:#ff79c6">
@@ -857,7 +879,8 @@
 
     youtuber.uploadAndPublishVideo(<span style="color:#f1fa8c">&#34;Observer Pattern Explained in C++&#34;</span>);
 }
-</code></pre></div><div class="post-share-strip">
+</code></pre></div><p><strong>Read next:</strong> <a href="/blog/cpp-strategy-design-pattern/">Strategy Design Pattern in C++: Classic, std::function, Templates</a> · <a href="/blog/cpp-adapter-design-pattern/">Adapter Design Pattern in C++</a></p>
+<div class="post-share-strip">
     <span class="post-share-label">Share</span>
 
     
@@ -932,6 +955,18 @@ function postCopyLink(btn) {
             
             
         
+            
+                
+            
+            
+            
+        
+            
+                
+            
+            
+            
+        
 
         
         <div class="post-nav">
@@ -951,6 +986,19 @@ function postCopyLink(btn) {
             </a>
             
 
+            
+            <a href="/blog/hexagonal-architecture-ports-adapters/" class="post-nav-link post-nav-next">
+                <span class="post-nav-label">
+                    Next
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </span>
+                <span class="post-nav-playlist">Design Patterns</span>
+                <span class="post-nav-title">Hexagonal Architecture in Python: Ports and Adapters</span>
+            </a>
             
 
         </div>
@@ -999,14 +1047,33 @@ function postCopyLink(btn) {
         <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
         <div class="recent-widget-line"></div>
     </div>
-    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+    <a href="/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/cpp26-contracts-gcc-16.webp" alt="C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify</div>
+            <div class="recent-post-title">C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 27, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Examples" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Examples</div>
             <div class="recent-post-date">
                 
   
@@ -1021,11 +1088,11 @@ function postCopyLink(btn) {
     <a href="/blog/run-qwen4-35b-a3b-locally-ollama-llama-cpp/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp</div>
+            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup</div>
             <div class="recent-post-date">
                 
   
@@ -1040,11 +1107,11 @@ function postCopyLink(btn) {
     <a href="/blog/python-3-15-frozendict-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Built-In Immutable Dict" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install</div>
+            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Built-In Immutable Dict</div>
             <div class="recent-post-date">
                 
   
@@ -1059,30 +1126,11 @@ function postCopyLink(btn) {
     <a href="/blog/kotlin-2-5-0-new-features-android-upgrade/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects</div>
-            <div class="recent-post-date">
-                
-  
-    Dec 26, 26
-  
-
-
-            </div>
-        </div>
-
-    </a>
-    <a href="/blog/flutter-agp-9-built-in-kotlin-migration-fix/" class="recent-post-item">
-
-        
-        <img class="recent-post-thumb" src="/thumbs/flutter-agp-9-built-in-kotlin.webp" alt="Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide" loading="lazy" />
-        
-
-        <div class="recent-post-info">
-            <div class="recent-post-title">Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide</div>
+            <div class="recent-post-title">Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide</div>
             <div class="recent-post-date">
                 
   
@@ -1214,7 +1262,7 @@ function postCopyLink(btn) {
             <h3 class="card-title">Adapter Design Pattern in C&#43;&#43;</h3>
 
             
-            <div class="card-desc">Adapter Design Pattern in C&#43;&#43; with Media Player Example</div>
+            <div class="card-desc">Learn the Adapter design pattern in C&#43;&#43;: connect two incompatible interfaces without rewriting them, using a media player example.</div>
             
 
             <div class="card-footer">
@@ -1278,7 +1326,7 @@ function postCopyLink(btn) {
             <h3 class="card-title">Prototype Design Pattern in C&#43;&#43;</h3>
 
             
-            <div class="card-desc">Prototype Design Pattern in C&#43;&#43;: A Complete Guide with Examples</div>
+            <div class="card-desc">Learn the Prototype design pattern in C&#43;&#43;: create new objects by cloning existing ones, with a complete document-cloning code example.</div>
             
 
             <div class="card-footer">
@@ -1310,7 +1358,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/cpp-strategy-design-pattern/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/cpp-strategy-design-pattern.webp" alt="Strategy Design Pattern in C&#43;&#43;: Classic, std::function and Template Versions" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/cpp-strategy-design-pattern.webp" alt="Strategy Design Pattern in C&#43;&#43;: Classic, std::function, Templates" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1339,7 +1387,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/cpp-strategy-design-pattern/" class="card-content-link">
-            <h3 class="card-title">Strategy Design Pattern in C&#43;&#43;: Classic, std::function and Template Versions</h3>
+            <h3 class="card-title">Strategy Design Pattern in C&#43;&#43;: Classic, std::function, Templates</h3>
 
             
             <div class="card-desc">Learn the Strategy design pattern in C&#43;&#43; with examples: classic virtual interface, std::function and lambdas, policy templates with concepts, and std::variant.</div>
@@ -1374,7 +1422,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/cpp-std-list/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/std_list.webp" alt="Mastering std::list in C&#43;&#43;" loading="lazy" decoding="async" width="1280" height="720" />
+        <img src="/thumbs/std_list.webp" alt="std::list in C&#43;&#43;: Complete Guide with Examples" loading="lazy" decoding="async" width="1280" height="720" />
         
         <span class="card-date-badge">
             
@@ -1403,10 +1451,10 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/cpp-std-list/" class="card-content-link">
-            <h3 class="card-title">Mastering std::list in C&#43;&#43;</h3>
+            <h3 class="card-title">std::list in C&#43;&#43;: Complete Guide with Examples</h3>
 
             
-            <div class="card-desc">A complete guide to std::list in C&#43;&#43; with detailed examples, functionalities, and performance notes.</div>
+            <div class="card-desc">Learn std::list in C&#43;&#43;: how the doubly linked list works, the key member functions and performance notes, with detailed code examples.</div>
             
 
             <div class="card-footer">
@@ -1438,7 +1486,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/cpp-std-set/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/std_set.webp" alt="Mastering std::set in C&#43;&#43;" loading="lazy" decoding="async" width="1280" height="720" />
+        <img src="/thumbs/std_set.webp" alt="std::set in C&#43;&#43;: Complete Guide with Examples" loading="lazy" decoding="async" width="1280" height="720" />
         
         <span class="card-date-badge">
             
@@ -1467,10 +1515,10 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/cpp-std-set/" class="card-content-link">
-            <h3 class="card-title">Mastering std::set in C&#43;&#43;</h3>
+            <h3 class="card-title">std::set in C&#43;&#43;: Complete Guide with Examples</h3>
 
             
-            <div class="card-desc">A complete guide to std::set in C&#43;&#43; with detailed examples, functionalities, and performance notes.</div>
+            <div class="card-desc">Learn std::set in C&#43;&#43;: how unique, sorted elements work, the key member functions and performance notes, with detailed code examples.</div>
             
 
             <div class="card-footer">
@@ -1502,7 +1550,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/cpp-std-map/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/std_map.webp" alt="std::map in C&#43;&#43;" loading="lazy" decoding="async" width="1280" height="720" />
+        <img src="/thumbs/std_map.webp" alt="std::map in C&#43;&#43;: Complete Guide with Examples" loading="lazy" decoding="async" width="1280" height="720" />
         
         <span class="card-date-badge">
             
@@ -1531,10 +1579,10 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/cpp-std-map/" class="card-content-link">
-            <h3 class="card-title">std::map in C&#43;&#43;</h3>
+            <h3 class="card-title">std::map in C&#43;&#43;: Complete Guide with Examples</h3>
 
             
-            <div class="card-desc">Mastering std::map in C&#43;&#43; – Complete Guide with Examples</div>
+            <div class="card-desc">Learn std::map in C&#43;&#43;: how sorted key-value pairs work, plus inserting, finding and iterating over elements, with practical examples.</div>
             
 
             <div class="card-footer">
@@ -1573,7 +1621,7 @@ function postCopyLink(btn) {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "inLanguage": "en-us",
-  "wordCount":  1035 ,
+  "wordCount":  1051 ,
   "keywords": "cpp, c++, design pattern, observer",
   "articleSection": "Design Patterns",
   "mainEntityOfPage": {
@@ -1581,7 +1629,7 @@ function postCopyLink(btn) {
     "@id": "https://anooptube.in/blog/cpp-observer-design-pattern/"
   },
   "headline": "Observer Design Pattern in C++",
-  "description": "Observer Design Pattern in C++ Explained with Examples",
+  "description": "Learn the Observer design pattern in C++: how a subject notifies its observers when its state changes, with a complete code example.",
   "datePublished": "2025-08-29T09:35:43\u002b05:30",
   "dateModified": "2025-08-29T09:35:43\u002b05:30",
   "author": {
@@ -1620,9 +1668,9 @@ function postCopyLink(btn) {
   "@context": "https://schema.org",
   "@type": "VideoObject",
   "name": "Observer Design Pattern in C++",
-  "description": "Observer Design Pattern in C++ Explained with Examples",
+  "description": "Learn the Observer design pattern in C++: how a subject notifies its observers when its state changes, with a complete code example.",
   "thumbnailUrl": "https://img.youtube.com/vi/uqj-8pV79J8/maxresdefault.jpg",
-  "uploadDate": "2025-08-29T09:35:43\u002b05:30",
+  "uploadDate": "2025-09-08T06:00:06-07:00",
   "contentUrl": "https://www.youtube.com/watch?v=uqj-8pV79J8",
   "embedUrl": "https://www.youtube.com/embed/uqj-8pV79J8",
   "author": {

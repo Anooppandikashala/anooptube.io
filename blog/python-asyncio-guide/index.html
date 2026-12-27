@@ -6,15 +6,13 @@
     <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
 
     <link rel="icon" href="https://anooptube.in/favicon.svg">
-    <link rel="canonical" href="https://anooptube.in/blog/python-asyncio-guide/" />
-
-    <title>Python asyncio in 2026: A Practical Guide to Async/Await | #anooptube</title>
+    <link rel="canonical" href="https://anooptube.in/blog/python-asyncio-guide/" /><title>Python asyncio: A Practical Guide to async/await</title>
 
     <script>
      
     try { if (localStorage.getItem('darkmode') !== 'light') document.documentElement.classList.add('dark'); }
     catch (e) { document.documentElement.classList.add('dark'); }
-    </script><meta name="description" content="A practical guide to Python asyncio in 2026 — how the event loop actually works, async/await syntax, tasks, gather, common pitfalls, and when to pick asyncio over threading or multiprocessing." />
+    </script><meta name="description" content="A practical guide to Python asyncio: how the event loop works, async/await, tasks, gather, common pitfalls, and when to use threads instead." />
     <meta name="keywords" content="Python asyncio tutorial 2026, Python async await guide, asyncio event loop explained, asyncio.gather vs asyncio.wait, Python asyncio tasks, asyncio vs threading vs multiprocessing, common asyncio mistakes, Python coroutine basics, asyncio.create_task example, blocking call in async function, Python async programming best practices, when to use asyncio Python" />
     <meta name="author" content="ANOOP P" /><link rel="stylesheet" href="https://anooptube.in/css/styles.min.cbd5e7222b04ee6ec4b2adf221d658e42b8448faaeb693a28763b13501115360.css" integrity="sha256-y9XnIisE7m7Esq3yIdZY5CuESPqutpOih2OxNQERU2A=" />
     
@@ -25,8 +23,8 @@
     
     
 
-    <meta property="og:title" content="Python asyncio in 2026: A Practical Guide to Async/Await" />
-<meta property="og:description" content="A practical guide to Python asyncio in 2026 — how the event loop actually works, async/await syntax, tasks, gather, common pitfalls, and when to pick asyncio over threading or multiprocessing." />
+    <meta property="og:title" content="Python asyncio: A Practical Guide to async/await" />
+<meta property="og:description" content="A practical guide to Python asyncio: how the event loop works, async/await, tasks, gather, common pitfalls, and when to use threads instead." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://anooptube.in/blog/python-asyncio-guide/" /><meta property="article:section" content="blog" />
 <meta property="article:published_time" content="2026-11-23T09:00:00+05:30" />
@@ -41,10 +39,10 @@
     <meta property="og:image" content="https://anooptube.in/thumbs/python-asyncio.webp" />
     <meta property="og:image:width" content="1536" />
     <meta property="og:image:height" content="1024" />
-    <meta property="og:image:alt" content="Python asyncio in 2026: A Practical Guide to Async/Await" />
+    <meta property="og:image:alt" content="Python asyncio: A Practical Guide to async/await" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Python asyncio in 2026: A Practical Guide to Async/Await" />
-    <meta name="twitter:description" content="A practical guide to Python asyncio in 2026 — how the event loop actually works, async/await syntax, tasks, gather, common pitfalls, and when to pick asyncio over threading or multiprocessing." />
+    <meta name="twitter:title" content="Python asyncio: A Practical Guide to async/await" />
+    <meta name="twitter:description" content="A practical guide to Python asyncio: how the event loop works, async/await, tasks, gather, common pitfalls, and when to use threads instead." />
     <meta name="twitter:image" content="https://anooptube.in/thumbs/python-asyncio.webp" />
     <link rel="preload" as="image" href="/thumbs/python-asyncio.webp" fetchpriority="high" />
 
@@ -200,7 +198,7 @@
     <a href="/playlists/python/">Python</a>
     
     <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
-    <span class="post-breadcrumbs-current" title="Python asyncio in 2026: A Practical Guide to Async/Await">Python asyncio in 2026: A Practical Guide to Async/Await</span>
+    <span class="post-breadcrumbs-current" title="Python asyncio: A Practical Guide to async/await">Python asyncio: A Practical Guide to async/await</span>
 </nav>
 
 <script type="application/ld+json">
@@ -229,15 +227,15 @@
     {
       "@type": "ListItem",
       "position": 4,
-      "name": "Python asyncio in 2026: A Practical Guide to Async/Await",
+      "name": "Python asyncio: A Practical Guide to async/await",
       "item": "https://anooptube.in/blog/python-asyncio-guide/"
     }
     
   ]
 }
 </script>
-<h1 class="post-title">Python asyncio in 2026: A Practical Guide to Async/Await</h1>
-                <p class="post-lead">A practical guide to Python asyncio in 2026 — how the event loop actually works, async/await syntax, tasks, gather, common pitfalls, and when to pick asyncio over threading or multiprocessing.</p>
+<h1 class="post-title">Python asyncio: A Practical Guide to async/await</h1>
+                <p class="post-lead">A practical guide to Python asyncio: how the event loop works, async/await, tasks, gather, common pitfalls, and when to use threads instead.</p>
                 
                 <div class="post-meta-strip">
                     
@@ -275,7 +273,7 @@
                             <line x1="12" y1="6" x2="12" y2="19"/>
                             <line x1="21" y1="6" x2="21" y2="19"/>
                         </svg>
-                        1991 words
+                        2012 words
                     </span>
                     
                     <span class="flex items-center gap-1" id="post-view-count" style="display:none!important">
@@ -305,7 +303,7 @@
                 
                 
                 <figure class="post-hero">
-                    <img src="/thumbs/python-asyncio.webp" alt="Python asyncio in 2026: A Practical Guide to Async/Await" fetchpriority="high" decoding="async" width="1536" height="1024" />
+                    <img src="/thumbs/python-asyncio.webp" alt="Python asyncio: A Practical Guide to async/await" fetchpriority="high" decoding="async" width="1536" height="1024" />
                 </figure>
                 
                 <div id="ad-post-top" class="ad-container"></div>
@@ -367,10 +365,6 @@
     
       
     
-      
-    
-      
-    
 
     <div class="series-nav" role="navigation" aria-label="Series navigation">
       
@@ -383,7 +377,7 @@
             </svg>
             <span class="series-nav-title">Python</span>
           </span>
-          <span class="series-nav-badge">7 / 17</span>
+          <span class="series-nav-badge">7 / 15</span>
         </summary>
 
         <ol class="series-nav-list">
@@ -443,7 +437,7 @@
               
               <a href="https://anooptube.in/blog/python-3-14-new-features/" class="series-nav-link">
                 <span class="series-nav-num">6</span>
-                <span class="series-nav-name">Python 3.14: New Features Every Developer Should Know in 2026</span>
+                <span class="series-nav-name">Python 3.14: New Features Every Developer Should Know</span>
               </a>
               
             </li>
@@ -453,7 +447,7 @@
               
               <span class="series-nav-link series-nav-link--active" aria-current="page">
                 <span class="series-nav-num">7</span>
-                <span class="series-nav-name">Python asyncio in 2026: A Practical Guide to Async/Await</span>
+                <span class="series-nav-name">Python asyncio: A Practical Guide to async/await</span>
                 <span class="series-nav-here">← here</span>
               </span>
               
@@ -462,28 +456,8 @@
             
             <li class="series-nav-item">
               
-              <a href="https://anooptube.in/blog/claude-opus-5-terminal-ai-agents/" class="series-nav-link">
-                <span class="series-nav-num">8</span>
-                <span class="series-nav-name">Claude Opus 5 and Terminal AI Agents: What Changed for Coding in 2026</span>
-              </a>
-              
-            </li>
-          
-            
-            <li class="series-nav-item">
-              
-              <a href="https://anooptube.in/blog/run-gemma-4-locally/" class="series-nav-link">
-                <span class="series-nav-num">9</span>
-                <span class="series-nav-name">Running Gemma 4 Locally: Open-Source AI On Your Own Hardware in 2026</span>
-              </a>
-              
-            </li>
-          
-            
-            <li class="series-nav-item">
-              
               <a href="https://anooptube.in/blog/rust-in-cpython-python-3-16/" class="series-nav-link">
-                <span class="series-nav-num">10</span>
+                <span class="series-nav-num">8</span>
                 <span class="series-nav-name">Rust Is Coming to CPython: The Python 3.16 Roadmap Explained</span>
               </a>
               
@@ -493,7 +467,7 @@
             <li class="series-nav-item">
               
               <a href="https://anooptube.in/blog/ty-python-type-checker-vs-mypy-pyright/" class="series-nav-link">
-                <span class="series-nav-num">11</span>
+                <span class="series-nav-num">9</span>
                 <span class="series-nav-name">ty 1.0 Is Here: Astral&#39;s Python Type Checker vs mypy vs Pyright</span>
               </a>
               
@@ -503,8 +477,8 @@
             <li class="series-nav-item">
               
               <a href="https://anooptube.in/blog/python-3-15-lazy-imports-pep-810-tutorial/" class="series-nav-link">
-                <span class="series-nav-num">12</span>
-                <span class="series-nav-name">Python 3.15 Lazy Imports Tutorial: How the New lazy Keyword (PEP 810) Speeds Up Startup</span>
+                <span class="series-nav-num">10</span>
+                <span class="series-nav-name">Python 3.15 Lazy Imports Tutorial: The lazy Keyword (PEP 810)</span>
               </a>
               
             </li>
@@ -513,7 +487,7 @@
             <li class="series-nav-item">
               
               <a href="https://anooptube.in/blog/uv-python-package-manager-tutorial/" class="series-nav-link">
-                <span class="series-nav-num">13</span>
+                <span class="series-nav-num">11</span>
                 <span class="series-nav-name">uv Python Tutorial: Replace pip, venv and pyenv with One Fast Tool</span>
               </a>
               
@@ -523,8 +497,8 @@
             <li class="series-nav-item">
               
               <a href="https://anooptube.in/blog/orjson-vulnerabilities-check-and-migrate/" class="series-nav-link">
-                <span class="series-nav-num">14</span>
-                <span class="series-nav-name">orjson Vulnerabilities: How to Check If Your Python App Is Affected and Migrate</span>
+                <span class="series-nav-num">12</span>
+                <span class="series-nav-name">orjson Vulnerabilities: Check If You&#39;re Affected and Migrate</span>
               </a>
               
             </li>
@@ -533,8 +507,8 @@
             <li class="series-nav-item">
               
               <a href="https://anooptube.in/blog/mojo-1-3-for-python-developers/" class="series-nav-link">
-                <span class="series-nav-num">15</span>
-                <span class="series-nav-name">Mojo 1.3 for Python Developers: Enums, Python Interop and How to Get Started</span>
+                <span class="series-nav-num">13</span>
+                <span class="series-nav-name">Mojo 1.3 for Python Developers: Enums, Interop, Getting Started</span>
               </a>
               
             </li>
@@ -543,8 +517,8 @@
             <li class="series-nav-item">
               
               <a href="https://anooptube.in/blog/pymilvus-3-0-6-compromised-check-and-fix/" class="series-nav-link">
-                <span class="series-nav-num">16</span>
-                <span class="series-nav-name">PyMilvus 3.0.6 Was Hacked: How to Check If You&#39;re Affected and What to Rotate</span>
+                <span class="series-nav-num">14</span>
+                <span class="series-nav-name">PyMilvus 3.0.6 Was Hacked: Check If You&#39;re Affected</span>
               </a>
               
             </li>
@@ -553,8 +527,8 @@
             <li class="series-nav-item">
               
               <a href="https://anooptube.in/blog/python-3-15-frozendict-tutorial/" class="series-nav-link">
-                <span class="series-nav-num">17</span>
-                <span class="series-nav-name">Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install</span>
+                <span class="series-nav-num">15</span>
+                <span class="series-nav-name">Python 3.15 frozendict Tutorial: The Built-In Immutable Dict</span>
               </a>
               
             </li>
@@ -615,7 +589,7 @@
 <p>Most programs that feel &ldquo;slow&rdquo; aren&rsquo;t CPU-bound — they&rsquo;re waiting. Waiting on a database query, a downstream API, a file read over a network mount. A single-threaded synchronous program spends that waiting time doing nothing useful; the CPU sits idle while your code blocks on <code>requests.get()</code> or a DB call.</p>
 <p>Threads can fix this, but each OS thread carries real overhead — megabytes of stack space, kernel-level context switches, and in CPython, the GIL still serializes bytecode execution even though I/O releases it. Spin up a few thousand threads to handle a few thousand concurrent connections and you&rsquo;ll feel the memory and scheduling cost.</p>
 <p><code>asyncio</code> takes a different approach: one thread, one event loop, and cooperative multitasking. Instead of the OS deciding when to pause your code, your code explicitly says &ldquo;I&rsquo;m waiting now, run something else&rdquo; via <code>await</code>. Thousands of coroutines can be in flight on a single thread because most of them are just parked, waiting on I/O, costing almost nothing while they wait.</p>
-<p><picture><source srcset="/blogs-images/python-asyncio-event-loop-diagram.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/python-asyncio-event-loop-diagram.jpg" alt="Python asyncio event loop scheduling multiple coroutines diagram"></picture></p>
+<p><picture><source srcset="/blogs-images/python-asyncio-event-loop-diagram.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/python-asyncio-event-loop-diagram.jpg" alt="Python asyncio event loop scheduling multiple coroutines diagram"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
 <h2 id="how-the-event-loop-actually-works">How the event loop actually works</h2>
 <p>The event loop is the engine at the center of everything. It maintains a queue of tasks and callbacks, and it runs a simple cycle: pick the next ready task, run it until it hits an <code>await</code> that isn&rsquo;t ready yet, then move to the next ready task. Nothing runs in parallel — it&rsquo;s all interleaved on one thread.</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#ff79c6">import</span> asyncio
@@ -714,7 +688,7 @@ result <span style="color:#ff79c6">=</span> asyncio<span style="color:#ff79c6">.
 task <span style="color:#ff79c6">=</span> asyncio<span style="color:#ff79c6">.</span>create_task(some_coro())
 tasks<span style="color:#ff79c6">.</span>add(task)
 task<span style="color:#ff79c6">.</span>add_done_callback(tasks<span style="color:#ff79c6">.</span>discard)   <span style="color:#6272a4"># keeps a reference so it isn&#39;t GC&#39;d mid-flight</span>
-</code></pre></div><p><picture><source srcset="/blogs-images/python-asyncio-blocking-vs-nonblocking-pitfall.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/python-asyncio-blocking-vs-nonblocking-pitfall.jpg" alt="Python asyncio common pitfalls blocking call versus async call comparison"></picture></p>
+</code></pre></div><p><picture><source srcset="/blogs-images/python-asyncio-blocking-vs-nonblocking-pitfall.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/python-asyncio-blocking-vs-nonblocking-pitfall.jpg" alt="Python asyncio common pitfalls blocking call versus async call comparison"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
 <h2 id="asyncio-vs-threading-vs-multiprocessing-picking-the-right-tool">asyncio vs threading vs multiprocessing: picking the right tool</h2>
 <p>Python gives you three separate concurrency models, and they solve different problems. Confusing them is the second-biggest source of asyncio frustration after the blocking-call trap.</p>
 <table>
@@ -795,6 +769,7 @@ Almost always one of two causes: you awaited coroutines sequentially instead of 
 No — different problems. asyncio helps with concurrent waiting; multiprocessing helps with parallel computing. Many real applications use both for different parts of the same pipeline.</p>
 <h2 id="closing-thought">Closing thought</h2>
 <p>Asyncio&rsquo;s syntax is small enough to learn in an afternoon — <code>async</code>, <code>await</code>, <code>create_task</code>, <code>gather</code> — but the concurrency model underneath takes longer to internalize, because it punishes the same instincts that serve you fine in synchronous code. The one habit worth building first: before you write <code>await</code>, ask whether you actually need the result right now, or whether you could schedule it as a task and keep moving. That single question is most of what separates async code that helps from async code that just looks the part.</p>
+<p><strong>Read next:</strong> <a href="/blog/python-3-14-new-features/">Python 3.14: New Features Every Developer Should Know</a> · <a href="/blog/python-ai-agent-from-scratch/">Build a Simple AI Agent in Python (No Framework Needed)</a></p>
 <div class="post-share-strip">
     <span class="post-share-label">Share</span>
 
@@ -809,7 +784,7 @@ No — different problems. asyncio helps with concurrent waiting; multiprocessin
     </button>
 
     
-    <a href="https://twitter.com/intent/tweet?text=Python&#43;asyncio&#43;in&#43;2026%3A&#43;A&#43;Practical&#43;Guide&#43;to&#43;Async%2FAwait&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fpython-asyncio-guide%2F"
+    <a href="https://twitter.com/intent/tweet?text=Python&#43;asyncio%3A&#43;A&#43;Practical&#43;Guide&#43;to&#43;async%2Fawait&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fpython-asyncio-guide%2F"
        target="_blank" rel="noopener" class="post-share-btn" title="Share on X / Twitter">
         <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
@@ -942,18 +917,6 @@ function postCopyLink(btn) {
             
             
         
-            
-                
-            
-            
-            
-        
-            
-                
-            
-            
-            
-        
 
         
         <div class="post-nav">
@@ -969,12 +932,12 @@ function postCopyLink(btn) {
                     Previous
                 </span>
                 <span class="post-nav-playlist">Python</span>
-                <span class="post-nav-title">Python 3.14: New Features Every Developer Should Know in 2026</span>
+                <span class="post-nav-title">Python 3.14: New Features Every Developer Should Know</span>
             </a>
             
 
             
-            <a href="/blog/claude-opus-5-terminal-ai-agents/" class="post-nav-link post-nav-next">
+            <a href="/blog/rust-in-cpython-python-3-16/" class="post-nav-link post-nav-next">
                 <span class="post-nav-label">
                     Next
                     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -984,7 +947,7 @@ function postCopyLink(btn) {
                     </svg>
                 </span>
                 <span class="post-nav-playlist">Python</span>
-                <span class="post-nav-title">Claude Opus 5 and Terminal AI Agents: What Changed for Coding in 2026</span>
+                <span class="post-nav-title">Rust Is Coming to CPython: The Python 3.16 Roadmap Explained</span>
             </a>
             
 
@@ -1033,14 +996,33 @@ function postCopyLink(btn) {
         <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
         <div class="recent-widget-line"></div>
     </div>
-    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+    <a href="/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/cpp26-contracts-gcc-16.webp" alt="C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify</div>
+            <div class="recent-post-title">C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 27, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Examples" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Examples</div>
             <div class="recent-post-date">
                 
   
@@ -1055,11 +1037,11 @@ function postCopyLink(btn) {
     <a href="/blog/run-qwen4-35b-a3b-locally-ollama-llama-cpp/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp</div>
+            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup</div>
             <div class="recent-post-date">
                 
   
@@ -1074,11 +1056,11 @@ function postCopyLink(btn) {
     <a href="/blog/python-3-15-frozendict-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Built-In Immutable Dict" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install</div>
+            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Built-In Immutable Dict</div>
             <div class="recent-post-date">
                 
   
@@ -1093,30 +1075,11 @@ function postCopyLink(btn) {
     <a href="/blog/kotlin-2-5-0-new-features-android-upgrade/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects</div>
-            <div class="recent-post-date">
-                
-  
-    Dec 26, 26
-  
-
-
-            </div>
-        </div>
-
-    </a>
-    <a href="/blog/flutter-agp-9-built-in-kotlin-migration-fix/" class="recent-post-item">
-
-        
-        <img class="recent-post-thumb" src="/thumbs/flutter-agp-9-built-in-kotlin.webp" alt="Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide" loading="lazy" />
-        
-
-        <div class="recent-post-info">
-            <div class="recent-post-title">Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide</div>
+            <div class="recent-post-title">Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide</div>
             <div class="recent-post-date">
                 
   
@@ -1216,7 +1179,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/mojo-1-3-for-python-developers/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/mojo-1-3-python-developers.webp" alt="Mojo 1.3 for Python Developers: Enums, Python Interop and How to Get Started" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/mojo-1-3-python-developers.webp" alt="Mojo 1.3 for Python Developers: Enums, Interop, Getting Started" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1245,7 +1208,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/mojo-1-3-for-python-developers/" class="card-content-link">
-            <h3 class="card-title">Mojo 1.3 for Python Developers: Enums, Python Interop and How to Get Started</h3>
+            <h3 class="card-title">Mojo 1.3 for Python Developers: Enums, Interop, Getting Started</h3>
 
             
             <div class="card-desc">Mojo 1.3 brings enums, unions, guard statements and typed exceptions. Learn Mojo basics as a Python developer: install, syntax, ownership and interop.</div>
@@ -1280,7 +1243,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/python-3-15-lazy-imports-pep-810-tutorial/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/python-3-15-lazy-imports-2026.webp" alt="Python 3.15 Lazy Imports Tutorial: How the New lazy Keyword (PEP 810) Speeds Up Startup" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/python-3-15-lazy-imports-2026.webp" alt="Python 3.15 Lazy Imports Tutorial: The lazy Keyword (PEP 810)" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1309,7 +1272,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/python-3-15-lazy-imports-pep-810-tutorial/" class="card-content-link">
-            <h3 class="card-title">Python 3.15 Lazy Imports Tutorial: How the New lazy Keyword (PEP 810) Speeds Up Startup</h3>
+            <h3 class="card-title">Python 3.15 Lazy Imports Tutorial: The lazy Keyword (PEP 810)</h3>
 
             
             <div class="card-desc">A hands-on guide to Python 3.15 lazy imports (PEP 810): the lazy keyword, __lazy_modules__, -X lazy_imports, the rules, error behavior and real pitfalls.</div>
@@ -1344,7 +1307,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/python-3-14-new-features/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/python314.webp" alt="Python 3.14: New Features Every Developer Should Know in 2026" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/python314.webp" alt="Python 3.14: New Features Every Developer Should Know" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1373,7 +1336,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/python-3-14-new-features/" class="card-content-link">
-            <h3 class="card-title">Python 3.14: New Features Every Developer Should Know in 2026</h3>
+            <h3 class="card-title">Python 3.14: New Features Every Developer Should Know</h3>
 
             
             <div class="card-desc">Python 3.14&#39;s biggest language and runtime changes explained — template strings, free-threaded Python, subinterpreters, lazy annotations, and more.</div>
@@ -1408,7 +1371,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/python-3-15-frozendict-tutorial/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Built-In Immutable Dict" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1437,7 +1400,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/python-3-15-frozendict-tutorial/" class="card-content-link">
-            <h3 class="card-title">Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install</h3>
+            <h3 class="card-title">Python 3.15 frozendict Tutorial: The Built-In Immutable Dict</h3>
 
             
             <div class="card-desc">Python 3.15 adds frozendict as a built-in. Learn to create, update and hash it, use it for safe defaults and cache keys, and avoid one common trap.</div>
@@ -1472,7 +1435,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/pymilvus-3-0-6-compromised-check-and-fix/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/pymilvus-3-0-6-compromised.webp" alt="PyMilvus 3.0.6 Was Hacked: How to Check If You&#39;re Affected and What to Rotate" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/pymilvus-3-0-6-compromised.webp" alt="PyMilvus 3.0.6 Was Hacked: Check If You&#39;re Affected" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1501,7 +1464,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/pymilvus-3-0-6-compromised-check-and-fix/" class="card-content-link">
-            <h3 class="card-title">PyMilvus 3.0.6 Was Hacked: How to Check If You&#39;re Affected and What to Rotate</h3>
+            <h3 class="card-title">PyMilvus 3.0.6 Was Hacked: Check If You&#39;re Affected</h3>
 
             
             <div class="card-desc">PyMilvus 3.0.6 on PyPI shipped a credential stealer on Dec 22, 2026. Check your machines, CI and lockfiles in five minutes, then fix it step by step.</div>
@@ -1536,7 +1499,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/orjson-vulnerabilities-check-and-migrate/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/orjson-vulnerabilities-migration.webp" alt="orjson Vulnerabilities: How to Check If Your Python App Is Affected and Migrate" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/orjson-vulnerabilities-migration.webp" alt="orjson Vulnerabilities: Check If You&#39;re Affected and Migrate" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1565,7 +1528,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/orjson-vulnerabilities-check-and-migrate/" class="card-content-link">
-            <h3 class="card-title">orjson Vulnerabilities: How to Check If Your Python App Is Affected and Migrate</h3>
+            <h3 class="card-title">orjson Vulnerabilities: Check If You&#39;re Affected and Migrate</h3>
 
             
             <div class="card-desc">orjson has unpatched code execution and JWT forgery flaws. Find it in your dependencies and migrate to json, jiter or the meteorjson fork, step by step.</div>
@@ -1607,15 +1570,15 @@ function postCopyLink(btn) {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "inLanguage": "en-us",
-  "wordCount":  1991 ,
+  "wordCount":  2012 ,
   "keywords": "python, asyncio, concurrency, programming",
   "articleSection": "Python",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://anooptube.in/blog/python-asyncio-guide/"
   },
-  "headline": "Python asyncio in 2026: A Practical Guide to Async/Await",
-  "description": "A practical guide to Python asyncio in 2026 — how the event loop actually works, async/await syntax, tasks, gather, common pitfalls, and when to pick asyncio over threading or multiprocessing.",
+  "headline": "Python asyncio: A Practical Guide to async/await",
+  "description": "A practical guide to Python asyncio: how the event loop works, async/await, tasks, gather, common pitfalls, and when to use threads instead.",
   "datePublished": "2026-11-23T09:00:00\u002b05:30",
   "dateModified": "2026-11-23T09:00:00\u002b05:30",
   "author": {

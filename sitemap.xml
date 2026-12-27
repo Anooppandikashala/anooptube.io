@@ -2,22 +2,38 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://anooptube.in/</loc>
-    <lastmod>2026-12-27T13:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/ai/</loc>
-    <lastmod>2026-12-27T13:00:00+05:30</lastmod>
+    <lastmod>2026-12-27T18:30:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/</loc>
-    <lastmod>2026-12-27T13:00:00+05:30</lastmod>
+    <lastmod>2026-12-27T18:30:00+05:30</lastmod>
   </url>
   <url>
-    <loc>https://anooptube.in/blog/claude-code-hooks-tutorial-examples/</loc>
-    <lastmod>2026-12-27T13:00:00+05:30</lastmod>
+    <loc>https://anooptube.in/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/</loc>
+    <lastmod>2026-12-27T17:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/cpp/</loc>
+    <lastmod>2026-12-27T18:30:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/playlists/modern-cpp-and-systems-programming/</loc>
+    <lastmod>2026-12-27T18:30:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/programming/</loc>
+    <lastmod>2026-12-27T17:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/tags/</loc>
+    <lastmod>2026-12-27T18:30:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/ai/</loc>
+    <lastmod>2026-12-27T18:30:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/blog/claude-code-hooks-tutorial-examples/</loc>
     <lastmod>2026-12-27T13:00:00+05:30</lastmod>
   </url>
   <url>
@@ -26,15 +42,15 @@
   </url>
   <url>
     <loc>https://anooptube.in/tags/llm/</loc>
-    <lastmod>2026-12-27T09:00:00+05:30</lastmod>
+    <lastmod>2026-12-27T18:30:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/playlists/python/</loc>
-    <lastmod>2026-12-26T17:00:00+05:30</lastmod>
+    <lastmod>2026-12-27T14:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/tags/python/</loc>
-    <lastmod>2026-12-26T17:00:00+05:30</lastmod>
+    <lastmod>2026-12-27T14:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/python-3-15-frozendict-tutorial/</loc>
@@ -42,22 +58,18 @@
   </url>
   <url>
     <loc>https://anooptube.in/playlists/android/</loc>
-    <lastmod>2026-12-26T13:00:00+05:30</lastmod>
+    <lastmod>2026-12-27T18:30:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/tags/android/</loc>
-    <lastmod>2026-12-26T13:00:00+05:30</lastmod>
+    <lastmod>2026-12-27T18:30:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/tags/kotlin/</loc>
-    <lastmod>2026-12-26T13:00:00+05:30</lastmod>
+    <lastmod>2026-12-27T18:30:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/kotlin-2-5-0-new-features-android-upgrade/</loc>
-    <lastmod>2026-12-26T13:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/programming/</loc>
     <lastmod>2026-12-26T13:00:00+05:30</lastmod>
   </url>
   <url>
@@ -74,7 +86,7 @@
   </url>
   <url>
     <loc>https://anooptube.in/tags/opensource/</loc>
-    <lastmod>2026-12-25T17:00:00+05:30</lastmod>
+    <lastmod>2026-12-27T14:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/google-spannercg-code-graph-token-savings/</loc>
@@ -82,7 +94,7 @@
   </url>
   <url>
     <loc>https://anooptube.in/tags/linux/</loc>
-    <lastmod>2026-12-25T13:00:00+05:30</lastmod>
+    <lastmod>2026-12-27T14:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/php2shell-cve-2026-109618-check-and-update/</loc>
@@ -94,7 +106,7 @@
   </url>
   <url>
     <loc>https://anooptube.in/playlists/linux/</loc>
-    <lastmod>2026-12-25T09:00:00+05:30</lastmod>
+    <lastmod>2026-12-27T14:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/linux-on-apple-silicon-mac-aurora-vs-asahi/</loc>
@@ -126,19 +138,15 @@
   </url>
   <url>
     <loc>https://anooptube.in/tags/performance/</loc>
-    <lastmod>2026-12-23T09:00:00+05:30</lastmod>
+    <lastmod>2026-12-27T14:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/go-1-28-new-features/</loc>
     <lastmod>2026-12-22T17:00:00+05:30</lastmod>
   </url>
   <url>
-    <loc>https://anooptube.in/playlists/modern-cpp-and-systems-programming/</loc>
-    <lastmod>2026-12-22T09:00:00+05:30</lastmod>
-  </url>
-  <url>
     <loc>https://anooptube.in/tags/rust/</loc>
-    <lastmod>2026-12-22T09:00:00+05:30</lastmod>
+    <lastmod>2026-12-27T14:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/rattle-verified-parser-bugs-formal-verification-limits/</loc>
@@ -158,15 +166,15 @@
   </url>
   <url>
     <loc>https://anooptube.in/tags/c&#43;&#43;/</loc>
-    <lastmod>2026-12-20T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/cpp/</loc>
-    <lastmod>2026-12-20T09:00:00+05:30</lastmod>
+    <lastmod>2026-12-27T18:30:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/tags/design-pattern/</loc>
     <lastmod>2026-12-20T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/playlists/design-patterns/</loc>
+    <lastmod>2026-12-27T18:30:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/cpp-strategy-design-pattern/</loc>
@@ -174,7 +182,7 @@
   </url>
   <url>
     <loc>https://anooptube.in/tags/productivity/</loc>
-    <lastmod>2026-12-19T09:00:00+05:30</lastmod>
+    <lastmod>2026-12-27T18:30:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/uv-python-package-manager-tutorial/</loc>
@@ -210,7 +218,7 @@
   </url>
   <url>
     <loc>https://anooptube.in/tags/postgresql/</loc>
-    <lastmod>2026-12-15T09:00:00+05:30</lastmod>
+    <lastmod>2026-12-27T14:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/systemd-timers-vs-cron-linux-tutorial/</loc>
@@ -258,19 +266,15 @@
   </url>
   <url>
     <loc>https://anooptube.in/blog/rust-in-cpython-python-3-16/</loc>
-    <lastmod>2026-12-03T09:00:00+05:30</lastmod>
+    <lastmod>2026-12-27T14:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/run-gemma-4-locally/</loc>
-    <lastmod>2026-12-02T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/playlists/basics-of-cpp-development/</loc>
-    <lastmod>2026-12-01T09:00:00+05:30</lastmod>
+    <lastmod>2026-12-27T14:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/hexagonal-architecture-ports-adapters/</loc>
-    <lastmod>2026-12-01T09:00:00+05:30</lastmod>
+    <lastmod>2026-12-27T18:30:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/serverless-webassembly-edge-functions/</loc>
@@ -278,11 +282,11 @@
   </url>
   <url>
     <loc>https://anooptube.in/blog/claude-opus-5-terminal-ai-agents/</loc>
-    <lastmod>2026-11-29T09:00:00+05:30</lastmod>
+    <lastmod>2026-12-27T18:30:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/zig-1-0-c-alternative/</loc>
-    <lastmod>2026-11-28T09:00:00+05:30</lastmod>
+    <lastmod>2026-12-27T14:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/cqrs-event-sourcing/</loc>
@@ -338,7 +342,7 @@
   </url>
   <url>
     <loc>https://anooptube.in/blog/cpp26-reflection-contracts/</loc>
-    <lastmod>2026-08-22T15:45:50+05:30</lastmod>
+    <lastmod>2026-12-27T18:30:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/ebpf-linux-guide/</loc>
@@ -374,7 +378,7 @@
   </url>
   <url>
     <loc>https://anooptube.in/blog/jetpack-compose-first-2026/</loc>
-    <lastmod>2026-08-17T15:00:04+05:30</lastmod>
+    <lastmod>2026-12-27T18:30:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/modern-css-container-queries-has-cascade-layers/</loc>
@@ -382,11 +386,11 @@
   </url>
   <url>
     <loc>https://anooptube.in/blog/best-ai-coding-assistants-2026/</loc>
-    <lastmod>2026-08-16T13:11:18+05:30</lastmod>
+    <lastmod>2026-12-27T18:30:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/linux-kernel-7-postgresql-performance/</loc>
-    <lastmod>2026-08-16T13:11:18+05:30</lastmod>
+    <lastmod>2026-12-27T14:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/flutter-3-44-dart-3-12-whats-new/</loc>
@@ -433,10 +437,6 @@
     <lastmod>2025-12-29T18:56:06+05:30</lastmod>
   </url>
   <url>
-    <loc>https://anooptube.in/playlists/design-patterns/</loc>
-    <lastmod>2025-08-29T09:35:43+05:30</lastmod>
-  </url>
-  <url>
     <loc>https://anooptube.in/blog/cpp-observer-design-pattern/</loc>
     <lastmod>2025-08-29T09:35:43+05:30</lastmod>
   </url>
@@ -447,6 +447,10 @@
   <url>
     <loc>https://anooptube.in/blog/cpp-prototype-design-pattern/</loc>
     <lastmod>2025-08-26T22:06:20+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/playlists/basics-of-cpp-development/</loc>
+    <lastmod>2025-08-11T10:32:09+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/cpp-std-list/</loc>

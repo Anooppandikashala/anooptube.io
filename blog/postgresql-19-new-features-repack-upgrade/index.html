@@ -6,9 +6,7 @@
     <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
 
     <link rel="icon" href="https://anooptube.in/favicon.svg">
-    <link rel="canonical" href="https://anooptube.in/blog/postgresql-19-new-features-repack-upgrade/" />
-
-    <title>PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas | #anooptube</title>
+    <link rel="canonical" href="https://anooptube.in/blog/postgresql-19-new-features-repack-upgrade/" /><title>PostgreSQL 19 for Developers: REPACK CONCURRENTLY and Upgrades</title>
 
     <script>
      
@@ -25,7 +23,7 @@
     
     
 
-    <meta property="og:title" content="PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas" />
+    <meta property="og:title" content="PostgreSQL 19 for Developers: REPACK CONCURRENTLY and Upgrades" />
 <meta property="og:description" content="PostgreSQL 19 is out. A hands-on look at REPACK CONCURRENTLY, faster foreign keys, sequence replication, pg_plan_advice and upgrade gotchas." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://anooptube.in/blog/postgresql-19-new-features-repack-upgrade/" /><meta property="article:section" content="blog" />
@@ -41,9 +39,9 @@
     <meta property="og:image" content="https://anooptube.in/thumbs/postgresql-19-2026.webp" />
     <meta property="og:image:width" content="1536" />
     <meta property="og:image:height" content="1024" />
-    <meta property="og:image:alt" content="PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas" />
+    <meta property="og:image:alt" content="PostgreSQL 19 for Developers: REPACK CONCURRENTLY and Upgrades" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas" />
+    <meta name="twitter:title" content="PostgreSQL 19 for Developers: REPACK CONCURRENTLY and Upgrades" />
     <meta name="twitter:description" content="PostgreSQL 19 is out. A hands-on look at REPACK CONCURRENTLY, faster foreign keys, sequence replication, pg_plan_advice and upgrade gotchas." />
     <meta name="twitter:image" content="https://anooptube.in/thumbs/postgresql-19-2026.webp" />
     <link rel="preload" as="image" href="/thumbs/postgresql-19-2026.webp" fetchpriority="high" />
@@ -200,7 +198,7 @@
     <a href="/playlists/postgresql/">PostgreSQL</a>
     
     <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
-    <span class="post-breadcrumbs-current" title="PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas">PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas</span>
+    <span class="post-breadcrumbs-current" title="PostgreSQL 19 for Developers: REPACK CONCURRENTLY and Upgrades">PostgreSQL 19 for Developers: REPACK CONCURRENTLY and Upgrades</span>
 </nav>
 
 <script type="application/ld+json">
@@ -229,14 +227,14 @@
     {
       "@type": "ListItem",
       "position": 4,
-      "name": "PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas",
+      "name": "PostgreSQL 19 for Developers: REPACK CONCURRENTLY and Upgrades",
       "item": "https://anooptube.in/blog/postgresql-19-new-features-repack-upgrade/"
     }
     
   ]
 }
 </script>
-<h1 class="post-title">PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas</h1>
+<h1 class="post-title">PostgreSQL 19 for Developers: REPACK CONCURRENTLY and Upgrades</h1>
                 <p class="post-lead">PostgreSQL 19 is out. A hands-on look at REPACK CONCURRENTLY, faster foreign keys, sequence replication, pg_plan_advice and upgrade gotchas.</p>
                 
                 <div class="post-meta-strip">
@@ -275,7 +273,7 @@
                             <line x1="12" y1="6" x2="12" y2="19"/>
                             <line x1="21" y1="6" x2="21" y2="19"/>
                         </svg>
-                        1617 words
+                        1616 words
                     </span>
                     
                     <span class="flex items-center gap-1" id="post-view-count" style="display:none!important">
@@ -305,7 +303,7 @@
                 
                 
                 <figure class="post-hero">
-                    <img src="/thumbs/postgresql-19-2026.webp" alt="PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas" fetchpriority="high" decoding="async" width="1536" height="1024" />
+                    <img src="/thumbs/postgresql-19-2026.webp" alt="PostgreSQL 19 for Developers: REPACK CONCURRENTLY and Upgrades" fetchpriority="high" decoding="async" width="1536" height="1024" />
                 </figure>
                 
                 <div id="ad-post-top" class="ad-container"></div>
@@ -381,7 +379,7 @@
               
               <a href="https://anooptube.in/blog/postgresql-18-pgvector-ai/" class="series-nav-link">
                 <span class="series-nav-num">2</span>
-                <span class="series-nav-name">PostgreSQL 18 and pgvector: Building AI-Native Applications on Postgres in 2026</span>
+                <span class="series-nav-name">PostgreSQL 18 and pgvector: Build AI-Native Apps on Postgres</span>
               </a>
               
             </li>
@@ -391,7 +389,7 @@
               
               <a href="https://anooptube.in/blog/postgresql-indexing-btree-gin-brin-hash/" class="series-nav-link">
                 <span class="series-nav-num">3</span>
-                <span class="series-nav-name">PostgreSQL Indexing Strategies in 2026: B-tree vs GIN vs BRIN vs Hash</span>
+                <span class="series-nav-name">PostgreSQL Indexing: B-tree vs GIN vs BRIN vs Hash</span>
               </a>
               
             </li>
@@ -401,7 +399,7 @@
               
               <a href="https://anooptube.in/blog/postgresql-high-availability-patroni-pgbouncer/" class="series-nav-link">
                 <span class="series-nav-num">4</span>
-                <span class="series-nav-name">PostgreSQL High Availability in 2026: Patroni, pgBouncer, and Replication Strategies</span>
+                <span class="series-nav-name">PostgreSQL High Availability: Patroni, PgBouncer, Replication</span>
               </a>
               
             </li>
@@ -411,7 +409,7 @@
               
               <span class="series-nav-link series-nav-link--active" aria-current="page">
                 <span class="series-nav-num">5</span>
-                <span class="series-nav-name">PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas</span>
+                <span class="series-nav-name">PostgreSQL 19 for Developers: REPACK CONCURRENTLY and Upgrades</span>
                 <span class="series-nav-here">← here</span>
               </span>
               
@@ -422,7 +420,7 @@
               
               <a href="https://anooptube.in/blog/postgresql-explain-analyze-how-to-read-query-plans/" class="series-nav-link">
                 <span class="series-nav-num">6</span>
-                <span class="series-nav-name">How to Read PostgreSQL EXPLAIN ANALYZE: A Practical Guide to Query Plans</span>
+                <span class="series-nav-name">How to Read PostgreSQL EXPLAIN ANALYZE: Query Plans Explained</span>
               </a>
               
             </li>
@@ -508,7 +506,7 @@
 <li><strong>Developer features:</strong> <code>INSERT ... ON CONFLICT DO SELECT</code>, <code>COPY</code> output as JSON, <code>IGNORE NULLS</code> for window functions, and <code>random()</code> for dates and timestamps.</li>
 </ul>
 <p>If you followed the PostgreSQL 19 betas, note that some features discussed during the cycle did not make it into the final release. Check the official release notes before relying on anything you read about during beta.</p>
-<p><picture><source srcset="/blogs-images/postgresql-19-new-features-overview.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/postgresql-19-new-features-overview.jpg" alt="PostgreSQL 19 new features overview diagram REPACK replication monitoring"></picture></p>
+<p><picture><source srcset="/blogs-images/postgresql-19-new-features-overview.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/postgresql-19-new-features-overview.jpg" alt="PostgreSQL 19 new features overview diagram REPACK replication monitoring"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
 <h2 id="repack-the-replacement-for-vacuum-full-and-cluster">REPACK: The Replacement for VACUUM FULL and CLUSTER</h2>
 <p>Table bloat is one of the most common Postgres pain points. Regular <code>VACUUM</code> marks dead rows as reusable but doesn&rsquo;t shrink the table file. Getting the disk space back meant <code>VACUUM FULL</code> or <code>CLUSTER</code>, both of which hold an <code>ACCESS EXCLUSIVE</code> lock for the whole operation — no reads, no writes, for as long as the rewrite takes. On a large table, that&rsquo;s an outage. That&rsquo;s why tools like <code>pg_repack</code> became standard kit.</p>
 <p>PostgreSQL 19 brings this into core with the <code>REPACK</code> command. Its syntax:</p>
@@ -554,9 +552,8 @@ REPACK [ ( <span style="color:#ff79c6">option</span> [, ...] ) ] <span style="co
 <li>The publisher must be PostgreSQL 19 or later.</li>
 <li>Sequence definitions must match on both sides, or the sync worker logs an error and retries. Fix mismatches with <code>ALTER SEQUENCE</code>.</li>
 </ul>
-<p>Combined with <code>effective_wal_level</code> (no restart needed to turn on logical replication), zero-downtime major-version upgrades get noticeably less fiddly. If you run HA setups like the ones in my <a href="/blog/postgresql-high-availability-patroni-pgbouncer/">PostgreSQL high availability guide</a>
-, this is the feature to test first.</p>
-<p><picture><source srcset="/blogs-images/postgresql-19-sequence-logical-replication.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/postgresql-19-sequence-logical-replication.jpg" alt="PostgreSQL 19 logical replication of sequences publisher subscriber diagram"></picture></p>
+<p>Combined with <code>effective_wal_level</code> (no restart needed to turn on logical replication), zero-downtime major-version upgrades get noticeably less fiddly. If you run HA setups like the ones in my <a href="/blog/postgresql-high-availability-patroni-pgbouncer/">PostgreSQL high availability guide</a>, this is the feature to test first.</p>
+<p><picture><source srcset="/blogs-images/postgresql-19-sequence-logical-replication.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/postgresql-19-sequence-logical-replication.jpg" alt="PostgreSQL 19 logical replication of sequences publisher subscriber diagram"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
 <h2 id="pg_plan_advice-stabilising-query-plans">pg_plan_advice: Stabilising Query Plans</h2>
 <p>Every Postgres user has a story about a query that was fast for months and then suddenly slow because the planner changed its mind after a statistics update. PostgreSQL 19 adds the <code>pg_plan_advice</code> extension to help with this.</p>
 <p>Load it via <code>shared_preload_libraries</code> (needs a restart), <code>session_preload_libraries</code>, or <code>LOAD</code> in a session. Then <code>EXPLAIN</code> gains a <code>PLAN_ADVICE</code> option:</p>
@@ -564,8 +561,7 @@ REPACK [ ( <span style="color:#ff79c6">option</span> [, ...] ) ] <span style="co
     <span style="color:#ff79c6">SELECT</span> <span style="color:#ff79c6">*</span> <span style="color:#ff79c6">FROM</span> join_fact f <span style="color:#ff79c6">JOIN</span> join_dim d <span style="color:#ff79c6">ON</span> f.dim_id <span style="color:#ff79c6">=</span> d.id;
 </code></pre></div><p>The output includes a &ldquo;Generated Plan Advice&rdquo; section with tags such as <code>JOIN_ORDER(f d)</code>, <code>HASH_JOIN(d)</code> and <code>SEQ_SCAN(f d)</code>. You can then supply advice to steer the planner:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-sql" data-lang="sql"><span style="color:#ff79c6">SET</span> pg_plan_advice.advice <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#39;JOIN_ORDER(f d)&#39;</span>;
-</code></pre></div><p>Important caveat from the docs: advice only <strong>constrains</strong> the planner. It can&rsquo;t force a plan the planner wouldn&rsquo;t otherwise consider, and it doesn&rsquo;t control aggregation or set operations. Think of it as &ldquo;keep doing what worked,&rdquo; not full plan hints. Good indexes still matter more — see my <a href="/blog/postgresql-indexing-btree-gin-brin-hash/">PostgreSQL indexing strategies</a>
- post for that side of the problem.</p>
+</code></pre></div><p>Important caveat from the docs: advice only <strong>constrains</strong> the planner. It can&rsquo;t force a plan the planner wouldn&rsquo;t otherwise consider, and it doesn&rsquo;t control aggregation or set operations. Think of it as &ldquo;keep doing what worked,&rdquo; not full plan hints. Good indexes still matter more — see my <a href="/blog/postgresql-indexing-btree-gin-brin-hash/">PostgreSQL indexing strategies</a> post for that side of the problem.</p>
 <h2 id="sni-support-with-pg_hostsconf">SNI Support with pg_hosts.conf</h2>
 <p>If you host several databases behind one IP with different TLS certificates, PostgreSQL 19 supports server-side SNI. It&rsquo;s enabled with the <code>ssl_sni</code> parameter and configured in <code>pg_hosts.conf</code> in the data directory. Each line maps a hostname to a certificate and key:</p>
 <pre tabindex="0"><code>hostname  SSL_certificate  SSL_key  [ SSL_CA_certificate  [ ... ] ]
@@ -585,7 +581,7 @@ REPACK [ ( <span style="color:#ff79c6">option</span> [, ...] ) ] <span style="co
 <li><strong>Parallel vacuum may be slower</strong> because leaders and workers now share the cost-based delay budget.</li>
 </ol>
 <p>None of these are exotic, but items 1, 3 and 7 are the kind that cause a &ldquo;why did this break after the upgrade&rdquo; incident.</p>
-<p><picture><source srcset="/blogs-images/postgresql-19-upgrade-checklist.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/postgresql-19-upgrade-checklist.jpg" alt="PostgreSQL 19 pg_upgrade checklist for breaking changes"></picture></p>
+<p><picture><source srcset="/blogs-images/postgresql-19-upgrade-checklist.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/postgresql-19-upgrade-checklist.jpg" alt="PostgreSQL 19 pg_upgrade checklist for breaking changes"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
 <h2 id="faq-postgresql-19">FAQ: PostgreSQL 19</h2>
 <h3 id="when-was-postgresql-19-released">When was PostgreSQL 19 released?</h3>
 <p>November 19, 2026.</p>
@@ -599,8 +595,7 @@ REPACK [ ( <span style="color:#ff79c6">option</span> [, ...] ) ] <span style="co
 <p>For new projects, start on 19. For production, the usual advice applies: wait for the first minor release or two, test with your workload, and walk through the migration notes.</p>
 <h2 id="final-thoughts">Final Thoughts</h2>
 <p>PostgreSQL 19 is a maintenance-and-operations release more than a flashy one, and that&rsquo;s exactly what makes it valuable. <code>REPACK (CONCURRENTLY)</code> turns bloat cleanup from an outage into a routine job, sequence replication removes the most annoying step of logical-replication upgrades, and <code>pg_plan_advice</code> gives you a tool against surprise plan changes.</p>
-<p>If you&rsquo;re building AI features on Postgres, my <a href="/blog/postgresql-18-pgvector-ai/">PostgreSQL 18 and pgvector</a>
- post still applies — and those bloat-prone embedding tables are exactly where <code>REPACK</code> will help.</p>
+<p>If you&rsquo;re building AI features on Postgres, my <a href="/blog/postgresql-18-pgvector-ai/">PostgreSQL 18 and pgvector</a> post still applies — and those bloat-prone embedding tables are exactly where <code>REPACK</code> will help.</p>
 <div class="post-share-strip">
     <span class="post-share-label">Share</span>
 
@@ -615,7 +610,7 @@ REPACK [ ( <span style="color:#ff79c6">option</span> [, ...] ) ] <span style="co
     </button>
 
     
-    <a href="https://twitter.com/intent/tweet?text=PostgreSQL&#43;19&#43;for&#43;Developers%3A&#43;REPACK&#43;CONCURRENTLY%2C&#43;Sequence&#43;Replication&#43;and&#43;Upgrade&#43;Gotchas&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fpostgresql-19-new-features-repack-upgrade%2F"
+    <a href="https://twitter.com/intent/tweet?text=PostgreSQL&#43;19&#43;for&#43;Developers%3A&#43;REPACK&#43;CONCURRENTLY&#43;and&#43;Upgrades&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fpostgresql-19-new-features-repack-upgrade%2F"
        target="_blank" rel="noopener" class="post-share-btn" title="Share on X / Twitter">
         <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
@@ -709,7 +704,7 @@ function postCopyLink(btn) {
                     Previous
                 </span>
                 <span class="post-nav-playlist">PostgreSQL</span>
-                <span class="post-nav-title">PostgreSQL High Availability in 2026: Patroni, pgBouncer, and Replication Strategies</span>
+                <span class="post-nav-title">PostgreSQL High Availability: Patroni, PgBouncer, Replication</span>
             </a>
             
 
@@ -724,7 +719,7 @@ function postCopyLink(btn) {
                     </svg>
                 </span>
                 <span class="post-nav-playlist">PostgreSQL</span>
-                <span class="post-nav-title">How to Read PostgreSQL EXPLAIN ANALYZE: A Practical Guide to Query Plans</span>
+                <span class="post-nav-title">How to Read PostgreSQL EXPLAIN ANALYZE: Query Plans Explained</span>
             </a>
             
 
@@ -786,14 +781,33 @@ function postCopyLink(btn) {
         <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
         <div class="recent-widget-line"></div>
     </div>
-    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+    <a href="/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/cpp26-contracts-gcc-16.webp" alt="C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify</div>
+            <div class="recent-post-title">C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 27, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Examples" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Examples</div>
             <div class="recent-post-date">
                 
   
@@ -808,11 +822,11 @@ function postCopyLink(btn) {
     <a href="/blog/run-qwen4-35b-a3b-locally-ollama-llama-cpp/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp</div>
+            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup</div>
             <div class="recent-post-date">
                 
   
@@ -827,11 +841,11 @@ function postCopyLink(btn) {
     <a href="/blog/python-3-15-frozendict-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Built-In Immutable Dict" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install</div>
+            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Built-In Immutable Dict</div>
             <div class="recent-post-date">
                 
   
@@ -846,30 +860,11 @@ function postCopyLink(btn) {
     <a href="/blog/kotlin-2-5-0-new-features-android-upgrade/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects</div>
-            <div class="recent-post-date">
-                
-  
-    Dec 26, 26
-  
-
-
-            </div>
-        </div>
-
-    </a>
-    <a href="/blog/flutter-agp-9-built-in-kotlin-migration-fix/" class="recent-post-item">
-
-        
-        <img class="recent-post-thumb" src="/thumbs/flutter-agp-9-built-in-kotlin.webp" alt="Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide" loading="lazy" />
-        
-
-        <div class="recent-post-info">
-            <div class="recent-post-title">Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide</div>
+            <div class="recent-post-title">Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide</div>
             <div class="recent-post-date">
                 
   
@@ -969,7 +964,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/postgresql-explain-analyze-how-to-read-query-plans/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/postgresql-explain-analyze-2026.webp" alt="How to Read PostgreSQL EXPLAIN ANALYZE: A Practical Guide to Query Plans" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/postgresql-explain-analyze-2026.webp" alt="How to Read PostgreSQL EXPLAIN ANALYZE: Query Plans Explained" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -998,7 +993,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/postgresql-explain-analyze-how-to-read-query-plans/" class="card-content-link">
-            <h3 class="card-title">How to Read PostgreSQL EXPLAIN ANALYZE: A Practical Guide to Query Plans</h3>
+            <h3 class="card-title">How to Read PostgreSQL EXPLAIN ANALYZE: Query Plans Explained</h3>
 
             
             <div class="card-desc">Learn to read PostgreSQL EXPLAIN ANALYZE output: cost vs actual time, rows and loops, BUFFERS, scan and join nodes, and how to find slow parts of a query.</div>
@@ -1033,7 +1028,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/postgresql-indexing-btree-gin-brin-hash/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/postgresql-indexing.webp" alt="PostgreSQL Indexing Strategies in 2026: B-tree vs GIN vs BRIN vs Hash" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/postgresql-indexing.webp" alt="PostgreSQL Indexing: B-tree vs GIN vs BRIN vs Hash" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1062,7 +1057,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/postgresql-indexing-btree-gin-brin-hash/" class="card-content-link">
-            <h3 class="card-title">PostgreSQL Indexing Strategies in 2026: B-tree vs GIN vs BRIN vs Hash</h3>
+            <h3 class="card-title">PostgreSQL Indexing: B-tree vs GIN vs BRIN vs Hash</h3>
 
             
             <div class="card-desc">A practical guide to PostgreSQL index types in 2026 — when to reach for B-tree, GIN, GiST, BRIN, or Hash, with real query examples and EXPLAIN ANALYZE output.</div>
@@ -1097,7 +1092,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/postgresql-high-availability-patroni-pgbouncer/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/postgresql-ha.webp" alt="PostgreSQL High Availability in 2026: Patroni, pgBouncer, and Replication Strategies" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/postgresql-ha.webp" alt="PostgreSQL High Availability: Patroni, PgBouncer, Replication" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1126,10 +1121,10 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/postgresql-high-availability-patroni-pgbouncer/" class="card-content-link">
-            <h3 class="card-title">PostgreSQL High Availability in 2026: Patroni, pgBouncer, and Replication Strategies</h3>
+            <h3 class="card-title">PostgreSQL High Availability: Patroni, PgBouncer, Replication</h3>
 
             
-            <div class="card-desc">A practical guide to PostgreSQL high availability in 2026 — streaming replication, automated failover with Patroni, connection pooling with pgBouncer, and avoiding split-brain in production.</div>
+            <div class="card-desc">A practical guide to PostgreSQL high availability: streaming replication, failover with Patroni, pooling with PgBouncer, and split-brain.</div>
             
 
             <div class="card-footer">
@@ -1161,7 +1156,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/postgresql-18-pgvector-ai/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/pg18-pgvector.webp" alt="PostgreSQL 18 and pgvector: Building AI-Native Applications on Postgres in 2026" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/pg18-pgvector.webp" alt="PostgreSQL 18 and pgvector: Build AI-Native Apps on Postgres" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1190,7 +1185,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/postgresql-18-pgvector-ai/" class="card-content-link">
-            <h3 class="card-title">PostgreSQL 18 and pgvector: Building AI-Native Applications on Postgres in 2026</h3>
+            <h3 class="card-title">PostgreSQL 18 and pgvector: Build AI-Native Apps on Postgres</h3>
 
             
             <div class="card-desc">How PostgreSQL 18&#39;s async I/O and pgvector&#39;s latest features turn Postgres into a real production vector database for RAG and AI apps in 2026.</div>
@@ -1257,7 +1252,7 @@ function postCopyLink(btn) {
             <h3 class="card-title">PostgreSQL CRUD App with Python &amp; Neon</h3>
 
             
-            <div class="card-desc">PostgreSQL CRUD App with Python &amp; Neon | Build a Clean Backend (No Local DB!)</div>
+            <div class="card-desc">Build a PostgreSQL CRUD app with Python and Neon: create, read, update and delete rows in a cloud database, with no local install needed.</div>
             
 
             <div class="card-footer">
@@ -1289,7 +1284,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/linux-kernel-7-postgresql-performance/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/linux_kernal.webp" alt="Linux Kernel 7.0 Didn&#39;t Halve PostgreSQL Throughput — Here&#39;s What Actually Happened" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/linux-7-postgresql-huge-pages.webp" alt="Did Linux 7.0 Halve PostgreSQL Throughput? What Really Happened" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1318,10 +1313,10 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/linux-kernel-7-postgresql-performance/" class="card-content-link">
-            <h3 class="card-title">Linux Kernel 7.0 Didn&#39;t Halve PostgreSQL Throughput — Here&#39;s What Actually Happened</h3>
+            <h3 class="card-title">Did Linux 7.0 Halve PostgreSQL Throughput? What Really Happened</h3>
 
             
-            <div class="card-desc">Linux Kernel 7.0 shipped a stable Rust implementation in April 2026, then a viral claim said it halved PostgreSQL throughput. Here&#39;s what the benchmarks actually show.</div>
+            <div class="card-desc">Linux 7.0 cut one PostgreSQL benchmark to 0.51x. The cause was lazy preemption plus missing huge pages. Here is who is affected and the fix.</div>
             
 
             <div class="card-footer">
@@ -1333,7 +1328,7 @@ function postCopyLink(btn) {
                             <circle cx="12" cy="12" r="9"/>
                             <polyline points="12 7 12 12 15 15"/>
                         </svg>
-                        13 min read
+                        6 min read
                     </span>
                 </span>
                 <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -1360,14 +1355,14 @@ function postCopyLink(btn) {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "inLanguage": "en-us",
-  "wordCount":  1617 ,
+  "wordCount":  1616 ,
   "keywords": "postgresql, postgres, database, performance, sql",
   "articleSection": "PostgreSQL",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://anooptube.in/blog/postgresql-19-new-features-repack-upgrade/"
   },
-  "headline": "PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas",
+  "headline": "PostgreSQL 19 for Developers: REPACK CONCURRENTLY and Upgrades",
   "description": "PostgreSQL 19 is out. A hands-on look at REPACK CONCURRENTLY, faster foreign keys, sequence replication, pg_plan_advice and upgrade gotchas.",
   "datePublished": "2026-12-06T09:00:00\u002b05:30",
   "dateModified": "2026-12-06T09:00:00\u002b05:30",

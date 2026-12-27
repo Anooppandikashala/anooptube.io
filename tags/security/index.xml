@@ -8,7 +8,7 @@
     <language>en-us</language>
     <lastBuildDate>Fri, 25 Dec 2026 13:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/security/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>PHP2Shell: Is Your PHP Server Vulnerable? How to Check and Update (CVE-2026-109618)</title>
+      <title>PHP2Shell (CVE-2026-109618): Is Your PHP Server Vulnerable?</title>
       <link>https://anooptube.in/blog/php2shell-cve-2026-109618-check-and-update/</link>
       <pubDate>Fri, 25 Dec 2026 13:00:00 +0530</pubDate>
       
@@ -18,7 +18,7 @@ PHP2Shell is the nickname for two critical flaws, CVE-2026-109618 and CVE-2026-1
     </item>
     
     <item>
-      <title>Fake AI Agent Skills Are Spreading Malware: How to Vet a Skill Before You Install It</title>
+      <title>Fake AI Agent Skills Spread Malware: How to Vet a Skill</title>
       <link>https://anooptube.in/blog/malicious-ai-agent-skills-how-to-vet/</link>
       <pubDate>Thu, 24 Dec 2026 17:00:00 +0530</pubDate>
       
@@ -28,7 +28,7 @@ On 21 December 2026, researchers at JFrog reported that thousands of fake skills
     </item>
     
     <item>
-      <title>PyMilvus 3.0.6 Was Hacked: How to Check If You&#39;re Affected and What to Rotate</title>
+      <title>PyMilvus 3.0.6 Was Hacked: Check If You&#39;re Affected</title>
       <link>https://anooptube.in/blog/pymilvus-3-0-6-compromised-check-and-fix/</link>
       <pubDate>Thu, 24 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -38,7 +38,7 @@ If you build RAG apps, vector search or anything on top of Milvus, this one is w
     </item>
     
     <item>
-      <title>orjson Vulnerabilities: How to Check If Your Python App Is Affected and Migrate</title>
+      <title>orjson Vulnerabilities: Check If You&#39;re Affected and Migrate</title>
       <link>https://anooptube.in/blog/orjson-vulnerabilities-check-and-migrate/</link>
       <pubDate>Mon, 21 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -48,16 +48,16 @@ On 10 December 2026, Trail of Bits and OpenAI disclosed unpatched vulnerabilitie
     </item>
     
     <item>
-      <title>Rattle Programming Language: Anthropic&#39;s Rust-Like Language That Proves Code Down to x86</title>
+      <title>Rattle: Anthropic&#39;s Rust-Like Language That Proves Code to x86</title>
       <link>https://anooptube.in/blog/rattle-programming-language-anthropic/</link>
       <pubDate>Sun, 20 Dec 2026 20:10:59 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/rattle-programming-language-anthropic/</guid>
-      <description>On 17 December 2026, Anthropic quietly pushed a repository called Rattle to GitHub. No launch post, just one commit, an Apache 2.0 license and a README with a big claim: a Rust-like language whose programs can be proved correct all the way down to the bytes the processor runs. I write a lot about C&amp;#43;&amp;#43; and Rust , so I went through the repo, the README and the language guide to understand what Rattle actually is.</description>
+      <description>On 17 December 2026, Anthropic quietly pushed a repository called Rattle to GitHub. No launch post, just one commit, an Apache 2.0 license and a README with a big claim: a Rust-like language whose programs can be proved correct all the way down to the bytes the processor runs. I write a lot about C++ and Rust, so I went through the repo, the README and the language guide to understand what Rattle actually is.</description>
     </item>
     
     <item>
-      <title>OpenSSH Is Switching the Default ssh-keygen Key from Ed25519 to ECDSA P-384: What Changes for You</title>
+      <title>OpenSSH Default Key Is Switching from Ed25519 to ECDSA P-384</title>
       <link>https://anooptube.in/blog/openssh-default-ssh-keygen-key-ecdsa-p384/</link>
       <pubDate>Fri, 11 Dec 2026 10:51:06 +0530</pubDate>
       
@@ -67,7 +67,7 @@ When I saw the headline I had two questions: do I need to replace my keys, and w
     </item>
     
     <item>
-      <title>GitHub Actions pull_request_target Blocked by Default: Why Your Workflow Stopped and How to Fix It</title>
+      <title>GitHub Actions pull_request_target Blocked: Why and How to Fix</title>
       <link>https://anooptube.in/blog/github-actions-pull-request-target-blocked-fix/</link>
       <pubDate>Thu, 10 Dec 2026 09:00:00 +0530</pubDate>
       

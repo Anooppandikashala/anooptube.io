@@ -6,9 +6,7 @@
     <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
 
     <link rel="icon" href="https://anooptube.in/favicon.svg">
-    <link rel="canonical" href="https://anooptube.in/blog/go-1-28-new-features/" />
-
-    <title>What&#39;s New in Go 1.28: Faster Builds, SIMD, Composite Literal Inference and More | #anooptube</title>
+    <link rel="canonical" href="https://anooptube.in/blog/go-1-28-new-features/" /><title>What&#39;s New in Go 1.28: Faster Builds, SIMD and More</title>
 
     <script>
      
@@ -25,7 +23,7 @@
     
     
 
-    <meta property="og:title" content="What&#39;s New in Go 1.28: Faster Builds, SIMD, Composite Literal Inference and More" />
+    <meta property="og:title" content="What&#39;s New in Go 1.28: Faster Builds, SIMD and More" />
 <meta property="og:description" content="Go 1.28 RC1 is out: 20% faster builds, SIMD packages, composite literal type inference, the procmem profile, sync.Counter and how to try it today." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://anooptube.in/blog/go-1-28-new-features/" /><meta property="article:section" content="blog" />
@@ -41,9 +39,9 @@
     <meta property="og:image" content="https://anooptube.in/thumbs/go-1-28-whats-new.webp" />
     <meta property="og:image:width" content="1536" />
     <meta property="og:image:height" content="1024" />
-    <meta property="og:image:alt" content="What&#39;s New in Go 1.28: Faster Builds, SIMD, Composite Literal Inference and More" />
+    <meta property="og:image:alt" content="What&#39;s New in Go 1.28: Faster Builds, SIMD and More" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="What&#39;s New in Go 1.28: Faster Builds, SIMD, Composite Literal Inference and More" />
+    <meta name="twitter:title" content="What&#39;s New in Go 1.28: Faster Builds, SIMD and More" />
     <meta name="twitter:description" content="Go 1.28 RC1 is out: 20% faster builds, SIMD packages, composite literal type inference, the procmem profile, sync.Counter and how to try it today." />
     <meta name="twitter:image" content="https://anooptube.in/thumbs/go-1-28-whats-new.webp" />
     <link rel="preload" as="image" href="/thumbs/go-1-28-whats-new.webp" fetchpriority="high" />
@@ -197,7 +195,7 @@
     
     
     <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
-    <span class="post-breadcrumbs-current" title="What&#39;s New in Go 1.28: Faster Builds, SIMD, Composite Literal Inference and More">What&#39;s New in Go 1.28: Faster Builds, SIMD, Composite Literal Inference and More</span>
+    <span class="post-breadcrumbs-current" title="What&#39;s New in Go 1.28: Faster Builds, SIMD and More">What&#39;s New in Go 1.28: Faster Builds, SIMD and More</span>
 </nav>
 
 <script type="application/ld+json">
@@ -220,14 +218,14 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "What's New in Go 1.28: Faster Builds, SIMD, Composite Literal Inference and More",
+      "name": "What's New in Go 1.28: Faster Builds, SIMD and More",
       "item": "https://anooptube.in/blog/go-1-28-new-features/"
     }
     
   ]
 }
 </script>
-<h1 class="post-title">What&#39;s New in Go 1.28: Faster Builds, SIMD, Composite Literal Inference and More</h1>
+<h1 class="post-title">What&#39;s New in Go 1.28: Faster Builds, SIMD and More</h1>
                 <p class="post-lead">Go 1.28 RC1 is out: 20% faster builds, SIMD packages, composite literal type inference, the procmem profile, sync.Counter and how to try it today.</p>
                 
                 <div class="post-meta-strip">
@@ -266,7 +264,7 @@
                             <line x1="12" y1="6" x2="12" y2="19"/>
                             <line x1="21" y1="6" x2="21" y2="19"/>
                         </svg>
-                        1752 words
+                        1751 words
                     </span>
                     
                     <span class="flex items-center gap-1" id="post-view-count" style="display:none!important">
@@ -296,7 +294,7 @@
                 
                 
                 <figure class="post-hero">
-                    <img src="/thumbs/go-1-28-whats-new.webp" alt="What&#39;s New in Go 1.28: Faster Builds, SIMD, Composite Literal Inference and More" fetchpriority="high" decoding="async" width="1536" height="1024" />
+                    <img src="/thumbs/go-1-28-whats-new.webp" alt="What&#39;s New in Go 1.28: Faster Builds, SIMD and More" fetchpriority="high" decoding="async" width="1536" height="1024" />
                 </figure>
                 
                 <div id="ad-post-top" class="ad-container"></div>
@@ -355,14 +353,12 @@
 <p>One caveat before we start: as of 20 December 2026, the official Go 1.28 release notes are still marked <strong>draft</strong>, so details may change before the final release.</p>
 <h2 id="go-128-release-date-and-status">Go 1.28 Release Date and Status</h2>
 <ul>
-<li><strong>go1.28rc1</strong>: available now on <a href="https://go.dev/dl/" target="_blank" rel="noopener">go.dev/dl</a>
- as an unstable version.</li>
+<li><strong>go1.28rc1</strong>: available now on <a href="https://go.dev/dl/" target="_blank" rel="noopener">go.dev/dl</a> as an unstable version.</li>
 <li><strong>Final release</strong>: expected in February 2027, per the draft release notes.</li>
 <li><strong>Bootstrap</strong>: building Go 1.28 from source requires Go 1.26.0 or later.</li>
 <li><strong>macOS</strong>: Go 1.28 is the last release that runs on macOS 13 Ventura. Go 1.29 will need macOS 14 Sonoma or later.</li>
 </ul>
-<p>If you&rsquo;ve read my <a href="/blog/cpp-vs-rust-vs-go-2026/">C&#43;&#43; vs Rust vs Go comparison</a>
-, you know fast compilation is one of Go&rsquo;s biggest selling points. Go 1.28 doubles down on it.</p>
+<p>If you&rsquo;ve read my <a href="/blog/cpp-vs-rust-vs-go-2026/">C++ vs Rust vs Go comparison</a>, you know fast compilation is one of Go&rsquo;s biggest selling points. Go 1.28 doubles down on it.</p>
 <h2 id="go-128-builds-are-about-20-faster">Go 1.28 Builds Are About 20% Faster</h2>
 <p>The headline toolchain change, straight from the notes: &ldquo;Builds are typically about 20% faster in Go 1.28.&rdquo; Three things contribute:</p>
 <ol>
@@ -372,7 +368,7 @@
 </ol>
 <p>The build cache also got smarter. The <code>go</code> command now trims the cache more promptly when it grows, removing entries that aren&rsquo;t reused. On Linux, it detects a nearly full disk on a best-effort basis, trims, and skips caching new object files. You can turn this off with <code>GOEXPERIMENT=notrimbuildcache</code>.</p>
 <p>One side effect to know about if you build Go tooling: the compiler&rsquo;s export data format got a major overhaul. <code>golang.org/x/tools/go/gcexportdata</code> can no longer read it, and there&rsquo;s a new standard library package, <code>go/types/exportdata</code>, for that job.</p>
-<p><picture><source srcset="/blogs-images/go-1-28-faster-builds.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/go-1-28-faster-builds.jpg" alt="Go 1.28 faster builds: early export starts dependent packages after type checking, less generic compilation work and 20 percent smaller object files"></picture></p>
+<p><picture><source srcset="/blogs-images/go-1-28-faster-builds.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/go-1-28-faster-builds.jpg" alt="Go 1.28 faster builds: early export starts dependent packages after type checking, less generic compilation work and 20 percent smaller object files"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
 <h2 id="composite-literal-type-inference-in-go-128">Composite Literal Type Inference in Go 1.28</h2>
 <p>This is the language change many people have wanted for years. Go 1.28 lets you <strong>omit the type of a composite literal whenever it can be inferred from the assignment context</strong>. The official example:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-go" data-lang="go"><span style="color:#8be9fd;font-style:italic">type</span> Point <span style="color:#8be9fd;font-style:italic">struct</span>{ X, Y <span style="color:#8be9fd">float64</span> }
@@ -396,7 +392,7 @@
 </ul>
 <p>This builds on SIMD work the Go team published during the Go 1.27 cycle. In 1.28 the packages are on by default. <code>GOEXPERIMENT=nosimdstable</code> disables them, and <code>GOEXPERIMENT=simd</code> enables extra experimental APIs (like arm64 SVE and more AVX operations) that aren&rsquo;t covered by the Go 1 compatibility promise.</p>
 <p>The draft release notes don&rsquo;t include a code example yet, so I&rsquo;ll wait for the final docs before showing SIMD code. If you write number crunching, image processing, parsing or compression code in Go, this is the feature to watch: until now, getting vector instructions meant hand-written assembly.</p>
-<p><picture><source srcset="/blogs-images/go-1-28-new-features-overview.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/go-1-28-new-features-overview.jpg" alt="Go 1.28 new features overview: composite literal type inference, integer to string conversion error, simd and archsimd packages, procmem profile and sync.Counter"></picture></p>
+<p><picture><source srcset="/blogs-images/go-1-28-new-features-overview.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/go-1-28-new-features-overview.jpg" alt="Go 1.28 new features overview: composite literal type inference, integer to string conversion error, simd and archsimd packages, procmem profile and sync.Counter"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
 <h2 id="new-procmem-memory-profile">New procmem Memory Profile</h2>
 <p>If you&rsquo;ve ever had a Go service whose RSS keeps growing while the heap profile looks fine, this one&rsquo;s for you. Go 1.28 adds a <strong><code>procmem</code></strong> profile that breaks total process memory into <strong>Go and non-Go</strong> memory. It&rsquo;s a superset of the <code>inuse_space</code> heap profile.</p>
 <p>You can get it from <code>runtime/pprof</code> by name, or from <code>net/http/pprof</code>:</p>
@@ -458,14 +454,10 @@ go1.28rc1 <span style="color:#8be9fd;font-style:italic">test</span> ./...
 <p>If you maintain a Go service, install <code>go1.28rc1</code> this week and run your tests. Release candidates are exactly when your bug reports have the most impact.</p>
 <h2 id="further-reading">Further Reading</h2>
 <ul>
-<li><a href="https://go.dev/doc/go1.28" target="_blank" rel="noopener">Go 1.28 draft release notes</a>
-</li>
-<li><a href="https://go.dev/dl/" target="_blank" rel="noopener">Go downloads, including go1.28rc1</a>
-</li>
-<li><a href="https://pkg.go.dev/simd" target="_blank" rel="noopener">Package simd documentation</a>
-</li>
-<li><a href="https://pkg.go.dev/simd/archsimd" target="_blank" rel="noopener">Package simd/archsimd documentation</a>
-</li>
+<li><a href="https://go.dev/doc/go1.28" target="_blank" rel="noopener">Go 1.28 draft release notes</a></li>
+<li><a href="https://go.dev/dl/" target="_blank" rel="noopener">Go downloads, including go1.28rc1</a></li>
+<li><a href="https://pkg.go.dev/simd" target="_blank" rel="noopener">Package simd documentation</a></li>
+<li><a href="https://pkg.go.dev/simd/archsimd" target="_blank" rel="noopener">Package simd/archsimd documentation</a></li>
 </ul>
 <div class="post-share-strip">
     <span class="post-share-label">Share</span>
@@ -481,7 +473,7 @@ go1.28rc1 <span style="color:#8be9fd;font-style:italic">test</span> ./...
     </button>
 
     
-    <a href="https://twitter.com/intent/tweet?text=What%27s&#43;New&#43;in&#43;Go&#43;1.28%3A&#43;Faster&#43;Builds%2C&#43;SIMD%2C&#43;Composite&#43;Literal&#43;Inference&#43;and&#43;More&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fgo-1-28-new-features%2F"
+    <a href="https://twitter.com/intent/tweet?text=What%27s&#43;New&#43;in&#43;Go&#43;1.28%3A&#43;Faster&#43;Builds%2C&#43;SIMD&#43;and&#43;More&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fgo-1-28-new-features%2F"
        target="_blank" rel="noopener" class="post-share-btn" title="Share on X / Twitter">
         <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
@@ -571,14 +563,33 @@ function postCopyLink(btn) {
         <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
         <div class="recent-widget-line"></div>
     </div>
-    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+    <a href="/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/cpp26-contracts-gcc-16.webp" alt="C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify</div>
+            <div class="recent-post-title">C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 27, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Examples" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Examples</div>
             <div class="recent-post-date">
                 
   
@@ -593,11 +604,11 @@ function postCopyLink(btn) {
     <a href="/blog/run-qwen4-35b-a3b-locally-ollama-llama-cpp/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp</div>
+            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup</div>
             <div class="recent-post-date">
                 
   
@@ -612,11 +623,11 @@ function postCopyLink(btn) {
     <a href="/blog/python-3-15-frozendict-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Built-In Immutable Dict" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install</div>
+            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Built-In Immutable Dict</div>
             <div class="recent-post-date">
                 
   
@@ -631,30 +642,11 @@ function postCopyLink(btn) {
     <a href="/blog/kotlin-2-5-0-new-features-android-upgrade/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects</div>
-            <div class="recent-post-date">
-                
-  
-    Dec 26, 26
-  
-
-
-            </div>
-        </div>
-
-    </a>
-    <a href="/blog/flutter-agp-9-built-in-kotlin-migration-fix/" class="recent-post-item">
-
-        
-        <img class="recent-post-thumb" src="/thumbs/flutter-agp-9-built-in-kotlin.webp" alt="Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide" loading="lazy" />
-        
-
-        <div class="recent-post-info">
-            <div class="recent-post-title">Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide</div>
+            <div class="recent-post-title">Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide</div>
             <div class="recent-post-date">
                 
   
@@ -754,7 +746,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/mojo-1-3-for-python-developers/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/mojo-1-3-python-developers.webp" alt="Mojo 1.3 for Python Developers: Enums, Python Interop and How to Get Started" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/mojo-1-3-python-developers.webp" alt="Mojo 1.3 for Python Developers: Enums, Interop, Getting Started" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -783,7 +775,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/mojo-1-3-for-python-developers/" class="card-content-link">
-            <h3 class="card-title">Mojo 1.3 for Python Developers: Enums, Python Interop and How to Get Started</h3>
+            <h3 class="card-title">Mojo 1.3 for Python Developers: Enums, Interop, Getting Started</h3>
 
             
             <div class="card-desc">Mojo 1.3 brings enums, unions, guard statements and typed exceptions. Learn Mojo basics as a Python developer: install, syntax, ownership and interop.</div>
@@ -818,7 +810,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/python-3-15-lazy-imports-pep-810-tutorial/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/python-3-15-lazy-imports-2026.webp" alt="Python 3.15 Lazy Imports Tutorial: How the New lazy Keyword (PEP 810) Speeds Up Startup" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/python-3-15-lazy-imports-2026.webp" alt="Python 3.15 Lazy Imports Tutorial: The lazy Keyword (PEP 810)" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -847,7 +839,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/python-3-15-lazy-imports-pep-810-tutorial/" class="card-content-link">
-            <h3 class="card-title">Python 3.15 Lazy Imports Tutorial: How the New lazy Keyword (PEP 810) Speeds Up Startup</h3>
+            <h3 class="card-title">Python 3.15 Lazy Imports Tutorial: The lazy Keyword (PEP 810)</h3>
 
             
             <div class="card-desc">A hands-on guide to Python 3.15 lazy imports (PEP 810): the lazy keyword, __lazy_modules__, -X lazy_imports, the rules, error behavior and real pitfalls.</div>
@@ -882,7 +874,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/rust-web-frameworks-axum-actix-rocket/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/rust-web-backends.webp" alt="Rust for Web Backends in 2026: Axum vs Actix vs Rocket" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/rust-web-backends.webp" alt="Rust Web Frameworks Compared: Axum vs Actix vs Rocket" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -911,7 +903,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/rust-web-frameworks-axum-actix-rocket/" class="card-content-link">
-            <h3 class="card-title">Rust for Web Backends in 2026: Axum vs Actix vs Rocket</h3>
+            <h3 class="card-title">Rust Web Frameworks Compared: Axum vs Actix vs Rocket</h3>
 
             
             <div class="card-desc">Axum vs Actix-web vs Rocket compared for 2026 — performance, ergonomics, async runtime choices, and which Rust web framework to pick for your next backend.</div>
@@ -946,7 +938,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/cpp-vs-rust-vs-go-2026/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/cpp_rust_go.webp" alt="C&#43;&#43; vs Rust vs Go in 2026: Which One Should You Actually Learn?" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/cpp_rust_go.webp" alt="C&#43;&#43; vs Rust vs Go: Which One Should You Actually Learn?" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -975,7 +967,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/cpp-vs-rust-vs-go-2026/" class="card-content-link">
-            <h3 class="card-title">C&#43;&#43; vs Rust vs Go in 2026: Which One Should You Actually Learn?</h3>
+            <h3 class="card-title">C&#43;&#43; vs Rust vs Go: Which One Should You Actually Learn?</h3>
 
             
             <div class="card-desc">C&#43;&#43; vs Rust vs Go in 2026 compared for performance, memory safety, and real use cases — which systems language is worth learning right now.</div>
@@ -1009,13 +1001,13 @@ function postCopyLink(btn) {
 <article class="blog-card">
 
     
-    <a href="https://anooptube.in/blog/kotlin-2-5-0-new-features-android-upgrade/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects" loading="lazy" decoding="async" width="1536" height="1024" />
+    <a href="https://anooptube.in/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/cpp26-contracts-gcc-16.webp" alt="C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
   
-    Dec 26, 26
+    Dec 27, 26
   
 
 
@@ -1029,20 +1021,20 @@ function postCopyLink(btn) {
         
         <div class="card-tags">
             
-            <a href="/tags/kotlin/" class="card-tag">kotlin</a>
+            <a href="/tags/cpp/" class="card-tag">cpp</a>
             
-            <a href="/tags/android/" class="card-tag">android</a>
+            <a href="/tags/c&#43;&#43;26/" class="card-tag">c&#43;&#43;26</a>
             
-            <a href="/tags/programming/" class="card-tag">programming</a>
+            <a href="/tags/contracts/" class="card-tag">contracts</a>
             
         </div>
         
 
-        <a href="https://anooptube.in/blog/kotlin-2-5-0-new-features-android-upgrade/" class="card-content-link">
-            <h3 class="card-title">Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects</h3>
+        <a href="https://anooptube.in/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/" class="card-content-link">
+            <h3 class="card-title">C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened</h3>
 
             
-            <div class="card-desc">Kotlin 2.5.0 warns about ignored results, adds name-based destructuring and stops building on JDK 11. See tested examples and Android upgrade steps.</div>
+            <div class="card-desc">The C&#43;&#43;26 draft was rejected in October 2026, but contracts are staying. See what happened, then try pre, post and contract_assert in GCC 16.</div>
             
 
             <div class="card-footer">
@@ -1073,13 +1065,13 @@ function postCopyLink(btn) {
 <article class="blog-card">
 
     
-    <a href="https://anooptube.in/blog/semantic-versioning-dead-semver-vs-calver/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/semver-vs-calver-datever.webp" alt="Is Semantic Versioning Dead? SemVer vs CalVer vs DateVer in the Age of AI" loading="lazy" decoding="async" width="1536" height="1024" />
+    <a href="https://anooptube.in/blog/kotlin-2-5-0-new-features-android-upgrade/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
   
-    Dec 23, 26
+    Dec 26, 26
   
 
 
@@ -1093,20 +1085,20 @@ function postCopyLink(btn) {
         
         <div class="card-tags">
             
-            <a href="/tags/devops/" class="card-tag">devops</a>
+            <a href="/tags/kotlin/" class="card-tag">kotlin</a>
             
-            <a href="/tags/opensource/" class="card-tag">opensource</a>
+            <a href="/tags/android/" class="card-tag">android</a>
             
-            <a href="/tags/versioning/" class="card-tag">versioning</a>
+            <a href="/tags/programming/" class="card-tag">programming</a>
             
         </div>
         
 
-        <a href="https://anooptube.in/blog/semantic-versioning-dead-semver-vs-calver/" class="card-content-link">
-            <h3 class="card-title">Is Semantic Versioning Dead? SemVer vs CalVer vs DateVer in the Age of AI</h3>
+        <a href="https://anooptube.in/blog/kotlin-2-5-0-new-features-android-upgrade/" class="card-content-link">
+            <h3 class="card-title">Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide</h3>
 
             
-            <div class="card-desc">A Nokogiri maintainer says Semantic Versioning is dead and is moving to date versions. SemVer vs CalVer vs DateVer: the arguments, trade-offs and tools.</div>
+            <div class="card-desc">Kotlin 2.5.0 warns about ignored results, adds name-based destructuring and stops building on JDK 11. See tested examples and Android upgrade steps.</div>
             
 
             <div class="card-footer">
@@ -1118,7 +1110,7 @@ function postCopyLink(btn) {
                             <circle cx="12" cy="12" r="9"/>
                             <polyline points="12 7 12 12 15 15"/>
                         </svg>
-                        8 min read
+                        9 min read
                     </span>
                 </span>
                 <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -1145,14 +1137,14 @@ function postCopyLink(btn) {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "inLanguage": "en-us",
-  "wordCount":  1752 ,
+  "wordCount":  1751 ,
   "keywords": "go, golang, programming, performance, backend",
   
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://anooptube.in/blog/go-1-28-new-features/"
   },
-  "headline": "What's New in Go 1.28: Faster Builds, SIMD, Composite Literal Inference and More",
+  "headline": "What's New in Go 1.28: Faster Builds, SIMD and More",
   "description": "Go 1.28 RC1 is out: 20% faster builds, SIMD packages, composite literal type inference, the procmem profile, sync.Counter and how to try it today.",
   "datePublished": "2026-12-22T17:00:00\u002b05:30",
   "dateModified": "2026-12-22T17:00:00\u002b05:30",

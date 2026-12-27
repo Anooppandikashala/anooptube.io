@@ -8,7 +8,7 @@
     <language>en-us</language>
     <lastBuildDate>Sun, 20 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/design-pattern/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Strategy Design Pattern in C&#43;&#43;: Classic, std::function and Template Versions</title>
+      <title>Strategy Design Pattern in C&#43;&#43;: Classic, std::function, Templates</title>
       <link>https://anooptube.in/blog/cpp-strategy-design-pattern/</link>
       <pubDate>Sun, 20 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -18,7 +18,7 @@ In this post I&amp;rsquo;ll show the Strategy pattern in C++ four ways: the clas
     </item>
     
     <item>
-      <title>5 Agentic AI Design Patterns Every Developer Should Know in 2026</title>
+      <title>5 Agentic AI Design Patterns Every Developer Should Know</title>
       <link>https://anooptube.in/blog/agentic-ai-design-patterns/</link>
       <pubDate>Mon, 17 Aug 2026 15:00:17 +0530</pubDate>
       

@@ -8,7 +8,7 @@
     <language>en-us</language>
     <lastBuildDate>Sun, 27 Dec 2026 13:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/tutorial/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify</title>
+      <title>Claude Code Hooks Tutorial: 5 Copy-Paste Examples</title>
       <link>https://anooptube.in/blog/claude-code-hooks-tutorial-examples/</link>
       <pubDate>Sun, 27 Dec 2026 13:00:00 +0530</pubDate>
       
@@ -19,7 +19,7 @@ Hooks are small commands that Claude Code runs automatically at fixed moments: b
     </item>
     
     <item>
-      <title>Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp</title>
+      <title>Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup</title>
       <link>https://anooptube.in/blog/run-qwen4-35b-a3b-locally-ollama-llama-cpp/</link>
       <pubDate>Sun, 27 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -30,7 +30,7 @@ In this guide I&amp;rsquo;ll explain the numbers in plain English, help you choo
     </item>
     
     <item>
-      <title>Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install</title>
+      <title>Python 3.15 frozendict Tutorial: The Built-In Immutable Dict</title>
       <link>https://anooptube.in/blog/python-3-15-frozendict-tutorial/</link>
       <pubDate>Sat, 26 Dec 2026 17:00:00 +0530</pubDate>
       
@@ -41,7 +41,7 @@ Python 3.15 finally adds it. frozendict is a built-in type, defined in PEP 814, 
     </item>
     
     <item>
-      <title>Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects</title>
+      <title>Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide</title>
       <link>https://anooptube.in/blog/kotlin-2-5-0-new-features-android-upgrade/</link>
       <pubDate>Sat, 26 Dec 2026 13:00:00 +0530</pubDate>
       

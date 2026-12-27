@@ -6,9 +6,7 @@
     <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
 
     <link rel="icon" href="https://anooptube.in/favicon.svg">
-    <link rel="canonical" href="https://anooptube.in/blog/vibe-coding-agentic-engineering/" />
-
-    <title>Vibe Coding Is Dead, Long Live Agentic Engineering | #anooptube</title>
+    <link rel="canonical" href="https://anooptube.in/blog/vibe-coding-agentic-engineering/" /><title>Vibe Coding Is Dead, Long Live Agentic Engineering</title>
 
     <script>
      
@@ -266,7 +264,7 @@
                             <line x1="12" y1="6" x2="12" y2="19"/>
                             <line x1="21" y1="6" x2="21" y2="19"/>
                         </svg>
-                        2616 words
+                        2638 words
                     </span>
                     
                     <span class="flex items-center gap-1" id="post-view-count" style="display:none!important">
@@ -349,7 +347,7 @@
 <p>Vibe coding worked fine on green-field toy projects because there was nothing to break. A single file, no existing conventions, no test suite depending on prior behavior — a vague prompt could barely go wrong. The moment you add a real codebase — hundreds of files, an established architecture, other people&rsquo;s assumptions baked into every module — that same vague prompt becomes a liability generator.</p>
 <p>I watched this happen on my own projects before I had a name for it. I&rsquo;d paste a prompt, get back code that looked plausible, run it, and it worked — for the happy path. Three days later a bug report would surface that traced straight back to an edge case the model never considered because I never told it to consider it. The failure wasn&rsquo;t the model being &ldquo;dumb.&rdquo; The failure was mine: I gave it a vibe instead of a spec, and it gave me back a vibe instead of a solution.</p>
 <p>This is the core reason vibe coding vs spec-driven development isn&rsquo;t really a stylistic debate — it&rsquo;s a reliability debate. A spec constrains the solution space. A vibe doesn&rsquo;t. When the blast radius of a wrong guess is a single file nobody depends on, that&rsquo;s fine. When the blast radius is a shared authentication module, it isn&rsquo;t.</p>
-<p><picture><source srcset="/blogs-images/pev-loop-overview.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/pev-loop-overview.jpg" alt="agentic AI coding workflow diagram showing plan execute verify loop"></picture></p>
+<p><picture><source srcset="/blogs-images/pev-loop-overview.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/pev-loop-overview.jpg" alt="agentic AI coding workflow diagram showing plan execute verify loop"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
 <h2 id="the-loop-that-actually-works-plan-execute-verify">The loop that actually works: Plan, Execute, Verify</h2>
 <p>The pattern I&rsquo;ve landed on — and apparently most serious teams have too — is what&rsquo;s being called the PEV loop:</p>
 <ul>
@@ -403,7 +401,7 @@ Done when:
 <li><strong>Overtrusting a green test suite.</strong> Passing tests confirm the code does what the tests check. They don&rsquo;t confirm the tests check the right thing. This is the single most common way &ldquo;verified&rdquo; code still ships a real bug.</li>
 </ul>
 <p>None of these are reasons to go back to typing everything by hand. They&rsquo;re reasons the verify step in PEV isn&rsquo;t optional decoration — it&rsquo;s the whole point.</p>
-<p><picture><source srcset="/blogs-images/reviewing-agent-diff.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/reviewing-agent-diff.jpg" alt="developer reviewing AI agent diff output on laptop screen"></picture></p>
+<p><picture><source srcset="/blogs-images/reviewing-agent-diff.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/reviewing-agent-diff.jpg" alt="developer reviewing AI agent diff output on laptop screen"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
 <h2 id="what-my-day-actually-looks-like-now">What my day actually looks like now</h2>
 <ul>
 <li>Morning: write specs for 2-3 features, not code. Precise constraints, not vague vibes.</li>
@@ -487,6 +485,7 @@ One agent running a disciplined PEV loop covers most day-to-day work. Multi-agen
 All of it, at least at the diff level, for anything shipping to production. You can skim confidently once an agent&rsquo;s track record on a given kind of task is well established, but security-sensitive, financial, or data-destructive changes get a full read every single time, regardless of how many times the agent has gotten it right before.</p>
 <h2 id="closing-thought">Closing thought</h2>
 <p>The tools didn&rsquo;t make judgment obsolete — they made bad judgment more expensive to skip. Vibe coding let you get away with not having a spec because the cost of being wrong was invisible until it wasn&rsquo;t. Agentic engineering doesn&rsquo;t remove that cost, it just moves the moment you pay it earlier, back to the plan, where fixing a mistake takes a sentence instead of an incident report. That&rsquo;s the whole upgrade, really — not smarter code, just a cheaper place to be wrong.</p>
+<p><strong>Read next:</strong> <a href="/blog/best-ai-coding-assistants-2026/">Claude Code vs Cursor (Now Grok Build) vs Kilo Code</a> · <a href="/blog/agentic-ai-design-patterns/">5 Agentic AI Design Patterns Every Developer Should Know</a></p>
 <div class="post-share-strip">
     <span class="post-share-label">Share</span>
 
@@ -582,14 +581,33 @@ function postCopyLink(btn) {
         <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
         <div class="recent-widget-line"></div>
     </div>
-    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+    <a href="/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/cpp26-contracts-gcc-16.webp" alt="C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify</div>
+            <div class="recent-post-title">C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 27, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Examples" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Examples</div>
             <div class="recent-post-date">
                 
   
@@ -604,11 +622,11 @@ function postCopyLink(btn) {
     <a href="/blog/run-qwen4-35b-a3b-locally-ollama-llama-cpp/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp</div>
+            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup</div>
             <div class="recent-post-date">
                 
   
@@ -623,11 +641,11 @@ function postCopyLink(btn) {
     <a href="/blog/python-3-15-frozendict-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Built-In Immutable Dict" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install</div>
+            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Built-In Immutable Dict</div>
             <div class="recent-post-date">
                 
   
@@ -642,30 +660,11 @@ function postCopyLink(btn) {
     <a href="/blog/kotlin-2-5-0-new-features-android-upgrade/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects</div>
-            <div class="recent-post-date">
-                
-  
-    Dec 26, 26
-  
-
-
-            </div>
-        </div>
-
-    </a>
-    <a href="/blog/flutter-agp-9-built-in-kotlin-migration-fix/" class="recent-post-item">
-
-        
-        <img class="recent-post-thumb" src="/thumbs/flutter-agp-9-built-in-kotlin.webp" alt="Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide" loading="lazy" />
-        
-
-        <div class="recent-post-info">
-            <div class="recent-post-title">Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide</div>
+            <div class="recent-post-title">Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide</div>
             <div class="recent-post-date">
                 
   
@@ -765,7 +764,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/best-ai-coding-assistants-2026/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/best_ai_coding_assistants.webp" alt="Best AI Coding Assistants in 2026: Claude Code vs Cursor vs Kilo Code" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/claude-code-grok-build-kilo-code.webp" alt="Claude Code vs Cursor (Now Grok Build) vs Kilo Code" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -794,10 +793,10 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/best-ai-coding-assistants-2026/" class="card-content-link">
-            <h3 class="card-title">Best AI Coding Assistants in 2026: Claude Code vs Cursor vs Kilo Code</h3>
+            <h3 class="card-title">Claude Code vs Cursor (Now Grok Build) vs Kilo Code</h3>
 
             
-            <div class="card-desc">A practical comparison of the top AI coding assistants in 2026 — Claude Code, Cursor, and the open-source Kilo Code — and which one actually fits your workflow.</div>
+            <div class="card-desc">Cursor is now called Grok Build. Compare it with Claude Code and Kilo Code on price, editors, model choice, local models and code privacy.</div>
             
 
             <div class="card-footer">
@@ -809,7 +808,7 @@ function postCopyLink(btn) {
                             <circle cx="12" cy="12" r="9"/>
                             <polyline points="12 7 12 12 15 15"/>
                         </svg>
-                        11 min read
+                        5 min read
                     </span>
                 </span>
                 <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -829,7 +828,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/clean-architecture-ai-generated-code/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/clean-arch-ai.webp" alt="Clean Architecture in the Age of AI-Generated Code: Why Structure Matters More Than Ever in 2026" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/clean-arch-ai.webp" alt="Clean Architecture for AI-Generated Code: Why Structure Matters" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -858,7 +857,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/clean-architecture-ai-generated-code/" class="card-content-link">
-            <h3 class="card-title">Clean Architecture in the Age of AI-Generated Code: Why Structure Matters More Than Ever in 2026</h3>
+            <h3 class="card-title">Clean Architecture for AI-Generated Code: Why Structure Matters</h3>
 
             
             <div class="card-desc">Why clean architecture, clear boundaries, and testability matter more, not less, when Claude Code and Cursor are writing large chunks of your codebase in 2026.</div>
@@ -893,7 +892,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/claude-code-hooks-tutorial-examples/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Examples" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -922,7 +921,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/claude-code-hooks-tutorial-examples/" class="card-content-link">
-            <h3 class="card-title">Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify</h3>
+            <h3 class="card-title">Claude Code Hooks Tutorial: 5 Copy-Paste Examples</h3>
 
             
             <div class="card-desc">Learn Claude Code hooks with 5 ready examples: desktop alerts, auto-format, blocking rm -rf, protecting .env files and keeping context after compaction.</div>
@@ -957,7 +956,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/run-qwen4-35b-a3b-locally-ollama-llama-cpp/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -986,7 +985,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/run-qwen4-35b-a3b-locally-ollama-llama-cpp/" class="card-content-link">
-            <h3 class="card-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp</h3>
+            <h3 class="card-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup</h3>
 
             
             <div class="card-desc">Qwen4-35B-A3B is a 37 GB download in Ollama but can run in 21-25 GB with llama.cpp. See why, pick the right size for your PC and copy the commands.</div>
@@ -1021,7 +1020,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/google-spannercg-code-graph-token-savings/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/google-spannercg-code-graph.webp" alt="SpannerCG: Does Google&#39;s Code Graph Really Cut Claude Code and Codex Tokens by 50%?" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/google-spannercg-code-graph.webp" alt="SpannerCG: Does It Really Cut Claude Code Tokens by 50%?" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1050,7 +1049,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/google-spannercg-code-graph-token-savings/" class="card-content-link">
-            <h3 class="card-title">SpannerCG: Does Google&#39;s Code Graph Really Cut Claude Code and Codex Tokens by 50%?</h3>
+            <h3 class="card-title">SpannerCG: Does It Really Cut Claude Code Tokens by 50%?</h3>
 
             
             <div class="card-desc">Google says SpannerCG cuts AI coding agent tokens by up to 50%. An independent test found the opposite on most tasks. Setup, numbers and who needs it.</div>
@@ -1085,7 +1084,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/malicious-ai-agent-skills-how-to-vet/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/fake-ai-agent-skills-malware.webp" alt="Fake AI Agent Skills Are Spreading Malware: How to Vet a Skill Before You Install It" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/fake-ai-agent-skills-malware.webp" alt="Fake AI Agent Skills Spread Malware: How to Vet a Skill" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1114,7 +1113,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/malicious-ai-agent-skills-how-to-vet/" class="card-content-link">
-            <h3 class="card-title">Fake AI Agent Skills Are Spreading Malware: How to Vet a Skill Before You Install It</h3>
+            <h3 class="card-title">Fake AI Agent Skills Spread Malware: How to Vet a Skill</h3>
 
             
             <div class="card-desc">Thousands of fake skills on skills.sh told Claude Code, Cursor and Codex to run a Windows stealer. Check your machine and vet skills safely in 6 steps.</div>
@@ -1156,7 +1155,7 @@ function postCopyLink(btn) {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "inLanguage": "en-us",
-  "wordCount":  2616 ,
+  "wordCount":  2638 ,
   "keywords": "ai, agentic-coding, vibe-coding, productivity",
   
   "mainEntityOfPage": {

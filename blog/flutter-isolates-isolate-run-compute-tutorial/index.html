@@ -6,9 +6,7 @@
     <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
 
     <link rel="icon" href="https://anooptube.in/favicon.svg">
-    <link rel="canonical" href="https://anooptube.in/blog/flutter-isolates-isolate-run-compute-tutorial/" />
-
-    <title>Flutter Isolates Tutorial: Fix UI Jank with Isolate.run() and compute() | #anooptube</title>
+    <link rel="canonical" href="https://anooptube.in/blog/flutter-isolates-isolate-run-compute-tutorial/" /><title>Flutter Isolates Tutorial: Fix UI Jank with Isolate.run() and compute()</title>
 
     <script>
      
@@ -419,7 +417,7 @@
               
               <a href="https://anooptube.in/blog/flutter-3-44-dart-3-12-whats-new/" class="series-nav-link">
                 <span class="series-nav-num">5</span>
-                <span class="series-nav-name">What&#39;s New in Flutter 3.44 and Dart 3.12: Agentic Hot Reload and Genkit AI</span>
+                <span class="series-nav-name">Flutter 3.44 and Dart 3.12: Agentic Hot Reload and Genkit AI</span>
               </a>
               
             </li>
@@ -429,7 +427,7 @@
               
               <a href="https://anooptube.in/blog/flutter-state-management-riverpod-bloc-signals/" class="series-nav-link">
                 <span class="series-nav-num">6</span>
-                <span class="series-nav-name">Flutter State Management in 2026: Riverpod vs Bloc vs Signals</span>
+                <span class="series-nav-name">Flutter State Management: Riverpod vs Bloc vs Signals</span>
               </a>
               
             </li>
@@ -439,7 +437,7 @@
               
               <a href="https://anooptube.in/blog/flutter-3-50-material-ui-cupertino-ui-migration/" class="series-nav-link">
                 <span class="series-nav-num">7</span>
-                <span class="series-nav-name">Flutter 3.50 Migration Guide: Moving to material_ui, cupertino_ui and package:web</span>
+                <span class="series-nav-name">Flutter 3.50 Migration: material_ui, cupertino_ui, package:web</span>
               </a>
               
             </li>
@@ -449,7 +447,7 @@
               
               <a href="https://anooptube.in/blog/flutter-cocoapods-to-swift-package-manager-migration/" class="series-nav-link">
                 <span class="series-nav-num">8</span>
-                <span class="series-nav-name">CocoaPods Is Read-Only: How to Migrate Your Flutter App and Plugins to Swift Package Manager</span>
+                <span class="series-nav-name">How to Migrate Flutter from CocoaPods to Swift Package Manager</span>
               </a>
               
             </li>
@@ -470,7 +468,7 @@
               
               <a href="https://anooptube.in/blog/flutter-agp-9-built-in-kotlin-migration-fix/" class="series-nav-link">
                 <span class="series-nav-num">10</span>
-                <span class="series-nav-name">Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide</span>
+                <span class="series-nav-name">Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter</span>
               </a>
               
             </li>
@@ -557,7 +555,7 @@
 <li><strong>I/O-bound work</strong> (network, disk, database calls through plugins): <code>async</code>/<code>await</code> is enough, because the waiting happens outside Dart.</li>
 <li><strong>CPU-bound work</strong> (parsing big JSON, image processing, encryption, sorting huge lists, searching text): this needs a separate isolate.</li>
 </ul>
-<p><picture><source srcset="/blogs-images/flutter-isolate-main-thread-jank.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/flutter-isolate-main-thread-jank.jpg" alt="Flutter main isolate event loop blocked by heavy JSON parsing vs work moved to a background isolate"></picture></p>
+<p><picture><source srcset="/blogs-images/flutter-isolate-main-thread-jank.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/flutter-isolate-main-thread-jank.jpg" alt="Flutter main isolate event loop blocked by heavy JSON parsing vs work moved to a background isolate"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
 <h2 id="dart-isolates-explained-threads-without-shared-memory">Dart Isolates Explained: Threads Without Shared Memory</h2>
 <p>An isolate is Dart&rsquo;s unit of concurrency. Each isolate has its own memory heap and its own event loop, and it runs on its own thread. The important difference from threads in Java or C++ is that <strong>isolates don&rsquo;t share memory</strong>. One isolate can&rsquo;t touch another isolate&rsquo;s variables.</p>
 <p>That sounds like a limitation, but it&rsquo;s the reason Dart doesn&rsquo;t need locks or mutexes for normal app code. There are no data races between isolates because there&rsquo;s nothing shared to race on. The only way to communicate is by <strong>passing messages</strong>.</p>
@@ -694,7 +692,7 @@ List<span style="color:#ff79c6">&lt;</span>Product<span style="color:#ff79c6">&g
 <li>A <strong><code>SendPort</code></strong> is the address of that mailbox. You can send it to another isolate, and that isolate can then post messages back.</li>
 </ul>
 <p>The setup is a handshake: the main isolate gives the worker a <code>SendPort</code>, and the worker replies with its own <code>SendPort</code>, so both sides can talk.</p>
-<p><picture><source srcset="/blogs-images/flutter-isolate-spawn-sendport-receiveport.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/flutter-isolate-spawn-sendport-receiveport.jpg" alt="Flutter Isolate.spawn handshake with SendPort and ReceivePort for a long-lived background worker isolate"></picture></p>
+<p><picture><source srcset="/blogs-images/flutter-isolate-spawn-sendport-receiveport.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/flutter-isolate-spawn-sendport-receiveport.jpg" alt="Flutter Isolate.spawn handshake with SendPort and ReceivePort for a long-lived background worker isolate"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-dart" data-lang="dart"><span style="color:#ff79c6">import</span> <span style="color:#f1fa8c">&#39;dart:isolate&#39;</span>;
 
 <span style="color:#8be9fd;font-style:italic">class</span> <span style="color:#50fa7b">SearchWorker</span> {
@@ -762,7 +760,7 @@ Future<span style="color:#ff79c6">&lt;</span><span style="color:#8be9fd">void</s
 <li><strong>Forgetting to close long-lived isolates.</strong> Leaked workers keep running in the background and use memory.</li>
 <li><strong>Expecting shared state.</strong> A <code>static</code> variable changed in a worker doesn&rsquo;t change in the main isolate. Each isolate has its own copy of every global.</li>
 </ul>
-<p><picture><source srcset="/blogs-images/flutter-isolate-decision-guide.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/flutter-isolate-decision-guide.jpg" alt="Flutter isolates decision guide: when to use async, Isolate.run, compute or Isolate.spawn"></picture></p>
+<p><picture><source srcset="/blogs-images/flutter-isolate-decision-guide.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/flutter-isolate-decision-guide.jpg" alt="Flutter isolates decision guide: when to use async, Isolate.run, compute or Isolate.spawn"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
 <h2 id="flutter-isolates-faq">Flutter Isolates FAQ</h2>
 <h3 id="is-asyncawait-in-dart-multi-threaded">Is async/await in Dart multi-threaded?</h3>
 <p>No. <code>async</code>/<code>await</code> runs on a single isolate&rsquo;s event loop. It lets your code wait without blocking, but CPU work still runs on the same thread. Use an isolate for CPU-heavy tasks.</p>
@@ -771,8 +769,7 @@ Future<span style="color:#ff79c6">&lt;</span><span style="color:#8be9fd">void</s
 <h3 id="when-should-i-use-isolatespawn-instead-of-isolaterun">When should I use Isolate.spawn instead of Isolate.run?</h3>
 <p>Use <code>Isolate.spawn</code> when you need a worker that stays alive and handles many messages over time, like live search or processing a stream of data. Use <code>Isolate.run()</code> for a single job.</p>
 <h3 id="can-a-background-isolate-update-the-ui">Can a background isolate update the UI?</h3>
-<p>Not directly. Only the main isolate can touch widgets. The background isolate sends its result back, and the main isolate calls <code>setState</code> or updates your state management layer with it (see my <a href="/blog/flutter-state-management-riverpod-bloc-signals/">Riverpod vs Bloc vs Signals</a>
- comparison).</p>
+<p>Not directly. Only the main isolate can touch widgets. The background isolate sends its result back, and the main isolate calls <code>setState</code> or updates your state management layer with it (see my <a href="/blog/flutter-state-management-riverpod-bloc-signals/">Riverpod vs Bloc vs Signals</a> comparison).</p>
 <h3 id="how-much-does-spawning-an-isolate-cost">How much does spawning an isolate cost?</h3>
 <p>Usually a few milliseconds, plus the time to copy your input data. That&rsquo;s why it only makes sense for work that takes noticeably longer than the spawn itself.</p>
 <h2 id="closing-thoughts">Closing Thoughts</h2>
@@ -909,7 +906,7 @@ function postCopyLink(btn) {
                     Previous
                 </span>
                 <span class="post-nav-playlist">Flutter</span>
-                <span class="post-nav-title">CocoaPods Is Read-Only: How to Migrate Your Flutter App and Plugins to Swift Package Manager</span>
+                <span class="post-nav-title">How to Migrate Flutter from CocoaPods to Swift Package Manager</span>
             </a>
             
 
@@ -924,7 +921,7 @@ function postCopyLink(btn) {
                     </svg>
                 </span>
                 <span class="post-nav-playlist">Flutter</span>
-                <span class="post-nav-title">Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide</span>
+                <span class="post-nav-title">Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter</span>
             </a>
             
 
@@ -988,14 +985,33 @@ function postCopyLink(btn) {
         <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
         <div class="recent-widget-line"></div>
     </div>
-    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+    <a href="/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/cpp26-contracts-gcc-16.webp" alt="C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify</div>
+            <div class="recent-post-title">C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 27, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Examples" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Examples</div>
             <div class="recent-post-date">
                 
   
@@ -1010,11 +1026,11 @@ function postCopyLink(btn) {
     <a href="/blog/run-qwen4-35b-a3b-locally-ollama-llama-cpp/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp</div>
+            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup</div>
             <div class="recent-post-date">
                 
   
@@ -1029,11 +1045,11 @@ function postCopyLink(btn) {
     <a href="/blog/python-3-15-frozendict-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Built-In Immutable Dict" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install</div>
+            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Built-In Immutable Dict</div>
             <div class="recent-post-date">
                 
   
@@ -1048,30 +1064,11 @@ function postCopyLink(btn) {
     <a href="/blog/kotlin-2-5-0-new-features-android-upgrade/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects</div>
-            <div class="recent-post-date">
-                
-  
-    Dec 26, 26
-  
-
-
-            </div>
-        </div>
-
-    </a>
-    <a href="/blog/flutter-agp-9-built-in-kotlin-migration-fix/" class="recent-post-item">
-
-        
-        <img class="recent-post-thumb" src="/thumbs/flutter-agp-9-built-in-kotlin.webp" alt="Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide" loading="lazy" />
-        
-
-        <div class="recent-post-info">
-            <div class="recent-post-title">Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide</div>
+            <div class="recent-post-title">Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide</div>
             <div class="recent-post-date">
                 
   
@@ -1171,7 +1168,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/flutter-3-50-material-ui-cupertino-ui-migration/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/flutter-3-50-migration-2026.webp" alt="Flutter 3.50 Migration Guide: Moving to material_ui, cupertino_ui and package:web" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/flutter-3-50-migration-2026.webp" alt="Flutter 3.50 Migration: material_ui, cupertino_ui, package:web" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1200,7 +1197,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/flutter-3-50-material-ui-cupertino-ui-migration/" class="card-content-link">
-            <h3 class="card-title">Flutter 3.50 Migration Guide: Moving to material_ui, cupertino_ui and package:web</h3>
+            <h3 class="card-title">Flutter 3.50 Migration: material_ui, cupertino_ui, package:web</h3>
 
             
             <div class="card-desc">Flutter 3.50 deprecates the built-in Material and Cupertino libraries and dart:html. A step-by-step guide to material_ui, cupertino_ui and package:web.</div>
@@ -1235,7 +1232,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/flutter-agp-9-built-in-kotlin-migration-fix/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/flutter-agp-9-built-in-kotlin.webp" alt="Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/flutter-agp-9-built-in-kotlin.webp" alt="Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1264,7 +1261,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/flutter-agp-9-built-in-kotlin-migration-fix/" class="card-content-link">
-            <h3 class="card-title">Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide</h3>
+            <h3 class="card-title">Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter</h3>
 
             
             <div class="card-desc">Flutter Android build failing after moving to AGP 9? Fix the kotlin-android plugin error in two minutes, then migrate to built-in Kotlin the right way.</div>
@@ -1299,7 +1296,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/flutter-cocoapods-to-swift-package-manager-migration/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/flutter-cocoapods-swift-package-manager-2026.webp" alt="CocoaPods Is Read-Only: How to Migrate Your Flutter App and Plugins to Swift Package Manager" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/flutter-cocoapods-swift-package-manager-2026.webp" alt="How to Migrate Flutter from CocoaPods to Swift Package Manager" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1328,7 +1325,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/flutter-cocoapods-to-swift-package-manager-migration/" class="card-content-link">
-            <h3 class="card-title">CocoaPods Is Read-Only: How to Migrate Your Flutter App and Plugins to Swift Package Manager</h3>
+            <h3 class="card-title">How to Migrate Flutter from CocoaPods to Swift Package Manager</h3>
 
             
             <div class="card-desc">CocoaPods trunk went read-only on December 2, 2026. A step-by-step guide to moving Flutter iOS and macOS apps and plugins to Swift Package Manager.</div>
@@ -1363,7 +1360,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/flutter-state-management-riverpod-bloc-signals/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/flutter-state-management.webp" alt="Flutter State Management in 2026: Riverpod vs Bloc vs Signals" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/flutter-state-management.webp" alt="Flutter State Management: Riverpod vs Bloc vs Signals" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1392,7 +1389,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/flutter-state-management-riverpod-bloc-signals/" class="card-content-link">
-            <h3 class="card-title">Flutter State Management in 2026: Riverpod vs Bloc vs Signals</h3>
+            <h3 class="card-title">Flutter State Management: Riverpod vs Bloc vs Signals</h3>
 
             
             <div class="card-desc">Riverpod, Bloc, and Signals compared for Flutter state management in 2026 — boilerplate, testability, rebuild granularity, and when to pick each.</div>
@@ -1427,7 +1424,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/flutter-3-44-dart-3-12-whats-new/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/flutter_3_4_4.webp" alt="What&#39;s New in Flutter 3.44 and Dart 3.12: Agentic Hot Reload and Genkit AI" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/flutter_3_4_4.webp" alt="Flutter 3.44 and Dart 3.12: Agentic Hot Reload and Genkit AI" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1454,7 +1451,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/flutter-3-44-dart-3-12-whats-new/" class="card-content-link">
-            <h3 class="card-title">What&#39;s New in Flutter 3.44 and Dart 3.12: Agentic Hot Reload and Genkit AI</h3>
+            <h3 class="card-title">Flutter 3.44 and Dart 3.12: Agentic Hot Reload and Genkit AI</h3>
 
             
             <div class="card-desc">Flutter 3.44 and Dart 3.12 bring Agentic Hot Reload and Genkit AI integration for building AI-ready apps — here&#39;s what changed and how to try it.</div>

@@ -8,7 +8,7 @@
     <language>en-us</language>
     <lastBuildDate>Fri, 25 Dec 2026 13:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/linux/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>PHP2Shell: Is Your PHP Server Vulnerable? How to Check and Update (CVE-2026-109618)</title>
+      <title>PHP2Shell (CVE-2026-109618): Is Your PHP Server Vulnerable?</title>
       <link>https://anooptube.in/blog/php2shell-cve-2026-109618-check-and-update/</link>
       <pubDate>Fri, 25 Dec 2026 13:00:00 +0530</pubDate>
       
@@ -18,7 +18,7 @@ PHP2Shell is the nickname for two critical flaws, CVE-2026-109618 and CVE-2026-1
     </item>
     
     <item>
-      <title>Linux on M1 to M6 Macs: Aurora Silicon vs Asahi Linux, and Which One to Install</title>
+      <title>Linux on M1 to M6 Macs: Aurora Silicon vs Asahi Linux</title>
       <link>https://anooptube.in/blog/linux-on-apple-silicon-mac-aurora-vs-asahi/</link>
       <pubDate>Fri, 25 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -38,7 +38,7 @@ That&amp;rsquo;s what moved me to systemd timers. They&amp;rsquo;re already on a
     </item>
     
     <item>
-      <title>OpenSSH Is Switching the Default ssh-keygen Key from Ed25519 to ECDSA P-384: What Changes for You</title>
+      <title>OpenSSH Default Key Is Switching from Ed25519 to ECDSA P-384</title>
       <link>https://anooptube.in/blog/openssh-default-ssh-keygen-key-ecdsa-p384/</link>
       <pubDate>Fri, 11 Dec 2026 10:51:06 +0530</pubDate>
       
@@ -58,7 +58,7 @@ When I saw the headline I had two questions: do I need to replace my keys, and w
     </item>
     
     <item>
-      <title>tmux vs Zellij: Modern Terminal Multiplexers for Linux in 2026</title>
+      <title>tmux vs Zellij: Which Linux Terminal Multiplexer to Use</title>
       <link>https://anooptube.in/blog/tmux-vs-zellij/</link>
       <pubDate>Tue, 24 Nov 2026 09:00:00 +0530</pubDate>
       
@@ -67,7 +67,7 @@ When I saw the headline I had two questions: do I need to replace my keys, and w
     </item>
     
     <item>
-      <title>Podman and Rootless Containers in 2026: The Docker Alternative Sysadmins Are Switching To</title>
+      <title>Podman and Rootless Containers: A Practical Docker Alternative</title>
       <link>https://anooptube.in/blog/podman-rootless-containers/</link>
       <pubDate>Thu, 19 Nov 2026 09:00:00 +0530</pubDate>
       
@@ -76,7 +76,7 @@ When I saw the headline I had two questions: do I need to replace my keys, and w
     </item>
     
     <item>
-      <title>eBPF in 2026: The Linux Superpower Every Backend Developer Should Understand</title>
+      <title>What Is eBPF? A Practical Linux Guide for Backend Developers</title>
       <link>https://anooptube.in/blog/ebpf-linux-guide/</link>
       <pubDate>Sat, 22 Aug 2026 15:45:26 +0530</pubDate>
       
@@ -85,7 +85,7 @@ When I saw the headline I had two questions: do I need to replace my keys, and w
     </item>
     
     <item>
-      <title>How to Run a Local LLM in 2026: Ollama, Hardware Requirements, and Picking the Right Model</title>
+      <title>How to Run a Local LLM with Ollama: Hardware and Model Guide</title>
       <link>https://anooptube.in/blog/run-local-llm-ollama/</link>
       <pubDate>Tue, 18 Aug 2026 15:00:45 +0530</pubDate>
       
@@ -94,12 +94,13 @@ When I saw the headline I had two questions: do I need to replace my keys, and w
     </item>
     
     <item>
-      <title>Linux Kernel 7.0 Didn&#39;t Halve PostgreSQL Throughput — Here&#39;s What Actually Happened</title>
+      <title>Did Linux 7.0 Halve PostgreSQL Throughput? What Really Happened</title>
       <link>https://anooptube.in/blog/linux-kernel-7-postgresql-performance/</link>
       <pubDate>Sun, 16 Aug 2026 13:11:18 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/linux-kernel-7-postgresql-performance/</guid>
-      <description>A headline went around a few weeks ago claiming Linux Kernel 7.0 &amp;ldquo;halved PostgreSQL throughput.&amp;rdquo; If you run any kind of production database on Linux, that&amp;rsquo;s the kind of sentence that ruins your afternoon. I dug into it because I was about to upgrade a few boxes myself, and the real story is a lot less scary than the headline. It&amp;rsquo;s also a much better story if you actually care about where Linux is heading, because the headline buried the genuinely interesting part — stable Rust support landing in the kernel — under a benchmark scare that mostly wasn&amp;rsquo;t about the kernel at all.</description>
+      <description>Short answer: Linux 7.0 did cut PostgreSQL throughput to 0.51x in one real benchmark, but only in a narrow setup: a 96-vCPU server, 1,024 clients, a very large buffer pool, and huge pages turned off. Turning huge pages on made the regression disappear. Most PostgreSQL servers don&amp;rsquo;t need to hold back the upgrade.
+ Correction, December 27, 2026: An earlier version of this post blamed I/O scheduler defaults, old postgresql.conf settings and PostgreSQL 18&amp;rsquo;s async I/O.</description>
     </item>
     
     <item>
@@ -121,7 +122,8 @@ Basic Structure: The basic structure of an awk command is as follows:</descripti
       <pubDate>Tue, 20 Feb 2024 17:42:17 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/install-python3-pycharm-ubuntu/</guid>
-      <description>https://doruffleton.com/4/7118622 Python is a versatile and widely-used programming language, and Ubuntu is one of the most popular Linux distributions.
+      <description>https://doruffleton.com/4/7118622
+Python is a versatile and widely-used programming language, and Ubuntu is one of the most popular Linux distributions.
 In this blog post, we will walk you through the process of
  Installing Python 3 on Ubuntu Setting up PyCharm Community Edition, a powerful Python IDE.       Watch on YouTube     Part 1: Installing Python 3 on Ubuntu Step 1: Update Package Lists Before installing Python 3, it&amp;rsquo;s a good practice to update the package lists to ensure you get the latest information.</description>
     </item>

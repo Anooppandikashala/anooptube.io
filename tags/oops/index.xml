@@ -13,9 +13,9 @@
       <pubDate>Fri, 18 Nov 2022 22:45:30 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/cpp-class-and-objects/</guid>
-      <description>1. Class   A class is a template(prototype) for the object.
-  class is collection of data and its functions/methods
-  Related videos link --  --  -- Syntax: class ClassName { // body of class  access_specifier: // data  // methods / functions  }; Example: class Rectangle { public: // data members  double length; double width; // functions / methods  double getArea() { return length * width; } }; 2.</description>
+      <description>A class in C++ is a blueprint that groups data and the functions that work on it. An object is one instance of that class, with its own copy of the data. You define the class once and can create as many objects from it as you need.
+1. Class   A class is a template(prototype) for the object.
+  class is collection of data and its functions/methods</description>
     </item>
     
   </channel>

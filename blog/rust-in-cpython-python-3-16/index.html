@@ -6,15 +6,13 @@
     <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
 
     <link rel="icon" href="https://anooptube.in/favicon.svg">
-    <link rel="canonical" href="https://anooptube.in/blog/rust-in-cpython-python-3-16/" />
-
-    <title>Rust Is Coming to CPython: The Python 3.16 Roadmap Explained | #anooptube</title>
+    <link rel="canonical" href="https://anooptube.in/blog/rust-in-cpython-python-3-16/" /><title>Rust Is Coming to CPython: The Python 3.16 Roadmap Explained</title>
 
     <script>
      
     try { if (localStorage.getItem('darkmode') !== 'light') document.documentElement.classList.add('dark'); }
     catch (e) { document.documentElement.classList.add('dark'); }
-    </script><meta name="description" content="CPython is adding Rust code ahead of Python 3.16 — here&#39;s the actual PEP timeline, what&#39;s changing under the hood, and what it means for Python developers who&#39;ll never write a line of Rust." />
+    </script><meta name="description" content="CPython plans to add Rust code in Python 3.16. The actual PEP timeline, what changes under the hood, and what it means if you only write Python." />
     <meta name="keywords" content="rust for cpython, python 3.16 rust, cpython rust integration, when will python add rust, rust cpython roadmap, python 3.16 release date, does python need a rust compiler, cpython internals rust, python core development 2026, rust in python interpreter, python 3.16 features, cpython build system rust" />
     <meta name="author" content="ANOOP P" /><link rel="stylesheet" href="https://anooptube.in/css/styles.min.cbd5e7222b04ee6ec4b2adf221d658e42b8448faaeb693a28763b13501115360.css" integrity="sha256-y9XnIisE7m7Esq3yIdZY5CuESPqutpOih2OxNQERU2A=" />
     
@@ -26,11 +24,11 @@
     
 
     <meta property="og:title" content="Rust Is Coming to CPython: The Python 3.16 Roadmap Explained" />
-<meta property="og:description" content="CPython is adding Rust code ahead of Python 3.16 — here&#39;s the actual PEP timeline, what&#39;s changing under the hood, and what it means for Python developers who&#39;ll never write a line of Rust." />
+<meta property="og:description" content="CPython plans to add Rust code in Python 3.16. The actual PEP timeline, what changes under the hood, and what it means if you only write Python." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://anooptube.in/blog/rust-in-cpython-python-3-16/" /><meta property="article:section" content="blog" />
 <meta property="article:published_time" content="2026-12-03T09:00:00+05:30" />
-<meta property="article:modified_time" content="2026-12-03T09:00:00+05:30" />
+<meta property="article:modified_time" content="2026-12-27T14:00:00+05:30" />
 
 
 
@@ -44,7 +42,7 @@
     <meta property="og:image:alt" content="Rust Is Coming to CPython: The Python 3.16 Roadmap Explained" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Rust Is Coming to CPython: The Python 3.16 Roadmap Explained" />
-    <meta name="twitter:description" content="CPython is adding Rust code ahead of Python 3.16 — here&#39;s the actual PEP timeline, what&#39;s changing under the hood, and what it means for Python developers who&#39;ll never write a line of Rust." />
+    <meta name="twitter:description" content="CPython plans to add Rust code in Python 3.16. The actual PEP timeline, what changes under the hood, and what it means if you only write Python." />
     <meta name="twitter:image" content="https://anooptube.in/thumbs/rust-cpython-2026.webp" />
     <link rel="preload" as="image" href="/thumbs/rust-cpython-2026.webp" fetchpriority="high" />
 
@@ -237,7 +235,7 @@
 }
 </script>
 <h1 class="post-title">Rust Is Coming to CPython: The Python 3.16 Roadmap Explained</h1>
-                <p class="post-lead">CPython is adding Rust code ahead of Python 3.16 — here&#39;s the actual PEP timeline, what&#39;s changing under the hood, and what it means for Python developers who&#39;ll never write a line of Rust.</p>
+                <p class="post-lead">CPython plans to add Rust code in Python 3.16. The actual PEP timeline, what changes under the hood, and what it means if you only write Python.</p>
                 
                 <div class="post-meta-strip">
                     
@@ -275,7 +273,7 @@
                             <line x1="12" y1="6" x2="12" y2="19"/>
                             <line x1="21" y1="6" x2="21" y2="19"/>
                         </svg>
-                        1602 words
+                        1588 words
                     </span>
                     
                     <span class="flex items-center gap-1" id="post-view-count" style="display:none!important">
@@ -299,6 +297,25 @@
                             .catch(function () {});
                     });
                     </script>
+                    
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z"/>
+                            <path d="M16 3v4"/>
+                            <path d="M8 3v4"/>
+                            <path d="M4 11h16"/>
+                            <path d="M11 15h1"/>
+                            <path d="M12 15v3"/>
+                        </svg>
+                        Updated 
+  
+    December 27, 2026
+  
+
+
+                    </span>
                     
                       
                 </div>
@@ -350,10 +367,6 @@
       
     
       
-    
-      
-    
-      
         
       
     
@@ -383,7 +396,7 @@
             </svg>
             <span class="series-nav-title">Python</span>
           </span>
-          <span class="series-nav-badge">10 / 17</span>
+          <span class="series-nav-badge">8 / 15</span>
         </summary>
 
         <ol class="series-nav-list">
@@ -443,7 +456,7 @@
               
               <a href="https://anooptube.in/blog/python-3-14-new-features/" class="series-nav-link">
                 <span class="series-nav-num">6</span>
-                <span class="series-nav-name">Python 3.14: New Features Every Developer Should Know in 2026</span>
+                <span class="series-nav-name">Python 3.14: New Features Every Developer Should Know</span>
               </a>
               
             </li>
@@ -453,27 +466,7 @@
               
               <a href="https://anooptube.in/blog/python-asyncio-guide/" class="series-nav-link">
                 <span class="series-nav-num">7</span>
-                <span class="series-nav-name">Python asyncio in 2026: A Practical Guide to Async/Await</span>
-              </a>
-              
-            </li>
-          
-            
-            <li class="series-nav-item">
-              
-              <a href="https://anooptube.in/blog/claude-opus-5-terminal-ai-agents/" class="series-nav-link">
-                <span class="series-nav-num">8</span>
-                <span class="series-nav-name">Claude Opus 5 and Terminal AI Agents: What Changed for Coding in 2026</span>
-              </a>
-              
-            </li>
-          
-            
-            <li class="series-nav-item">
-              
-              <a href="https://anooptube.in/blog/run-gemma-4-locally/" class="series-nav-link">
-                <span class="series-nav-num">9</span>
-                <span class="series-nav-name">Running Gemma 4 Locally: Open-Source AI On Your Own Hardware in 2026</span>
+                <span class="series-nav-name">Python asyncio: A Practical Guide to async/await</span>
               </a>
               
             </li>
@@ -482,7 +475,7 @@
             <li class="series-nav-item series-nav-item--active">
               
               <span class="series-nav-link series-nav-link--active" aria-current="page">
-                <span class="series-nav-num">10</span>
+                <span class="series-nav-num">8</span>
                 <span class="series-nav-name">Rust Is Coming to CPython: The Python 3.16 Roadmap Explained</span>
                 <span class="series-nav-here">← here</span>
               </span>
@@ -493,7 +486,7 @@
             <li class="series-nav-item">
               
               <a href="https://anooptube.in/blog/ty-python-type-checker-vs-mypy-pyright/" class="series-nav-link">
-                <span class="series-nav-num">11</span>
+                <span class="series-nav-num">9</span>
                 <span class="series-nav-name">ty 1.0 Is Here: Astral&#39;s Python Type Checker vs mypy vs Pyright</span>
               </a>
               
@@ -503,8 +496,8 @@
             <li class="series-nav-item">
               
               <a href="https://anooptube.in/blog/python-3-15-lazy-imports-pep-810-tutorial/" class="series-nav-link">
-                <span class="series-nav-num">12</span>
-                <span class="series-nav-name">Python 3.15 Lazy Imports Tutorial: How the New lazy Keyword (PEP 810) Speeds Up Startup</span>
+                <span class="series-nav-num">10</span>
+                <span class="series-nav-name">Python 3.15 Lazy Imports Tutorial: The lazy Keyword (PEP 810)</span>
               </a>
               
             </li>
@@ -513,7 +506,7 @@
             <li class="series-nav-item">
               
               <a href="https://anooptube.in/blog/uv-python-package-manager-tutorial/" class="series-nav-link">
-                <span class="series-nav-num">13</span>
+                <span class="series-nav-num">11</span>
                 <span class="series-nav-name">uv Python Tutorial: Replace pip, venv and pyenv with One Fast Tool</span>
               </a>
               
@@ -523,8 +516,8 @@
             <li class="series-nav-item">
               
               <a href="https://anooptube.in/blog/orjson-vulnerabilities-check-and-migrate/" class="series-nav-link">
-                <span class="series-nav-num">14</span>
-                <span class="series-nav-name">orjson Vulnerabilities: How to Check If Your Python App Is Affected and Migrate</span>
+                <span class="series-nav-num">12</span>
+                <span class="series-nav-name">orjson Vulnerabilities: Check If You&#39;re Affected and Migrate</span>
               </a>
               
             </li>
@@ -533,8 +526,8 @@
             <li class="series-nav-item">
               
               <a href="https://anooptube.in/blog/mojo-1-3-for-python-developers/" class="series-nav-link">
-                <span class="series-nav-num">15</span>
-                <span class="series-nav-name">Mojo 1.3 for Python Developers: Enums, Python Interop and How to Get Started</span>
+                <span class="series-nav-num">13</span>
+                <span class="series-nav-name">Mojo 1.3 for Python Developers: Enums, Interop, Getting Started</span>
               </a>
               
             </li>
@@ -543,8 +536,8 @@
             <li class="series-nav-item">
               
               <a href="https://anooptube.in/blog/pymilvus-3-0-6-compromised-check-and-fix/" class="series-nav-link">
-                <span class="series-nav-num">16</span>
-                <span class="series-nav-name">PyMilvus 3.0.6 Was Hacked: How to Check If You&#39;re Affected and What to Rotate</span>
+                <span class="series-nav-num">14</span>
+                <span class="series-nav-name">PyMilvus 3.0.6 Was Hacked: Check If You&#39;re Affected</span>
               </a>
               
             </li>
@@ -553,8 +546,8 @@
             <li class="series-nav-item">
               
               <a href="https://anooptube.in/blog/python-3-15-frozendict-tutorial/" class="series-nav-link">
-                <span class="series-nav-num">17</span>
-                <span class="series-nav-name">Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install</span>
+                <span class="series-nav-num">15</span>
+                <span class="series-nav-name">Python 3.15 frozendict Tutorial: The Built-In Immutable Dict</span>
               </a>
               
             </li>
@@ -600,7 +593,7 @@
     <li><a href="#whats-actually-being-proposed">What&rsquo;s Actually Being Proposed</a></li>
     <li><a href="#why-rust-and-why-now">Why Rust, and Why Now</a></li>
     <li><a href="#the-actual-timeline">The Actual Timeline</a></li>
-    <li><a href="#build-requirements-you-wont-need-a-rust-compiler">Build Requirements: You Won&rsquo;t Need a Rust Compiler</a></li>
+    <li><a href="#build-requirements-do-you-need-a-rust-compiler">Build Requirements: Do You Need a Rust Compiler?</a></li>
     <li><a href="#what-changes-for-different-kinds-of-python-developers">What Changes for Different Kinds of Python Developers</a></li>
     <li><a href="#why-this-is-a-multi-year-not-multi-month-change">Why This Is a Multi-Year, Not Multi-Month, Change</a></li>
     <li><a href="#precedent-where-rust-already-lives-inside-big-cc-codebases">Precedent: Where Rust Already Lives Inside Big C/C++ Codebases</a></li>
@@ -611,32 +604,37 @@
 </nav>
                 </details>
                 
-                <p>I saw the headline &ldquo;Rust is coming to CPython&rdquo; and, like a lot of people, my first assumption was wrong — I pictured Python code needing a Rust toolchain to even run. It doesn&rsquo;t. The actual proposal is narrower, more deliberate, and further out than the headlines suggest. Since this touches the interpreter every Python developer already depends on, I went through the actual PEP discussion and the Python Insider updates to separate what&rsquo;s really happening from what&rsquo;s speculation.</p>
+                <p><strong>Short answer:</strong> Python isn&rsquo;t being rewritten in Rust. The plan is to add one optional Rust module, a faster version of <code>zlib</code>, in Python 3.16, due in October 2027. The existing C code stays as a fallback. The proposal is still a draft, and Rust wouldn&rsquo;t be required to build CPython before Python 3.18 in 2029 at the earliest.</p>
+<blockquote>
+<p><strong>Correction, December 27, 2026:</strong> An earlier version of this post said building Python from source would never need a Rust compiler because dependencies are bundled. That was wrong: compiling the optional Rust module needs Rust, and builds without Rust use the C version. I&rsquo;ve also updated the timeline.</p>
+</blockquote>
 <h2 id="whats-actually-being-proposed">What&rsquo;s Actually Being Proposed</h2>
 <p>The core idea is not &ldquo;rewrite Python in Rust&rdquo; — it&rsquo;s &ldquo;let CPython&rsquo;s C codebase incorporate Rust for specific new components, incrementally, starting from a proof of concept.&rdquo; CPython — the reference implementation of Python, written in C since 1991 — is enormous and has decades of hardening, so nobody is proposing a wholesale rewrite. The actual proposal targets Python 3.16 as the first release to include any Rust code at all, starting with a single extension module as a proof of concept, not a general-purpose public Rust API for extension authors.</p>
 <p>That distinction — internal implementation detail vs. public API — is the single most important thing to understand about this whole effort. Extension authors writing C extensions today won&rsquo;t need to touch Rust to keep their code working, and pure Python code is entirely unaffected either way.</p>
-<p><picture><source srcset="/blogs-images/cpython-rust-integration-roadmap-timeline.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/cpython-rust-integration-roadmap-timeline.jpg" alt="CPython Rust integration Python 3.16 roadmap timeline diagram"></picture></p>
+<p><picture><source srcset="/blogs-images/cpython-rust-integration-roadmap-timeline.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/cpython-rust-integration-roadmap-timeline.jpg" alt="CPython Rust integration Python 3.16 roadmap timeline diagram"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
 <h2 id="why-rust-and-why-now">Why Rust, and Why Now</h2>
 <p>C has served CPython well for over three decades, but it comes with a well-known cost: manual memory management and a lack of built-in safety guarantees mean an entire class of bugs — buffer overflows, use-after-free, data races — are always one careless line away, even in a codebase as heavily reviewed as CPython&rsquo;s. These aren&rsquo;t hypothetical risks for an interpreter this widely deployed; memory-safety bugs in CPython internals have real security implications given how much software runs on top of it.</p>
 <p>Rust&rsquo;s core value proposition — memory safety enforced at compile time via the borrow checker, without a garbage collector — directly targets that risk category. Adopting Rust for new internal components is a bet that new code written in Rust starts out immune to whole categories of memory bugs that would otherwise need to be caught by fuzzing, sanitizers, or code review after the fact.</p>
 <p>This mirrors a pattern playing out across the industry more broadly — large C and C++ codebases (parts of the Linux kernel, browser engines, and other critical infrastructure) have been incrementally adopting Rust for new components rather than attempting risky full rewrites. CPython adopting the same incremental strategy is consistent with how that transition has gone elsewhere: narrow, additive, and reversible if it doesn&rsquo;t pan out.</p>
 <h2 id="the-actual-timeline">The Actual Timeline</h2>
-<p>Worth being precise here, because &ldquo;Rust in Python&rdquo; headlines tend to compress a multi-year rollout into something that sounds imminent:</p>
 <ul>
-<li><strong>PEP draft</strong> — targeted for mid-2026, following build-system work that&rsquo;s already progressed enough to pass CI across tested platforms.</li>
-<li><strong>Python 3.16 beta 1</strong> — targeted for May 2027.</li>
-<li><strong>Python 3.16 full release</strong> — targeted for October 2027.</li>
+<li><strong>April 2026:</strong> the team reported that <a href="https://blog.python.org/2026/04/rust-for-cpython-2026-04/" target="_blank" rel="noopener">CPython with Rust builds on all tested platforms</a> and moved its target from Python 3.15 to 3.16.</li>
+<li><strong>2026:</strong> the scope was narrowed. <a href="https://theregister.com/devops/2026/09/14/cpython-eases-rust-requirements-as-assimilation-continues/5296010" target="_blank" rel="noopener">Rust is opt-in</a>, and requiring it was left for a future proposal.</li>
+<li><strong>October 2026:</strong> a <a href="https://tech.slashdot.org/story/26/10/04/2034229/" target="_blank" rel="noopener">report from the Python Language Summit</a> named <code>zlib</code> as the first module and described the PEP as a draft. I found no numbered, accepted PEP as of December 27, 2026.</li>
+<li><strong>May 4, 2027:</strong> Python 3.16 beta 1, after which no new features can be added, according to the <a href="https://peps.python.org/pep-0826/" target="_blank" rel="noopener">3.16 release schedule</a>.</li>
+<li><strong>October 5, 2027:</strong> planned release of Python 3.16.</li>
+<li><strong>2029 or later:</strong> the earliest that Rust could be required to build CPython, with Python 3.18.</li>
 </ul>
-<p>That&rsquo;s over a year out from the PEP even being formally drafted, and the team has explicitly said they expect the PEP discussion itself to be lengthy given how significant a change this is to CPython&rsquo;s toolchain — this is not a change core developers are rushing.</p>
-<h2 id="build-requirements-you-wont-need-a-rust-compiler">Build Requirements: You Won&rsquo;t Need a Rust Compiler</h2>
-<p>The detail that matters most for the average Python developer, and the one most likely to get lost in headline-skimming: <strong>all Rust dependencies will be vendored via Cargo and shipped with the CPython source tree.</strong> That means building Python from source, or running Python programs, will not require a Rust compiler to be installed on your system. The Rust code gets compiled ahead of time as part of the release process, the same way CPython already ships pre-built components for other dependencies.</p>
-<p>This is a deliberate design constraint, not an oversight — CPython&rsquo;s entire distribution model depends on being buildable with a minimal, predictable toolchain across every platform it supports (Windows, macOS, Linux, and more niche targets). Requiring every one of those platforms to also have a working Rust toolchain would be a significant new burden on packagers and CI systems, so the plan avoids it entirely by vendoring compiled output instead.</p>
-<p><picture><source srcset="/blogs-images/cpython-build-system-rust-vendoring-diagram.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/cpython-build-system-rust-vendoring-diagram.jpg" alt="CPython build system Rust vendoring Cargo diagram"></picture></p>
+<h2 id="build-requirements-do-you-need-a-rust-compiler">Build Requirements: Do You Need a Rust Compiler?</h2>
+<p><strong>To run Python, no.</strong> If you install Python from an installer, a package manager or a tool like uv, you get a finished binary.</p>
+<p><strong>To build Python from source, it&rsquo;s optional.</strong> With Rust installed, the build can include the Rust version of the module. Without it, you get the existing C version. This matters because CPython supports platforms where Rust support is weaker, and because Rust&rsquo;s own build needs Python, which creates a circular dependency.</p>
+<p>Python distributors would be asked to try the optional Rust build in 3.16 and report platform problems, so they can be fixed around Python 3.17.</p>
+<p><picture><source srcset="/blogs-images/cpython-build-system-rust-vendoring-diagram.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/cpython-build-system-rust-vendoring-diagram.jpg" alt="CPython build with an optional Rust module and a C fallback"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
 <h2 id="what-changes-for-different-kinds-of-python-developers">What Changes for Different Kinds of Python Developers</h2>
 <ul>
 <li><strong>If you write pure Python code:</strong> Nothing changes. Your code runs on the same interpreter, same semantics, same behavior. This entire effort is invisible to you.</li>
 <li><strong>If you write C extensions:</strong> Nothing changes immediately. The Rust API is internal-only in the initial 3.16 proof of concept — there&rsquo;s no public Rust extension API yet for you to migrate to, and no requirement to touch your existing C code.</li>
-<li><strong>If you build or package Python from source:</strong> No new Rust toolchain requirement, because dependencies are vendored via Cargo ahead of time — your build process shouldn&rsquo;t need to change meaningfully for 3.16&rsquo;s proof-of-concept scope.</li>
+<li><strong>If you build or package Python from source:</strong> Rust is optional in 3.16. Your current build keeps working, and you can install Rust to try the new module.</li>
 <li><strong>If you&rsquo;re a CPython core developer or contributor:</strong> This is where the real change lives — a new language entering the codebase means new tooling, new review conventions, and a genuinely significant shift in what &ldquo;contributing to CPython&rdquo; requires for anyone touching the affected component.</li>
 </ul>
 <h2 id="why-this-is-a-multi-year-not-multi-month-change">Why This Is a Multi-Year, Not Multi-Month, Change</h2>
@@ -679,17 +677,18 @@
 <p>Being fair to the uncertainty here: PEPs at this stage are proposals, not commitments. The timeline could slip — CPython release timelines have moved before — and it&rsquo;s possible the scope narrows further, or that the community ultimately decides against expanding beyond the initial proof-of-concept module if the workflow proves too disruptive for contributors. Treat the 3.16 target as the current plan, not a guarantee, and expect the PEP discussion itself to shape (or reshape) the specifics before anything ships.</p>
 <h2 id="faq">FAQ</h2>
 <p><strong>Will I need to install Rust to run Python 3.16?</strong>
-No. Rust dependencies are vendored via Cargo and shipped pre-built with the CPython source tree — building or running Python won&rsquo;t require a Rust compiler on your system.</p>
+No. Running Python doesn&rsquo;t need Rust. If you compile Python yourself, Rust is optional, and the C version is used without it.</p>
 <p><strong>Does this mean CPython is being rewritten in Rust?</strong>
 No. The initial scope is one proof-of-concept extension module written in Rust, targeting Python 3.16. This is an incremental, additive change to a still C-based codebase, not a rewrite.</p>
 <p><strong>When will Python 3.16 actually be released?</strong>
-Beta 1 is targeted for May 2027, with full release targeted for October 2027. The PEP proposing Rust&rsquo;s inclusion is itself targeted for mid-2026, so there&rsquo;s a long runway of discussion before any of this ships.</p>
+Beta 1 is targeted for May 2027, with full release targeted for October 2027. The PEP proposing Rust&rsquo;s inclusion was still described as a draft in October 2026.</p>
 <p><strong>Will C extension authors need to learn Rust?</strong>
 Not for the foreseeable future. The initial Rust integration is internal to CPython, with no public Rust extension API — existing C extensions continue working unchanged.</p>
 <p><strong>Why is CPython considering Rust instead of another memory-safe language?</strong>
 Rust&rsquo;s specific combination of compile-time memory safety without a garbage collector, mature tooling, and its growing track record in other large C/C++ codebases (browser engines, parts of the Linux kernel) made it the leading candidate discussed in the community proposal, rather than an ecosystem-wide language mandate.</p>
 <h2 id="closing-thought">Closing thought</h2>
-<p>The &ldquo;Rust is coming to CPython&rdquo; headline undersells how careful and incremental this actually is — a single proof-of-concept module, a PEP that hasn&rsquo;t even been drafted yet, and a release target more than a year away, all wrapped in an explicit vendoring strategy so ordinary developers never notice a toolchain change. That caution is the right call for software this widely depended on, and it&rsquo;s worth understanding the real shape of the plan now, before a future version of this story gets flattened into &ldquo;Python is switching to Rust&rdquo; by someone who didn&rsquo;t read past the headline.</p>
+<p>The &ldquo;Rust is coming to CPython&rdquo; headline undersells how careful and incremental this actually is — a single proof-of-concept module, a PEP that is still a draft, and a release planned for October 2027, with the C code kept as a fallback so ordinary developers don&rsquo;t notice a change. That caution is the right call for software this widely depended on, and it&rsquo;s worth understanding the real shape of the plan now, before a future version of this story gets flattened into &ldquo;Python is switching to Rust&rdquo; by someone who didn&rsquo;t read past the headline.</p>
+<p><strong>Read next:</strong> <a href="/blog/python-3-14-new-features/">Python 3.14: New Features Every Developer Should Know</a> · <a href="/blog/rust-web-frameworks-axum-actix-rocket/">Rust Web Frameworks Compared: Axum vs Actix vs Rocket</a></p>
 <div class="post-share-strip">
     <span class="post-share-label">Share</span>
 
@@ -791,18 +790,6 @@ function postCopyLink(btn) {
         
             
             
-            
-                
-            
-        
-            
-            
-            
-                
-            
-        
-            
-            
                 
             
             
@@ -854,7 +841,7 @@ function postCopyLink(btn) {
         <div class="post-nav">
 
             
-            <a href="/blog/run-gemma-4-locally/" class="post-nav-link">
+            <a href="/blog/python-asyncio-guide/" class="post-nav-link">
                 <span class="post-nav-label">
                     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
                         <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
@@ -864,7 +851,7 @@ function postCopyLink(btn) {
                     Previous
                 </span>
                 <span class="post-nav-playlist">Python</span>
-                <span class="post-nav-title">Running Gemma 4 Locally: Open-Source AI On Your Own Hardware in 2026</span>
+                <span class="post-nav-title">Python asyncio: A Practical Guide to async/await</span>
             </a>
             
 
@@ -906,7 +893,7 @@ function postCopyLink(btn) {
     <li><a href="#whats-actually-being-proposed">What&rsquo;s Actually Being Proposed</a></li>
     <li><a href="#why-rust-and-why-now">Why Rust, and Why Now</a></li>
     <li><a href="#the-actual-timeline">The Actual Timeline</a></li>
-    <li><a href="#build-requirements-you-wont-need-a-rust-compiler">Build Requirements: You Won&rsquo;t Need a Rust Compiler</a></li>
+    <li><a href="#build-requirements-do-you-need-a-rust-compiler">Build Requirements: Do You Need a Rust Compiler?</a></li>
     <li><a href="#what-changes-for-different-kinds-of-python-developers">What Changes for Different Kinds of Python Developers</a></li>
     <li><a href="#why-this-is-a-multi-year-not-multi-month-change">Why This Is a Multi-Year, Not Multi-Month, Change</a></li>
     <li><a href="#precedent-where-rust-already-lives-inside-big-cc-codebases">Precedent: Where Rust Already Lives Inside Big C/C++ Codebases</a></li>
@@ -929,14 +916,33 @@ function postCopyLink(btn) {
         <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
         <div class="recent-widget-line"></div>
     </div>
-    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+    <a href="/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/cpp26-contracts-gcc-16.webp" alt="C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify</div>
+            <div class="recent-post-title">C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 27, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Examples" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Examples</div>
             <div class="recent-post-date">
                 
   
@@ -951,11 +957,11 @@ function postCopyLink(btn) {
     <a href="/blog/run-qwen4-35b-a3b-locally-ollama-llama-cpp/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp</div>
+            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup</div>
             <div class="recent-post-date">
                 
   
@@ -970,11 +976,11 @@ function postCopyLink(btn) {
     <a href="/blog/python-3-15-frozendict-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Built-In Immutable Dict" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install</div>
+            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Built-In Immutable Dict</div>
             <div class="recent-post-date">
                 
   
@@ -989,30 +995,11 @@ function postCopyLink(btn) {
     <a href="/blog/kotlin-2-5-0-new-features-android-upgrade/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects</div>
-            <div class="recent-post-date">
-                
-  
-    Dec 26, 26
-  
-
-
-            </div>
-        </div>
-
-    </a>
-    <a href="/blog/flutter-agp-9-built-in-kotlin-migration-fix/" class="recent-post-item">
-
-        
-        <img class="recent-post-thumb" src="/thumbs/flutter-agp-9-built-in-kotlin.webp" alt="Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide" loading="lazy" />
-        
-
-        <div class="recent-post-info">
-            <div class="recent-post-title">Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide</div>
+            <div class="recent-post-title">Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide</div>
             <div class="recent-post-date">
                 
   
@@ -1112,7 +1099,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/python-3-15-frozendict-tutorial/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Built-In Immutable Dict" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1141,7 +1128,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/python-3-15-frozendict-tutorial/" class="card-content-link">
-            <h3 class="card-title">Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install</h3>
+            <h3 class="card-title">Python 3.15 frozendict Tutorial: The Built-In Immutable Dict</h3>
 
             
             <div class="card-desc">Python 3.15 adds frozendict as a built-in. Learn to create, update and hash it, use it for safe defaults and cache keys, and avoid one common trap.</div>
@@ -1176,7 +1163,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/pymilvus-3-0-6-compromised-check-and-fix/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/pymilvus-3-0-6-compromised.webp" alt="PyMilvus 3.0.6 Was Hacked: How to Check If You&#39;re Affected and What to Rotate" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/pymilvus-3-0-6-compromised.webp" alt="PyMilvus 3.0.6 Was Hacked: Check If You&#39;re Affected" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1205,7 +1192,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/pymilvus-3-0-6-compromised-check-and-fix/" class="card-content-link">
-            <h3 class="card-title">PyMilvus 3.0.6 Was Hacked: How to Check If You&#39;re Affected and What to Rotate</h3>
+            <h3 class="card-title">PyMilvus 3.0.6 Was Hacked: Check If You&#39;re Affected</h3>
 
             
             <div class="card-desc">PyMilvus 3.0.6 on PyPI shipped a credential stealer on Dec 22, 2026. Check your machines, CI and lockfiles in five minutes, then fix it step by step.</div>
@@ -1240,7 +1227,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/mojo-1-3-for-python-developers/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/mojo-1-3-python-developers.webp" alt="Mojo 1.3 for Python Developers: Enums, Python Interop and How to Get Started" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/mojo-1-3-python-developers.webp" alt="Mojo 1.3 for Python Developers: Enums, Interop, Getting Started" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1269,7 +1256,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/mojo-1-3-for-python-developers/" class="card-content-link">
-            <h3 class="card-title">Mojo 1.3 for Python Developers: Enums, Python Interop and How to Get Started</h3>
+            <h3 class="card-title">Mojo 1.3 for Python Developers: Enums, Interop, Getting Started</h3>
 
             
             <div class="card-desc">Mojo 1.3 brings enums, unions, guard statements and typed exceptions. Learn Mojo basics as a Python developer: install, syntax, ownership and interop.</div>
@@ -1304,7 +1291,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/orjson-vulnerabilities-check-and-migrate/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/orjson-vulnerabilities-migration.webp" alt="orjson Vulnerabilities: How to Check If Your Python App Is Affected and Migrate" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/orjson-vulnerabilities-migration.webp" alt="orjson Vulnerabilities: Check If You&#39;re Affected and Migrate" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1333,7 +1320,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/orjson-vulnerabilities-check-and-migrate/" class="card-content-link">
-            <h3 class="card-title">orjson Vulnerabilities: How to Check If Your Python App Is Affected and Migrate</h3>
+            <h3 class="card-title">orjson Vulnerabilities: Check If You&#39;re Affected and Migrate</h3>
 
             
             <div class="card-desc">orjson has unpatched code execution and JWT forgery flaws. Find it in your dependencies and migrate to json, jiter or the meteorjson fork, step by step.</div>
@@ -1400,7 +1387,7 @@ function postCopyLink(btn) {
             <h3 class="card-title">uv Python Tutorial: Replace pip, venv and pyenv with One Fast Tool</h3>
 
             
-            <div class="card-desc">A hands-on uv tutorial: install Python versions, create projects, add dependencies, lock and sync, run scripts and tools, and migrate from pip and requirements.txt.</div>
+            <div class="card-desc">A hands-on uv tutorial: install Python versions, create projects, add and lock dependencies, run scripts and tools, and migrate from pip.</div>
             
 
             <div class="card-footer">
@@ -1432,7 +1419,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/python-3-15-lazy-imports-pep-810-tutorial/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/python-3-15-lazy-imports-2026.webp" alt="Python 3.15 Lazy Imports Tutorial: How the New lazy Keyword (PEP 810) Speeds Up Startup" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/python-3-15-lazy-imports-2026.webp" alt="Python 3.15 Lazy Imports Tutorial: The lazy Keyword (PEP 810)" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1461,7 +1448,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/python-3-15-lazy-imports-pep-810-tutorial/" class="card-content-link">
-            <h3 class="card-title">Python 3.15 Lazy Imports Tutorial: How the New lazy Keyword (PEP 810) Speeds Up Startup</h3>
+            <h3 class="card-title">Python 3.15 Lazy Imports Tutorial: The lazy Keyword (PEP 810)</h3>
 
             
             <div class="card-desc">A hands-on guide to Python 3.15 lazy imports (PEP 810): the lazy keyword, __lazy_modules__, -X lazy_imports, the rules, error behavior and real pitfalls.</div>
@@ -1503,7 +1490,7 @@ function postCopyLink(btn) {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "inLanguage": "en-us",
-  "wordCount":  1602 ,
+  "wordCount":  1588 ,
   "keywords": "python, rust, cpython, python3.16",
   "articleSection": "Python",
   "mainEntityOfPage": {
@@ -1511,9 +1498,9 @@ function postCopyLink(btn) {
     "@id": "https://anooptube.in/blog/rust-in-cpython-python-3-16/"
   },
   "headline": "Rust Is Coming to CPython: The Python 3.16 Roadmap Explained",
-  "description": "CPython is adding Rust code ahead of Python 3.16 — here's the actual PEP timeline, what's changing under the hood, and what it means for Python developers who'll never write a line of Rust.",
+  "description": "CPython plans to add Rust code in Python 3.16. The actual PEP timeline, what changes under the hood, and what it means if you only write Python.",
   "datePublished": "2026-12-03T09:00:00\u002b05:30",
-  "dateModified": "2026-12-03T09:00:00\u002b05:30",
+  "dateModified": "2026-12-27T14:00:00\u002b05:30",
   "author": {
     "@type": "Person",
     "@id": "https://anooptube.in/#person",

@@ -6,28 +6,39 @@
     <description>Recent content in Modern CPP and Systems Programming on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Tue, 22 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/playlists/modern-cpp-and-systems-programming/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 27 Dec 2026 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/playlists/modern-cpp-and-systems-programming/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Three Bugs in Rattle&#39;s Verified Parser: What Formal Verification Can&#39;t Prove</title>
+      <title>C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened</title>
+      <link>https://anooptube.in/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/</link>
+      <pubDate>Sun, 27 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/</guid>
+      <description>In October 2026 something happened that, according to C++ trainer Mateusz Pusz, had never happened before: a finished C++ draft was voted down.
+The reason was one feature, contracts. Some countries&#39; experts wanted it changed or removed. A few weeks later the committee met in Brazil, argued about it and decided to keep it, with one addition.
+So are contracts good or bad? The best way to have an opinion is to use them.</description>
+    </item>
+    
+    <item>
+      <title>Three Bugs in Rattle&#39;s Verified Parser: What Proofs Can&#39;t Catch</title>
       <link>https://anooptube.in/blog/rattle-verified-parser-bugs-formal-verification-limits/</link>
       <pubDate>Tue, 22 Dec 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/rattle-verified-parser-bugs-formal-verification-limits/</guid>
-      <description>Two days ago I wrote about Rattle, Anthropic&amp;amp;rsquo;s Rust-like language that proves code down to x86 . One of the caveats I pointed out was that Rattle&amp;rsquo;s front end is trusted, and that &amp;ldquo;proved&amp;rdquo; always means &amp;ldquo;proved against a specification&amp;rdquo;. Within a day of the release, someone showed exactly what that means in practice.
+      <description>Two days ago I wrote about Rattle, Anthropic&amp;rsquo;s Rust-like language that proves code down to x86. One of the caveats I pointed out was that Rattle&amp;rsquo;s front end is trusted, and that &amp;ldquo;proved&amp;rdquo; always means &amp;ldquo;proved against a specification&amp;rdquo;. Within a day of the release, someone showed exactly what that means in practice.
 Modestas Valauskas published &amp;ldquo;Three bugs in Anthropic&amp;rsquo;s verified Rattle parser&amp;rdquo;, and it made the Hacker News front page.</description>
     </item>
     
     <item>
-      <title>Rattle Programming Language: Anthropic&#39;s Rust-Like Language That Proves Code Down to x86</title>
+      <title>Rattle: Anthropic&#39;s Rust-Like Language That Proves Code to x86</title>
       <link>https://anooptube.in/blog/rattle-programming-language-anthropic/</link>
       <pubDate>Sun, 20 Dec 2026 20:10:59 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/rattle-programming-language-anthropic/</guid>
-      <description>On 17 December 2026, Anthropic quietly pushed a repository called Rattle to GitHub. No launch post, just one commit, an Apache 2.0 license and a README with a big claim: a Rust-like language whose programs can be proved correct all the way down to the bytes the processor runs. I write a lot about C&amp;#43;&amp;#43; and Rust , so I went through the repo, the README and the language guide to understand what Rattle actually is.</description>
+      <description>On 17 December 2026, Anthropic quietly pushed a repository called Rattle to GitHub. No launch post, just one commit, an Apache 2.0 license and a README with a big claim: a Rust-like language whose programs can be proved correct all the way down to the bytes the processor runs. I write a lot about C++ and Rust, so I went through the repo, the README and the language guide to understand what Rattle actually is.</description>
     </item>
     
     <item>
-      <title>std::expected in C&#43;&#43;23: Error Handling Without Exceptions (With Examples)</title>
+      <title>std::expected in C&#43;&#43;23: Error Handling Without Exceptions</title>
       <link>https://anooptube.in/blog/cpp23-std-expected-error-handling-tutorial/</link>
       <pubDate>Wed, 16 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -37,7 +48,7 @@ C++23 finally gives us a standard answer for the &amp;ldquo;this can fail, and f
     </item>
     
     <item>
-      <title>C&#43;&#43;26 Reflection Hands-On with GCC 16: Enum to String, Struct Iteration and More</title>
+      <title>C&#43;&#43;26 Reflection with GCC 16: Enum to String, Struct Iteration</title>
       <link>https://anooptube.in/blog/cpp26-reflection-gcc-16-tutorial/</link>
       <pubDate>Mon, 07 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -47,16 +58,17 @@ C++26 static reflection changes that — and with GCC 16.</description>
     </item>
     
     <item>
-      <title>Zig 1.0 in 2026: The C Alternative Systems Programmers Are Embracing</title>
+      <title>Is Zig Ready for Production? Zig vs C and C&#43;&#43; Before 1.0</title>
       <link>https://anooptube.in/blog/zig-1-0-c-alternative/</link>
       <pubDate>Sat, 28 Nov 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/zig-1-0-c-alternative/</guid>
-      <description>I&amp;rsquo;ve spent two decades writing C++, and every few years something shows up promising to be &amp;ldquo;the thing that fixes C.&amp;rdquo; Most of them quietly disappear. Zig didn&amp;rsquo;t — it just hit 1.0 in 2026, locked its core language guarantees, and jumped from TIOBE rank 61 to 42 in a single year. That kind of momentum made me actually sit down and read the language instead of skimming another &amp;ldquo;new C alternative&amp;rdquo; headline.</description>
+      <description>Short answer: Zig has not reached 1.0. The current release is 0.17.1, from November 2026, and new versions still break existing code. It&amp;rsquo;s a good fit for small tools, C projects and learning, but a production team has to pin a compiler version and budget time for upgrades.
+ Correction, December 27, 2026: An earlier version of this post said Zig 1.0 had been released. It hasn&amp;rsquo;t. I&amp;rsquo;ve corrected the post, updated the C interop section for Zig 0.</description>
     </item>
     
     <item>
-      <title>Modern C&#43;&#43; Memory Management in 2026: unique_ptr, shared_ptr, and When You Still Need Raw Pointers</title>
+      <title>C&#43;&#43; Smart Pointers: unique_ptr, shared_ptr and Raw Pointers</title>
       <link>https://anooptube.in/blog/modern-cpp-smart-pointers-memory-management/</link>
       <pubDate>Sun, 22 Nov 2026 09:00:00 +0530</pubDate>
       
@@ -65,16 +77,18 @@ C++26 static reflection changes that — and with GCC 16.</description>
     </item>
     
     <item>
-      <title>What&#39;s Coming in C&#43;&#43;26: Reflection, Contracts, and the Biggest Standard Update in Years</title>
+      <title>C&#43;&#43;26 Features You Can Try Today on GCC 16</title>
       <link>https://anooptube.in/blog/cpp26-reflection-contracts/</link>
       <pubDate>Sat, 22 Aug 2026 15:45:50 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/cpp26-reflection-contracts/</guid>
-      <description>Every C++ standard since C++11 has been &amp;ldquo;the incremental one&amp;rdquo; — C++17 tidied things up, C++20 gave us concepts and coroutines, C++23 was mostly cleanup. C++26 is different. Two features landing in it — static reflection and contracts — have been on the wishlist since before C++11 shipped, and they&amp;rsquo;re finally real. I went through the accepted papers and current compiler support to figure out what actually changes for people writing C++ day to day, not just what sounds impressive on a slide.</description>
+      <description>Short answer: GCC 16 already supports the two biggest C++26 features, reflection and contracts, behind compiler flags. Smaller features such as #embed, pack indexing and the _ placeholder work with just -std=c++26. The standard itself isn&amp;rsquo;t published yet.
+The main examples below were compiled with GCC 16.2 on Compiler Explorer, and the output is copied from there.
+ Correction, December 27, 2026: An earlier version used the wrong reflection operator (^ instead of ^^), listed the wrong contract modes and said C++26 was close to publication.</description>
     </item>
     
     <item>
-      <title>C&#43;&#43; vs Rust vs Go in 2026: Which One Should You Actually Learn?</title>
+      <title>C&#43;&#43; vs Rust vs Go: Which One Should You Actually Learn?</title>
       <link>https://anooptube.in/blog/cpp-vs-rust-vs-go-2026/</link>
       <pubDate>Sat, 15 Aug 2026 19:48:00 +0530</pubDate>
       

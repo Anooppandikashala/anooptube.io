@@ -6,9 +6,7 @@
     <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
 
     <link rel="icon" href="https://anooptube.in/favicon.svg">
-    <link rel="canonical" href="https://anooptube.in/blog/postgresql-indexing-btree-gin-brin-hash/" />
-
-    <title>PostgreSQL Indexing Strategies in 2026: B-tree vs GIN vs BRIN vs Hash | #anooptube</title>
+    <link rel="canonical" href="https://anooptube.in/blog/postgresql-indexing-btree-gin-brin-hash/" /><title>PostgreSQL Indexing: B-tree vs GIN vs BRIN vs Hash</title>
 
     <script>
      
@@ -25,7 +23,7 @@
     
     
 
-    <meta property="og:title" content="PostgreSQL Indexing Strategies in 2026: B-tree vs GIN vs BRIN vs Hash" />
+    <meta property="og:title" content="PostgreSQL Indexing: B-tree vs GIN vs BRIN vs Hash" />
 <meta property="og:description" content="A practical guide to PostgreSQL index types in 2026 — when to reach for B-tree, GIN, GiST, BRIN, or Hash, with real query examples and EXPLAIN ANALYZE output." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://anooptube.in/blog/postgresql-indexing-btree-gin-brin-hash/" /><meta property="article:section" content="blog" />
@@ -41,9 +39,9 @@
     <meta property="og:image" content="https://anooptube.in/thumbs/postgresql-indexing.webp" />
     <meta property="og:image:width" content="1536" />
     <meta property="og:image:height" content="1024" />
-    <meta property="og:image:alt" content="PostgreSQL Indexing Strategies in 2026: B-tree vs GIN vs BRIN vs Hash" />
+    <meta property="og:image:alt" content="PostgreSQL Indexing: B-tree vs GIN vs BRIN vs Hash" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="PostgreSQL Indexing Strategies in 2026: B-tree vs GIN vs BRIN vs Hash" />
+    <meta name="twitter:title" content="PostgreSQL Indexing: B-tree vs GIN vs BRIN vs Hash" />
     <meta name="twitter:description" content="A practical guide to PostgreSQL index types in 2026 — when to reach for B-tree, GIN, GiST, BRIN, or Hash, with real query examples and EXPLAIN ANALYZE output." />
     <meta name="twitter:image" content="https://anooptube.in/thumbs/postgresql-indexing.webp" />
     <link rel="preload" as="image" href="/thumbs/postgresql-indexing.webp" fetchpriority="high" />
@@ -200,7 +198,7 @@
     <a href="/playlists/postgresql/">PostgreSQL</a>
     
     <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
-    <span class="post-breadcrumbs-current" title="PostgreSQL Indexing Strategies in 2026: B-tree vs GIN vs BRIN vs Hash">PostgreSQL Indexing Strategies in 2026: B-tree vs GIN vs BRIN vs Hash</span>
+    <span class="post-breadcrumbs-current" title="PostgreSQL Indexing: B-tree vs GIN vs BRIN vs Hash">PostgreSQL Indexing: B-tree vs GIN vs BRIN vs Hash</span>
 </nav>
 
 <script type="application/ld+json">
@@ -229,14 +227,14 @@
     {
       "@type": "ListItem",
       "position": 4,
-      "name": "PostgreSQL Indexing Strategies in 2026: B-tree vs GIN vs BRIN vs Hash",
+      "name": "PostgreSQL Indexing: B-tree vs GIN vs BRIN vs Hash",
       "item": "https://anooptube.in/blog/postgresql-indexing-btree-gin-brin-hash/"
     }
     
   ]
 }
 </script>
-<h1 class="post-title">PostgreSQL Indexing Strategies in 2026: B-tree vs GIN vs BRIN vs Hash</h1>
+<h1 class="post-title">PostgreSQL Indexing: B-tree vs GIN vs BRIN vs Hash</h1>
                 <p class="post-lead">A practical guide to PostgreSQL index types in 2026 — when to reach for B-tree, GIN, GiST, BRIN, or Hash, with real query examples and EXPLAIN ANALYZE output.</p>
                 
                 <div class="post-meta-strip">
@@ -275,7 +273,7 @@
                             <line x1="12" y1="6" x2="12" y2="19"/>
                             <line x1="21" y1="6" x2="21" y2="19"/>
                         </svg>
-                        2242 words
+                        2260 words
                     </span>
                     
                     <span class="flex items-center gap-1" id="post-view-count" style="display:none!important">
@@ -305,7 +303,7 @@
                 
                 
                 <figure class="post-hero">
-                    <img src="/thumbs/postgresql-indexing.webp" alt="PostgreSQL Indexing Strategies in 2026: B-tree vs GIN vs BRIN vs Hash" fetchpriority="high" decoding="async" width="1536" height="1024" />
+                    <img src="/thumbs/postgresql-indexing.webp" alt="PostgreSQL Indexing: B-tree vs GIN vs BRIN vs Hash" fetchpriority="high" decoding="async" width="1536" height="1024" />
                 </figure>
                 
                 <div id="ad-post-top" class="ad-container"></div>
@@ -381,7 +379,7 @@
               
               <a href="https://anooptube.in/blog/postgresql-18-pgvector-ai/" class="series-nav-link">
                 <span class="series-nav-num">2</span>
-                <span class="series-nav-name">PostgreSQL 18 and pgvector: Building AI-Native Applications on Postgres in 2026</span>
+                <span class="series-nav-name">PostgreSQL 18 and pgvector: Build AI-Native Apps on Postgres</span>
               </a>
               
             </li>
@@ -391,7 +389,7 @@
               
               <span class="series-nav-link series-nav-link--active" aria-current="page">
                 <span class="series-nav-num">3</span>
-                <span class="series-nav-name">PostgreSQL Indexing Strategies in 2026: B-tree vs GIN vs BRIN vs Hash</span>
+                <span class="series-nav-name">PostgreSQL Indexing: B-tree vs GIN vs BRIN vs Hash</span>
                 <span class="series-nav-here">← here</span>
               </span>
               
@@ -402,7 +400,7 @@
               
               <a href="https://anooptube.in/blog/postgresql-high-availability-patroni-pgbouncer/" class="series-nav-link">
                 <span class="series-nav-num">4</span>
-                <span class="series-nav-name">PostgreSQL High Availability in 2026: Patroni, pgBouncer, and Replication Strategies</span>
+                <span class="series-nav-name">PostgreSQL High Availability: Patroni, PgBouncer, Replication</span>
               </a>
               
             </li>
@@ -412,7 +410,7 @@
               
               <a href="https://anooptube.in/blog/postgresql-19-new-features-repack-upgrade/" class="series-nav-link">
                 <span class="series-nav-num">5</span>
-                <span class="series-nav-name">PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas</span>
+                <span class="series-nav-name">PostgreSQL 19 for Developers: REPACK CONCURRENTLY and Upgrades</span>
               </a>
               
             </li>
@@ -422,7 +420,7 @@
               
               <a href="https://anooptube.in/blog/postgresql-explain-analyze-how-to-read-query-plans/" class="series-nav-link">
                 <span class="series-nav-num">6</span>
-                <span class="series-nav-name">How to Read PostgreSQL EXPLAIN ANALYZE: A Practical Guide to Query Plans</span>
+                <span class="series-nav-name">How to Read PostgreSQL EXPLAIN ANALYZE: Query Plans Explained</span>
               </a>
               
             </li>
@@ -484,7 +482,7 @@
 <h2 id="why-postgresql-indexing-strategy-isnt-one-size-fits-all">Why PostgreSQL Indexing Strategy Isn&rsquo;t One-Size-Fits-All</h2>
 <p>Every index in Postgres is a trade: you pay in write overhead and disk space, and you get back faster reads for a specific <em>shape</em> of query. A B-tree is exceptional at range queries and equality on scalar values. It is structurally incapable of efficiently answering &ldquo;does this array contain this value&rdquo; or &ldquo;is this point inside this polygon&rdquo; — not because Postgres is bad at it, but because a sorted tree of scalar values simply doesn&rsquo;t encode that kind of relationship.</p>
 <p>This is the mental model worth keeping: <strong>index type should follow query shape, not column type.</strong> A <code>jsonb</code> column might want a GIN index for containment queries, a B-tree expression index for a specific extracted field you always filter on, or no index at all if you rarely query it. The column&rsquo;s data type is a hint, not the answer.</p>
-<p><picture><source srcset="/blogs-images/postgresql-index-types-comparison-diagram.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/postgresql-index-types-comparison-diagram.jpg" alt="Comparison diagram of PostgreSQL B-tree, GIN, GiST, BRIN, and Hash index structures"></picture></p>
+<p><picture><source srcset="/blogs-images/postgresql-index-types-comparison-diagram.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/postgresql-index-types-comparison-diagram.jpg" alt="Comparison diagram of PostgreSQL B-tree, GIN, GiST, BRIN, and Hash index structures"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
 <h2 id="b-tree-the-default-and-when-its-actually-the-right-default">B-tree: The Default, and When It&rsquo;s Actually the Right Default</h2>
 <p>B-tree is Postgres&rsquo;s default index type for a reason — it&rsquo;s the correct choice for the overwhelming majority of columns you&rsquo;ll ever index. It handles equality (<code>=</code>), range comparisons (<code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>BETWEEN</code>), sorting (<code>ORDER BY</code>), and <code>IN</code> lists, all with logarithmic lookup time.</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-sql" data-lang="sql"><span style="color:#ff79c6">CREATE</span> <span style="color:#ff79c6">INDEX</span> idx_orders_created_at <span style="color:#ff79c6">ON</span> orders (created_at);
@@ -580,7 +578,7 @@ Execution Time: 0.121 ms
               Index Cond: ((created_at &gt;= '2026-08-01') AND (created_at &lt; '2026-08-02'))
 Execution Time: 18.301 ms
 </code></pre><p>For a 200-million-row log table, that BRIN index takes up a few hundred kilobytes — versus what would be several gigabytes for an equivalent B-tree. It&rsquo;s slower per-row than a B-tree (notice the recheck overhead), but for time-series and log-style tables where the table itself is the bottleneck to store and maintain, the space savings and near-zero write overhead make it the clear winner. BRIN is a bad fit for columns with no correlation to physical storage order — an indexed <code>customer_id</code> on a table where rows are inserted in arbitrary order gets you nothing, because every block range ends up containing every possible value.</p>
-<p><picture><source srcset="/blogs-images/postgresql-index-selection-comparison-table.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/postgresql-index-selection-comparison-table.jpg" alt="Table comparing PostgreSQL B-tree, GIN, GiST, BRIN, and Hash indexes by use case, write cost, and size"></picture></p>
+<p><picture><source srcset="/blogs-images/postgresql-index-selection-comparison-table.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/postgresql-index-selection-comparison-table.jpg" alt="Table comparing PostgreSQL B-tree, GIN, GiST, BRIN, and Hash indexes by use case, write cost, and size"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
 <h2 id="quick-reference-which-index-when">Quick Reference: Which Index When</h2>
 <table>
 <thead>
@@ -646,6 +644,7 @@ Execution Time: 18.301 ms
 <p><strong>Does adding an index always speed up reads?</strong> No — for very small tables, or queries that return most of the table anyway, the planner will correctly choose a sequential scan over an index scan, because random I/O per row through an index can be slower than one linear pass.</p>
 <h2 id="closing-thought">Closing Thought</h2>
 <p>Postgres gives you five genuinely different tools for the same broad job, and the biggest performance wins usually come from <em>matching the tool to the query shape</em> rather than adding more indexes to a table that already has plenty. Before creating your next index, ask what operator the query actually needs — <code>=</code>, range, containment, or proximity — and let that answer pick the index type. That one habit would have saved me a very confusing afternoon staring at an 11-second query that had an index on it the whole time.</p>
+<p><strong>Read next:</strong> <a href="/blog/postgresql-explain-analyze-how-to-read-query-plans/">How to Read PostgreSQL EXPLAIN ANALYZE: Query Plans Explained</a> · <a href="/blog/postgresql-high-availability-patroni-pgbouncer/">PostgreSQL High Availability: Patroni, PgBouncer, Replication</a></p>
 <div class="post-share-strip">
     <span class="post-share-label">Share</span>
 
@@ -660,7 +659,7 @@ Execution Time: 18.301 ms
     </button>
 
     
-    <a href="https://twitter.com/intent/tweet?text=PostgreSQL&#43;Indexing&#43;Strategies&#43;in&#43;2026%3A&#43;B-tree&#43;vs&#43;GIN&#43;vs&#43;BRIN&#43;vs&#43;Hash&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fpostgresql-indexing-btree-gin-brin-hash%2F"
+    <a href="https://twitter.com/intent/tweet?text=PostgreSQL&#43;Indexing%3A&#43;B-tree&#43;vs&#43;GIN&#43;vs&#43;BRIN&#43;vs&#43;Hash&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fpostgresql-indexing-btree-gin-brin-hash%2F"
        target="_blank" rel="noopener" class="post-share-btn" title="Share on X / Twitter">
         <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
@@ -754,7 +753,7 @@ function postCopyLink(btn) {
                     Previous
                 </span>
                 <span class="post-nav-playlist">PostgreSQL</span>
-                <span class="post-nav-title">PostgreSQL 18 and pgvector: Building AI-Native Applications on Postgres in 2026</span>
+                <span class="post-nav-title">PostgreSQL 18 and pgvector: Build AI-Native Apps on Postgres</span>
             </a>
             
 
@@ -769,7 +768,7 @@ function postCopyLink(btn) {
                     </svg>
                 </span>
                 <span class="post-nav-playlist">PostgreSQL</span>
-                <span class="post-nav-title">PostgreSQL High Availability in 2026: Patroni, pgBouncer, and Replication Strategies</span>
+                <span class="post-nav-title">PostgreSQL High Availability: Patroni, PgBouncer, Replication</span>
             </a>
             
 
@@ -819,14 +818,33 @@ function postCopyLink(btn) {
         <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
         <div class="recent-widget-line"></div>
     </div>
-    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+    <a href="/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/cpp26-contracts-gcc-16.webp" alt="C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify</div>
+            <div class="recent-post-title">C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 27, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Examples" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Examples</div>
             <div class="recent-post-date">
                 
   
@@ -841,11 +859,11 @@ function postCopyLink(btn) {
     <a href="/blog/run-qwen4-35b-a3b-locally-ollama-llama-cpp/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp</div>
+            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup</div>
             <div class="recent-post-date">
                 
   
@@ -860,11 +878,11 @@ function postCopyLink(btn) {
     <a href="/blog/python-3-15-frozendict-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Built-In Immutable Dict" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install</div>
+            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Built-In Immutable Dict</div>
             <div class="recent-post-date">
                 
   
@@ -879,30 +897,11 @@ function postCopyLink(btn) {
     <a href="/blog/kotlin-2-5-0-new-features-android-upgrade/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects</div>
-            <div class="recent-post-date">
-                
-  
-    Dec 26, 26
-  
-
-
-            </div>
-        </div>
-
-    </a>
-    <a href="/blog/flutter-agp-9-built-in-kotlin-migration-fix/" class="recent-post-item">
-
-        
-        <img class="recent-post-thumb" src="/thumbs/flutter-agp-9-built-in-kotlin.webp" alt="Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide" loading="lazy" />
-        
-
-        <div class="recent-post-info">
-            <div class="recent-post-title">Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide</div>
+            <div class="recent-post-title">Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide</div>
             <div class="recent-post-date">
                 
   
@@ -1002,7 +1001,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/postgresql-explain-analyze-how-to-read-query-plans/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/postgresql-explain-analyze-2026.webp" alt="How to Read PostgreSQL EXPLAIN ANALYZE: A Practical Guide to Query Plans" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/postgresql-explain-analyze-2026.webp" alt="How to Read PostgreSQL EXPLAIN ANALYZE: Query Plans Explained" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1031,7 +1030,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/postgresql-explain-analyze-how-to-read-query-plans/" class="card-content-link">
-            <h3 class="card-title">How to Read PostgreSQL EXPLAIN ANALYZE: A Practical Guide to Query Plans</h3>
+            <h3 class="card-title">How to Read PostgreSQL EXPLAIN ANALYZE: Query Plans Explained</h3>
 
             
             <div class="card-desc">Learn to read PostgreSQL EXPLAIN ANALYZE output: cost vs actual time, rows and loops, BUFFERS, scan and join nodes, and how to find slow parts of a query.</div>
@@ -1066,7 +1065,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/postgresql-19-new-features-repack-upgrade/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/postgresql-19-2026.webp" alt="PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/postgresql-19-2026.webp" alt="PostgreSQL 19 for Developers: REPACK CONCURRENTLY and Upgrades" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1095,7 +1094,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/postgresql-19-new-features-repack-upgrade/" class="card-content-link">
-            <h3 class="card-title">PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas</h3>
+            <h3 class="card-title">PostgreSQL 19 for Developers: REPACK CONCURRENTLY and Upgrades</h3>
 
             
             <div class="card-desc">PostgreSQL 19 is out. A hands-on look at REPACK CONCURRENTLY, faster foreign keys, sequence replication, pg_plan_advice and upgrade gotchas.</div>
@@ -1130,7 +1129,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/postgresql-high-availability-patroni-pgbouncer/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/postgresql-ha.webp" alt="PostgreSQL High Availability in 2026: Patroni, pgBouncer, and Replication Strategies" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/postgresql-ha.webp" alt="PostgreSQL High Availability: Patroni, PgBouncer, Replication" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1159,10 +1158,10 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/postgresql-high-availability-patroni-pgbouncer/" class="card-content-link">
-            <h3 class="card-title">PostgreSQL High Availability in 2026: Patroni, pgBouncer, and Replication Strategies</h3>
+            <h3 class="card-title">PostgreSQL High Availability: Patroni, PgBouncer, Replication</h3>
 
             
-            <div class="card-desc">A practical guide to PostgreSQL high availability in 2026 — streaming replication, automated failover with Patroni, connection pooling with pgBouncer, and avoiding split-brain in production.</div>
+            <div class="card-desc">A practical guide to PostgreSQL high availability: streaming replication, failover with Patroni, pooling with PgBouncer, and split-brain.</div>
             
 
             <div class="card-footer">
@@ -1194,7 +1193,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/postgresql-18-pgvector-ai/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/pg18-pgvector.webp" alt="PostgreSQL 18 and pgvector: Building AI-Native Applications on Postgres in 2026" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/pg18-pgvector.webp" alt="PostgreSQL 18 and pgvector: Build AI-Native Apps on Postgres" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1223,7 +1222,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/postgresql-18-pgvector-ai/" class="card-content-link">
-            <h3 class="card-title">PostgreSQL 18 and pgvector: Building AI-Native Applications on Postgres in 2026</h3>
+            <h3 class="card-title">PostgreSQL 18 and pgvector: Build AI-Native Apps on Postgres</h3>
 
             
             <div class="card-desc">How PostgreSQL 18&#39;s async I/O and pgvector&#39;s latest features turn Postgres into a real production vector database for RAG and AI apps in 2026.</div>
@@ -1290,7 +1289,7 @@ function postCopyLink(btn) {
             <h3 class="card-title">PostgreSQL CRUD App with Python &amp; Neon</h3>
 
             
-            <div class="card-desc">PostgreSQL CRUD App with Python &amp; Neon | Build a Clean Backend (No Local DB!)</div>
+            <div class="card-desc">Build a PostgreSQL CRUD app with Python and Neon: create, read, update and delete rows in a cloud database, with no local install needed.</div>
             
 
             <div class="card-footer">
@@ -1322,7 +1321,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/linux-kernel-7-postgresql-performance/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/linux_kernal.webp" alt="Linux Kernel 7.0 Didn&#39;t Halve PostgreSQL Throughput — Here&#39;s What Actually Happened" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/linux-7-postgresql-huge-pages.webp" alt="Did Linux 7.0 Halve PostgreSQL Throughput? What Really Happened" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1351,10 +1350,10 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/linux-kernel-7-postgresql-performance/" class="card-content-link">
-            <h3 class="card-title">Linux Kernel 7.0 Didn&#39;t Halve PostgreSQL Throughput — Here&#39;s What Actually Happened</h3>
+            <h3 class="card-title">Did Linux 7.0 Halve PostgreSQL Throughput? What Really Happened</h3>
 
             
-            <div class="card-desc">Linux Kernel 7.0 shipped a stable Rust implementation in April 2026, then a viral claim said it halved PostgreSQL throughput. Here&#39;s what the benchmarks actually show.</div>
+            <div class="card-desc">Linux 7.0 cut one PostgreSQL benchmark to 0.51x. The cause was lazy preemption plus missing huge pages. Here is who is affected and the fix.</div>
             
 
             <div class="card-footer">
@@ -1366,7 +1365,7 @@ function postCopyLink(btn) {
                             <circle cx="12" cy="12" r="9"/>
                             <polyline points="12 7 12 12 15 15"/>
                         </svg>
-                        13 min read
+                        6 min read
                     </span>
                 </span>
                 <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -1393,14 +1392,14 @@ function postCopyLink(btn) {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "inLanguage": "en-us",
-  "wordCount":  2242 ,
+  "wordCount":  2260 ,
   "keywords": "postgresql, postgres, database, performance, sql",
   "articleSection": "PostgreSQL",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://anooptube.in/blog/postgresql-indexing-btree-gin-brin-hash/"
   },
-  "headline": "PostgreSQL Indexing Strategies in 2026: B-tree vs GIN vs BRIN vs Hash",
+  "headline": "PostgreSQL Indexing: B-tree vs GIN vs BRIN vs Hash",
   "description": "A practical guide to PostgreSQL index types in 2026 — when to reach for B-tree, GIN, GiST, BRIN, or Hash, with real query examples and EXPLAIN ANALYZE output.",
   "datePublished": "2026-11-21T09:00:00\u002b05:30",
   "dateModified": "2026-11-21T09:00:00\u002b05:30",

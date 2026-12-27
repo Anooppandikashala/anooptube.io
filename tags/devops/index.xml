@@ -8,7 +8,7 @@
     <language>en-us</language>
     <lastBuildDate>Thu, 24 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/devops/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>PyMilvus 3.0.6 Was Hacked: How to Check If You&#39;re Affected and What to Rotate</title>
+      <title>PyMilvus 3.0.6 Was Hacked: Check If You&#39;re Affected</title>
       <link>https://anooptube.in/blog/pymilvus-3-0-6-compromised-check-and-fix/</link>
       <pubDate>Thu, 24 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -18,7 +18,7 @@ If you build RAG apps, vector search or anything on top of Milvus, this one is w
     </item>
     
     <item>
-      <title>Is Semantic Versioning Dead? SemVer vs CalVer vs DateVer in the Age of AI</title>
+      <title>Is Semantic Versioning Dead? SemVer vs CalVer vs DateVer</title>
       <link>https://anooptube.in/blog/semantic-versioning-dead-semver-vs-calver/</link>
       <pubDate>Wed, 23 Dec 2026 17:00:00 +0530</pubDate>
       
@@ -28,7 +28,7 @@ So when Mike Dalessio, a maintainer of Nokogiri, the popular Ruby XML/HTML libra
     </item>
     
     <item>
-      <title>orjson Vulnerabilities: How to Check If Your Python App Is Affected and Migrate</title>
+      <title>orjson Vulnerabilities: Check If You&#39;re Affected and Migrate</title>
       <link>https://anooptube.in/blog/orjson-vulnerabilities-check-and-migrate/</link>
       <pubDate>Mon, 21 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -48,7 +48,7 @@ That&amp;rsquo;s what moved me to systemd timers. They&amp;rsquo;re already on a
     </item>
     
     <item>
-      <title>GitHub Actions pull_request_target Blocked by Default: Why Your Workflow Stopped and How to Fix It</title>
+      <title>GitHub Actions pull_request_target Blocked: Why and How to Fix</title>
       <link>https://anooptube.in/blog/github-actions-pull-request-target-blocked-fix/</link>
       <pubDate>Thu, 10 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -58,7 +58,7 @@ I have a couple of open-source projects with workflows that label PRs and post c
     </item>
     
     <item>
-      <title>Podman and Rootless Containers in 2026: The Docker Alternative Sysadmins Are Switching To</title>
+      <title>Podman and Rootless Containers: A Practical Docker Alternative</title>
       <link>https://anooptube.in/blog/podman-rootless-containers/</link>
       <pubDate>Thu, 19 Nov 2026 09:00:00 +0530</pubDate>
       

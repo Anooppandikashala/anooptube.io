@@ -8,7 +8,7 @@
     <language>en-us</language>
     <lastBuildDate>Fri, 11 Dec 2026 10:51:06 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/ssh/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>OpenSSH Is Switching the Default ssh-keygen Key from Ed25519 to ECDSA P-384: What Changes for You</title>
+      <title>OpenSSH Default Key Is Switching from Ed25519 to ECDSA P-384</title>
       <link>https://anooptube.in/blog/openssh-default-ssh-keygen-key-ecdsa-p384/</link>
       <pubDate>Fri, 11 Dec 2026 10:51:06 +0530</pubDate>
       

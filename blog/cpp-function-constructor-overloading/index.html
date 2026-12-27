@@ -6,15 +6,13 @@
     <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
 
     <link rel="icon" href="https://anooptube.in/favicon.svg">
-    <link rel="canonical" href="https://anooptube.in/blog/cpp-function-constructor-overloading/" />
-
-    <title>Function and Constructor Overloading in C&#43;&#43; | #anooptube</title>
+    <link rel="canonical" href="https://anooptube.in/blog/cpp-function-constructor-overloading/" /><title>Function and Constructor Overloading in C&#43;&#43;</title>
 
     <script>
      
     try { if (localStorage.getItem('darkmode') !== 'light') document.documentElement.classList.add('dark'); }
     catch (e) { document.documentElement.classList.add('dark'); }
-    </script><meta name="description" content="Learn function overloading and constructor overloading in C&#43;&#43; with beginner-friendly code examples." /><meta name="author" content="ANOOP P" /><link rel="stylesheet" href="https://anooptube.in/css/styles.min.cbd5e7222b04ee6ec4b2adf221d658e42b8448faaeb693a28763b13501115360.css" integrity="sha256-y9XnIisE7m7Esq3yIdZY5CuESPqutpOih2OxNQERU2A=" />
+    </script><meta name="description" content="Function and constructor overloading in C&#43;&#43; explained: what overloading means, which signatures are allowed, and beginner-friendly code examples." /><meta name="author" content="ANOOP P" /><link rel="stylesheet" href="https://anooptube.in/css/styles.min.cbd5e7222b04ee6ec4b2adf221d658e42b8448faaeb693a28763b13501115360.css" integrity="sha256-y9XnIisE7m7Esq3yIdZY5CuESPqutpOih2OxNQERU2A=" />
     
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,7 +22,7 @@
     
 
     <meta property="og:title" content="Function and Constructor Overloading in C&#43;&#43;" />
-<meta property="og:description" content="Learn function overloading and constructor overloading in C&#43;&#43; with beginner-friendly code examples." />
+<meta property="og:description" content="Function and constructor overloading in C&#43;&#43; explained: what overloading means, which signatures are allowed, and beginner-friendly code examples." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://anooptube.in/blog/cpp-function-constructor-overloading/" /><meta property="article:section" content="blog" />
 <meta property="article:published_time" content="2022-11-18T20:04:52+05:30" />
@@ -42,7 +40,7 @@
     <meta property="og:image:alt" content="Function and Constructor Overloading in C&#43;&#43;" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Function and Constructor Overloading in C&#43;&#43;" />
-    <meta name="twitter:description" content="Learn function overloading and constructor overloading in C&#43;&#43; with beginner-friendly code examples." />
+    <meta name="twitter:description" content="Function and constructor overloading in C&#43;&#43; explained: what overloading means, which signatures are allowed, and beginner-friendly code examples." />
     <meta name="twitter:image" content="https://anooptube.in/thumbs/overloading.webp" />
     <link rel="preload" as="image" href="/thumbs/overloading.webp" fetchpriority="high" />
 
@@ -235,7 +233,7 @@
 }
 </script>
 <h1 class="post-title">Function and Constructor Overloading in C&#43;&#43;</h1>
-                <p class="post-lead">Learn function overloading and constructor overloading in C&#43;&#43; with beginner-friendly code examples.</p>
+                <p class="post-lead">Function and constructor overloading in C&#43;&#43; explained: what overloading means, which signatures are allowed, and beginner-friendly code examples.</p>
                 
                 <div class="post-meta-strip">
                     
@@ -273,7 +271,7 @@
                             <line x1="12" y1="6" x2="12" y2="19"/>
                             <line x1="21" y1="6" x2="21" y2="19"/>
                         </svg>
-                        323 words
+                        411 words
                     </span>
                     
                     <span class="flex items-center gap-1" id="post-view-count" style="display:none!important">
@@ -391,8 +389,6 @@
     
       
     
-      
-    
 
     <div class="series-nav" role="navigation" aria-label="Series navigation">
       
@@ -405,7 +401,7 @@
             </svg>
             <span class="series-nav-title">Basics of CPP Development</span>
           </span>
-          <span class="series-nav-badge">2 / 29</span>
+          <span class="series-nav-badge">2 / 28</span>
         </summary>
 
         <ol class="series-nav-list">
@@ -656,7 +652,7 @@
               
               <a href="https://anooptube.in/blog/cpp-std-pair-tuple/" class="series-nav-link">
                 <span class="series-nav-num">25</span>
-                <span class="series-nav-name">std::pair and std::tuple in C&#43;&#43;</span>
+                <span class="series-nav-name">std::pair and std::tuple in C&#43;&#43; with Examples</span>
               </a>
               
             </li>
@@ -666,7 +662,7 @@
               
               <a href="https://anooptube.in/blog/cpp-std-map/" class="series-nav-link">
                 <span class="series-nav-num">26</span>
-                <span class="series-nav-name">std::map in C&#43;&#43;</span>
+                <span class="series-nav-name">std::map in C&#43;&#43;: Complete Guide with Examples</span>
               </a>
               
             </li>
@@ -676,7 +672,7 @@
               
               <a href="https://anooptube.in/blog/cpp-std-set/" class="series-nav-link">
                 <span class="series-nav-num">27</span>
-                <span class="series-nav-name">Mastering std::set in C&#43;&#43;</span>
+                <span class="series-nav-name">std::set in C&#43;&#43;: Complete Guide with Examples</span>
               </a>
               
             </li>
@@ -686,17 +682,7 @@
               
               <a href="https://anooptube.in/blog/cpp-std-list/" class="series-nav-link">
                 <span class="series-nav-num">28</span>
-                <span class="series-nav-name">Mastering std::list in C&#43;&#43;</span>
-              </a>
-              
-            </li>
-          
-            
-            <li class="series-nav-item">
-              
-              <a href="https://anooptube.in/blog/hexagonal-architecture-ports-adapters/" class="series-nav-link">
-                <span class="series-nav-num">29</span>
-                <span class="series-nav-name">Hexagonal Architecture (Ports &amp; Adapters) Explained: When to Use It in 2026</span>
+                <span class="series-nav-name">std::list in C&#43;&#43;: Complete Guide with Examples</span>
               </a>
               
             </li>
@@ -734,6 +720,14 @@
   
 
 
+<a href="https://www.youtube.com/watch?v=DQK-3yanLBU" target="_blank" rel="noopener" class="youtube-cta-banner">
+  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 48 48" aria-hidden="true">
+    <path fill="#fff" d="M43.2,33.9c-0.4,2.1-2.1,3.7-4.2,4c-3.3,0.5-8.8,1.1-15,1.1c-6.1,0-11.6-0.6-15-1.1c-2.1-0.3-3.8-1.9-4.2-4C4.4,31.6,4,28.2,4,24c0-4.2,0.4-7.6,0.8-9.9c0.4-2.1,2.1-3.7,4.2-4C12.3,9.6,17.8,9,24,9c6.2,0,11.6,0.6,15,1.1c2.1,0.3,3.8,1.9,4.2,4c0.4,2.3,0.9,5.7,0.9,9.9C44,28.2,43.6,31.6,43.2,33.9z"/>
+    <path fill="#c4302b" d="M20 31L20 17 32 24z"/>
+  </svg>
+  <span>Prefer video? Watch this tutorial on YouTube →</span>
+</a>
+
 
                 <details class="toc-mobile lg:hidden">
                     <summary>On this page</summary>
@@ -749,7 +743,8 @@
 </nav>
                 </details>
                 
-                <h2 id="types-of-overloading">Types Of Overloading</h2>
+                <p><strong>Overloading</strong> in C++ means giving several functions, or several constructors, the same name but different parameter lists. The compiler picks the right one from the number and types of the arguments you pass. The return type alone is not enough to tell two overloads apart.</p>
+<h2 id="types-of-overloading">Types Of Overloading</h2>
 <ol>
 <li>
 <p>Constructor Overloading</p>
@@ -758,8 +753,7 @@
 <p>Function Overloading</p>
 </li>
 </ol>
-<p>Related video <a href="https://youtu.be/DQK-3yanLBU" target="_blank" rel="noopener">link</a>
-</p>
+<p>Related video <a href="https://youtu.be/DQK-3yanLBU" target="_blank" rel="noopener">Watch: Function and Constructor Overloading in C++ (video in Malayalam)</a></p>
 <h3 id="1-constructor-overloading">1. Constructor Overloading</h3>
 <ol>
 <li>
@@ -833,8 +827,8 @@
 <h3 id="2-function-overloading">2. Function Overloading</h3>
 <ol>
 <li>All overloading functions have same <code>name</code>,</li>
-<li>All overloading functions have same <code>return-type</code>,</li>
-<li>but different number of <code>arguments</code></li>
+<li>but a different number or different types of <code>arguments</code>.</li>
+<li>The <code>return-type</code> can differ, but two functions can&rsquo;t differ only by return type.</li>
 </ol>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp"><span style="color:#ff79c6">#include</span><span style="color:#ff79c6">&lt;iostream&gt;</span><span style="color:#ff79c6">
 </span><span style="color:#ff79c6"></span>
@@ -910,6 +904,7 @@
     
     <span style="color:#ff79c6">return</span> <span style="color:#bd93f9">0</span>;
 }</code></pre></div>
+<p><strong>Read next:</strong> <a href="/blog/cpp-constructor-destructor/">Constructor and Destructor in C++ with Examples</a> · <a href="/blog/cpp-operator-overloading/">Operator Overloading in C++ with Examples</a> · <a href="/blog/cpp-function-overriding/">Function Overriding in C++ with Examples</a></p>
 <div class="post-share-strip">
     <span class="post-share-label">Share</span>
 
@@ -976,12 +971,6 @@ function postCopyLink(btn) {
             
             
                 
-            
-            
-        
-            
-                
-            
             
             
         
@@ -1217,14 +1206,33 @@ function postCopyLink(btn) {
         <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
         <div class="recent-widget-line"></div>
     </div>
-    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+    <a href="/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/cpp26-contracts-gcc-16.webp" alt="C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify</div>
+            <div class="recent-post-title">C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 27, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Examples" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Examples</div>
             <div class="recent-post-date">
                 
   
@@ -1239,11 +1247,11 @@ function postCopyLink(btn) {
     <a href="/blog/run-qwen4-35b-a3b-locally-ollama-llama-cpp/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp</div>
+            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup</div>
             <div class="recent-post-date">
                 
   
@@ -1258,11 +1266,11 @@ function postCopyLink(btn) {
     <a href="/blog/python-3-15-frozendict-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Built-In Immutable Dict" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install</div>
+            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Built-In Immutable Dict</div>
             <div class="recent-post-date">
                 
   
@@ -1277,30 +1285,11 @@ function postCopyLink(btn) {
     <a href="/blog/kotlin-2-5-0-new-features-android-upgrade/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects</div>
-            <div class="recent-post-date">
-                
-  
-    Dec 26, 26
-  
-
-
-            </div>
-        </div>
-
-    </a>
-    <a href="/blog/flutter-agp-9-built-in-kotlin-migration-fix/" class="recent-post-item">
-
-        
-        <img class="recent-post-thumb" src="/thumbs/flutter-agp-9-built-in-kotlin.webp" alt="Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide" loading="lazy" />
-        
-
-        <div class="recent-post-info">
-            <div class="recent-post-title">Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide</div>
+            <div class="recent-post-title">Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide</div>
             <div class="recent-post-date">
                 
   
@@ -1624,7 +1613,7 @@ function postCopyLink(btn) {
             <h3 class="card-title">Input and Output in C&#43;&#43;: cin and cout Explained</h3>
 
             
-            <div class="card-desc">Learn basic input and output in C&#43;&#43; with cin and cout: syntax, examples and a complete sample program.</div>
+            <div class="card-desc">Learn basic input and output in C&#43;&#43; with cin and cout: the syntax, short examples and a complete sample program you can compile and run.</div>
             
 
             <div class="card-footer">
@@ -1791,7 +1780,7 @@ function postCopyLink(btn) {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "inLanguage": "en-us",
-  "wordCount":  323 ,
+  "wordCount":  411 ,
   "keywords": "cpp, c++, overloading",
   "articleSection": "Basics of CPP Development",
   "mainEntityOfPage": {
@@ -1799,7 +1788,7 @@ function postCopyLink(btn) {
     "@id": "https://anooptube.in/blog/cpp-function-constructor-overloading/"
   },
   "headline": "Function and Constructor Overloading in C++",
-  "description": "Learn function overloading and constructor overloading in C++ with beginner-friendly code examples.",
+  "description": "Function and constructor overloading in C++ explained: what overloading means, which signatures are allowed, and beginner-friendly code examples.",
   "datePublished": "2022-11-18T20:04:52\u002b05:30",
   "dateModified": "2022-11-18T20:04:52\u002b05:30",
   "author": {
@@ -1832,6 +1821,24 @@ function postCopyLink(btn) {
 }
 </script>
 
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Function and Constructor Overloading in C++",
+  "description": "Function and constructor overloading in C++ explained: what overloading means, which signatures are allowed, and beginner-friendly code examples.",
+  "thumbnailUrl": "https://img.youtube.com/vi/DQK-3yanLBU/maxresdefault.jpg",
+  "uploadDate": "2022-10-03T01:39:48-07:00",
+  "contentUrl": "https://www.youtube.com/watch?v=DQK-3yanLBU",
+  "embedUrl": "https://www.youtube.com/embed/DQK-3yanLBU",
+  "author": {
+    "@type": "Person",
+    "@id": "https://anooptube.in/#person",
+    "name": "ANOOP P"
+  }
+}
+</script>
 
 
 

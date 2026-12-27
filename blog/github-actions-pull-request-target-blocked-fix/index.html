@@ -6,9 +6,7 @@
     <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
 
     <link rel="icon" href="https://anooptube.in/favicon.svg">
-    <link rel="canonical" href="https://anooptube.in/blog/github-actions-pull-request-target-blocked-fix/" />
-
-    <title>GitHub Actions pull_request_target Blocked by Default: Why Your Workflow Stopped and How to Fix It | #anooptube</title>
+    <link rel="canonical" href="https://anooptube.in/blog/github-actions-pull-request-target-blocked-fix/" /><title>GitHub Actions pull_request_target Blocked: Why and How to Fix</title>
 
     <script>
      
@@ -25,7 +23,7 @@
     
     
 
-    <meta property="og:title" content="GitHub Actions pull_request_target Blocked by Default: Why Your Workflow Stopped and How to Fix It" />
+    <meta property="og:title" content="GitHub Actions pull_request_target Blocked: Why and How to Fix" />
 <meta property="og:description" content="Since December 2, 2026, GitHub Actions blocks pull_request_target in public repos by default. Why it happened and how to fix your workflows safely." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://anooptube.in/blog/github-actions-pull-request-target-blocked-fix/" /><meta property="article:section" content="blog" />
@@ -41,9 +39,9 @@
     <meta property="og:image" content="https://anooptube.in/thumbs/github-actions-pull-request-target-2026.webp" />
     <meta property="og:image:width" content="1536" />
     <meta property="og:image:height" content="1024" />
-    <meta property="og:image:alt" content="GitHub Actions pull_request_target Blocked by Default: Why Your Workflow Stopped and How to Fix It" />
+    <meta property="og:image:alt" content="GitHub Actions pull_request_target Blocked: Why and How to Fix" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="GitHub Actions pull_request_target Blocked by Default: Why Your Workflow Stopped and How to Fix It" />
+    <meta name="twitter:title" content="GitHub Actions pull_request_target Blocked: Why and How to Fix" />
     <meta name="twitter:description" content="Since December 2, 2026, GitHub Actions blocks pull_request_target in public repos by default. Why it happened and how to fix your workflows safely." />
     <meta name="twitter:image" content="https://anooptube.in/thumbs/github-actions-pull-request-target-2026.webp" />
     <link rel="preload" as="image" href="/thumbs/github-actions-pull-request-target-2026.webp" fetchpriority="high" />
@@ -197,7 +195,7 @@
     
     
     <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
-    <span class="post-breadcrumbs-current" title="GitHub Actions pull_request_target Blocked by Default: Why Your Workflow Stopped and How to Fix It">GitHub Actions pull_request_target Blocked by Default: Why Your Workflow Stopped and How to Fix It</span>
+    <span class="post-breadcrumbs-current" title="GitHub Actions pull_request_target Blocked: Why and How to Fix">GitHub Actions pull_request_target Blocked: Why and How to Fix</span>
 </nav>
 
 <script type="application/ld+json">
@@ -220,14 +218,14 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "GitHub Actions pull_request_target Blocked by Default: Why Your Workflow Stopped and How to Fix It",
+      "name": "GitHub Actions pull_request_target Blocked: Why and How to Fix",
       "item": "https://anooptube.in/blog/github-actions-pull-request-target-blocked-fix/"
     }
     
   ]
 }
 </script>
-<h1 class="post-title">GitHub Actions pull_request_target Blocked by Default: Why Your Workflow Stopped and How to Fix It</h1>
+<h1 class="post-title">GitHub Actions pull_request_target Blocked: Why and How to Fix</h1>
                 <p class="post-lead">Since December 2, 2026, GitHub Actions blocks pull_request_target in public repos by default. Why it happened and how to fix your workflows safely.</p>
                 
                 <div class="post-meta-strip">
@@ -296,7 +294,7 @@
                 
                 
                 <figure class="post-hero">
-                    <img src="/thumbs/github-actions-pull-request-target-2026.webp" alt="GitHub Actions pull_request_target Blocked by Default: Why Your Workflow Stopped and How to Fix It" fetchpriority="high" decoding="async" width="1536" height="1024" />
+                    <img src="/thumbs/github-actions-pull-request-target-2026.webp" alt="GitHub Actions pull_request_target Blocked: Why and How to Fix" fetchpriority="high" decoding="async" width="1536" height="1024" />
                 </figure>
                 
                 <div id="ad-post-top" class="ad-container"></div>
@@ -372,7 +370,7 @@
 <li><strong>Not affected:</strong> private and internal repositories, and GitHub Enterprise Server.</li>
 </ul>
 <p>If an applicable event policy already exists for your repository or organisation, the new default doesn&rsquo;t replace it.</p>
-<p><picture><source srcset="/blogs-images/github-actions-pull-request-target-timeline.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/github-actions-pull-request-target-timeline.jpg" alt="GitHub Actions pull_request_target blocked by default timeline December 2 2026"></picture></p>
+<p><picture><source srcset="/blogs-images/github-actions-pull-request-target-timeline.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/github-actions-pull-request-target-timeline.jpg" alt="GitHub Actions pull_request_target blocked by default timeline December 2 2026"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
 <h2 id="why-github-blocked-pull_request_target-the-pwn-request-problem">Why GitHub Blocked pull_request_target: The &ldquo;Pwn Request&rdquo; Problem</h2>
 <p>To understand the change, you need to know how <code>pull_request_target</code> differs from <code>pull_request</code>.</p>
 <h3 id="pull_request-vs-pull_request_target">pull_request vs pull_request_target</h3>
@@ -396,7 +394,7 @@
       - <span style="color:#ff79c6">run</span>: npm install &amp;&amp; npm test
 </code></pre></div><p>Anyone can fork your repository, add a malicious <code>postinstall</code> script or test, and open a pull request. The workflow then runs the attacker&rsquo;s code with access to your secrets and a write-capable token. That&rsquo;s a <strong>&ldquo;pwn request&rdquo;</strong>. GitHub&rsquo;s announcement put it plainly: if a <code>pull_request_target</code> workflow executes untrusted code from a fork, &ldquo;that code could compromise your pipeline or steal secrets.&rdquo;</p>
 <p>This has been a real, repeated source of supply-chain attacks against open-source projects. Blocking by default turns <code>pull_request_target</code> from &ldquo;on unless you&rsquo;re careful&rdquo; into &ldquo;off unless you deliberately allow it.&rdquo;</p>
-<p><picture><source srcset="/blogs-images/github-actions-pwn-request-attack-flow.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/github-actions-pwn-request-attack-flow.jpg" alt="Pwn request attack flow in GitHub Actions pull_request_target with fork checkout"></picture></p>
+<p><picture><source srcset="/blogs-images/github-actions-pwn-request-attack-flow.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/github-actions-pwn-request-attack-flow.jpg" alt="Pwn request attack flow in GitHub Actions pull_request_target with fork checkout"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
 <h2 id="step-1-find-out-which-workflows-are-blocked">Step 1: Find Out Which Workflows Are Blocked</h2>
 <p>GitHub provides <strong>policy insights</strong>, which show workflow runs that were blocked (for active policies) or would have been blocked (for policies in evaluate mode).</p>
 <p>Also search your repository for the trigger:</p>
@@ -465,7 +463,7 @@
       <span style="color:#6272a4"># Treat coverage.txt as untrusted data: never eval it,</span>
       <span style="color:#6272a4"># never interpolate it directly into a shell command.</span>
 </code></pre></div><p>One important warning from GitHub&rsquo;s docs: a <code>workflow_run</code> workflow should <strong>treat artifacts from other workflows as untrusted data</strong>. The PR author controlled what went into that artifact. Read it as data — never execute it, and never interpolate it into <code>run:</code> scripts without sanitising it. GitHub&rsquo;s docs also note that an <code>issue_comment</code> or <code>workflow_run</code> workflow that fetches and runs a fork&rsquo;s code is vulnerable in exactly the same way as <code>pull_request_target</code>.</p>
-<p><picture><source srcset="/blogs-images/github-actions-workflow-run-pattern.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/github-actions-workflow-run-pattern.jpg" alt="GitHub Actions workflow_run pattern separating untrusted PR code from secrets"></picture></p>
+<p><picture><source srcset="/blogs-images/github-actions-workflow-run-pattern.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/github-actions-workflow-run-pattern.jpg" alt="GitHub Actions workflow_run pattern separating untrusted PR code from secrets"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
 <h2 id="step-4-if-you-must-allow-pull_request_target-with-an-event-policy">Step 4 (If You Must): Allow pull_request_target with an Event Policy</h2>
 <p>If a workflow truly needs <code>pull_request_target</code> — for example, a labeller that only reads PR metadata and never checks out PR code — you can explicitly allow it with an <strong>Actions event policy</strong>. Event policies are part of GitHub&rsquo;s workflow execution protections: an allowlist controlling who can trigger workflows and which events may run them.</p>
 <p>To configure one at repository or organisation level:</p>
@@ -502,8 +500,7 @@
 <p>No. It&rsquo;s dangerous when the workflow executes code from the pull request. A workflow that only reads PR metadata — to add labels, for example — is much lower risk.</p>
 <h2 id="final-thoughts">Final Thoughts</h2>
 <p>This change will annoy some maintainers this week, but it&rsquo;s the right default. <code>pull_request_target</code> has been behind a long list of open-source supply-chain incidents, almost always because a workflow combined secrets with untrusted code. Most workflows should simply move to <code>pull_request</code>; the few that need privileges should be split with <code>workflow_run</code>; and only a small number should need an explicitly allowed <code>pull_request_target</code> policy.</p>
-<p>If you&rsquo;re thinking more broadly about code safety in an era of AI-generated pull requests, my post on <a href="/blog/clean-architecture-ai-generated-code/">clean architecture in the age of AI-generated code</a>
- touches on the same theme: structure and guard rails matter more when more code comes from outside your team.</p>
+<p>If you&rsquo;re thinking more broadly about code safety in an era of AI-generated pull requests, my post on <a href="/blog/clean-architecture-ai-generated-code/">clean architecture in the age of AI-generated code</a> touches on the same theme: structure and guard rails matter more when more code comes from outside your team.</p>
 <div class="post-share-strip">
     <span class="post-share-label">Share</span>
 
@@ -518,7 +515,7 @@
     </button>
 
     
-    <a href="https://twitter.com/intent/tweet?text=GitHub&#43;Actions&#43;pull_request_target&#43;Blocked&#43;by&#43;Default%3A&#43;Why&#43;Your&#43;Workflow&#43;Stopped&#43;and&#43;How&#43;to&#43;Fix&#43;It&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fgithub-actions-pull-request-target-blocked-fix%2F"
+    <a href="https://twitter.com/intent/tweet?text=GitHub&#43;Actions&#43;pull_request_target&#43;Blocked%3A&#43;Why&#43;and&#43;How&#43;to&#43;Fix&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fgithub-actions-pull-request-target-blocked-fix%2F"
        target="_blank" rel="noopener" class="post-share-btn" title="Share on X / Twitter">
         <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
@@ -614,14 +611,33 @@ function postCopyLink(btn) {
         <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
         <div class="recent-widget-line"></div>
     </div>
-    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+    <a href="/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/cpp26-contracts-gcc-16.webp" alt="C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify</div>
+            <div class="recent-post-title">C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 27, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Examples" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Examples</div>
             <div class="recent-post-date">
                 
   
@@ -636,11 +652,11 @@ function postCopyLink(btn) {
     <a href="/blog/run-qwen4-35b-a3b-locally-ollama-llama-cpp/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp</div>
+            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup</div>
             <div class="recent-post-date">
                 
   
@@ -655,11 +671,11 @@ function postCopyLink(btn) {
     <a href="/blog/python-3-15-frozendict-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Built-In Immutable Dict" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install</div>
+            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Built-In Immutable Dict</div>
             <div class="recent-post-date">
                 
   
@@ -674,30 +690,11 @@ function postCopyLink(btn) {
     <a href="/blog/kotlin-2-5-0-new-features-android-upgrade/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects</div>
-            <div class="recent-post-date">
-                
-  
-    Dec 26, 26
-  
-
-
-            </div>
-        </div>
-
-    </a>
-    <a href="/blog/flutter-agp-9-built-in-kotlin-migration-fix/" class="recent-post-item">
-
-        
-        <img class="recent-post-thumb" src="/thumbs/flutter-agp-9-built-in-kotlin.webp" alt="Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide" loading="lazy" />
-        
-
-        <div class="recent-post-info">
-            <div class="recent-post-title">Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide</div>
+            <div class="recent-post-title">Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide</div>
             <div class="recent-post-date">
                 
   
@@ -797,7 +794,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/pymilvus-3-0-6-compromised-check-and-fix/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/pymilvus-3-0-6-compromised.webp" alt="PyMilvus 3.0.6 Was Hacked: How to Check If You&#39;re Affected and What to Rotate" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/pymilvus-3-0-6-compromised.webp" alt="PyMilvus 3.0.6 Was Hacked: Check If You&#39;re Affected" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -826,7 +823,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/pymilvus-3-0-6-compromised-check-and-fix/" class="card-content-link">
-            <h3 class="card-title">PyMilvus 3.0.6 Was Hacked: How to Check If You&#39;re Affected and What to Rotate</h3>
+            <h3 class="card-title">PyMilvus 3.0.6 Was Hacked: Check If You&#39;re Affected</h3>
 
             
             <div class="card-desc">PyMilvus 3.0.6 on PyPI shipped a credential stealer on Dec 22, 2026. Check your machines, CI and lockfiles in five minutes, then fix it step by step.</div>
@@ -861,7 +858,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/orjson-vulnerabilities-check-and-migrate/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/orjson-vulnerabilities-migration.webp" alt="orjson Vulnerabilities: How to Check If Your Python App Is Affected and Migrate" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/orjson-vulnerabilities-migration.webp" alt="orjson Vulnerabilities: Check If You&#39;re Affected and Migrate" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -890,7 +887,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/orjson-vulnerabilities-check-and-migrate/" class="card-content-link">
-            <h3 class="card-title">orjson Vulnerabilities: How to Check If Your Python App Is Affected and Migrate</h3>
+            <h3 class="card-title">orjson Vulnerabilities: Check If You&#39;re Affected and Migrate</h3>
 
             
             <div class="card-desc">orjson has unpatched code execution and JWT forgery flaws. Find it in your dependencies and migrate to json, jiter or the meteorjson fork, step by step.</div>
@@ -925,7 +922,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/php2shell-cve-2026-109618-check-and-update/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/php2shell-check-update.webp" alt="PHP2Shell: Is Your PHP Server Vulnerable? How to Check and Update (CVE-2026-109618)" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/php2shell-check-update.webp" alt="PHP2Shell (CVE-2026-109618): Is Your PHP Server Vulnerable?" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -954,7 +951,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/php2shell-cve-2026-109618-check-and-update/" class="card-content-link">
-            <h3 class="card-title">PHP2Shell: Is Your PHP Server Vulnerable? How to Check and Update (CVE-2026-109618)</h3>
+            <h3 class="card-title">PHP2Shell (CVE-2026-109618): Is Your PHP Server Vulnerable?</h3>
 
             
             <div class="card-desc">PHP2Shell lets attackers run code on PHP servers without logging in. Check your version, see which releases fix it, and what to do if you can&#39;t update.</div>
@@ -989,7 +986,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/malicious-ai-agent-skills-how-to-vet/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/fake-ai-agent-skills-malware.webp" alt="Fake AI Agent Skills Are Spreading Malware: How to Vet a Skill Before You Install It" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/fake-ai-agent-skills-malware.webp" alt="Fake AI Agent Skills Spread Malware: How to Vet a Skill" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1018,7 +1015,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/malicious-ai-agent-skills-how-to-vet/" class="card-content-link">
-            <h3 class="card-title">Fake AI Agent Skills Are Spreading Malware: How to Vet a Skill Before You Install It</h3>
+            <h3 class="card-title">Fake AI Agent Skills Spread Malware: How to Vet a Skill</h3>
 
             
             <div class="card-desc">Thousands of fake skills on skills.sh told Claude Code, Cursor and Codex to run a Windows stealer. Check your machine and vet skills safely in 6 steps.</div>
@@ -1053,7 +1050,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/semantic-versioning-dead-semver-vs-calver/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/semver-vs-calver-datever.webp" alt="Is Semantic Versioning Dead? SemVer vs CalVer vs DateVer in the Age of AI" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/semver-vs-calver-datever.webp" alt="Is Semantic Versioning Dead? SemVer vs CalVer vs DateVer" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1082,7 +1079,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/semantic-versioning-dead-semver-vs-calver/" class="card-content-link">
-            <h3 class="card-title">Is Semantic Versioning Dead? SemVer vs CalVer vs DateVer in the Age of AI</h3>
+            <h3 class="card-title">Is Semantic Versioning Dead? SemVer vs CalVer vs DateVer</h3>
 
             
             <div class="card-desc">A Nokogiri maintainer says Semantic Versioning is dead and is moving to date versions. SemVer vs CalVer vs DateVer: the arguments, trade-offs and tools.</div>
@@ -1117,7 +1114,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/rattle-programming-language-anthropic/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/rattle-programming-language.webp" alt="Rattle Programming Language: Anthropic&#39;s Rust-Like Language That Proves Code Down to x86" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/rattle-programming-language.webp" alt="Rattle: Anthropic&#39;s Rust-Like Language That Proves Code to x86" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1146,7 +1143,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/rattle-programming-language-anthropic/" class="card-content-link">
-            <h3 class="card-title">Rattle Programming Language: Anthropic&#39;s Rust-Like Language That Proves Code Down to x86</h3>
+            <h3 class="card-title">Rattle: Anthropic&#39;s Rust-Like Language That Proves Code to x86</h3>
 
             
             <div class="card-desc">What is Rattle, Anthropic&#39;s new Rust-like, dependently typed language? Contracts, AnTT proofs, the verified x86 backend, setup steps and caveats.</div>
@@ -1195,7 +1192,7 @@ function postCopyLink(btn) {
     "@type": "WebPage",
     "@id": "https://anooptube.in/blog/github-actions-pull-request-target-blocked-fix/"
   },
-  "headline": "GitHub Actions pull_request_target Blocked by Default: Why Your Workflow Stopped and How to Fix It",
+  "headline": "GitHub Actions pull_request_target Blocked: Why and How to Fix",
   "description": "Since December 2, 2026, GitHub Actions blocks pull_request_target in public repos by default. Why it happened and how to fix your workflows safely.",
   "datePublished": "2026-12-10T09:00:00\u002b05:30",
   "dateModified": "2026-12-10T09:00:00\u002b05:30",

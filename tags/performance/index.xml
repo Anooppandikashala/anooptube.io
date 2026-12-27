@@ -8,7 +8,7 @@
     <language>en-us</language>
     <lastBuildDate>Wed, 23 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/performance/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Mojo 1.3 for Python Developers: Enums, Python Interop and How to Get Started</title>
+      <title>Mojo 1.3 for Python Developers: Enums, Interop, Getting Started</title>
       <link>https://anooptube.in/blog/mojo-1-3-for-python-developers/</link>
       <pubDate>Wed, 23 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -18,7 +18,7 @@ Mojo hit 1.0 in August 2026, and Mojo 1.3.0 came out on 17 December 2026 with en
     </item>
     
     <item>
-      <title>What&#39;s New in Go 1.28: Faster Builds, SIMD, Composite Literal Inference and More</title>
+      <title>What&#39;s New in Go 1.28: Faster Builds, SIMD and More</title>
       <link>https://anooptube.in/blog/go-1-28-new-features/</link>
       <pubDate>Tue, 22 Dec 2026 17:00:00 +0530</pubDate>
       
@@ -38,7 +38,7 @@ The problem wasn&amp;rsquo;t the network. It was jsonDecode and the mapping into
     </item>
     
     <item>
-      <title>How to Read PostgreSQL EXPLAIN ANALYZE: A Practical Guide to Query Plans</title>
+      <title>How to Read PostgreSQL EXPLAIN ANALYZE: Query Plans Explained</title>
       <link>https://anooptube.in/blog/postgresql-explain-analyze-how-to-read-query-plans/</link>
       <pubDate>Tue, 15 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -48,7 +48,7 @@ Reading a query plan is a skill, and it&amp;rsquo;s a much smaller one than it l
     </item>
     
     <item>
-      <title>Python 3.15 Lazy Imports Tutorial: How the New lazy Keyword (PEP 810) Speeds Up Startup</title>
+      <title>Python 3.15 Lazy Imports Tutorial: The lazy Keyword (PEP 810)</title>
       <link>https://anooptube.in/blog/python-3-15-lazy-imports-pep-810-tutorial/</link>
       <pubDate>Sun, 13 Dec 2026 09:53:00 +0530</pubDate>
       
@@ -58,7 +58,7 @@ Python 3.15, released on October 9, 2026, finally gives us a proper fix: explici
     </item>
     
     <item>
-      <title>PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas</title>
+      <title>PostgreSQL 19 for Developers: REPACK CONCURRENTLY and Upgrades</title>
       <link>https://anooptube.in/blog/postgresql-19-new-features-repack-upgrade/</link>
       <pubDate>Sun, 06 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -68,7 +68,7 @@ This post skips the marketing summary and goes through the features developers w
     </item>
     
     <item>
-      <title>PostgreSQL Indexing Strategies in 2026: B-tree vs GIN vs BRIN vs Hash</title>
+      <title>PostgreSQL Indexing: B-tree vs GIN vs BRIN vs Hash</title>
       <link>https://anooptube.in/blog/postgresql-indexing-btree-gin-brin-hash/</link>
       <pubDate>Sat, 21 Nov 2026 09:00:00 +0530</pubDate>
       
@@ -77,7 +77,7 @@ This post skips the marketing summary and goes through the features developers w
     </item>
     
     <item>
-      <title>Rust for Web Backends in 2026: Axum vs Actix vs Rocket</title>
+      <title>Rust Web Frameworks Compared: Axum vs Actix vs Rocket</title>
       <link>https://anooptube.in/blog/rust-web-frameworks-axum-actix-rocket/</link>
       <pubDate>Mon, 16 Nov 2026 09:00:00 +0530</pubDate>
       
@@ -86,7 +86,7 @@ This post skips the marketing summary and goes through the features developers w
     </item>
     
     <item>
-      <title>eBPF in 2026: The Linux Superpower Every Backend Developer Should Understand</title>
+      <title>What Is eBPF? A Practical Linux Guide for Backend Developers</title>
       <link>https://anooptube.in/blog/ebpf-linux-guide/</link>
       <pubDate>Sat, 22 Aug 2026 15:45:26 +0530</pubDate>
       
@@ -95,16 +95,17 @@ This post skips the marketing summary and goes through the features developers w
     </item>
     
     <item>
-      <title>Linux Kernel 7.0 Didn&#39;t Halve PostgreSQL Throughput — Here&#39;s What Actually Happened</title>
+      <title>Did Linux 7.0 Halve PostgreSQL Throughput? What Really Happened</title>
       <link>https://anooptube.in/blog/linux-kernel-7-postgresql-performance/</link>
       <pubDate>Sun, 16 Aug 2026 13:11:18 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/linux-kernel-7-postgresql-performance/</guid>
-      <description>A headline went around a few weeks ago claiming Linux Kernel 7.0 &amp;ldquo;halved PostgreSQL throughput.&amp;rdquo; If you run any kind of production database on Linux, that&amp;rsquo;s the kind of sentence that ruins your afternoon. I dug into it because I was about to upgrade a few boxes myself, and the real story is a lot less scary than the headline. It&amp;rsquo;s also a much better story if you actually care about where Linux is heading, because the headline buried the genuinely interesting part — stable Rust support landing in the kernel — under a benchmark scare that mostly wasn&amp;rsquo;t about the kernel at all.</description>
+      <description>Short answer: Linux 7.0 did cut PostgreSQL throughput to 0.51x in one real benchmark, but only in a narrow setup: a 96-vCPU server, 1,024 clients, a very large buffer pool, and huge pages turned off. Turning huge pages on made the regression disappear. Most PostgreSQL servers don&amp;rsquo;t need to hold back the upgrade.
+ Correction, December 27, 2026: An earlier version of this post blamed I/O scheduler defaults, old postgresql.conf settings and PostgreSQL 18&amp;rsquo;s async I/O.</description>
     </item>
     
     <item>
-      <title>C&#43;&#43; vs Rust vs Go in 2026: Which One Should You Actually Learn?</title>
+      <title>C&#43;&#43; vs Rust vs Go: Which One Should You Actually Learn?</title>
       <link>https://anooptube.in/blog/cpp-vs-rust-vs-go-2026/</link>
       <pubDate>Sat, 15 Aug 2026 19:48:00 +0530</pubDate>
       

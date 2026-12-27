@@ -13,7 +13,8 @@
       <pubDate>Thu, 03 Dec 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/rust-in-cpython-python-3-16/</guid>
-      <description>I saw the headline &amp;ldquo;Rust is coming to CPython&amp;rdquo; and, like a lot of people, my first assumption was wrong — I pictured Python code needing a Rust toolchain to even run. It doesn&amp;rsquo;t. The actual proposal is narrower, more deliberate, and further out than the headlines suggest. Since this touches the interpreter every Python developer already depends on, I went through the actual PEP discussion and the Python Insider updates to separate what&amp;rsquo;s really happening from what&amp;rsquo;s speculation.</description>
+      <description>Short answer: Python isn&amp;rsquo;t being rewritten in Rust. The plan is to add one optional Rust module, a faster version of zlib, in Python 3.16, due in October 2027. The existing C code stays as a fallback. The proposal is still a draft, and Rust wouldn&amp;rsquo;t be required to build CPython before Python 3.18 in 2029 at the earliest.
+ Correction, December 27, 2026: An earlier version of this post said building Python from source would never need a Rust compiler because dependencies are bundled.</description>
     </item>
     
   </channel>

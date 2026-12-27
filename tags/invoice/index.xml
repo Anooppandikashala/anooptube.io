@@ -14,7 +14,8 @@
       
       <guid>https://anooptube.in/blog/invoiso-v3-4-2-release/</guid>
       <description>One of the best things about working on Invoiso, a free offline invoice and billing tool available for Windows and Linux operating systems, has been “building in public.” This month has been particularly fruitful as a mix of long-pending features, quality-of-life enhancements, and critical bug fixes were included.
-All Changes in v3.4.2 👇  🔗 GitHub · Website · Download   💡 The Focus This Month This release is all about:</description>
+All Changes in v3.4.2 👇  🔗 GitHub · Website · Download
+  💡 The Focus This Month This release is all about:</description>
     </item>
     
     <item>
@@ -36,7 +37,7 @@ I kept running into this. Copying a piece of text, copying something else on top
       <guid>https://anooptube.in/blog/invoiso-offline-flutter-invoice-app/</guid>
       <description>Every time I needed to invoice a client, I ran into the same wall: every decent invoice tool either locks your data in the cloud, wants a monthly subscription, or both. I just wanted something that works offline, keeps my data on my machine, and doesn&amp;rsquo;t cost me anything.
 So I built it.
-Invoiso  is a free, open-source desktop invoice app for Windows and Linux. No account. No internet. No recurring fee.</description>
+Invoiso is a free, open-source desktop invoice app for Windows and Linux. No account. No internet. No recurring fee.</description>
     </item>
     
   </channel>

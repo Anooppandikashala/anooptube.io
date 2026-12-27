@@ -8,7 +8,7 @@
     <language>en-us</language>
     <lastBuildDate>Sat, 26 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/flutter/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide</title>
+      <title>Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter</title>
       <link>https://anooptube.in/blog/flutter-agp-9-built-in-kotlin-migration-fix/</link>
       <pubDate>Sat, 26 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -29,17 +29,17 @@ The problem wasn&amp;rsquo;t the network. It was jsonDecode and the mapping into
     </item>
     
     <item>
-      <title>CocoaPods Is Read-Only: How to Migrate Your Flutter App and Plugins to Swift Package Manager</title>
+      <title>How to Migrate Flutter from CocoaPods to Swift Package Manager</title>
       <link>https://anooptube.in/blog/flutter-cocoapods-to-swift-package-manager-migration/</link>
       <pubDate>Sat, 12 Dec 2026 09:52:00 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/flutter-cocoapods-to-swift-package-manager-migration/</guid>
       <description>On December 2, 2026, the CocoaPods trunk stopped accepting new podspecs for good. If you&amp;rsquo;ve built a Flutter app for iOS any time in the last eight years, CocoaPods was doing quiet work in the background: pod install, a Podfile you never really read, and a Pods/ folder that occasionally needed deleting to fix a weird build error.
-When I wrote my Flutter 3.50 migration guide , I mentioned the CocoaPods deadline in one line.</description>
+When I wrote my Flutter 3.50 migration guide, I mentioned the CocoaPods deadline in one line.</description>
     </item>
     
     <item>
-      <title>Flutter 3.50 Migration Guide: Moving to material_ui, cupertino_ui and package:web</title>
+      <title>Flutter 3.50 Migration: material_ui, cupertino_ui, package:web</title>
       <link>https://anooptube.in/blog/flutter-3-50-material-ui-cupertino-ui-migration/</link>
       <pubDate>Sat, 05 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -49,7 +49,7 @@ I opened one of my own Flutter apps after upgrading and got a wall of deprecatio
     </item>
     
     <item>
-      <title>Flutter State Management in 2026: Riverpod vs Bloc vs Signals</title>
+      <title>Flutter State Management: Riverpod vs Bloc vs Signals</title>
       <link>https://anooptube.in/blog/flutter-state-management-riverpod-bloc-signals/</link>
       <pubDate>Fri, 20 Nov 2026 09:00:00 +0530</pubDate>
       
@@ -58,7 +58,7 @@ I opened one of my own Flutter apps after upgrading and got a wall of deprecatio
     </item>
     
     <item>
-      <title>What&#39;s New in Flutter 3.44 and Dart 3.12: Agentic Hot Reload and Genkit AI</title>
+      <title>Flutter 3.44 and Dart 3.12: Agentic Hot Reload and Genkit AI</title>
       <link>https://anooptube.in/blog/flutter-3-44-dart-3-12-whats-new/</link>
       <pubDate>Sun, 16 Aug 2026 13:11:18 +0530</pubDate>
       
@@ -73,7 +73,8 @@ I opened one of my own Flutter apps after upgrading and got a wall of deprecatio
       
       <guid>https://anooptube.in/blog/invoiso-v3-4-2-release/</guid>
       <description>One of the best things about working on Invoiso, a free offline invoice and billing tool available for Windows and Linux operating systems, has been “building in public.” This month has been particularly fruitful as a mix of long-pending features, quality-of-life enhancements, and critical bug fixes were included.
-All Changes in v3.4.2 👇  🔗 GitHub · Website · Download   💡 The Focus This Month This release is all about:</description>
+All Changes in v3.4.2 👇  🔗 GitHub · Website · Download
+  💡 The Focus This Month This release is all about:</description>
     </item>
     
     <item>
@@ -84,7 +85,7 @@ All Changes in v3.4.2 👇  🔗 GitHub · Website · Download   💡 The Focus 
       <guid>https://anooptube.in/blog/invoiso-offline-flutter-invoice-app/</guid>
       <description>Every time I needed to invoice a client, I ran into the same wall: every decent invoice tool either locks your data in the cloud, wants a monthly subscription, or both. I just wanted something that works offline, keeps my data on my machine, and doesn&amp;rsquo;t cost me anything.
 So I built it.
-Invoiso  is a free, open-source desktop invoice app for Windows and Linux. No account. No internet. No recurring fee.</description>
+Invoiso is a free, open-source desktop invoice app for Windows and Linux. No account. No internet. No recurring fee.</description>
     </item>
     
     <item>

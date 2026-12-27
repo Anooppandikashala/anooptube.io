@@ -13,9 +13,8 @@
       <pubDate>Sat, 03 Dec 2022 14:52:58 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/cpp-abstraction-encapsulation/</guid>
-      <description>1. Abstraction Data Abstraction involves presenting only the essential details to the outside world, i.e., representing only the essential details inside the program, and hiding the other details.
-How to achieve Abstraction 1. By Header files. Example:
- Create a header file person.h  // person.h  #ifndef ANOOP_TUBE_PERSON_H #define ANOOP_TUBE_PERSON_H  #include&amp;lt;iostream&amp;gt; class Person { public: Person(std::string name_); std::string getName(); void setName(std::string name_); private: std::string name; }; #endif create a file person.</description>
+      <description>Abstraction in C++ shows only what a user of a class needs and hides how it works. Encapsulation bundles data with the functions that use it and controls access through public, private and protected. Encapsulation is one of the main tools for achieving abstraction.
+1. Abstraction Data Abstraction involves presenting only the essential details to the outside world, i.e., representing only the essential details inside the program, and hiding the other details.</description>
     </item>
     
   </channel>

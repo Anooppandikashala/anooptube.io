@@ -6,15 +6,13 @@
     <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
 
     <link rel="icon" href="https://anooptube.in/favicon.svg">
-    <link rel="canonical" href="https://anooptube.in/blog/run-gemma-4-locally/" />
-
-    <title>Running Gemma 4 Locally: Open-Source AI On Your Own Hardware in 2026 | #anooptube</title>
+    <link rel="canonical" href="https://anooptube.in/blog/run-gemma-4-locally/" /><title>How to Run Gemma 4 Locally: Hardware, Model Sizes and Ollama</title>
 
     <script>
      
     try { if (localStorage.getItem('darkmode') !== 'light') document.documentElement.classList.add('dark'); }
     catch (e) { document.documentElement.classList.add('dark'); }
-    </script><meta name="description" content="A practical guide to running Google&#39;s Gemma 4 locally in 2026 — hardware requirements, setup with Ollama, picking the right model size, and when local AI beats an API." />
+    </script><meta name="description" content="Run Google&#39;s Gemma 4 locally with Ollama: real model sizes from E2B to 31B, how much memory you need, setup commands, and when an API wins." />
     <meta name="keywords" content="run gemma 4 locally, gemma 4 apache 2.0, local llm 2026, gemma 4 ollama setup, gemma 4 hardware requirements, self hosted AI 2026, open source AI model 2026, gemma 4 vs llama, run AI model on own hardware, local AI privacy, gemma 4 quantization, best local LLM for coding" />
     <meta name="author" content="ANOOP P" /><link rel="stylesheet" href="https://anooptube.in/css/styles.min.cbd5e7222b04ee6ec4b2adf221d658e42b8448faaeb693a28763b13501115360.css" integrity="sha256-y9XnIisE7m7Esq3yIdZY5CuESPqutpOih2OxNQERU2A=" />
     
@@ -25,12 +23,12 @@
     
     
 
-    <meta property="og:title" content="Running Gemma 4 Locally: Open-Source AI On Your Own Hardware in 2026" />
-<meta property="og:description" content="A practical guide to running Google&#39;s Gemma 4 locally in 2026 — hardware requirements, setup with Ollama, picking the right model size, and when local AI beats an API." />
+    <meta property="og:title" content="How to Run Gemma 4 Locally: Hardware, Model Sizes and Ollama" />
+<meta property="og:description" content="Run Google&#39;s Gemma 4 locally with Ollama: real model sizes from E2B to 31B, how much memory you need, setup commands, and when an API wins." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://anooptube.in/blog/run-gemma-4-locally/" /><meta property="article:section" content="blog" />
 <meta property="article:published_time" content="2026-12-02T09:00:00+05:30" />
-<meta property="article:modified_time" content="2026-12-02T09:00:00+05:30" />
+<meta property="article:modified_time" content="2026-12-27T14:00:00+05:30" />
 
 
 
@@ -41,10 +39,10 @@
     <meta property="og:image" content="https://anooptube.in/thumbs/gemma-4-local-2026.webp" />
     <meta property="og:image:width" content="1536" />
     <meta property="og:image:height" content="1024" />
-    <meta property="og:image:alt" content="Running Gemma 4 Locally: Open-Source AI On Your Own Hardware in 2026" />
+    <meta property="og:image:alt" content="How to Run Gemma 4 Locally: Hardware, Model Sizes and Ollama" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Running Gemma 4 Locally: Open-Source AI On Your Own Hardware in 2026" />
-    <meta name="twitter:description" content="A practical guide to running Google&#39;s Gemma 4 locally in 2026 — hardware requirements, setup with Ollama, picking the right model size, and when local AI beats an API." />
+    <meta name="twitter:title" content="How to Run Gemma 4 Locally: Hardware, Model Sizes and Ollama" />
+    <meta name="twitter:description" content="Run Google&#39;s Gemma 4 locally with Ollama: real model sizes from E2B to 31B, how much memory you need, setup commands, and when an API wins." />
     <meta name="twitter:image" content="https://anooptube.in/thumbs/gemma-4-local-2026.webp" />
     <link rel="preload" as="image" href="/thumbs/gemma-4-local-2026.webp" fetchpriority="high" />
 
@@ -197,10 +195,7 @@
     
     
     <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
-    <a href="/playlists/python/">Python</a>
-    
-    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
-    <span class="post-breadcrumbs-current" title="Running Gemma 4 Locally: Open-Source AI On Your Own Hardware in 2026">Running Gemma 4 Locally: Open-Source AI On Your Own Hardware in 2026</span>
+    <span class="post-breadcrumbs-current" title="How to Run Gemma 4 Locally: Hardware, Model Sizes and Ollama">How to Run Gemma 4 Locally: Hardware, Model Sizes and Ollama</span>
 </nav>
 
 <script type="application/ld+json">
@@ -223,21 +218,15 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Python",
-      "item": "https://anooptube.in/playlists/python/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "name": "Running Gemma 4 Locally: Open-Source AI On Your Own Hardware in 2026",
+      "name": "How to Run Gemma 4 Locally: Hardware, Model Sizes and Ollama",
       "item": "https://anooptube.in/blog/run-gemma-4-locally/"
     }
     
   ]
 }
 </script>
-<h1 class="post-title">Running Gemma 4 Locally: Open-Source AI On Your Own Hardware in 2026</h1>
-                <p class="post-lead">A practical guide to running Google&#39;s Gemma 4 locally in 2026 — hardware requirements, setup with Ollama, picking the right model size, and when local AI beats an API.</p>
+<h1 class="post-title">How to Run Gemma 4 Locally: Hardware, Model Sizes and Ollama</h1>
+                <p class="post-lead">Run Google&#39;s Gemma 4 locally with Ollama: real model sizes from E2B to 31B, how much memory you need, setup commands, and when an API wins.</p>
                 
                 <div class="post-meta-strip">
                     
@@ -263,7 +252,7 @@
                             <circle cx="12" cy="12" r="9"/>
                             <polyline points="12 7 12 12 15 15"/>
                         </svg>
-                        7 min read
+                        8 min read
                     </span>
                     
                     <span class="flex items-center gap-1">
@@ -275,7 +264,7 @@
                             <line x1="12" y1="6" x2="12" y2="19"/>
                             <line x1="21" y1="6" x2="21" y2="19"/>
                         </svg>
-                        1451 words
+                        1548 words
                     </span>
                     
                     <span class="flex items-center gap-1" id="post-view-count" style="display:none!important">
@@ -300,12 +289,31 @@
                     });
                     </script>
                     
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z"/>
+                            <path d="M16 3v4"/>
+                            <path d="M8 3v4"/>
+                            <path d="M4 11h16"/>
+                            <path d="M11 15h1"/>
+                            <path d="M12 15v3"/>
+                        </svg>
+                        Updated 
+  
+    December 27, 2026
+  
+
+
+                    </span>
+                    
                       
                 </div>
                 
                 
                 <figure class="post-hero">
-                    <img src="/thumbs/gemma-4-local-2026.webp" alt="Running Gemma 4 Locally: Open-Source AI On Your Own Hardware in 2026" fetchpriority="high" decoding="async" width="1536" height="1024" />
+                    <img src="/thumbs/gemma-4-local-2026.webp" alt="How to Run Gemma 4 Locally: Hardware, Model Sizes and Ollama" fetchpriority="high" decoding="async" width="1536" height="1024" />
                 </figure>
                 
                 <div id="ad-post-top" class="ad-container"></div>
@@ -324,272 +332,6 @@
                     document.getElementById('ad-post-top').appendChild(s);
                 });
                 </script>
-
-  
-  
-  
-  
-    
-    
-
-    
-    
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-        
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-
-    <div class="series-nav" role="navigation" aria-label="Series navigation">
-      
-      <details class="series-nav-details" >
-        <summary class="series-nav-summary">
-          <span class="series-nav-summary-left">
-            <svg class="series-nav-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-            </svg>
-            <span class="series-nav-title">Python</span>
-          </span>
-          <span class="series-nav-badge">9 / 17</span>
-        </summary>
-
-        <ol class="series-nav-list">
-          
-            
-            <li class="series-nav-item">
-              
-              <a href="https://anooptube.in/blog/python-todo-list-cli-app/" class="series-nav-link">
-                <span class="series-nav-num">1</span>
-                <span class="series-nav-name">Build a To-Do List CLI App in Python</span>
-              </a>
-              
-            </li>
-          
-            
-            <li class="series-nav-item">
-              
-              <a href="https://anooptube.in/blog/python-youtube-thumbnail-automation/" class="series-nav-link">
-                <span class="series-nav-num">2</span>
-                <span class="series-nav-name">Automate YouTube Thumbnail Changes with Python</span>
-              </a>
-              
-            </li>
-          
-            
-            <li class="series-nav-item">
-              
-              <a href="https://anooptube.in/blog/install-python3-pycharm-ubuntu/" class="series-nav-link">
-                <span class="series-nav-num">3</span>
-                <span class="series-nav-name">Install Python 3 and PyCharm Community Edition on Ubuntu</span>
-              </a>
-              
-            </li>
-          
-            
-            <li class="series-nav-item">
-              
-              <a href="https://anooptube.in/blog/python-enumerate-zip-filter-map-lambda/" class="series-nav-link">
-                <span class="series-nav-num">4</span>
-                <span class="series-nav-name">5 Powerful Python Functions: enumerate, zip, filter, map and lambda</span>
-              </a>
-              
-            </li>
-          
-            
-            <li class="series-nav-item">
-              
-              <a href="https://anooptube.in/blog/python-ai-agent-from-scratch/" class="series-nav-link">
-                <span class="series-nav-num">5</span>
-                <span class="series-nav-name">Build a Simple AI Agent in Python (No Framework Needed)</span>
-              </a>
-              
-            </li>
-          
-            
-            <li class="series-nav-item">
-              
-              <a href="https://anooptube.in/blog/python-3-14-new-features/" class="series-nav-link">
-                <span class="series-nav-num">6</span>
-                <span class="series-nav-name">Python 3.14: New Features Every Developer Should Know in 2026</span>
-              </a>
-              
-            </li>
-          
-            
-            <li class="series-nav-item">
-              
-              <a href="https://anooptube.in/blog/python-asyncio-guide/" class="series-nav-link">
-                <span class="series-nav-num">7</span>
-                <span class="series-nav-name">Python asyncio in 2026: A Practical Guide to Async/Await</span>
-              </a>
-              
-            </li>
-          
-            
-            <li class="series-nav-item">
-              
-              <a href="https://anooptube.in/blog/claude-opus-5-terminal-ai-agents/" class="series-nav-link">
-                <span class="series-nav-num">8</span>
-                <span class="series-nav-name">Claude Opus 5 and Terminal AI Agents: What Changed for Coding in 2026</span>
-              </a>
-              
-            </li>
-          
-            
-            <li class="series-nav-item series-nav-item--active">
-              
-              <span class="series-nav-link series-nav-link--active" aria-current="page">
-                <span class="series-nav-num">9</span>
-                <span class="series-nav-name">Running Gemma 4 Locally: Open-Source AI On Your Own Hardware in 2026</span>
-                <span class="series-nav-here">← here</span>
-              </span>
-              
-            </li>
-          
-            
-            <li class="series-nav-item">
-              
-              <a href="https://anooptube.in/blog/rust-in-cpython-python-3-16/" class="series-nav-link">
-                <span class="series-nav-num">10</span>
-                <span class="series-nav-name">Rust Is Coming to CPython: The Python 3.16 Roadmap Explained</span>
-              </a>
-              
-            </li>
-          
-            
-            <li class="series-nav-item">
-              
-              <a href="https://anooptube.in/blog/ty-python-type-checker-vs-mypy-pyright/" class="series-nav-link">
-                <span class="series-nav-num">11</span>
-                <span class="series-nav-name">ty 1.0 Is Here: Astral&#39;s Python Type Checker vs mypy vs Pyright</span>
-              </a>
-              
-            </li>
-          
-            
-            <li class="series-nav-item">
-              
-              <a href="https://anooptube.in/blog/python-3-15-lazy-imports-pep-810-tutorial/" class="series-nav-link">
-                <span class="series-nav-num">12</span>
-                <span class="series-nav-name">Python 3.15 Lazy Imports Tutorial: How the New lazy Keyword (PEP 810) Speeds Up Startup</span>
-              </a>
-              
-            </li>
-          
-            
-            <li class="series-nav-item">
-              
-              <a href="https://anooptube.in/blog/uv-python-package-manager-tutorial/" class="series-nav-link">
-                <span class="series-nav-num">13</span>
-                <span class="series-nav-name">uv Python Tutorial: Replace pip, venv and pyenv with One Fast Tool</span>
-              </a>
-              
-            </li>
-          
-            
-            <li class="series-nav-item">
-              
-              <a href="https://anooptube.in/blog/orjson-vulnerabilities-check-and-migrate/" class="series-nav-link">
-                <span class="series-nav-num">14</span>
-                <span class="series-nav-name">orjson Vulnerabilities: How to Check If Your Python App Is Affected and Migrate</span>
-              </a>
-              
-            </li>
-          
-            
-            <li class="series-nav-item">
-              
-              <a href="https://anooptube.in/blog/mojo-1-3-for-python-developers/" class="series-nav-link">
-                <span class="series-nav-num">15</span>
-                <span class="series-nav-name">Mojo 1.3 for Python Developers: Enums, Python Interop and How to Get Started</span>
-              </a>
-              
-            </li>
-          
-            
-            <li class="series-nav-item">
-              
-              <a href="https://anooptube.in/blog/pymilvus-3-0-6-compromised-check-and-fix/" class="series-nav-link">
-                <span class="series-nav-num">16</span>
-                <span class="series-nav-name">PyMilvus 3.0.6 Was Hacked: How to Check If You&#39;re Affected and What to Rotate</span>
-              </a>
-              
-            </li>
-          
-            
-            <li class="series-nav-item">
-              
-              <a href="https://anooptube.in/blog/python-3-15-frozendict-tutorial/" class="series-nav-link">
-                <span class="series-nav-num">17</span>
-                <span class="series-nav-name">Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install</span>
-              </a>
-              
-            </li>
-          
-        </ol>
-
-        <a href="https://anooptube.in/playlists/python/" class="series-nav-footer-link">
-          View all in "Python" →
-        </a>
-
-      </details>
-    </div>
-
-    <script>
-    (function () {
-      var details = document.querySelector('.series-nav-details');
-      if (!details) return;
-      function scrollActive() {
-        var active = details.querySelector('.series-nav-item--active');
-        var list   = details.querySelector('.series-nav-list');
-        if (!active || !list) return;
-        var itemTop    = active.offsetTop;
-        var listHeight = list.clientHeight;
-        list.scrollTop = itemTop - listHeight / 2 + active.clientHeight / 2;
-      }
-      if (details.open) {
-        scrollActive();
-      } else {
-        details.addEventListener('toggle', function () {
-          if (details.open) scrollActive();
-        }, { once: true });
-      }
-    })();
-    </script>
-  
 
 
 
@@ -610,11 +352,14 @@
 </nav>
                 </details>
                 
-                <p>I finally moved a document-summarization tool off a paid API and onto a local model this month, mostly triggered by Google releasing Gemma 4 under a genuinely permissive Apache 2.0 license. Local, self-hosted AI stopped being a hobbyist curiosity a while back — it&rsquo;s now a real cost and privacy lever teams are pulling in 2026 — and Gemma 4 is one of the more capable options landing on that side of the ledger right now. Here&rsquo;s what running it locally actually involves.</p>
+                <p><strong>Short answer:</strong> Install <a href="https://ollama.com/library/gemma4" target="_blank" rel="noopener">Ollama</a> and run <code>ollama run gemma4</code>. That downloads the default E4B model, which is 6.6 GB to 9.5 GB depending on the build. Use E2B on small machines, 12B on an 8 GB to 12 GB GPU, and 26B or 31B if you have about 24 GB of GPU or unified memory.</p>
+<blockquote>
+<p><strong>Correction, December 27, 2026:</strong> An earlier version of this post listed 2B, 9B and 27B models. Those aren&rsquo;t Gemma 4 sizes, and the <code>gemma4:9b</code> commands didn&rsquo;t work. The sizes and commands below come from Ollama&rsquo;s Gemma 4 page.</p>
+</blockquote>
 <h2 id="why-gemma-4s-license-matters">Why Gemma 4&rsquo;s License Matters</h2>
 <p>Plenty of &ldquo;open&rdquo; model releases in the last few years have come with restrictions buried in the license — usage caps tied to company size, restrictions on commercial deployment, or terms vague enough that legal teams flag them before anyone ships. Gemma 4 shipping under Apache 2.0 is a genuinely different commitment: permissive, commercial-use-friendly, no revenue-based gate, the same license family as most foundational open-source infrastructure.</p>
 <p>That distinction is why it&rsquo;s showing up in 2026 open-source roundups specifically — &ldquo;open&rdquo; model releases get scrutinized much more carefully now than a few years ago, precisely because openwashing (calling something open when the license quietly isn&rsquo;t) became common enough that people stopped taking the label at face value. Apache 2.0 removes the ambiguity.</p>
-<p><picture><source srcset="/blogs-images/gemma-4-apache-license-local-ai-overview.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/gemma-4-apache-license-local-ai-overview.jpg" alt="Gemma 4 open source Apache 2.0 license local AI overview"></picture></p>
+<p><picture><source srcset="/blogs-images/gemma-4-apache-license-local-ai-overview.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/gemma-4-apache-license-local-ai-overview.jpg" alt="Gemma 4 open source Apache 2.0 license local AI overview"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
 <h2 id="why-run-ai-locally-at-all">Why Run AI Locally At All</h2>
 <p>Three concrete reasons keep coming up, and they&rsquo;re the actual drivers behind the &ldquo;local and self-hosted AI&rdquo; trend, not novelty:</p>
 <ul>
@@ -624,59 +369,72 @@
 </ul>
 <p>The tradeoff is real too — you&rsquo;re trading a managed service for infrastructure you now own, and the largest frontier models still meaningfully outperform what you can practically self-host. Local AI is the right call for a specific, well-scoped task, not a wholesale replacement for every API call you make.</p>
 <h2 id="picking-the-right-gemma-4-size-for-your-hardware">Picking the Right Gemma 4 Size for Your Hardware</h2>
-<p>Gemma 4 ships in multiple parameter sizes, and matching the size to your hardware is the single most important decision before you start:</p>
+<p>Gemma 4 comes in five sizes. Matching the size to your hardware is the most important decision before you start. The download sizes and context windows below are from <a href="https://ollama.com/library/gemma4" target="_blank" rel="noopener">Ollama&rsquo;s model page</a>, checked in December 2026. The hardware column is a rule of thumb:</p>
 <table>
 <thead>
 <tr>
-<th>Model size</th>
-<th>Approx. VRAM needed (quantized)</th>
-<th>Typical hardware</th>
-<th>Good for</th>
+<th>Model</th>
+<th>Ollama tag</th>
+<th>Download size</th>
+<th>Context window</th>
+<th>Hardware to aim for</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>2B</td>
-<td>~2-3 GB</td>
-<td>Laptop CPU/GPU, Raspberry Pi-class</td>
-<td>Simple classification, quick drafts, edge devices</td>
+<td>E2B</td>
+<td><code>gemma4:e2b</code></td>
+<td>4.6-7.5 GB</td>
+<td>128K</td>
+<td>Laptop with 8 GB+ RAM</td>
 </tr>
 <tr>
-<td>9B</td>
-<td>~6-8 GB</td>
-<td>Consumer GPU (RTX 3060/4060 class)</td>
-<td>General summarization, coding help, chat</td>
+<td>E4B (default)</td>
+<td><code>gemma4:e4b</code></td>
+<td>6.6-9.5 GB</td>
+<td>128K</td>
+<td>8-12 GB GPU, or 16 GB RAM</td>
 </tr>
 <tr>
-<td>27B</td>
-<td>~16-20 GB</td>
-<td>Higher-end consumer GPU (RTX 4090, 3090)</td>
-<td>Higher-quality reasoning, longer context tasks</td>
+<td>12B</td>
+<td><code>gemma4:12b</code></td>
+<td>7.7-8.0 GB</td>
+<td>256K</td>
+<td>12 GB GPU</td>
 </tr>
 <tr>
-<td>Largest tier</td>
-<td>40GB+</td>
-<td>Multi-GPU or cloud GPU instance</td>
-<td>Near-frontier quality, production workloads</td>
+<td>26B</td>
+<td><code>gemma4:26b</code></td>
+<td>16-19 GB</td>
+<td>256K</td>
+<td>24 GB GPU or 32 GB unified memory</td>
+</tr>
+<tr>
+<td>31B</td>
+<td><code>gemma4:31b</code></td>
+<td>19-20 GB</td>
+<td>256K</td>
+<td>24 GB GPU or 32 GB+ unified memory</td>
 </tr>
 </tbody>
 </table>
+<p>The download size is the minimum memory for the weights. You need extra room for the context, so leave a few gigabytes free.</p>
 <p>Quantization is what makes the smaller end of this table realistic on consumer hardware — running a model at 4-bit or 8-bit precision instead of full 16-bit/32-bit cuts memory requirements roughly in half or more, with a real but often acceptable quality tradeoff. Most local-inference tooling defaults to a sensible quantization level automatically.</p>
 <h2 id="setting-up-gemma-4-with-ollama">Setting Up Gemma 4 with Ollama</h2>
 <p>Ollama remains the fastest path from zero to a running local model — it handles downloading, quantization selection, and serving behind a simple API, without you touching raw model weights or a Python inference stack directly.</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash"><span style="color:#6272a4"># install Ollama (macOS/Linux)</span>
 curl -fsSL https://ollama.com/install.sh | sh
 
-<span style="color:#6272a4"># pull and run Gemma 4 (9B is a reasonable default for most consumer GPUs)</span>
-ollama pull gemma4:9b
-ollama run gemma4:9b
+<span style="color:#6272a4"># pull and run Gemma 4 (E4B is the default size)</span>
+ollama pull gemma4:e4b
+ollama run gemma4:e4b
 </code></pre></div><p>That&rsquo;s enough to get an interactive prompt. For programmatic use, Ollama exposes a local HTTP API on port 11434:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#ff79c6">import</span> requests
 
 response <span style="color:#ff79c6">=</span> requests<span style="color:#ff79c6">.</span>post(
     <span style="color:#f1fa8c">&#34;http://localhost:11434/api/generate&#34;</span>,
     json<span style="color:#ff79c6">=</span>{
-        <span style="color:#f1fa8c">&#34;model&#34;</span>: <span style="color:#f1fa8c">&#34;gemma4:9b&#34;</span>,
+        <span style="color:#f1fa8c">&#34;model&#34;</span>: <span style="color:#f1fa8c">&#34;gemma4:e4b&#34;</span>,
         <span style="color:#f1fa8c">&#34;prompt&#34;</span>: <span style="color:#f1fa8c">&#34;Summarize the following text in three bullet points:</span><span style="color:#f1fa8c">\n\n</span><span style="color:#f1fa8c">&#34;</span> <span style="color:#ff79c6">+</span> document_text,
         <span style="color:#f1fa8c">&#34;stream&#34;</span>: <span style="color:#ff79c6">False</span>,
     },
@@ -686,16 +444,16 @@ response <span style="color:#ff79c6">=</span> requests<span style="color:#ff79c6
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#ff79c6">import</span> ollama
 
 result <span style="color:#ff79c6">=</span> ollama<span style="color:#ff79c6">.</span>chat(
-    model<span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;gemma4:9b&#34;</span>,
+    model<span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;gemma4:e4b&#34;</span>,
     messages<span style="color:#ff79c6">=</span>[{<span style="color:#f1fa8c">&#34;role&#34;</span>: <span style="color:#f1fa8c">&#34;user&#34;</span>, <span style="color:#f1fa8c">&#34;content&#34;</span>: <span style="color:#f1fa8c">&#34;Explain quantization in one paragraph.&#34;</span>}],
 )
 <span style="color:#8be9fd;font-style:italic">print</span>(result[<span style="color:#f1fa8c">&#34;message&#34;</span>][<span style="color:#f1fa8c">&#34;content&#34;</span>])
-</code></pre></div><p><picture><source srcset="/blogs-images/gemma-4-ollama-local-setup-python.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/gemma-4-ollama-local-setup-python.jpg" alt="Gemma 4 local setup with Ollama command line and Python API example"></picture></p>
+</code></pre></div><p><picture><source srcset="/blogs-images/gemma-4-ollama-local-setup-python.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/gemma-4-ollama-local-setup-python.jpg" alt="Gemma 4 local setup with Ollama command line and Python API example"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
 <h2 id="hardware-requirements-in-practice">Hardware Requirements in Practice</h2>
 <p>The table above gives rough numbers, but a few practical notes matter more than the raw VRAM figure:</p>
 <ul>
-<li><strong>CPU-only inference works but is slow.</strong> The 2B model runs tolerably on CPU alone for low-volume, non-interactive tasks. Anything larger becomes painfully slow without a GPU — measured in tokens per second low enough to notice while waiting.</li>
-<li><strong>Apple Silicon&rsquo;s unified memory is a genuine advantage here.</strong> An M-series Mac with enough unified RAM (32GB+) can run the 9B or even 27B tier reasonably, because the GPU and CPU share the same memory pool instead of being capped by a discrete GPU&rsquo;s VRAM.</li>
+<li><strong>CPU-only inference works but is slow.</strong> E2B runs tolerably on CPU alone for low-volume, non-interactive tasks. Anything larger becomes painfully slow without a GPU — measured in tokens per second low enough to notice while waiting.</li>
+<li><strong>Apple Silicon&rsquo;s unified memory is a genuine advantage here.</strong> An M-series Mac with enough unified RAM (32GB+) can run 12B or even 26B reasonably, because the GPU and CPU share the same memory pool instead of being capped by a discrete GPU&rsquo;s VRAM.</li>
 <li><strong>Context length eats memory too.</strong> VRAM estimates for &ldquo;just running the model&rdquo; don&rsquo;t account for long context windows — summarizing a 50-page document needs meaningfully more memory headroom than a short chat exchange.</li>
 <li><strong>Disk space matters more than people expect.</strong> Model weights for the larger tiers run into the tens of gigabytes; budget disk space if you&rsquo;re planning to keep several model sizes or checkpoints around for comparison.</li>
 </ul>
@@ -724,7 +482,7 @@ result <span style="color:#ff79c6">=</span> ollama<span style="color:#ff79c6">.<
 <p><strong>Is Gemma 4 actually free to use commercially?</strong>
 Yes — it&rsquo;s released under Apache 2.0, a permissive open-source license that allows commercial use without revenue-based restrictions, unlike some other &ldquo;open&rdquo; model licenses that carry usage caps.</p>
 <p><strong>What&rsquo;s the minimum hardware to run Gemma 4 at all?</strong>
-The smallest (2B) tier can run on a modern laptop CPU or a low-end GPU, quantized. For a genuinely useful chat or coding-assistant experience, a consumer GPU with 8GB+ VRAM running the 9B tier is a more realistic starting point.</p>
+The smallest model, E2B, is a 4.6 GB download at its default quantization and can run on a modern laptop CPU. For chat or coding help, a GPU with 8 GB to 12 GB of VRAM running E4B or 12B is a more realistic starting point.</p>
 <p><strong>Does running Gemma 4 locally mean my data never leaves my machine?</strong>
 Yes, if you&rsquo;re running fully local inference (Ollama, llama.cpp, or similar) with no calls out to a hosted API — the model and all processing stay on your own hardware.</p>
 <p><strong>Is a local model as good as GPT-5.6 or Claude Opus 5 for coding?</strong>
@@ -733,6 +491,7 @@ Generally not at the frontier level — the largest hosted models still outperfo
 Quantization reduces the numerical precision used to store model weights (e.g., from 16-bit to 4-bit), cutting memory requirements substantially. Quality loss is real but often modest at 8-bit and moderate at 4-bit — acceptable for most practical tasks, more noticeable on tasks requiring precise reasoning.</p>
 <h2 id="closing-thought">Closing thought</h2>
 <p>The real shift in 2026 isn&rsquo;t that local models suddenly became smarter than hosted ones — they haven&rsquo;t — it&rsquo;s that a genuinely permissive license and a maturing tool like Ollama collapsed the setup cost from &ldquo;research project&rdquo; to &ldquo;one command and a GPU you probably already own.&rdquo; That&rsquo;s enough to make local inference the sensible default for a specific, growing slice of workloads, even while the frontier stays firmly behind an API.</p>
+<p><strong>Read next:</strong> <a href="/blog/run-local-llm-ollama/">How to Run a Local LLM with Ollama: Hardware and Model Guide</a> · <a href="/blog/run-qwen4-35b-a3b-locally-ollama-llama-cpp/">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup</a> · <a href="/blog/run-muse-glimmer-1-5-locally/">How to Run Muse Glimmer 1.5 Locally: Meta&rsquo;s 30B Model on One GPU</a></p>
 <div class="post-share-strip">
     <span class="post-share-label">Share</span>
 
@@ -747,7 +506,7 @@ Quantization reduces the numerical precision used to store model weights (e.g., 
     </button>
 
     
-    <a href="https://twitter.com/intent/tweet?text=Running&#43;Gemma&#43;4&#43;Locally%3A&#43;Open-Source&#43;AI&#43;On&#43;Your&#43;Own&#43;Hardware&#43;in&#43;2026&url=https%3A%2F%2Fanooptube.in%2Fblog%2Frun-gemma-4-locally%2F"
+    <a href="https://twitter.com/intent/tweet?text=How&#43;to&#43;Run&#43;Gemma&#43;4&#43;Locally%3A&#43;Hardware%2C&#43;Model&#43;Sizes&#43;and&#43;Ollama&url=https%3A%2F%2Fanooptube.in%2Fblog%2Frun-gemma-4-locally%2F"
        target="_blank" rel="noopener" class="post-share-btn" title="Share on X / Twitter">
         <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
@@ -780,155 +539,6 @@ function postCopyLink(btn) {
 </script>
 
 
-
-    
-    
-    
-        
-        
-        
-        
-        
-        
-            
-            
-            
-                
-            
-        
-            
-            
-            
-                
-            
-        
-            
-            
-            
-                
-            
-        
-            
-            
-            
-                
-            
-        
-            
-            
-            
-                
-            
-        
-            
-            
-            
-                
-            
-        
-            
-            
-            
-                
-            
-        
-            
-            
-            
-                
-            
-        
-            
-            
-                
-            
-            
-        
-            
-                
-            
-            
-            
-        
-            
-                
-            
-            
-            
-        
-            
-                
-            
-            
-            
-        
-            
-                
-            
-            
-            
-        
-            
-                
-            
-            
-            
-        
-            
-                
-            
-            
-            
-        
-            
-                
-            
-            
-            
-        
-            
-                
-            
-            
-            
-        
-
-        
-        <div class="post-nav">
-
-            
-            <a href="/blog/claude-opus-5-terminal-ai-agents/" class="post-nav-link">
-                <span class="post-nav-label">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-                        <line x1="19" y1="12" x2="5" y2="12"/>
-                        <polyline points="12 19 5 12 12 5"/>
-                    </svg>
-                    Previous
-                </span>
-                <span class="post-nav-playlist">Python</span>
-                <span class="post-nav-title">Claude Opus 5 and Terminal AI Agents: What Changed for Coding in 2026</span>
-            </a>
-            
-
-            
-            <a href="/blog/rust-in-cpython-python-3-16/" class="post-nav-link post-nav-next">
-                <span class="post-nav-label">
-                    Next
-                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-                        <line x1="5" y1="12" x2="19" y2="12"/>
-                        <polyline points="12 5 19 12 12 19"/>
-                    </svg>
-                </span>
-                <span class="post-nav-playlist">Python</span>
-                <span class="post-nav-title">Rust Is Coming to CPython: The Python 3.16 Roadmap Explained</span>
-            </a>
-            
-
-        </div>
-        
-    
 
 </article>
 
@@ -971,14 +581,33 @@ function postCopyLink(btn) {
         <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
         <div class="recent-widget-line"></div>
     </div>
-    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+    <a href="/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/cpp26-contracts-gcc-16.webp" alt="C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify</div>
+            <div class="recent-post-title">C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 27, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Examples" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Examples</div>
             <div class="recent-post-date">
                 
   
@@ -993,11 +622,11 @@ function postCopyLink(btn) {
     <a href="/blog/run-qwen4-35b-a3b-locally-ollama-llama-cpp/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp</div>
+            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup</div>
             <div class="recent-post-date">
                 
   
@@ -1012,11 +641,11 @@ function postCopyLink(btn) {
     <a href="/blog/python-3-15-frozendict-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Built-In Immutable Dict" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install</div>
+            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Built-In Immutable Dict</div>
             <div class="recent-post-date">
                 
   
@@ -1031,30 +660,11 @@ function postCopyLink(btn) {
     <a href="/blog/kotlin-2-5-0-new-features-android-upgrade/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects</div>
-            <div class="recent-post-date">
-                
-  
-    Dec 26, 26
-  
-
-
-            </div>
-        </div>
-
-    </a>
-    <a href="/blog/flutter-agp-9-built-in-kotlin-migration-fix/" class="recent-post-item">
-
-        
-        <img class="recent-post-thumb" src="/thumbs/flutter-agp-9-built-in-kotlin.webp" alt="Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide" loading="lazy" />
-        
-
-        <div class="recent-post-info">
-            <div class="recent-post-title">Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide</div>
+            <div class="recent-post-title">Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide</div>
             <div class="recent-post-date">
                 
   
@@ -1154,7 +764,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/run-muse-glimmer-1-5-locally/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/muse-glimmer-1-5-local.webp" alt="How to Run Muse Glimmer 1.5 Locally: Meta&#39;s 30B Open Model on One GPU" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/muse-glimmer-1-5-local.webp" alt="How to Run Muse Glimmer 1.5 Locally: Meta&#39;s 30B Model on One GPU" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1183,7 +793,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/run-muse-glimmer-1-5-locally/" class="card-content-link">
-            <h3 class="card-title">How to Run Muse Glimmer 1.5 Locally: Meta&#39;s 30B Open Model on One GPU</h3>
+            <h3 class="card-title">How to Run Muse Glimmer 1.5 Locally: Meta&#39;s 30B Model on One GPU</h3>
 
             
             <div class="card-desc">Run Meta&#39;s Muse Glimmer 1.5 locally: hardware and VRAM needs, INT4 vs NVFP4, muse-inference, vLLM and SGLang setup, and what changed from 1.0.</div>
@@ -1217,136 +827,8 @@ function postCopyLink(btn) {
 <article class="blog-card">
 
     
-    <a href="https://anooptube.in/blog/claude-opus-5-terminal-ai-agents/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/claude-opus-5-agents-2026.webp" alt="Claude Opus 5 and Terminal AI Agents: What Changed for Coding in 2026" loading="lazy" decoding="async" width="1536" height="1024" />
-        
-        <span class="card-date-badge">
-            
-  
-    Nov 29, 26
-  
-
-
-        </span>
-        
-    </a>
-    
-
-    <div class="card-body">
-
-        
-        <div class="card-tags">
-            
-            <a href="/tags/ai/" class="card-tag">ai</a>
-            
-            <a href="/tags/claude/" class="card-tag">claude</a>
-            
-            <a href="/tags/coding-agents/" class="card-tag">coding agents</a>
-            
-        </div>
-        
-
-        <a href="https://anooptube.in/blog/claude-opus-5-terminal-ai-agents/" class="card-content-link">
-            <h3 class="card-title">Claude Opus 5 and Terminal AI Agents: What Changed for Coding in 2026</h3>
-
-            
-            <div class="card-desc">Claude Opus 5 landed at half the flagship price and Claude Code shipped a built-in security scanner. Here&#39;s what actually changed for terminal-first AI coding agents in 2026.</div>
-            
-
-            <div class="card-footer">
-                <span class="flex items-center gap-1.5 flex-wrap">
-                    
-                    <span class="flex items-center gap-1">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
-                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-                            <circle cx="12" cy="12" r="9"/>
-                            <polyline points="12 7 12 12 15 15"/>
-                        </svg>
-                        8 min read
-                    </span>
-                </span>
-                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-                    <line x1="5" y1="12" x2="19" y2="12"/>
-                    <polyline points="12 5 19 12 12 19"/>
-                </svg>
-            </div>
-        </a>
-
-    </div>
-
-      
-
-</article>
-<article class="blog-card">
-
-    
-    <a href="https://anooptube.in/blog/python-ai-agent-from-scratch/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/simple_ai_agent.webp" alt="Build a Simple AI Agent in Python (No Framework Needed)" loading="lazy" decoding="async" width="1536" height="1024" />
-        
-        <span class="card-date-badge">
-            
-  
-    Aug 15, 26
-  
-
-
-        </span>
-        
-    </a>
-    
-
-    <div class="card-body">
-
-        
-        <div class="card-tags">
-            
-            <a href="/tags/python/" class="card-tag">python</a>
-            
-            <a href="/tags/ai/" class="card-tag">ai</a>
-            
-            <a href="/tags/agent/" class="card-tag">agent</a>
-            
-        </div>
-        
-
-        <a href="https://anooptube.in/blog/python-ai-agent-from-scratch/" class="card-content-link">
-            <h3 class="card-title">Build a Simple AI Agent in Python (No Framework Needed)</h3>
-
-            
-            <div class="card-desc">Step-by-step guide to building an AI agent in Python from scratch using the ReAct pattern — no LangChain, no LangGraph, just Python and an LLM API.</div>
-            
-
-            <div class="card-footer">
-                <span class="flex items-center gap-1.5 flex-wrap">
-                    
-                    <span class="flex items-center gap-1">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
-                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-                            <circle cx="12" cy="12" r="9"/>
-                            <polyline points="12 7 12 12 15 15"/>
-                        </svg>
-                        15 min read
-                    </span>
-                </span>
-                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-                    <line x1="5" y1="12" x2="19" y2="12"/>
-                    <polyline points="12 5 19 12 12 19"/>
-                </svg>
-            </div>
-        </a>
-
-    </div>
-
-      
-
-</article>
-<article class="blog-card">
-
-    
     <a href="https://anooptube.in/blog/run-qwen4-35b-a3b-locally-ollama-llama-cpp/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1375,7 +857,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/run-qwen4-35b-a3b-locally-ollama-llama-cpp/" class="card-content-link">
-            <h3 class="card-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp</h3>
+            <h3 class="card-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup</h3>
 
             
             <div class="card-desc">Qwen4-35B-A3B is a 37 GB download in Ollama but can run in 21-25 GB with llama.cpp. See why, pick the right size for your PC and copy the commands.</div>
@@ -1410,7 +892,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/google-spannercg-code-graph-token-savings/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/google-spannercg-code-graph.webp" alt="SpannerCG: Does Google&#39;s Code Graph Really Cut Claude Code and Codex Tokens by 50%?" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/google-spannercg-code-graph.webp" alt="SpannerCG: Does It Really Cut Claude Code Tokens by 50%?" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1439,7 +921,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/google-spannercg-code-graph-token-savings/" class="card-content-link">
-            <h3 class="card-title">SpannerCG: Does Google&#39;s Code Graph Really Cut Claude Code and Codex Tokens by 50%?</h3>
+            <h3 class="card-title">SpannerCG: Does It Really Cut Claude Code Tokens by 50%?</h3>
 
             
             <div class="card-desc">Google says SpannerCG cuts AI coding agent tokens by up to 50%. An independent test found the opposite on most tasks. Setup, numbers and who needs it.</div>
@@ -1474,7 +956,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/semantic-versioning-dead-semver-vs-calver/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/semver-vs-calver-datever.webp" alt="Is Semantic Versioning Dead? SemVer vs CalVer vs DateVer in the Age of AI" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/semver-vs-calver-datever.webp" alt="Is Semantic Versioning Dead? SemVer vs CalVer vs DateVer" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1503,7 +985,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/semantic-versioning-dead-semver-vs-calver/" class="card-content-link">
-            <h3 class="card-title">Is Semantic Versioning Dead? SemVer vs CalVer vs DateVer in the Age of AI</h3>
+            <h3 class="card-title">Is Semantic Versioning Dead? SemVer vs CalVer vs DateVer</h3>
 
             
             <div class="card-desc">A Nokogiri maintainer says Semantic Versioning is dead and is moving to date versions. SemVer vs CalVer vs DateVer: the arguments, trade-offs and tools.</div>
@@ -1534,6 +1016,134 @@ function postCopyLink(btn) {
       
 
 </article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/rattle-programming-language-anthropic/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/rattle-programming-language.webp" alt="Rattle: Anthropic&#39;s Rust-Like Language That Proves Code to x86" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 20, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/rattle/" class="card-tag">rattle</a>
+            
+            <a href="/tags/rust/" class="card-tag">rust</a>
+            
+            <a href="/tags/formal-verification/" class="card-tag">formal verification</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/rattle-programming-language-anthropic/" class="card-content-link">
+            <h3 class="card-title">Rattle: Anthropic&#39;s Rust-Like Language That Proves Code to x86</h3>
+
+            
+            <div class="card-desc">What is Rattle, Anthropic&#39;s new Rust-like, dependently typed language? Contracts, AnTT proofs, the verified x86 backend, setup steps and caveats.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        15 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/claude-opus-5-terminal-ai-agents/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/claude-opus-5-agents-2026.webp" alt="Claude Opus 5 for Coding: Price, Effort and Security Scans" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Nov 29, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/ai/" class="card-tag">ai</a>
+            
+            <a href="/tags/claude/" class="card-tag">claude</a>
+            
+            <a href="/tags/coding-agents/" class="card-tag">coding agents</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/claude-opus-5-terminal-ai-agents/" class="card-content-link">
+            <h3 class="card-title">Claude Opus 5 for Coding: Price, Effort and Security Scans</h3>
+
+            
+            <div class="card-desc">Claude Opus 5 costs half of Fable 5, not half of the last Opus. What the price, effort levels and Claude Code security scans mean for coding work.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        4 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
 
     </div>
 
@@ -1545,17 +1155,17 @@ function postCopyLink(btn) {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "inLanguage": "en-us",
-  "wordCount":  1451 ,
+  "wordCount":  1548 ,
   "keywords": "ai, opensource, llm, gemma",
-  "articleSection": "Python",
+  
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://anooptube.in/blog/run-gemma-4-locally/"
   },
-  "headline": "Running Gemma 4 Locally: Open-Source AI On Your Own Hardware in 2026",
-  "description": "A practical guide to running Google's Gemma 4 locally in 2026 — hardware requirements, setup with Ollama, picking the right model size, and when local AI beats an API.",
+  "headline": "How to Run Gemma 4 Locally: Hardware, Model Sizes and Ollama",
+  "description": "Run Google's Gemma 4 locally with Ollama: real model sizes from E2B to 31B, how much memory you need, setup commands, and when an API wins.",
   "datePublished": "2026-12-02T09:00:00\u002b05:30",
-  "dateModified": "2026-12-02T09:00:00\u002b05:30",
+  "dateModified": "2026-12-27T14:00:00\u002b05:30",
   "author": {
     "@type": "Person",
     "@id": "https://anooptube.in/#person",

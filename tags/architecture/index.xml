@@ -8,16 +8,17 @@
     <language>en-us</language>
     <lastBuildDate>Tue, 01 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/architecture/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Hexagonal Architecture (Ports &amp; Adapters) Explained: When to Use It in 2026</title>
+      <title>Hexagonal Architecture in Python: Ports and Adapters</title>
       <link>https://anooptube.in/blog/hexagonal-architecture-ports-adapters/</link>
       <pubDate>Tue, 01 Dec 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/hexagonal-architecture-ports-adapters/</guid>
-      <description>I inherited a codebase a few years back where every business rule was tangled directly into database calls and HTTP handlers — testing a pricing rule meant spinning up a real database, and swapping the payment provider meant touching code in a dozen unrelated files. Hexagonal architecture is the pattern that&amp;rsquo;s meant to prevent exactly that, and it keeps showing up in 2026 architecture roundups next to microservices and event-driven design for a reason.</description>
+      <description>Short answer: Hexagonal architecture keeps your business rules separate from the database, web framework and other outside tools. The rules talk to a small interface called a port. An adapter connects that port to a real tool, such as SQLite. You can then test the rules without a database, or change the database without touching the rules.
+Alistair Cockburn described the pattern in 2005 under the name Ports and Adapters. The hexagon is only a drawing with room for several ports.</description>
     </item>
     
     <item>
-      <title>CQRS and Event Sourcing in 2026: When the Complexity Is Worth It</title>
+      <title>CQRS and Event Sourcing: When the Complexity Is Worth It</title>
       <link>https://anooptube.in/blog/cqrs-event-sourcing/</link>
       <pubDate>Fri, 27 Nov 2026 09:00:00 +0530</pubDate>
       
@@ -26,7 +27,7 @@
     </item>
     
     <item>
-      <title>Microservices vs Modular Monolith in 2026: Which Architecture Actually Wins</title>
+      <title>Microservices vs Modular Monolith: Which Should You Choose?</title>
       <link>https://anooptube.in/blog/microservices-vs-modular-monolith/</link>
       <pubDate>Wed, 18 Nov 2026 09:00:00 +0530</pubDate>
       
@@ -35,7 +36,7 @@
     </item>
     
     <item>
-      <title>Clean Architecture in the Age of AI-Generated Code: Why Structure Matters More Than Ever in 2026</title>
+      <title>Clean Architecture for AI-Generated Code: Why Structure Matters</title>
       <link>https://anooptube.in/blog/clean-architecture-ai-generated-code/</link>
       <pubDate>Sat, 22 Aug 2026 16:10:00 +0530</pubDate>
       

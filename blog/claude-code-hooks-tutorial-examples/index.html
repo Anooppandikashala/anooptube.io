@@ -6,9 +6,7 @@
     <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
 
     <link rel="icon" href="https://anooptube.in/favicon.svg">
-    <link rel="canonical" href="https://anooptube.in/blog/claude-code-hooks-tutorial-examples/" />
-
-    <title>Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify | #anooptube</title>
+    <link rel="canonical" href="https://anooptube.in/blog/claude-code-hooks-tutorial-examples/" /><title>Claude Code Hooks Tutorial: 5 Copy-Paste Examples</title>
 
     <script>
      
@@ -25,7 +23,7 @@
     
     
 
-    <meta property="og:title" content="Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify" />
+    <meta property="og:title" content="Claude Code Hooks Tutorial: 5 Copy-Paste Examples" />
 <meta property="og:description" content="Learn Claude Code hooks with 5 ready examples: desktop alerts, auto-format, blocking rm -rf, protecting .env files and keeping context after compaction." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://anooptube.in/blog/claude-code-hooks-tutorial-examples/" /><meta property="article:section" content="blog" />
@@ -41,9 +39,9 @@
     <meta property="og:image" content="https://anooptube.in/thumbs/claude-code-hooks-tutorial.webp" />
     <meta property="og:image:width" content="1536" />
     <meta property="og:image:height" content="1024" />
-    <meta property="og:image:alt" content="Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify" />
+    <meta property="og:image:alt" content="Claude Code Hooks Tutorial: 5 Copy-Paste Examples" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify" />
+    <meta name="twitter:title" content="Claude Code Hooks Tutorial: 5 Copy-Paste Examples" />
     <meta name="twitter:description" content="Learn Claude Code hooks with 5 ready examples: desktop alerts, auto-format, blocking rm -rf, protecting .env files and keeping context after compaction." />
     <meta name="twitter:image" content="https://anooptube.in/thumbs/claude-code-hooks-tutorial.webp" />
     <link rel="preload" as="image" href="/thumbs/claude-code-hooks-tutorial.webp" fetchpriority="high" />
@@ -197,7 +195,7 @@
     
     
     <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
-    <span class="post-breadcrumbs-current" title="Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify">Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify</span>
+    <span class="post-breadcrumbs-current" title="Claude Code Hooks Tutorial: 5 Copy-Paste Examples">Claude Code Hooks Tutorial: 5 Copy-Paste Examples</span>
 </nav>
 
 <script type="application/ld+json">
@@ -220,14 +218,14 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify",
+      "name": "Claude Code Hooks Tutorial: 5 Copy-Paste Examples",
       "item": "https://anooptube.in/blog/claude-code-hooks-tutorial-examples/"
     }
     
   ]
 }
 </script>
-<h1 class="post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify</h1>
+<h1 class="post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Examples</h1>
                 <p class="post-lead">Learn Claude Code hooks with 5 ready examples: desktop alerts, auto-format, blocking rm -rf, protecting .env files and keeping context after compaction.</p>
                 
                 <div class="post-meta-strip">
@@ -266,7 +264,7 @@
                             <line x1="12" y1="6" x2="12" y2="19"/>
                             <line x1="21" y1="6" x2="21" y2="19"/>
                         </svg>
-                        1681 words
+                        1680 words
                     </span>
                     
                     <span class="flex items-center gap-1" id="post-view-count" style="display:none!important">
@@ -296,7 +294,7 @@
                 
                 
                 <figure class="post-hero">
-                    <img src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify" fetchpriority="high" decoding="async" width="1536" height="1024" />
+                    <img src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Examples" fetchpriority="high" decoding="async" width="1536" height="1024" />
                 </figure>
                 
                 <div id="ad-post-top" class="ad-container"></div>
@@ -399,7 +397,7 @@
 </tbody>
 </table>
 <p>There are many more, but these six cover most needs.</p>
-<p><picture><source srcset="/blogs-images/claude-code-hooks-lifecycle.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/claude-code-hooks-lifecycle.jpg" alt="Claude Code hooks lifecycle showing SessionStart, UserPromptSubmit, PreToolUse, PostToolUse, Notification and Stop events"></picture></p>
+<p><picture><source srcset="/blogs-images/claude-code-hooks-lifecycle.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/claude-code-hooks-lifecycle.jpg" alt="Claude Code hooks lifecycle showing SessionStart, UserPromptSubmit, PreToolUse, PostToolUse, Notification and Stop events"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
 <h2 id="where-do-claude-code-hooks-go">Where Do Claude Code Hooks Go?</h2>
 <p>In a <code>settings.json</code> file. Which one depends on who should get the hook:</p>
 <table>
@@ -588,7 +586,7 @@ gofmt -w <span style="color:#f1fa8c">&#34;</span><span style="color:#8be9fd;font
 </tbody>
 </table>
 <p><strong>Be realistic about it, though.</strong> A text pattern can&rsquo;t catch everything. <code>rm -r -f build</code> gets past mine, and so would a small Python script that deletes files. This hook prevents accidents. It isn&rsquo;t a security boundary. For real enforcement, use Claude Code&rsquo;s permission rules and sandboxing, which is also what the official guide recommends.</p>
-<p><picture><source srcset="/blogs-images/claude-code-pretooluse-exit-codes.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/claude-code-pretooluse-exit-codes.jpg" alt="Flow of a Claude Code PreToolUse hook: tool call JSON goes to the script, exit code 0 allows it and exit code 2 blocks it"></picture></p>
+<p><picture><source srcset="/blogs-images/claude-code-pretooluse-exit-codes.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/claude-code-pretooluse-exit-codes.jpg" alt="Flow of a Claude Code PreToolUse hook: tool call JSON goes to the script, exit code 0 allows it and exit code 2 blocks it"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
 <h2 id="hook-4-protect-env-and-other-sensitive-files">Hook 4: Protect .env and Other Sensitive Files</h2>
 <p>Create <code>.claude/hooks/protect-files.sh</code>, and make it executable too:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash"><span style="color:#ff79c6">#!/usr/bin/env bash
@@ -654,8 +652,7 @@ gofmt -w <span style="color:#f1fa8c">&#34;</span><span style="color:#8be9fd;font
 <li>Always put variables in quotes, like <code>&quot;$f&quot;</code>, so that a strange file name can&rsquo;t break your command.</li>
 <li>Don&rsquo;t copy hooks you don&rsquo;t understand. That includes mine.</li>
 </ul>
-<p>After this month&rsquo;s <a href="/blog/malicious-ai-agent-skills-how-to-vet/">wave of fake AI agent skills</a>
-, I&rsquo;d take the first point seriously.</p>
+<p>After this month&rsquo;s <a href="/blog/malicious-ai-agent-skills-how-to-vet/">wave of fake AI agent skills</a>, I&rsquo;d take the first point seriously.</p>
 <h2 id="claude-code-hooks-faq">Claude Code Hooks FAQ</h2>
 <h3 id="whats-the-difference-between-hooks-and-claudemd">What&rsquo;s the difference between hooks and CLAUDE.md?</h3>
 <p><code>CLAUDE.md</code> is advice that the model reads and usually follows. Hooks are code that always runs. Use the first for style and background, and the second for rules.</p>
@@ -668,14 +665,11 @@ gofmt -w <span style="color:#f1fa8c">&#34;</span><span style="color:#8be9fd;font
 <h2 id="final-thoughts">Final Thoughts</h2>
 <p>If you only add one, make it the notification hook. It takes a minute and you&rsquo;ll notice the difference today. The blocking hook is the one you&rsquo;ll be thankful for once, maybe a year from now.</p>
 <p><strong>What would you automate with a hook?</strong> If you&rsquo;ve already built a good one, paste it in the comments. I&rsquo;m collecting ideas for a follow-up post.</p>
-<p>New to terminal agents? My comparison of <a href="/blog/best-ai-coding-assistants-2026/">AI coding assistants</a>
- is a good place to start.</p>
+<p>New to terminal agents? My comparison of <a href="/blog/best-ai-coding-assistants-2026/">AI coding assistants</a> is a good place to start.</p>
 <h2 id="further-reading">Further Reading</h2>
 <ul>
-<li><a href="https://code.claude.com/docs/en/hooks-guide" target="_blank" rel="noopener">Claude Code docs: hooks guide</a>
-</li>
-<li><a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener">Claude Code docs: hooks reference</a>
-</li>
+<li><a href="https://code.claude.com/docs/en/hooks-guide" target="_blank" rel="noopener">Claude Code docs: hooks guide</a></li>
+<li><a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener">Claude Code docs: hooks reference</a></li>
 </ul>
 <div class="post-share-strip">
     <span class="post-share-label">Share</span>
@@ -691,7 +685,7 @@ gofmt -w <span style="color:#f1fa8c">&#34;</span><span style="color:#8be9fd;font
     </button>
 
     
-    <a href="https://twitter.com/intent/tweet?text=Claude&#43;Code&#43;Hooks&#43;Tutorial%3A&#43;5&#43;Copy-Paste&#43;Hooks&#43;to&#43;Auto-Format%2C&#43;Block&#43;and&#43;Notify&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fclaude-code-hooks-tutorial-examples%2F"
+    <a href="https://twitter.com/intent/tweet?text=Claude&#43;Code&#43;Hooks&#43;Tutorial%3A&#43;5&#43;Copy-Paste&#43;Examples&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fclaude-code-hooks-tutorial-examples%2F"
        target="_blank" rel="noopener" class="post-share-btn" title="Share on X / Twitter">
         <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
@@ -782,14 +776,33 @@ function postCopyLink(btn) {
         <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
         <div class="recent-widget-line"></div>
     </div>
-    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+    <a href="/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/cpp26-contracts-gcc-16.webp" alt="C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify</div>
+            <div class="recent-post-title">C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 27, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Examples" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Examples</div>
             <div class="recent-post-date">
                 
   
@@ -804,11 +817,11 @@ function postCopyLink(btn) {
     <a href="/blog/run-qwen4-35b-a3b-locally-ollama-llama-cpp/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp</div>
+            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup</div>
             <div class="recent-post-date">
                 
   
@@ -823,11 +836,11 @@ function postCopyLink(btn) {
     <a href="/blog/python-3-15-frozendict-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Built-In Immutable Dict" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install</div>
+            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Built-In Immutable Dict</div>
             <div class="recent-post-date">
                 
   
@@ -842,30 +855,11 @@ function postCopyLink(btn) {
     <a href="/blog/kotlin-2-5-0-new-features-android-upgrade/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects</div>
-            <div class="recent-post-date">
-                
-  
-    Dec 26, 26
-  
-
-
-            </div>
-        </div>
-
-    </a>
-    <a href="/blog/flutter-agp-9-built-in-kotlin-migration-fix/" class="recent-post-item">
-
-        
-        <img class="recent-post-thumb" src="/thumbs/flutter-agp-9-built-in-kotlin.webp" alt="Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide" loading="lazy" />
-        
-
-        <div class="recent-post-info">
-            <div class="recent-post-title">Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide</div>
+            <div class="recent-post-title">Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide</div>
             <div class="recent-post-date">
                 
   
@@ -965,7 +959,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/google-spannercg-code-graph-token-savings/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/google-spannercg-code-graph.webp" alt="SpannerCG: Does Google&#39;s Code Graph Really Cut Claude Code and Codex Tokens by 50%?" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/google-spannercg-code-graph.webp" alt="SpannerCG: Does It Really Cut Claude Code Tokens by 50%?" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -994,7 +988,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/google-spannercg-code-graph-token-savings/" class="card-content-link">
-            <h3 class="card-title">SpannerCG: Does Google&#39;s Code Graph Really Cut Claude Code and Codex Tokens by 50%?</h3>
+            <h3 class="card-title">SpannerCG: Does It Really Cut Claude Code Tokens by 50%?</h3>
 
             
             <div class="card-desc">Google says SpannerCG cuts AI coding agent tokens by up to 50%. An independent test found the opposite on most tasks. Setup, numbers and who needs it.</div>
@@ -1029,7 +1023,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/malicious-ai-agent-skills-how-to-vet/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/fake-ai-agent-skills-malware.webp" alt="Fake AI Agent Skills Are Spreading Malware: How to Vet a Skill Before You Install It" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/fake-ai-agent-skills-malware.webp" alt="Fake AI Agent Skills Spread Malware: How to Vet a Skill" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1058,7 +1052,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/malicious-ai-agent-skills-how-to-vet/" class="card-content-link">
-            <h3 class="card-title">Fake AI Agent Skills Are Spreading Malware: How to Vet a Skill Before You Install It</h3>
+            <h3 class="card-title">Fake AI Agent Skills Spread Malware: How to Vet a Skill</h3>
 
             
             <div class="card-desc">Thousands of fake skills on skills.sh told Claude Code, Cursor and Codex to run a Windows stealer. Check your machine and vet skills safely in 6 steps.</div>
@@ -1093,7 +1087,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/run-qwen4-35b-a3b-locally-ollama-llama-cpp/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1122,7 +1116,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/run-qwen4-35b-a3b-locally-ollama-llama-cpp/" class="card-content-link">
-            <h3 class="card-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp</h3>
+            <h3 class="card-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup</h3>
 
             
             <div class="card-desc">Qwen4-35B-A3B is a 37 GB download in Ollama but can run in 21-25 GB with llama.cpp. See why, pick the right size for your PC and copy the commands.</div>
@@ -1157,7 +1151,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/openclaw-open-source-ai/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/openclaw_github_stars.webp" alt="OpenClaw: The Open-Source Project That Exploded to 200K&#43; GitHub Stars in 2026" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/openclaw_github_stars.webp" alt="What Is OpenClaw? The Open-Source AI Agent With 200K&#43; Stars" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1186,7 +1180,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/openclaw-open-source-ai/" class="card-content-link">
-            <h3 class="card-title">OpenClaw: The Open-Source Project That Exploded to 200K&#43; GitHub Stars in 2026</h3>
+            <h3 class="card-title">What Is OpenClaw? The Open-Source AI Agent With 200K&#43; Stars</h3>
 
             
             <div class="card-desc">OpenClaw went from 9,000 to 60,000 GitHub stars in days and has since passed 210,000 — here&#39;s what the open-source project actually does and why it went viral.</div>
@@ -1221,7 +1215,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/python-3-15-frozendict-tutorial/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Built-In Immutable Dict" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1250,7 +1244,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/python-3-15-frozendict-tutorial/" class="card-content-link">
-            <h3 class="card-title">Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install</h3>
+            <h3 class="card-title">Python 3.15 frozendict Tutorial: The Built-In Immutable Dict</h3>
 
             
             <div class="card-desc">Python 3.15 adds frozendict as a built-in. Learn to create, update and hash it, use it for safe defaults and cache keys, and avoid one common trap.</div>
@@ -1285,7 +1279,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/kotlin-2-5-0-new-features-android-upgrade/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1314,7 +1308,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/kotlin-2-5-0-new-features-android-upgrade/" class="card-content-link">
-            <h3 class="card-title">Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects</h3>
+            <h3 class="card-title">Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide</h3>
 
             
             <div class="card-desc">Kotlin 2.5.0 warns about ignored results, adds name-based destructuring and stops building on JDK 11. See tested examples and Android upgrade steps.</div>
@@ -1356,14 +1350,14 @@ function postCopyLink(btn) {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "inLanguage": "en-us",
-  "wordCount":  1681 ,
+  "wordCount":  1680 ,
   "keywords": "ai, claude-code, ai-agents, automation, tutorial",
   
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://anooptube.in/blog/claude-code-hooks-tutorial-examples/"
   },
-  "headline": "Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify",
+  "headline": "Claude Code Hooks Tutorial: 5 Copy-Paste Examples",
   "description": "Learn Claude Code hooks with 5 ready examples: desktop alerts, auto-format, blocking rm -rf, protecting .env files and keeping context after compaction.",
   "datePublished": "2026-12-27T13:00:00\u002b05:30",
   "dateModified": "2026-12-27T13:00:00\u002b05:30",

@@ -6,9 +6,20 @@
     <description>Recent content in gcc on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Mon, 07 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/gcc/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 27 Dec 2026 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/gcc/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>C&#43;&#43;26 Reflection Hands-On with GCC 16: Enum to String, Struct Iteration and More</title>
+      <title>C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened</title>
+      <link>https://anooptube.in/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/</link>
+      <pubDate>Sun, 27 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/</guid>
+      <description>In October 2026 something happened that, according to C++ trainer Mateusz Pusz, had never happened before: a finished C++ draft was voted down.
+The reason was one feature, contracts. Some countries&#39; experts wanted it changed or removed. A few weeks later the committee met in Brazil, argued about it and decided to keep it, with one addition.
+So are contracts good or bad? The best way to have an opinion is to use them.</description>
+    </item>
+    
+    <item>
+      <title>C&#43;&#43;26 Reflection with GCC 16: Enum to String, Struct Iteration</title>
       <link>https://anooptube.in/blog/cpp26-reflection-gcc-16-tutorial/</link>
       <pubDate>Mon, 07 Dec 2026 09:00:00 +0530</pubDate>
       

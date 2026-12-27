@@ -8,7 +8,7 @@
     <language>en-us</language>
     <lastBuildDate>Sun, 20 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/c++/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Strategy Design Pattern in C&#43;&#43;: Classic, std::function and Template Versions</title>
+      <title>Strategy Design Pattern in C&#43;&#43;: Classic, std::function, Templates</title>
       <link>https://anooptube.in/blog/cpp-strategy-design-pattern/</link>
       <pubDate>Sun, 20 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -18,7 +18,7 @@ In this post I&amp;rsquo;ll show the Strategy pattern in C++ four ways: the clas
     </item>
     
     <item>
-      <title>std::expected in C&#43;&#43;23: Error Handling Without Exceptions (With Examples)</title>
+      <title>std::expected in C&#43;&#43;23: Error Handling Without Exceptions</title>
       <link>https://anooptube.in/blog/cpp23-std-expected-error-handling-tutorial/</link>
       <pubDate>Wed, 16 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -28,7 +28,7 @@ C++23 finally gives us a standard answer for the &amp;ldquo;this can fail, and f
     </item>
     
     <item>
-      <title>C&#43;&#43;26 Reflection Hands-On with GCC 16: Enum to String, Struct Iteration and More</title>
+      <title>C&#43;&#43;26 Reflection with GCC 16: Enum to String, Struct Iteration</title>
       <link>https://anooptube.in/blog/cpp26-reflection-gcc-16-tutorial/</link>
       <pubDate>Mon, 07 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -38,7 +38,7 @@ C++26 static reflection changes that — and with GCC 16.</description>
     </item>
     
     <item>
-      <title>Modern C&#43;&#43; Memory Management in 2026: unique_ptr, shared_ptr, and When You Still Need Raw Pointers</title>
+      <title>C&#43;&#43; Smart Pointers: unique_ptr, shared_ptr and Raw Pointers</title>
       <link>https://anooptube.in/blog/modern-cpp-smart-pointers-memory-management/</link>
       <pubDate>Sun, 22 Nov 2026 09:00:00 +0530</pubDate>
       
@@ -47,16 +47,18 @@ C++26 static reflection changes that — and with GCC 16.</description>
     </item>
     
     <item>
-      <title>What&#39;s Coming in C&#43;&#43;26: Reflection, Contracts, and the Biggest Standard Update in Years</title>
+      <title>C&#43;&#43;26 Features You Can Try Today on GCC 16</title>
       <link>https://anooptube.in/blog/cpp26-reflection-contracts/</link>
       <pubDate>Sat, 22 Aug 2026 15:45:50 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/cpp26-reflection-contracts/</guid>
-      <description>Every C++ standard since C++11 has been &amp;ldquo;the incremental one&amp;rdquo; — C++17 tidied things up, C++20 gave us concepts and coroutines, C++23 was mostly cleanup. C++26 is different. Two features landing in it — static reflection and contracts — have been on the wishlist since before C++11 shipped, and they&amp;rsquo;re finally real. I went through the accepted papers and current compiler support to figure out what actually changes for people writing C++ day to day, not just what sounds impressive on a slide.</description>
+      <description>Short answer: GCC 16 already supports the two biggest C++26 features, reflection and contracts, behind compiler flags. Smaller features such as #embed, pack indexing and the _ placeholder work with just -std=c++26. The standard itself isn&amp;rsquo;t published yet.
+The main examples below were compiled with GCC 16.2 on Compiler Explorer, and the output is copied from there.
+ Correction, December 27, 2026: An earlier version used the wrong reflection operator (^ instead of ^^), listed the wrong contract modes and said C++26 was close to publication.</description>
     </item>
     
     <item>
-      <title>C&#43;&#43; vs Rust vs Go in 2026: Which One Should You Actually Learn?</title>
+      <title>C&#43;&#43; vs Rust vs Go: Which One Should You Actually Learn?</title>
       <link>https://anooptube.in/blog/cpp-vs-rust-vs-go-2026/</link>
       <pubDate>Sat, 15 Aug 2026 19:48:00 +0530</pubDate>
       
@@ -97,7 +99,7 @@ The Adapter Pattern acts as a bridge between two incompatible interfaces. It all
     </item>
     
     <item>
-      <title>Mastering std::list in C&#43;&#43;</title>
+      <title>std::list in C&#43;&#43;: Complete Guide with Examples</title>
       <link>https://anooptube.in/blog/cpp-std-list/</link>
       <pubDate>Mon, 11 Aug 2025 10:32:09 +0530</pubDate>
       
@@ -108,7 +110,7 @@ It allows fast insertion and deletion anywhere in the sequence, but does not all
     </item>
     
     <item>
-      <title>Mastering std::set in C&#43;&#43;</title>
+      <title>std::set in C&#43;&#43;: Complete Guide with Examples</title>
       <link>https://anooptube.in/blog/cpp-std-set/</link>
       <pubDate>Sun, 10 Aug 2025 10:17:49 +0530</pubDate>
       
@@ -119,18 +121,18 @@ It’s a powerful associative container when you need quick lookups, automatic s
     </item>
     
     <item>
-      <title>std::map in C&#43;&#43;</title>
+      <title>std::map in C&#43;&#43;: Complete Guide with Examples</title>
       <link>https://anooptube.in/blog/cpp-std-map/</link>
       <pubDate>Sat, 09 Aug 2025 18:14:55 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/cpp-std-map/</guid>
       <description>When you need to store key-value pairs in C++ while maintaining the keys in sorted order, the STL’s std::map is your go-to container.
-It’s part of the associative containers family, using a balanced binary search tree (typically a Red-Black Tree ) under the hood.
+It’s part of the associative containers family, using a balanced binary search tree (typically a Red-Black Tree) under the hood.
     Watch on YouTube    1. Overview of std::map Key Features  Stores elements as key → value pairs Keys are unique (duplicates are not allowed) Automatically sorts keys in ascending order (custom comparators allowed) Logarithmic time complexity for insert, search, and delete Uses &amp;lt;map&amp;gt; header  Syntax:</description>
     </item>
     
     <item>
-      <title>std::pair and std::tuple in C&#43;&#43;</title>
+      <title>std::pair and std::tuple in C&#43;&#43; with Examples</title>
       <link>https://anooptube.in/blog/cpp-std-pair-tuple/</link>
       <pubDate>Sat, 09 Aug 2025 10:35:10 +0530</pubDate>
       
@@ -287,7 +289,8 @@ Each shape has two properties, for example area and perimeter. And child classes
       <pubDate>Mon, 26 Dec 2022 19:07:45 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/c-vs-cpp-differences/</guid>
-      <description>1. File Extension:  C - Files are saved with .c extension. C++ - Files are saved with .cpp extension.  2. Area of usage:  C - Embedded devices And system-level code. C++ - Gaming,networking and server-side applications.  3. Compatibility:  C - The C compiler isn’t able to execute the C++ code. C++ - C++ is a superset of C so C++ is able to run most C code.</description>
+      <description>C is a procedural language, while C++ grew out of C and adds classes, function overloading, templates, references, exceptions and namespaces. Most C code can be adapted to compile as C++, but C++ is not a strict superset of C.
+1. File Extension:  C - Files are saved with .c extension. C++ - Files are saved with .cpp extension.  2. Area of usage:  C - Embedded devices And system-level code.</description>
     </item>
     
     <item>
@@ -296,8 +299,9 @@ Each shape has two properties, for example area and perimeter. And child classes
       <pubDate>Wed, 14 Dec 2022 19:36:41 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/cpp-input-output-cin-cout/</guid>
-      <description>1. Output Functions. The output functions display the results to the user.
-User ---/ Result/Output -- Syntax: #include &amp;lt;iostream&amp;gt; std::cout &amp;lt;&amp;lt; &amp;#34;message&amp;#34; ; std::cout &amp;lt;&amp;lt; variables; Example: #include &amp;lt;iostream&amp;gt; int main() { // print strings  std::cout &amp;lt;&amp;lt; &amp;#34;Welcome to #anooptube\n&amp;#34;; int age = 18; double salary = 12000.50; // print the variables  std::cout &amp;lt;&amp;lt; age &amp;lt;&amp;lt; std::endl; std::cout &amp;lt;&amp;lt; salary &amp;lt;&amp;lt; std::endl; // print two or more variables  std::cout &amp;lt;&amp;lt; &amp;#34;Your age is: &amp;#34; &amp;lt;&amp;lt; age &amp;lt;&amp;lt; &amp;#34; and salary is: &amp;#34; &amp;lt;&amp;lt; salary &amp;lt;&amp;lt; std::endl; return 0; } To print a new line, use std::endl or \n</description>
+      <description>C++ reads input with std::cin and the &amp;gt;&amp;gt; operator, and prints output with std::cout and the &amp;lt;&amp;lt; operator. Both are declared in the &amp;lt;iostream&amp;gt; header.
+1. Output Functions. The output functions display the results to the user.
+User ---/ Result/Output -- Syntax: #include &amp;lt;iostream&amp;gt; std::cout &amp;lt;&amp;lt; &amp;#34;message&amp;#34; ; std::cout &amp;lt;&amp;lt; variables; Example: #include &amp;lt;iostream&amp;gt; int main() { // print strings  std::cout &amp;lt;&amp;lt; &amp;#34;Welcome to #anooptube\n&amp;#34;; int age = 18; double salary = 12000.</description>
     </item>
     
     <item>
@@ -306,9 +310,8 @@ User ---/ Result/Output -- Syntax: #include &amp;lt;iostream&amp;gt; std::cout &
       <pubDate>Sat, 03 Dec 2022 14:52:58 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/cpp-abstraction-encapsulation/</guid>
-      <description>1. Abstraction Data Abstraction involves presenting only the essential details to the outside world, i.e., representing only the essential details inside the program, and hiding the other details.
-How to achieve Abstraction 1. By Header files. Example:
- Create a header file person.h  // person.h  #ifndef ANOOP_TUBE_PERSON_H #define ANOOP_TUBE_PERSON_H  #include&amp;lt;iostream&amp;gt; class Person { public: Person(std::string name_); std::string getName(); void setName(std::string name_); private: std::string name; }; #endif create a file person.</description>
+      <description>Abstraction in C++ shows only what a user of a class needs and hides how it works. Encapsulation bundles data with the functions that use it and controls access through public, private and protected. Encapsulation is one of the main tools for achieving abstraction.
+1. Abstraction Data Abstraction involves presenting only the essential details to the outside world, i.e., representing only the essential details inside the program, and hiding the other details.</description>
     </item>
     
     <item>
@@ -341,7 +344,8 @@ Syntax: namespace namespace_name { // code here } Example: namespace anooptube_n
       <pubDate>Fri, 18 Nov 2022 22:51:46 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/cpp-string-and-boolean/</guid>
-      <description>1. Boolean  bool is a data type which can hold the values true or false.  Syntax: bool varName = value; Example: #include &amp;lt;iostream&amp;gt; int main() { bool varName1 = true; bool varName2 = false; std::cout &amp;lt;&amp;lt; varName1 &amp;lt;&amp;lt; std::endl; std::cout &amp;lt;&amp;lt; varName2 &amp;lt;&amp;lt; std::endl; int age; std::cout &amp;lt;&amp;lt; &amp;#34;Enter your age:&amp;#34;; std::cin &amp;gt;&amp;gt; age; bool isGreater18 = age &amp;gt;= 18; std::cout &amp;lt;&amp;lt; &amp;#34;isGreater18: &amp;#34; &amp;lt;&amp;lt; isGreater18; } Related videos: link 2.</description>
+      <description>In C++, bool stores true or false. Text can be stored either as a C-style string, which is a char array ending in a null character, or as a std::string, which manages its own memory and is the better default in modern code.
+1. Boolean  bool is a data type which can hold the values true or false.  Syntax: bool varName = value; Example: #include &amp;lt;iostream&amp;gt; int main() { bool varName1 = true; bool varName2 = false; std::cout &amp;lt;&amp;lt; varName1 &amp;lt;&amp;lt; std::endl; std::cout &amp;lt;&amp;lt; varName2 &amp;lt;&amp;lt; std::endl; int age; std::cout &amp;lt;&amp;lt; &amp;#34;Enter your age:&amp;#34;; std::cin &amp;gt;&amp;gt; age; bool isGreater18 = age &amp;gt;= 18; std::cout &amp;lt;&amp;lt; &amp;#34;isGreater18: &amp;#34; &amp;lt;&amp;lt; isGreater18; } Related videos: Watch: String and Boolean in C++ (video in Malayalam)</description>
     </item>
     
     <item>
@@ -350,9 +354,9 @@ Syntax: namespace namespace_name { // code here } Example: namespace anooptube_n
       <pubDate>Fri, 18 Nov 2022 22:45:30 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/cpp-class-and-objects/</guid>
-      <description>1. Class   A class is a template(prototype) for the object.
-  class is collection of data and its functions/methods
-  Related videos link --  --  -- Syntax: class ClassName { // body of class  access_specifier: // data  // methods / functions  }; Example: class Rectangle { public: // data members  double length; double width; // functions / methods  double getArea() { return length * width; } }; 2.</description>
+      <description>A class in C++ is a blueprint that groups data and the functions that work on it. An object is one instance of that class, with its own copy of the data. You define the class once and can create as many objects from it as you need.
+1. Class   A class is a template(prototype) for the object.
+  class is collection of data and its functions/methods</description>
     </item>
     
     <item>
@@ -361,7 +365,8 @@ Syntax: namespace namespace_name { // code here } Example: namespace anooptube_n
       <pubDate>Fri, 18 Nov 2022 22:45:26 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/cpp-constructor-destructor/</guid>
-      <description>1. Constructor  A special type of member function. Constructor called automatically when an object is created. Constructor Name is same as Class Name. Constructor has no return type.  Related videos link Constructor Types  Default Constructor. Parameterized Constructor.  2. Destructor  A special type of member function. Destructor called automatically when an object is deleted. Destructor Name is same as Class Name. Destructor has no return type.  atOptions = { &#39;key&#39; : &#39;7bcf1a30bafb5e9c097af1c911fd1119&#39;, &#39;format&#39; : &#39;iframe&#39;, &#39;height&#39; : 250, &#39;width&#39; : 300, &#39;params&#39; : {} };   Example Program class Rectangle { public: // Default Constructor  Rectangle() { std::cout &amp;lt;&amp;lt; &amp;#34;Default Constructor called&amp;#34; &amp;lt;&amp;lt; std::endl; length = 0; width = 0; } // Parameterized Constructor  Rectangle(int len, int wid) { std::cout &amp;lt;&amp;lt; &amp;#34;Parameterized Constructor called&amp;#34; &amp;lt;&amp;lt; std::endl; length = len; width = wid; } // Destructor  ~Rectangle() { std::cout &amp;lt;&amp;lt; &amp;#34;Destructor called &amp;#34; &amp;lt;&amp;lt; std::endl; } // functions  double getArea() { return length * width; } // data members  double length; double width; }; int main() { // Program start here  Rectangle r1(20,20); // accessing the members  // dot operator &amp;#34;.</description>
+      <description>A constructor is a special member function that runs automatically when an object is created, usually to initialise its data. A destructor runs automatically when the object is destroyed, usually to release resources. Both share the class name, the destructor has a leading ~, and neither has a return type.
+1. Constructor  A special type of member function. Constructor called automatically when an object is created. Constructor Name is same as Class Name.</description>
     </item>
     
     <item>
@@ -370,9 +375,9 @@ Syntax: namespace namespace_name { // code here } Example: namespace anooptube_n
       <pubDate>Fri, 18 Nov 2022 22:45:15 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/cpp-operator-overloading/</guid>
-      <description>A special function  operator  can be used to overload operators.
-Related videos  Part-1 - link  Part-2 - link   Syntax return_type operator operator_symbol(arguments) { //body  return value } where operator_symbol can be
-%, +, -, *, / , ++, --, !, ==, !=, &amp;gt;=, &amp;lt;= , &amp;amp;&amp;amp; , || , =, +=,*=, /=,-=, %= , [ ], &amp;amp;, |, &amp;lt;&amp;lt;, &amp;gt;&amp;gt;, ^, ~ 4 operators that cannot be overloaded in C++ 1.</description>
+      <description>Operator overloading in C++ lets you define what operators such as +, == or &amp;lt;&amp;lt; do for your own classes. You write a function named operator followed by the symbol, and at least one operand must be a class or enum type.
+A special function  operator  can be used to overload operators.
+Related videos  Watch: Operator Overloading in C++, part 1 (video in Malayalam) Watch: Operator Overloading in C++, part 2 (video in Malayalam)  Syntax return_type operator operator_symbol(arguments) { //body  return value } where operator_symbol can be</description>
     </item>
     
     <item>
@@ -381,11 +386,10 @@ Related videos  Part-1 - link  Part-2 - link   Syntax return_type operator opera
       <pubDate>Fri, 18 Nov 2022 20:04:52 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/cpp-function-constructor-overloading/</guid>
-      <description>Types Of Overloading   Constructor Overloading
+      <description>Overloading in C++ means giving several functions, or several constructors, the same name but different parameter lists. The compiler picks the right one from the number and types of the arguments you pass. The return type alone is not enough to tell two overloads apart.
+Types Of Overloading   Constructor Overloading
   Function Overloading
-  Related video link 1. Constructor Overloading   All constructors have same name but
-  different number of arguments
-  #include&amp;lt;iostream&amp;gt; class Rectangle { public: // Constructor  Rectangle() { length = 0; width = 0; } Rectangle(double len, double wid) { length = len; width = wid; } Rectangle(double side) { length = side; width = side; } void print() { std::cout &amp;lt;&amp;lt; &amp;#34;length: &amp;#34;&amp;lt;&amp;lt; length &amp;lt;&amp;lt; std::endl; std::cout &amp;lt;&amp;lt; &amp;#34;width: &amp;#34;&amp;lt;&amp;lt; width &amp;lt;&amp;lt; std::endl; } double length; double width; }; int main(int argc, char const *argv[]) { Rectangle r1; r1.</description>
+  Related video Watch: Function and Constructor Overloading in C++ (video in Malayalam)</description>
     </item>
     
     <item>
@@ -394,8 +398,9 @@ Related videos  Part-1 - link  Part-2 - link   Syntax return_type operator opera
       <pubDate>Thu, 17 Nov 2022 23:12:05 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/cpp-access-modifiers/</guid>
-      <description>Types Of Access Specifiers  Public Private Protected  Related videos link 1. Public public members can be access from any part of the program.
-class Rectangle { public: Rectangle() { length = 0; width = 0; } Rectangle(double l, double w) { length = l; width = w; } double getArea() { return length * width; } double length, width; }; int main(int argc, char const *argv[]) { Rectangle r1(10,20); std::cout &amp;lt;&amp;lt; &amp;#34;length :&amp;#34; &amp;lt;&amp;lt; r1.</description>
+      <description>C++ has three access specifiers. public members can be used from anywhere, private members only inside the class and its friends, and protected members inside the class and the classes derived from it. If you don&amp;rsquo;t write one, class members are private and struct members are public.
+Types Of Access Specifiers  Public Private Protected  Related videos Watch: Access Modifiers in C++ (video in Malayalam)
+1. Public public members can be access from any part of the program.</description>
     </item>
     
   </channel>

@@ -6,15 +6,13 @@
     <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
 
     <link rel="icon" href="https://anooptube.in/favicon.svg">
-    <link rel="canonical" href="https://anooptube.in/blog/postgresql-high-availability-patroni-pgbouncer/" />
-
-    <title>PostgreSQL High Availability in 2026: Patroni, pgBouncer, and Replication Strategies | #anooptube</title>
+    <link rel="canonical" href="https://anooptube.in/blog/postgresql-high-availability-patroni-pgbouncer/" /><title>PostgreSQL High Availability: Patroni, PgBouncer, Replication</title>
 
     <script>
      
     try { if (localStorage.getItem('darkmode') !== 'light') document.documentElement.classList.add('dark'); }
     catch (e) { document.documentElement.classList.add('dark'); }
-    </script><meta name="description" content="A practical guide to PostgreSQL high availability in 2026 — streaming replication, automated failover with Patroni, connection pooling with pgBouncer, and avoiding split-brain in production." />
+    </script><meta name="description" content="A practical guide to PostgreSQL high availability: streaming replication, failover with Patroni, pooling with PgBouncer, and split-brain." />
     <meta name="keywords" content="postgresql high availability 2026, patroni automated failover, pgbouncer connection pooling tutorial, postgresql streaming replication setup, postgres split brain prevention, patroni etcd cluster, pgbouncer transaction pooling mode, postgresql failover architecture, postgres ha vs manual failover, patroni vs repmgr, postgresql replication slots, production postgres cluster design" />
     <meta name="author" content="ANOOP P" /><link rel="stylesheet" href="https://anooptube.in/css/styles.min.cbd5e7222b04ee6ec4b2adf221d658e42b8448faaeb693a28763b13501115360.css" integrity="sha256-y9XnIisE7m7Esq3yIdZY5CuESPqutpOih2OxNQERU2A=" />
     
@@ -25,8 +23,8 @@
     
     
 
-    <meta property="og:title" content="PostgreSQL High Availability in 2026: Patroni, pgBouncer, and Replication Strategies" />
-<meta property="og:description" content="A practical guide to PostgreSQL high availability in 2026 — streaming replication, automated failover with Patroni, connection pooling with pgBouncer, and avoiding split-brain in production." />
+    <meta property="og:title" content="PostgreSQL High Availability: Patroni, PgBouncer, Replication" />
+<meta property="og:description" content="A practical guide to PostgreSQL high availability: streaming replication, failover with Patroni, pooling with PgBouncer, and split-brain." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://anooptube.in/blog/postgresql-high-availability-patroni-pgbouncer/" /><meta property="article:section" content="blog" />
 <meta property="article:published_time" content="2026-11-25T09:00:00+05:30" />
@@ -41,10 +39,10 @@
     <meta property="og:image" content="https://anooptube.in/thumbs/postgresql-ha.webp" />
     <meta property="og:image:width" content="1536" />
     <meta property="og:image:height" content="1024" />
-    <meta property="og:image:alt" content="PostgreSQL High Availability in 2026: Patroni, pgBouncer, and Replication Strategies" />
+    <meta property="og:image:alt" content="PostgreSQL High Availability: Patroni, PgBouncer, Replication" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="PostgreSQL High Availability in 2026: Patroni, pgBouncer, and Replication Strategies" />
-    <meta name="twitter:description" content="A practical guide to PostgreSQL high availability in 2026 — streaming replication, automated failover with Patroni, connection pooling with pgBouncer, and avoiding split-brain in production." />
+    <meta name="twitter:title" content="PostgreSQL High Availability: Patroni, PgBouncer, Replication" />
+    <meta name="twitter:description" content="A practical guide to PostgreSQL high availability: streaming replication, failover with Patroni, pooling with PgBouncer, and split-brain." />
     <meta name="twitter:image" content="https://anooptube.in/thumbs/postgresql-ha.webp" />
     <link rel="preload" as="image" href="/thumbs/postgresql-ha.webp" fetchpriority="high" />
 
@@ -200,7 +198,7 @@
     <a href="/playlists/postgresql/">PostgreSQL</a>
     
     <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
-    <span class="post-breadcrumbs-current" title="PostgreSQL High Availability in 2026: Patroni, pgBouncer, and Replication Strategies">PostgreSQL High Availability in 2026: Patroni, pgBouncer, and Replication Strategies</span>
+    <span class="post-breadcrumbs-current" title="PostgreSQL High Availability: Patroni, PgBouncer, Replication">PostgreSQL High Availability: Patroni, PgBouncer, Replication</span>
 </nav>
 
 <script type="application/ld+json">
@@ -229,15 +227,15 @@
     {
       "@type": "ListItem",
       "position": 4,
-      "name": "PostgreSQL High Availability in 2026: Patroni, pgBouncer, and Replication Strategies",
+      "name": "PostgreSQL High Availability: Patroni, PgBouncer, Replication",
       "item": "https://anooptube.in/blog/postgresql-high-availability-patroni-pgbouncer/"
     }
     
   ]
 }
 </script>
-<h1 class="post-title">PostgreSQL High Availability in 2026: Patroni, pgBouncer, and Replication Strategies</h1>
-                <p class="post-lead">A practical guide to PostgreSQL high availability in 2026 — streaming replication, automated failover with Patroni, connection pooling with pgBouncer, and avoiding split-brain in production.</p>
+<h1 class="post-title">PostgreSQL High Availability: Patroni, PgBouncer, Replication</h1>
+                <p class="post-lead">A practical guide to PostgreSQL high availability: streaming replication, failover with Patroni, pooling with PgBouncer, and split-brain.</p>
                 
                 <div class="post-meta-strip">
                     
@@ -275,7 +273,7 @@
                             <line x1="12" y1="6" x2="12" y2="19"/>
                             <line x1="21" y1="6" x2="21" y2="19"/>
                         </svg>
-                        2133 words
+                        2153 words
                     </span>
                     
                     <span class="flex items-center gap-1" id="post-view-count" style="display:none!important">
@@ -305,7 +303,7 @@
                 
                 
                 <figure class="post-hero">
-                    <img src="/thumbs/postgresql-ha.webp" alt="PostgreSQL High Availability in 2026: Patroni, pgBouncer, and Replication Strategies" fetchpriority="high" decoding="async" width="1536" height="1024" />
+                    <img src="/thumbs/postgresql-ha.webp" alt="PostgreSQL High Availability: Patroni, PgBouncer, Replication" fetchpriority="high" decoding="async" width="1536" height="1024" />
                 </figure>
                 
                 <div id="ad-post-top" class="ad-container"></div>
@@ -381,7 +379,7 @@
               
               <a href="https://anooptube.in/blog/postgresql-18-pgvector-ai/" class="series-nav-link">
                 <span class="series-nav-num">2</span>
-                <span class="series-nav-name">PostgreSQL 18 and pgvector: Building AI-Native Applications on Postgres in 2026</span>
+                <span class="series-nav-name">PostgreSQL 18 and pgvector: Build AI-Native Apps on Postgres</span>
               </a>
               
             </li>
@@ -391,7 +389,7 @@
               
               <a href="https://anooptube.in/blog/postgresql-indexing-btree-gin-brin-hash/" class="series-nav-link">
                 <span class="series-nav-num">3</span>
-                <span class="series-nav-name">PostgreSQL Indexing Strategies in 2026: B-tree vs GIN vs BRIN vs Hash</span>
+                <span class="series-nav-name">PostgreSQL Indexing: B-tree vs GIN vs BRIN vs Hash</span>
               </a>
               
             </li>
@@ -401,7 +399,7 @@
               
               <span class="series-nav-link series-nav-link--active" aria-current="page">
                 <span class="series-nav-num">4</span>
-                <span class="series-nav-name">PostgreSQL High Availability in 2026: Patroni, pgBouncer, and Replication Strategies</span>
+                <span class="series-nav-name">PostgreSQL High Availability: Patroni, PgBouncer, Replication</span>
                 <span class="series-nav-here">← here</span>
               </span>
               
@@ -412,7 +410,7 @@
               
               <a href="https://anooptube.in/blog/postgresql-19-new-features-repack-upgrade/" class="series-nav-link">
                 <span class="series-nav-num">5</span>
-                <span class="series-nav-name">PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas</span>
+                <span class="series-nav-name">PostgreSQL 19 for Developers: REPACK CONCURRENTLY and Upgrades</span>
               </a>
               
             </li>
@@ -422,7 +420,7 @@
               
               <a href="https://anooptube.in/blog/postgresql-explain-analyze-how-to-read-query-plans/" class="series-nav-link">
                 <span class="series-nav-num">6</span>
-                <span class="series-nav-name">How to Read PostgreSQL EXPLAIN ANALYZE: A Practical Guide to Query Plans</span>
+                <span class="series-nav-name">How to Read PostgreSQL EXPLAIN ANALYZE: Query Plans Explained</span>
               </a>
               
             </li>
@@ -488,7 +486,7 @@
 <li><strong>How does the application find the new primary within seconds, not minutes?</strong></li>
 </ol>
 <p>Streaming replication answers the &ldquo;getting data there&rdquo; part. Patroni answers questions 1 and 2. pgBouncer, combined with Patroni&rsquo;s routing, answers question 3.</p>
-<p><picture><source srcset="/blogs-images/postgresql-ha-architecture-diagram.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/postgresql-ha-architecture-diagram.jpg" alt="PostgreSQL high availability architecture diagram showing primary, replicas, Patroni, etcd, and pgBouncer"></picture></p>
+<p><picture><source srcset="/blogs-images/postgresql-ha-architecture-diagram.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/postgresql-ha-architecture-diagram.jpg" alt="PostgreSQL high availability architecture diagram showing primary, replicas, Patroni, etcd, and pgBouncer"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
 <h2 id="postgresql-streaming-replication-setup-the-foundation">PostgreSQL Streaming Replication Setup: The Foundation</h2>
 <p>Everything in a PostgreSQL HA cluster sits on top of streaming replication, so it&rsquo;s worth being precise about what it actually does. A replica connects to the primary&rsquo;s WAL (write-ahead log) stream and applies each record as it arrives, keeping a near-real-time copy of the database. The two modes you&rsquo;ll choose between:</p>
 <p><strong>Asynchronous replication</strong> (the default) — the primary commits a transaction and returns success to the client without waiting for any replica to confirm receipt. Fast, but a crash right after commit can lose the last few transactions that hadn&rsquo;t shipped yet.</p>
@@ -558,7 +556,7 @@ backend postgres_primary
     server node2 10.0.1.11:5432 check port 8008
     server node3 10.0.1.12:5432 check port 8008
 </code></pre><p>Patroni&rsquo;s <code>/master</code> endpoint returns 200 only from the current leader and a non-200 from replicas, so the load balancer naturally drains traffic away from a demoted node within a couple of health-check intervals — no application code changes, no manual DNS updates, no connection string edits at 3 AM.</p>
-<p><picture><source srcset="/blogs-images/pgbouncer-connection-pooling-flow.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/pgbouncer-connection-pooling-flow.jpg" alt="pgBouncer connection pooling flow between application servers and PostgreSQL primary and replicas"></picture></p>
+<p><picture><source srcset="/blogs-images/pgbouncer-connection-pooling-flow.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/pgbouncer-connection-pooling-flow.jpg" alt="pgBouncer connection pooling flow between application servers and PostgreSQL primary and replicas"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
 <h2 id="putting-it-together-a-real-postgresql-ha-architecture-in-2026">Putting It Together: A Real PostgreSQL HA Architecture in 2026</h2>
 <p>A typical production setup looks like this:</p>
 <ul>
@@ -580,6 +578,7 @@ backend postgres_primary
 <p><strong>Can I run Patroni without etcd?</strong> Patroni supports etcd, Consul, ZooKeeper, and even a Kubernetes-native DCS. You need <em>some</em> external consensus store; Patroni doesn&rsquo;t do leader election on its own without one.</p>
 <p><strong>What&rsquo;s a realistic failover time?</strong> With the TTL and loop settings shown above, expect 10-30 seconds from primary failure to a new leader being elected and serving traffic. Tuning <code>ttl</code> and <code>loop_wait</code> lower speeds this up but increases the risk of false-positive failovers during transient network hiccups — there&rsquo;s a real trade-off here, not a free lunch.</p>
 <p>High availability in Postgres has quietly become a solved problem — not because Postgres grew a built-in cluster manager, but because Patroni, etcd, and pgBouncer compose cleanly into something that behaves like one. The pieces are boring, well-understood, and battle-tested, which is exactly what you want from anything holding your database up while you&rsquo;re asleep.</p>
+<p><strong>Read next:</strong> <a href="/blog/postgresql-19-new-features-repack-upgrade/">PostgreSQL 19 for Developers: REPACK CONCURRENTLY and Upgrades</a> · <a href="/blog/postgresql-explain-analyze-how-to-read-query-plans/">How to Read PostgreSQL EXPLAIN ANALYZE: Query Plans Explained</a></p>
 <div class="post-share-strip">
     <span class="post-share-label">Share</span>
 
@@ -594,7 +593,7 @@ backend postgres_primary
     </button>
 
     
-    <a href="https://twitter.com/intent/tweet?text=PostgreSQL&#43;High&#43;Availability&#43;in&#43;2026%3A&#43;Patroni%2C&#43;pgBouncer%2C&#43;and&#43;Replication&#43;Strategies&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fpostgresql-high-availability-patroni-pgbouncer%2F"
+    <a href="https://twitter.com/intent/tweet?text=PostgreSQL&#43;High&#43;Availability%3A&#43;Patroni%2C&#43;PgBouncer%2C&#43;Replication&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fpostgresql-high-availability-patroni-pgbouncer%2F"
        target="_blank" rel="noopener" class="post-share-btn" title="Share on X / Twitter">
         <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
@@ -688,7 +687,7 @@ function postCopyLink(btn) {
                     Previous
                 </span>
                 <span class="post-nav-playlist">PostgreSQL</span>
-                <span class="post-nav-title">PostgreSQL Indexing Strategies in 2026: B-tree vs GIN vs BRIN vs Hash</span>
+                <span class="post-nav-title">PostgreSQL Indexing: B-tree vs GIN vs BRIN vs Hash</span>
             </a>
             
 
@@ -703,7 +702,7 @@ function postCopyLink(btn) {
                     </svg>
                 </span>
                 <span class="post-nav-playlist">PostgreSQL</span>
-                <span class="post-nav-title">PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas</span>
+                <span class="post-nav-title">PostgreSQL 19 for Developers: REPACK CONCURRENTLY and Upgrades</span>
             </a>
             
 
@@ -750,14 +749,33 @@ function postCopyLink(btn) {
         <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
         <div class="recent-widget-line"></div>
     </div>
-    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+    <a href="/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/cpp26-contracts-gcc-16.webp" alt="C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify</div>
+            <div class="recent-post-title">C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 27, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Examples" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Examples</div>
             <div class="recent-post-date">
                 
   
@@ -772,11 +790,11 @@ function postCopyLink(btn) {
     <a href="/blog/run-qwen4-35b-a3b-locally-ollama-llama-cpp/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp</div>
+            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup</div>
             <div class="recent-post-date">
                 
   
@@ -791,11 +809,11 @@ function postCopyLink(btn) {
     <a href="/blog/python-3-15-frozendict-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Built-In Immutable Dict" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install</div>
+            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Built-In Immutable Dict</div>
             <div class="recent-post-date">
                 
   
@@ -810,30 +828,11 @@ function postCopyLink(btn) {
     <a href="/blog/kotlin-2-5-0-new-features-android-upgrade/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects</div>
-            <div class="recent-post-date">
-                
-  
-    Dec 26, 26
-  
-
-
-            </div>
-        </div>
-
-    </a>
-    <a href="/blog/flutter-agp-9-built-in-kotlin-migration-fix/" class="recent-post-item">
-
-        
-        <img class="recent-post-thumb" src="/thumbs/flutter-agp-9-built-in-kotlin.webp" alt="Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide" loading="lazy" />
-        
-
-        <div class="recent-post-info">
-            <div class="recent-post-title">Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide</div>
+            <div class="recent-post-title">Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide</div>
             <div class="recent-post-date">
                 
   
@@ -933,7 +932,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/postgresql-explain-analyze-how-to-read-query-plans/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/postgresql-explain-analyze-2026.webp" alt="How to Read PostgreSQL EXPLAIN ANALYZE: A Practical Guide to Query Plans" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/postgresql-explain-analyze-2026.webp" alt="How to Read PostgreSQL EXPLAIN ANALYZE: Query Plans Explained" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -962,7 +961,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/postgresql-explain-analyze-how-to-read-query-plans/" class="card-content-link">
-            <h3 class="card-title">How to Read PostgreSQL EXPLAIN ANALYZE: A Practical Guide to Query Plans</h3>
+            <h3 class="card-title">How to Read PostgreSQL EXPLAIN ANALYZE: Query Plans Explained</h3>
 
             
             <div class="card-desc">Learn to read PostgreSQL EXPLAIN ANALYZE output: cost vs actual time, rows and loops, BUFFERS, scan and join nodes, and how to find slow parts of a query.</div>
@@ -997,7 +996,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/postgresql-19-new-features-repack-upgrade/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/postgresql-19-2026.webp" alt="PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/postgresql-19-2026.webp" alt="PostgreSQL 19 for Developers: REPACK CONCURRENTLY and Upgrades" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1026,7 +1025,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/postgresql-19-new-features-repack-upgrade/" class="card-content-link">
-            <h3 class="card-title">PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas</h3>
+            <h3 class="card-title">PostgreSQL 19 for Developers: REPACK CONCURRENTLY and Upgrades</h3>
 
             
             <div class="card-desc">PostgreSQL 19 is out. A hands-on look at REPACK CONCURRENTLY, faster foreign keys, sequence replication, pg_plan_advice and upgrade gotchas.</div>
@@ -1061,7 +1060,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/postgresql-indexing-btree-gin-brin-hash/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/postgresql-indexing.webp" alt="PostgreSQL Indexing Strategies in 2026: B-tree vs GIN vs BRIN vs Hash" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/postgresql-indexing.webp" alt="PostgreSQL Indexing: B-tree vs GIN vs BRIN vs Hash" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1090,7 +1089,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/postgresql-indexing-btree-gin-brin-hash/" class="card-content-link">
-            <h3 class="card-title">PostgreSQL Indexing Strategies in 2026: B-tree vs GIN vs BRIN vs Hash</h3>
+            <h3 class="card-title">PostgreSQL Indexing: B-tree vs GIN vs BRIN vs Hash</h3>
 
             
             <div class="card-desc">A practical guide to PostgreSQL index types in 2026 — when to reach for B-tree, GIN, GiST, BRIN, or Hash, with real query examples and EXPLAIN ANALYZE output.</div>
@@ -1125,7 +1124,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/postgresql-18-pgvector-ai/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/pg18-pgvector.webp" alt="PostgreSQL 18 and pgvector: Building AI-Native Applications on Postgres in 2026" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/pg18-pgvector.webp" alt="PostgreSQL 18 and pgvector: Build AI-Native Apps on Postgres" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1154,7 +1153,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/postgresql-18-pgvector-ai/" class="card-content-link">
-            <h3 class="card-title">PostgreSQL 18 and pgvector: Building AI-Native Applications on Postgres in 2026</h3>
+            <h3 class="card-title">PostgreSQL 18 and pgvector: Build AI-Native Apps on Postgres</h3>
 
             
             <div class="card-desc">How PostgreSQL 18&#39;s async I/O and pgvector&#39;s latest features turn Postgres into a real production vector database for RAG and AI apps in 2026.</div>
@@ -1221,7 +1220,7 @@ function postCopyLink(btn) {
             <h3 class="card-title">PostgreSQL CRUD App with Python &amp; Neon</h3>
 
             
-            <div class="card-desc">PostgreSQL CRUD App with Python &amp; Neon | Build a Clean Backend (No Local DB!)</div>
+            <div class="card-desc">Build a PostgreSQL CRUD app with Python and Neon: create, read, update and delete rows in a cloud database, with no local install needed.</div>
             
 
             <div class="card-footer">
@@ -1253,7 +1252,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/linux-kernel-7-postgresql-performance/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/linux_kernal.webp" alt="Linux Kernel 7.0 Didn&#39;t Halve PostgreSQL Throughput — Here&#39;s What Actually Happened" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/linux-7-postgresql-huge-pages.webp" alt="Did Linux 7.0 Halve PostgreSQL Throughput? What Really Happened" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1282,10 +1281,10 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/linux-kernel-7-postgresql-performance/" class="card-content-link">
-            <h3 class="card-title">Linux Kernel 7.0 Didn&#39;t Halve PostgreSQL Throughput — Here&#39;s What Actually Happened</h3>
+            <h3 class="card-title">Did Linux 7.0 Halve PostgreSQL Throughput? What Really Happened</h3>
 
             
-            <div class="card-desc">Linux Kernel 7.0 shipped a stable Rust implementation in April 2026, then a viral claim said it halved PostgreSQL throughput. Here&#39;s what the benchmarks actually show.</div>
+            <div class="card-desc">Linux 7.0 cut one PostgreSQL benchmark to 0.51x. The cause was lazy preemption plus missing huge pages. Here is who is affected and the fix.</div>
             
 
             <div class="card-footer">
@@ -1297,7 +1296,7 @@ function postCopyLink(btn) {
                             <circle cx="12" cy="12" r="9"/>
                             <polyline points="12 7 12 12 15 15"/>
                         </svg>
-                        13 min read
+                        6 min read
                     </span>
                 </span>
                 <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -1324,15 +1323,15 @@ function postCopyLink(btn) {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "inLanguage": "en-us",
-  "wordCount":  2133 ,
+  "wordCount":  2153 ,
   "keywords": "postgresql, postgres, database, high availability, replication",
   "articleSection": "PostgreSQL",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://anooptube.in/blog/postgresql-high-availability-patroni-pgbouncer/"
   },
-  "headline": "PostgreSQL High Availability in 2026: Patroni, pgBouncer, and Replication Strategies",
-  "description": "A practical guide to PostgreSQL high availability in 2026 — streaming replication, automated failover with Patroni, connection pooling with pgBouncer, and avoiding split-brain in production.",
+  "headline": "PostgreSQL High Availability: Patroni, PgBouncer, Replication",
+  "description": "A practical guide to PostgreSQL high availability: streaming replication, failover with Patroni, pooling with PgBouncer, and split-brain.",
   "datePublished": "2026-11-25T09:00:00\u002b05:30",
   "dateModified": "2026-11-25T09:00:00\u002b05:30",
   "author": {

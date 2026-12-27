@@ -6,16 +6,14 @@
     <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
 
     <link rel="icon" href="https://anooptube.in/favicon.svg">
-    <link rel="canonical" href="https://anooptube.in/blog/cpp26-reflection-contracts/" />
-
-    <title>What&#39;s Coming in C&#43;&#43;26: Reflection, Contracts, and the Biggest Standard Update in Years | #anooptube</title>
+    <link rel="canonical" href="https://anooptube.in/blog/cpp26-reflection-contracts/" /><title>C&#43;&#43;26 Features You Can Try Today on GCC 16</title>
 
     <script>
      
     try { if (localStorage.getItem('darkmode') !== 'light') document.documentElement.classList.add('dark'); }
     catch (e) { document.documentElement.classList.add('dark'); }
-    </script><meta name="description" content="C&#43;&#43;26 explained: static reflection, contracts (pre/post/contract_assert), #embed, pack indexing, and every major feature landing in the next C&#43;&#43; standard." />
-    <meta name="keywords" content="C&#43;&#43;26 features explained, C&#43;&#43;26 reflection tutorial, C&#43;&#43;26 contracts pre post, static reflection C&#43;&#43; std::meta, C&#43;&#43;26 release date, contract_assert C&#43;&#43;26, C&#43;&#43;26 vs C&#43;&#43;23 differences, pack indexing C&#43;&#43;26, C&#43;&#43;26 embed directive, erroneous behaviour uninitialized reads C&#43;&#43;26, std::execution senders receivers C&#43;&#43;26, hazard pointers RCU C&#43;&#43;26 standard library, what is new in C&#43;&#43;26, C&#43;&#43;26 metaprogramming without templates, is pattern matching in C&#43;&#43;26" />
+    </script><meta name="description" content="Try C&#43;&#43;26 reflection, contracts, #embed and pack indexing on GCC 16, with working code and real output, plus which features Clang supports." />
+    <meta name="keywords" content="C&#43;&#43;26 features, C&#43;&#43;26 GCC 16, C&#43;&#43;26 reflection example, C&#43;&#43;26 contracts example, contract_assert, C&#43;&#43;26 pack indexing, C&#43;&#43;26 #embed, C&#43;&#43;26 placeholder variable, C&#43;&#43;26 compiler support, C&#43;&#43;26 clang support, is C&#43;&#43;26 released, C&#43;&#43;26 pattern matching, erroneous behavior uninitialized reads" />
     <meta name="author" content="ANOOP P" /><link rel="stylesheet" href="https://anooptube.in/css/styles.min.cbd5e7222b04ee6ec4b2adf221d658e42b8448faaeb693a28763b13501115360.css" integrity="sha256-y9XnIisE7m7Esq3yIdZY5CuESPqutpOih2OxNQERU2A=" />
     
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,12 +23,12 @@
     
     
 
-    <meta property="og:title" content="What&#39;s Coming in C&#43;&#43;26: Reflection, Contracts, and the Biggest Standard Update in Years" />
-<meta property="og:description" content="C&#43;&#43;26 explained: static reflection, contracts (pre/post/contract_assert), #embed, pack indexing, and every major feature landing in the next C&#43;&#43; standard." />
+    <meta property="og:title" content="C&#43;&#43;26 Features You Can Try Today on GCC 16" />
+<meta property="og:description" content="Try C&#43;&#43;26 reflection, contracts, #embed and pack indexing on GCC 16, with working code and real output, plus which features Clang supports." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://anooptube.in/blog/cpp26-reflection-contracts/" /><meta property="article:section" content="blog" />
 <meta property="article:published_time" content="2026-08-22T15:45:50+05:30" />
-<meta property="article:modified_time" content="2026-08-22T15:45:50+05:30" />
+<meta property="article:modified_time" content="2026-12-27T18:30:00+05:30" />
 
 
 
@@ -38,15 +36,15 @@
     
 
     
-    <meta property="og:image" content="https://anooptube.in/thumbs/cpp26.webp" />
+    <meta property="og:image" content="https://anooptube.in/thumbs/cpp26-features-gcc-16.webp" />
     <meta property="og:image:width" content="1536" />
     <meta property="og:image:height" content="1024" />
-    <meta property="og:image:alt" content="What&#39;s Coming in C&#43;&#43;26: Reflection, Contracts, and the Biggest Standard Update in Years" />
+    <meta property="og:image:alt" content="C&#43;&#43;26 Features You Can Try Today on GCC 16" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="What&#39;s Coming in C&#43;&#43;26: Reflection, Contracts, and the Biggest Standard Update in Years" />
-    <meta name="twitter:description" content="C&#43;&#43;26 explained: static reflection, contracts (pre/post/contract_assert), #embed, pack indexing, and every major feature landing in the next C&#43;&#43; standard." />
-    <meta name="twitter:image" content="https://anooptube.in/thumbs/cpp26.webp" />
-    <link rel="preload" as="image" href="/thumbs/cpp26.webp" fetchpriority="high" />
+    <meta name="twitter:title" content="C&#43;&#43;26 Features You Can Try Today on GCC 16" />
+    <meta name="twitter:description" content="Try C&#43;&#43;26 reflection, contracts, #embed and pack indexing on GCC 16, with working code and real output, plus which features Clang supports." />
+    <meta name="twitter:image" content="https://anooptube.in/thumbs/cpp26-features-gcc-16.webp" />
+    <link rel="preload" as="image" href="/thumbs/cpp26-features-gcc-16.webp" fetchpriority="high" />
 
     
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -200,7 +198,7 @@
     <a href="/playlists/modern-cpp-and-systems-programming/">Modern CPP and Systems Programming</a>
     
     <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
-    <span class="post-breadcrumbs-current" title="What&#39;s Coming in C&#43;&#43;26: Reflection, Contracts, and the Biggest Standard Update in Years">What&#39;s Coming in C&#43;&#43;26: Reflection, Contracts, and the Biggest Standard Update in Years</span>
+    <span class="post-breadcrumbs-current" title="C&#43;&#43;26 Features You Can Try Today on GCC 16">C&#43;&#43;26 Features You Can Try Today on GCC 16</span>
 </nav>
 
 <script type="application/ld+json">
@@ -229,15 +227,15 @@
     {
       "@type": "ListItem",
       "position": 4,
-      "name": "What's Coming in C++26: Reflection, Contracts, and the Biggest Standard Update in Years",
+      "name": "C++26 Features You Can Try Today on GCC 16",
       "item": "https://anooptube.in/blog/cpp26-reflection-contracts/"
     }
     
   ]
 }
 </script>
-<h1 class="post-title">What&#39;s Coming in C&#43;&#43;26: Reflection, Contracts, and the Biggest Standard Update in Years</h1>
-                <p class="post-lead">C&#43;&#43;26 explained: static reflection, contracts (pre/post/contract_assert), #embed, pack indexing, and every major feature landing in the next C&#43;&#43; standard.</p>
+<h1 class="post-title">C&#43;&#43;26 Features You Can Try Today on GCC 16</h1>
+                <p class="post-lead">Try C&#43;&#43;26 reflection, contracts, #embed and pack indexing on GCC 16, with working code and real output, plus which features Clang supports.</p>
                 
                 <div class="post-meta-strip">
                     
@@ -263,7 +261,7 @@
                             <circle cx="12" cy="12" r="9"/>
                             <polyline points="12 7 12 12 15 15"/>
                         </svg>
-                        10 min read
+                        5 min read
                     </span>
                     
                     <span class="flex items-center gap-1">
@@ -275,7 +273,7 @@
                             <line x1="12" y1="6" x2="12" y2="19"/>
                             <line x1="21" y1="6" x2="21" y2="19"/>
                         </svg>
-                        2018 words
+                        900 words
                     </span>
                     
                     <span class="flex items-center gap-1" id="post-view-count" style="display:none!important">
@@ -300,12 +298,31 @@
                     });
                     </script>
                     
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z"/>
+                            <path d="M16 3v4"/>
+                            <path d="M8 3v4"/>
+                            <path d="M4 11h16"/>
+                            <path d="M11 15h1"/>
+                            <path d="M12 15v3"/>
+                        </svg>
+                        Updated 
+  
+    December 27, 2026
+  
+
+
+                    </span>
+                    
                       
                 </div>
                 
                 
                 <figure class="post-hero">
-                    <img src="/thumbs/cpp26.webp" alt="What&#39;s Coming in C&#43;&#43;26: Reflection, Contracts, and the Biggest Standard Update in Years" fetchpriority="high" decoding="async" width="1536" height="1024" />
+                    <img src="/thumbs/cpp26-features-gcc-16.webp" alt="C&#43;&#43;26 Features You Can Try Today on GCC 16" fetchpriority="high" decoding="async" width="1536" height="1024" />
                 </figure>
                 
                 <div id="ad-post-top" class="ad-container"></div>
@@ -353,6 +370,8 @@
     
       
     
+      
+    
 
     <div class="series-nav" role="navigation" aria-label="Series navigation">
       
@@ -365,7 +384,7 @@
             </svg>
             <span class="series-nav-title">Modern CPP and Systems Programming</span>
           </span>
-          <span class="series-nav-badge">2 / 8</span>
+          <span class="series-nav-badge">2 / 9</span>
         </summary>
 
         <ol class="series-nav-list">
@@ -375,7 +394,7 @@
               
               <a href="https://anooptube.in/blog/cpp-vs-rust-vs-go-2026/" class="series-nav-link">
                 <span class="series-nav-num">1</span>
-                <span class="series-nav-name">C&#43;&#43; vs Rust vs Go in 2026: Which One Should You Actually Learn?</span>
+                <span class="series-nav-name">C&#43;&#43; vs Rust vs Go: Which One Should You Actually Learn?</span>
               </a>
               
             </li>
@@ -385,7 +404,7 @@
               
               <span class="series-nav-link series-nav-link--active" aria-current="page">
                 <span class="series-nav-num">2</span>
-                <span class="series-nav-name">What&#39;s Coming in C&#43;&#43;26: Reflection, Contracts, and the Biggest Standard Update in Years</span>
+                <span class="series-nav-name">C&#43;&#43;26 Features You Can Try Today on GCC 16</span>
                 <span class="series-nav-here">← here</span>
               </span>
               
@@ -396,7 +415,7 @@
               
               <a href="https://anooptube.in/blog/modern-cpp-smart-pointers-memory-management/" class="series-nav-link">
                 <span class="series-nav-num">3</span>
-                <span class="series-nav-name">Modern C&#43;&#43; Memory Management in 2026: unique_ptr, shared_ptr, and When You Still Need Raw Pointers</span>
+                <span class="series-nav-name">C&#43;&#43; Smart Pointers: unique_ptr, shared_ptr and Raw Pointers</span>
               </a>
               
             </li>
@@ -406,7 +425,7 @@
               
               <a href="https://anooptube.in/blog/zig-1-0-c-alternative/" class="series-nav-link">
                 <span class="series-nav-num">4</span>
-                <span class="series-nav-name">Zig 1.0 in 2026: The C Alternative Systems Programmers Are Embracing</span>
+                <span class="series-nav-name">Is Zig Ready for Production? Zig vs C and C&#43;&#43; Before 1.0</span>
               </a>
               
             </li>
@@ -416,7 +435,7 @@
               
               <a href="https://anooptube.in/blog/cpp26-reflection-gcc-16-tutorial/" class="series-nav-link">
                 <span class="series-nav-num">5</span>
-                <span class="series-nav-name">C&#43;&#43;26 Reflection Hands-On with GCC 16: Enum to String, Struct Iteration and More</span>
+                <span class="series-nav-name">C&#43;&#43;26 Reflection with GCC 16: Enum to String, Struct Iteration</span>
               </a>
               
             </li>
@@ -426,7 +445,7 @@
               
               <a href="https://anooptube.in/blog/cpp23-std-expected-error-handling-tutorial/" class="series-nav-link">
                 <span class="series-nav-num">6</span>
-                <span class="series-nav-name">std::expected in C&#43;&#43;23: Error Handling Without Exceptions (With Examples)</span>
+                <span class="series-nav-name">std::expected in C&#43;&#43;23: Error Handling Without Exceptions</span>
               </a>
               
             </li>
@@ -436,7 +455,7 @@
               
               <a href="https://anooptube.in/blog/rattle-programming-language-anthropic/" class="series-nav-link">
                 <span class="series-nav-num">7</span>
-                <span class="series-nav-name">Rattle Programming Language: Anthropic&#39;s Rust-Like Language That Proves Code Down to x86</span>
+                <span class="series-nav-name">Rattle: Anthropic&#39;s Rust-Like Language That Proves Code to x86</span>
               </a>
               
             </li>
@@ -446,7 +465,17 @@
               
               <a href="https://anooptube.in/blog/rattle-verified-parser-bugs-formal-verification-limits/" class="series-nav-link">
                 <span class="series-nav-num">8</span>
-                <span class="series-nav-name">Three Bugs in Rattle&#39;s Verified Parser: What Formal Verification Can&#39;t Prove</span>
+                <span class="series-nav-name">Three Bugs in Rattle&#39;s Verified Parser: What Proofs Can&#39;t Catch</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/" class="series-nav-link">
+                <span class="series-nav-num">9</span>
+                <span class="series-nav-name">C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened</span>
               </a>
               
             </li>
@@ -489,122 +518,175 @@
                     <summary>On this page</summary>
                     <nav >
   <ul>
-    <li><a href="#why-c26-is-the-biggest-standard-update-in-years">Why C++26 Is the Biggest Standard Update in Years</a></li>
-    <li><a href="#c26-reflection-what-static-reflection-actually-lets-you-do">C++26 Reflection: What Static Reflection Actually Lets You Do</a></li>
-    <li><a href="#c26-contracts-pre-post-and-contract_assert-explained">C++26 Contracts: pre, post, and contract_assert Explained</a></li>
-    <li><a href="#other-major-c26-features-you-should-know-about">Other Major C++26 Features You Should Know About</a></li>
-    <li><a href="#what-got-left-out-of-c26">What Got Left Out of C++26</a></li>
-    <li><a href="#how-this-changes-day-to-day-c-development">How This Changes Day-to-Day C++ Development</a></li>
-    <li><a href="#common-misconceptions-about-c26">Common Misconceptions About C++26</a></li>
-    <li><a href="#faq">FAQ</a></li>
-    <li><a href="#closing-thought">Closing thought</a></li>
+    <li><a href="#is-c26-released">Is C++26 Released?</a></li>
+    <li><a href="#which-compilers-support-c26">Which Compilers Support C++26?</a></li>
+    <li><a href="#reflection-print-any-struct">Reflection: Print Any Struct</a></li>
+    <li><a href="#contracts-check-a-functions-promises">Contracts: Check a Function&rsquo;s Promises</a>
+      <ul>
+        <li><a href="#watch-out-observe-doesnt-protect-you">Watch out: &ldquo;observe&rdquo; doesn&rsquo;t protect you</a></li>
+      </ul>
+    </li>
+    <li><a href="#three-small-features-in-one-program">Three Small Features in One Program</a></li>
+    <li><a href="#uninitialized-variables-become-less-dangerous">Uninitialized Variables Become Less Dangerous</a></li>
+    <li><a href="#what-isnt-in-c26">What Isn&rsquo;t in C++26?</a></li>
+    <li><a href="#should-you-use-c26-in-production">Should You Use C++26 in Production?</a></li>
   </ul>
 </nav>
                 </details>
                 
-                <p>Every C++ standard since C++11 has been &ldquo;the incremental one&rdquo; — C++17 tidied things up, C++20 gave us concepts and coroutines, C++23 was mostly cleanup. C++26 is different. Two features landing in it — static reflection and contracts — have been on the wishlist since before C++11 shipped, and they&rsquo;re finally real. I went through the accepted papers and current compiler support to figure out what actually changes for people writing C++ day to day, not just what sounds impressive on a slide.</p>
-<h2 id="why-c26-is-the-biggest-standard-update-in-years">Why C++26 Is the Biggest Standard Update in Years</h2>
-<p>Reflection alone has been discussed at committee meetings for over a decade. Every previous attempt stalled — too complex, too much compile-time overhead, not enough consensus on syntax. P2996 (the reflection proposal) finally got voted into the C++26 working draft, and it&rsquo;s not a watered-down subset. It gives you a real <code>^</code> reflection operator, splicing with <code>[:...:]</code>, and a <code>std::meta</code> namespace to introspect and generate code at compile time, no external tools required.</p>
-<p>Contracts had an even rockier history — an earlier version was voted into C++20 and then pulled back out before release because the design had holes. This time (P2900) it went through several more rounds of scrutiny before landing in C++26 with <code>pre</code>, <code>post</code>, and <code>contract_assert</code>.</p>
-<p>Add in a long tail of smaller but genuinely useful changes — <code>#embed</code>, pack indexing, placeholder variables, hazard pointers, <code>std::linalg</code> — and C++26 is shaping up to be the standard that finally changes how a lot of C++ code gets written, not just what libraries are available.</p>
-<p><img src="https://anooptube.in/blogs-images/cpp26-reflection-contracts-overview.webp" alt="C&#43;&#43;26 reflection and contracts feature overview with standard timeline"></p>
-<h2 id="c26-reflection-what-static-reflection-actually-lets-you-do">C++26 Reflection: What Static Reflection Actually Lets You Do</h2>
-<p>Static reflection means your code can inspect <em>itself</em> at compile time — enumerate a struct&rsquo;s members, read their names and types, and generate new code based on that — without macros, without external code-generation tools, without <code>__PRETTY_FUNCTION__</code> string-parsing hacks that half the &ldquo;reflection&rdquo; libraries in C++23 rely on.</p>
-<p>Here&rsquo;s the shape of it:</p>
+                <p><strong>Short answer:</strong> GCC 16 already supports the two biggest C++26 features, reflection and contracts, behind compiler flags. Smaller features such as <code>#embed</code>, pack indexing and the <code>_</code> placeholder work with just <code>-std=c++26</code>. The standard itself isn&rsquo;t published yet.</p>
+<p>The main examples below were compiled with <strong>GCC 16.2</strong> on <a href="https://godbolt.org" target="_blank" rel="noopener">Compiler Explorer</a>, and the output is copied from there.</p>
+<blockquote>
+<p><strong>Correction, December 27, 2026:</strong> An earlier version used the wrong reflection operator (<code>^</code> instead of <code>^^</code>), listed the wrong contract modes and said C++26 was close to publication. I&rsquo;ve rewritten it with tested code.</p>
+</blockquote>
+<h2 id="is-c26-released">Is C++26 Released?</h2>
+<p>Not yet. The first international ballot didn&rsquo;t approve the draft, mostly because of contracts. In November 2026 the committee discussed the objections, added one extension to contracts and kept the feature. The updated draft now goes to a second ballot, according to <a href="https://herbsutter.com/2026/11/21/c26-is-done-again-trip-report-november-2026-iso-c-standards-meeting-buzios-brazil/" target="_blank" rel="noopener">Herb Sutter&rsquo;s trip report</a>.</p>
+<p>For the full story, see <a href="/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/">what happened in the C++26 contracts ballot</a>.</p>
+<h2 id="which-compilers-support-c26">Which Compilers Support C++26?</h2>
+<p>These are the first versions with each feature, from the <a href="https://gcc.gnu.org/projects/cxx-status.html" target="_blank" rel="noopener">GCC</a> and <a href="https://clang.llvm.org/cxx_status.html" target="_blank" rel="noopener">Clang</a> status pages in December 2026:</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>GCC</th>
+<th>Clang</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reflection</td>
+<td>16, with <code>-freflection</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Contracts</td>
+<td>16, with <code>-fcontracts</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>#embed</code></td>
+<td>15</td>
+<td>24 (not released yet)</td>
+</tr>
+<tr>
+<td>Pack indexing</td>
+<td>15</td>
+<td>19</td>
+</tr>
+<tr>
+<td><code>_</code> placeholder</td>
+<td>14</td>
+<td>18</td>
+</tr>
+<tr>
+<td>Safer uninitialized reads</td>
+<td>16</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p><picture><source srcset="/blogs-images/cpp26-reflection-contracts-overview.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/cpp26-reflection-contracts-overview.jpg" alt="Overview of C&#43;&#43;26 reflection, contracts and smaller features"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
+<h2 id="reflection-print-any-struct">Reflection: Print Any Struct</h2>
+<p>Reflection lets your code look at its own types while it compiles. This function prints the fields of any simple struct, without a macro:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp"><span style="color:#ff79c6">#include</span> <span style="color:#ff79c6">&lt;meta&gt;</span><span style="color:#ff79c6">
-</span><span style="color:#ff79c6">#include</span> <span style="color:#ff79c6">&lt;iostream&gt;</span><span style="color:#ff79c6">
+</span><span style="color:#ff79c6">#include</span> <span style="color:#ff79c6">&lt;print&gt;</span><span style="color:#ff79c6">
 </span><span style="color:#ff79c6"></span>
 <span style="color:#ff79c6">template</span> <span style="color:#ff79c6">&lt;</span><span style="color:#ff79c6">typename</span> T<span style="color:#ff79c6">&gt;</span>
 <span style="color:#8be9fd">void</span> print_fields(<span style="color:#ff79c6">const</span> T<span style="color:#ff79c6">&amp;</span> obj) {
-    <span style="color:#6272a4">// ^T reflects the type T into a compile-time value
-</span><span style="color:#6272a4"></span>    [<span style="color:#ff79c6">:</span>expand(<span style="color:#ff79c6">^</span>T)<span style="color:#ff79c6">:</span>] <span style="color:#ff79c6">&gt;&gt;</span> [<span style="color:#ff79c6">&amp;</span>]<span style="color:#ff79c6">&lt;</span><span style="color:#ff79c6">auto</span> member<span style="color:#ff79c6">&gt;</span>() {
-        std<span style="color:#ff79c6">::</span>cout <span style="color:#ff79c6">&lt;&lt;</span> [<span style="color:#ff79c6">:</span><span style="color:#8be9fd;font-style:italic">member</span>:].string() <span style="color:#ff79c6">&lt;&lt;</span> <span style="color:#f1fa8c">&#34; = &#34;</span>
-                   <span style="color:#ff79c6">&lt;&lt;</span> obj.[<span style="color:#ff79c6">:</span><span style="color:#8be9fd;font-style:italic">member</span>:] <span style="color:#ff79c6">&lt;&lt;</span> <span style="color:#f1fa8c">&#34;</span><span style="color:#f1fa8c">\n</span><span style="color:#f1fa8c">&#34;</span>;
-    };
+    <span style="color:#ff79c6">constexpr</span> <span style="color:#ff79c6">auto</span> ctx <span style="color:#ff79c6">=</span> std<span style="color:#ff79c6">::</span>meta<span style="color:#ff79c6">::</span>access_context<span style="color:#ff79c6">::</span>unchecked();
+    <span style="color:#ff79c6">template</span> <span style="color:#50fa7b">for</span> (<span style="color:#ff79c6">constexpr</span> <span style="color:#ff79c6">auto</span> <span style="color:#8be9fd;font-style:italic">mem</span> :
+                  std<span style="color:#ff79c6">::</span>define_static_array(
+                      std<span style="color:#ff79c6">::</span>meta<span style="color:#ff79c6">::</span>nonstatic_data_members_of(<span style="color:#ff79c6">^^</span>T, ctx))) {
+        std<span style="color:#ff79c6">::</span>println(<span style="color:#f1fa8c">&#34;{} = {}&#34;</span>, std<span style="color:#ff79c6">::</span>meta<span style="color:#ff79c6">::</span>identifier_of(mem), obj.[<span style="color:#ff79c6">:</span><span style="color:#8be9fd;font-style:italic">mem</span>:]);
+    }
 }
 
 <span style="color:#ff79c6">struct</span> <span style="color:#50fa7b">Point</span> { <span style="color:#8be9fd">int</span> x; <span style="color:#8be9fd">int</span> y; };
 
 <span style="color:#8be9fd">int</span> <span style="color:#50fa7b">main</span>() {
-    print_fields(Point{<span style="color:#bd93f9">3</span>, <span style="color:#bd93f9">4</span>}); <span style="color:#6272a4">// prints &#34;x = 3&#34; and &#34;y = 4&#34;
-</span><span style="color:#6272a4"></span>}
-</code></pre></div><p>The <code>^</code> operator turns a type, a member, or a namespace into a <em>reflection value</em> you can pass around, inspect, and query at compile time — <code>.string()</code> gets you the name, <code>.type_of()</code> gets you the type, and so on through the <code>std::meta</code> API. The <code>[:...:]</code> splice operator turns a reflection value back into actual code — a type, an expression, a member access.</p>
-<p>Why this matters in practice:</p>
+    print_fields(Point{<span style="color:#bd93f9">3</span>, <span style="color:#bd93f9">4</span>});
+}
+</code></pre></div><p>Compile with <code>-std=c++26 -freflection</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text">x = 3
+y = 4
+</code></pre></div><p>Three new pieces of syntax do the work:</p>
 <ul>
-<li><strong>Serialization libraries stop needing macros.</strong> JSON/binary serialization for structs currently requires <code>BOOST_FUSION_ADAPT_STRUCT</code>-style boilerplate or a separate code-gen step. With reflection, a serializer can walk any struct&rsquo;s members directly.</li>
-<li><strong>ORMs and reflection-based frameworks</strong> (think dependency injection, RPC stub generation) no longer need a build-time preprocessor pass.</li>
-<li><strong>Compile-time introspection for debugging and logging</strong> — printing struct contents, enum-to-string, and back, without hand-writing a <code>switch</code> for every enum.</li>
+<li><code>^^T</code> turns the type into a value that you can inspect.</li>
+<li><code>template for</code> repeats its body for each member at compile time.</li>
+<li><code>obj.[:mem:]</code> turns the reflected member back into normal code.</li>
 </ul>
-<p>The catch: reflection metaprogramming has a real learning curve, closer to template metaprogramming than to runtime reflection in languages like Java or C#. It&rsquo;s compile-time only — there&rsquo;s no <code>typeid</code>-style runtime reflection here, and that&rsquo;s intentional, since C++ still refuses to pay runtime cost for features you don&rsquo;t use.</p>
-<p><img src="https://anooptube.in/blogs-images/cpp26-reflection-code-generation-diagram.webp" alt="C&#43;&#43;26 reflection code generation diagram showing compile time struct introspection"></p>
-<h2 id="c26-contracts-pre-post-and-contract_assert-explained">C++26 Contracts: pre, post, and contract_assert Explained</h2>
-<p>Contracts let you attach preconditions and postconditions directly to function declarations, checked (optionally) at runtime, instead of scattering <code>assert()</code> calls through function bodies or relying on comments nobody reads.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp"><span style="color:#8be9fd">int</span> <span style="color:#50fa7b">divide</span>(<span style="color:#8be9fd">int</span> a, <span style="color:#8be9fd">int</span> b)
-    pre(b <span style="color:#ff79c6">!=</span> <span style="color:#bd93f9">0</span>)                 <span style="color:#6272a4">// precondition: checked before the body runs
-</span><span style="color:#6272a4"></span>    post(<span style="color:#8be9fd;font-style:italic">r</span>: r <span style="color:#ff79c6">==</span> a <span style="color:#ff79c6">/</span> b) {       <span style="color:#6272a4">// postcondition: r is the return value
-</span><span style="color:#6272a4"></span>    <span style="color:#ff79c6">return</span> a <span style="color:#ff79c6">/</span> b;
+<p>Add a field to <code>Point</code> and it gets printed too. This is why reflection is useful for JSON, logging and database code. Unlike reflection in Java, it all happens at compile time.</p>
+<p><picture><source srcset="/blogs-images/cpp26-reflection-code-generation-diagram.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/cpp26-reflection-code-generation-diagram.jpg" alt="How C&#43;&#43;26 reflection turns struct members into generated code"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
+<p>For enum-to-string and more, see the <a href="/blog/cpp26-reflection-gcc-16-tutorial/">C++26 reflection tutorial</a>.</p>
+<h2 id="contracts-check-a-functions-promises">Contracts: Check a Function&rsquo;s Promises</h2>
+<p>A contract says what must be true before and after a call:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp"><span style="color:#ff79c6">#include</span> <span style="color:#ff79c6">&lt;iostream&gt;</span><span style="color:#ff79c6">
+</span><span style="color:#ff79c6"></span>
+<span style="color:#8be9fd">int</span> <span style="color:#50fa7b">divide</span>(<span style="color:#ff79c6">const</span> <span style="color:#8be9fd">int</span> a, <span style="color:#ff79c6">const</span> <span style="color:#8be9fd">int</span> b)
+    pre(b <span style="color:#ff79c6">!=</span> <span style="color:#bd93f9">0</span>)
+    post(<span style="color:#8be9fd;font-style:italic">r</span> : r <span style="color:#ff79c6">*</span> b <span style="color:#ff79c6">+</span> a <span style="color:#ff79c6">%</span> b <span style="color:#ff79c6">==</span> a)
+{
+    <span style="color:#ff79c6">return</span> a <span style="color:#ff79c6">/</span> b;
 }
 
-<span style="color:#8be9fd">void</span> <span style="color:#50fa7b">resize</span>(std<span style="color:#ff79c6">::</span>vector<span style="color:#ff79c6">&lt;</span><span style="color:#8be9fd">int</span><span style="color:#ff79c6">&gt;&amp;</span> v, std<span style="color:#ff79c6">::</span>size_t n) {
-    contract_assert(n <span style="color:#ff79c6">&lt;=</span> v.max_size()); <span style="color:#6272a4">// inline contract check, like assert() but standard
-</span><span style="color:#6272a4"></span>    v.resize(n);
+<span style="color:#8be9fd">int</span> <span style="color:#50fa7b">main</span>() {
+    std<span style="color:#ff79c6">::</span>cout <span style="color:#ff79c6">&lt;&lt;</span> divide(<span style="color:#bd93f9">7</span>, <span style="color:#bd93f9">2</span>) <span style="color:#ff79c6">&lt;&lt;</span> std<span style="color:#ff79c6">::</span>endl;
+    std<span style="color:#ff79c6">::</span>cout <span style="color:#ff79c6">&lt;&lt;</span> divide(<span style="color:#bd93f9">1</span>, <span style="color:#bd93f9">0</span>) <span style="color:#ff79c6">&lt;&lt;</span> std<span style="color:#ff79c6">::</span>endl;
 }
-</code></pre></div><p>Three pieces make up the feature:</p>
-<ul>
-<li><strong><code>pre(...)</code></strong> — a precondition attached to the function signature, evaluated before the body runs.</li>
-<li><strong><code>post(name: ...)</code></strong> — a postcondition, with optional binding to the return value&rsquo;s name, evaluated after the body runs but before control returns to the caller.</li>
-<li><strong><code>contract_assert(...)</code></strong> — an inline assertion anywhere inside a function body, semantically similar to <code>assert()</code> but part of the language and subject to the same contract-checking build modes.</li>
-</ul>
-<p>The build-mode model is what makes this actually useful in production instead of just being a fancier <code>assert()</code>: contracts can be compiled in three modes — <strong>off</strong> (zero overhead, contracts are pure documentation), <strong>enforce</strong> (violations call a contract-violation handler, typically abort or log-and-continue), and <strong>observe</strong> (log the violation but keep running). That means you can ship a <code>pre</code>/<code>post</code>-annotated public API, run the checked build in CI and staging, and flip to the zero-overhead build for the release binary — without touching a single line of the contract itself.</p>
-<p>This is a genuinely different model from <code>assert()</code>, which is all-or-nothing based on <code>NDEBUG</code>. Contracts are part of the function&rsquo;s public interface — they show up in the declaration, they document intent for every caller, and tooling (including static analyzers) can reason about them without executing anything.</p>
-<p><img src="https://anooptube.in/blogs-images/cpp26-contracts-precondition-postcondition-diagram.webp" alt="C&#43;&#43;26 contracts precondition and postcondition function signature diagram"></p>
-<h2 id="other-major-c26-features-you-should-know-about">Other Major C++26 Features You Should Know About</h2>
-<p>Reflection and contracts get the headlines, but several smaller changes will show up in ordinary code far sooner because they need less new mental model.</p>
-<p><strong><code>#embed</code> — binary data at compile time.</strong> Embed a file&rsquo;s raw bytes directly into your binary without an external tool converting it to a byte array first:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp"><span style="color:#ff79c6">constexpr</span> <span style="color:#8be9fd">unsigned</span> <span style="color:#8be9fd">char</span> logo[] <span style="color:#ff79c6">=</span> {
-    <span style="color:#ff79c6">#embed &#34;logo.png&#34;
-</span><span style="color:#ff79c6"></span>};
-</code></pre></div><p>No more <code>xxd -i</code> scripts in the build pipeline for shaders, icons, firmware blobs, or embedded fonts.</p>
-<p><strong>Pack indexing.</strong> You can finally index into a parameter pack directly instead of recursing through template specializations to peel off the Nth element:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp"><span style="color:#ff79c6">template</span> <span style="color:#ff79c6">&lt;</span><span style="color:#ff79c6">typename</span>... Ts<span style="color:#ff79c6">&gt;</span>
+</code></pre></div><p>Compile with <code>-std=c++26 -fcontracts</code>. The first call works and the second breaks the promise:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text">3
+contract violation in function int divide(int, int) at /app/example.cpp:4: b != 0
+[assertion_kind: pre, semantic: enforce, mode: predicate_false, terminating: yes]
+terminate called without an active exception
+Program terminated with signal SIGABRT (6)
+</code></pre></div><p>The parameters are <code>const</code> because the postcondition uses them. Inside a function body, use <code>contract_assert(condition);</code> instead.</p>
+<p><picture><source srcset="/blogs-images/cpp26-contracts-precondition-postcondition-diagram.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/cpp26-contracts-precondition-postcondition-diagram.jpg" alt="C&#43;&#43;26 pre and post contracts on a function signature"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
+<h3 id="watch-out-observe-doesnt-protect-you">Watch out: &ldquo;observe&rdquo; doesn&rsquo;t protect you</h3>
+<p>A contract check can run in <a href="https://en.cppreference.com/w/cpp/language/contracts" target="_blank" rel="noopener">four modes</a>: ignore, observe, enforce and quick-enforce. The program above, compiled with <code>-fcontract-evaluation-semantic=observe</code>, prints this:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text">3
+contract violation in function int divide(int, int) at /app/example.cpp:4: b != 0
+[assertion_kind: pre, semantic: observe, mode: predicate_false, terminating: no]
+Program terminated with signal SIGFPE (8)
+</code></pre></div><p>It reported the problem, <strong>continued</strong>, and crashed on the division by zero. Contracts find bugs in your program. They don&rsquo;t replace checking user input with an <code>if</code>.</p>
+<h2 id="three-small-features-in-one-program">Three Small Features in One Program</h2>
+<p>This needs only <code>-std=c++26</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp"><span style="color:#ff79c6">#include</span> <span style="color:#ff79c6">&lt;iostream&gt;</span><span style="color:#ff79c6">
+</span><span style="color:#ff79c6">#include</span> <span style="color:#ff79c6">&lt;tuple&gt;</span><span style="color:#ff79c6">
+</span><span style="color:#ff79c6">#include</span> <span style="color:#ff79c6">&lt;utility&gt;</span><span style="color:#ff79c6">
+</span><span style="color:#ff79c6"></span>
+<span style="color:#6272a4">// Pack indexing: get the Nth argument directly
+</span><span style="color:#6272a4"></span><span style="color:#ff79c6">template</span> <span style="color:#ff79c6">&lt;</span><span style="color:#ff79c6">typename</span>... Ts<span style="color:#ff79c6">&gt;</span>
 <span style="color:#ff79c6">auto</span> first_two(Ts... args) {
-    <span style="color:#ff79c6">return</span> std<span style="color:#ff79c6">::</span>pair{args...[<span style="color:#bd93f9">0</span>], args...[<span style="color:#bd93f9">1</span>]}; <span style="color:#6272a4">// pack[N] syntax
-</span><span style="color:#6272a4"></span>}
-</code></pre></div><p><strong>Placeholder variables (<code>_</code>).</strong> Multiple unused bindings in the same scope no longer need fake unique names:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp"><span style="color:#ff79c6">auto</span> [_, _, count] <span style="color:#ff79c6">=</span> parse_result(); <span style="color:#6272a4">// only `count` matters here
-</span></code></pre></div><p><strong>Erroneous behaviour for uninitialized reads.</strong> Reading an uninitialized <code>int</code> used to be undefined behaviour — a genuine source of security bugs and inconsistent-across-compilers results. C++26 makes it <em>erroneous</em> behaviour instead: implementations are required to give it a well-defined (if useless) value like zero, and are encouraged to diagnose it, instead of letting the optimizer assume it can&rsquo;t happen and delete your bounds check.</p>
-<p><strong><code>std::execution</code> (senders/receivers).</strong> A standard, composable model for asynchronous and parallel work — think of it as the standard library finally getting a real answer to &ldquo;how do I structure async pipelines&rdquo; instead of every framework inventing its own executor model.</p>
-<p><strong>Hazard pointers and RCU in the standard library.</strong> Lock-free concurrent data structure primitives (<code>std::hazard_pointer</code>, <code>std::rcu_domain</code>) move from &ldquo;roll your own or pull in Folly&rdquo; to &ldquo;standard header.&rdquo; This matters directly for anyone building high-throughput concurrent systems who currently depends on third-party libraries for memory reclamation.</p>
-<p><strong><code>std::linalg</code>.</strong> A standard BLAS-based linear algebra library — matrix and vector operations with a standard API, useful for anyone currently hand-rolling this or depending on a vendor BLAS binding just for basic operations.</p>
-<h2 id="what-got-left-out-of-c26">What Got Left Out of C++26</h2>
-<p>Worth being precise here, because it&rsquo;s easy to find outdated blog posts claiming features that didn&rsquo;t actually make the cut. <strong>Pattern matching</strong> (the <code>inspect</code> expression, P2688) — a <code>switch</code>-on-steroids that can destructure and match on types and structure — did <em>not</em> make it into C++26. It&rsquo;s a strong candidate for C++29, but treat any code sample using <code>inspect</code> as speculative, not standard, until it actually lands.</p>
-<p><strong>Reflection-based metaclasses</strong> (compile-time class generation from a description, the more ambitious end of the original reflection vision) are also out of scope for C++26. What ships is the reflection <em>primitives</em> — <code>^</code>, splicing, <code>std::meta</code> queries — not a full declarative metaclass system built on top of them. Expect libraries to build metaclass-like patterns on top of the primitives over the next few years, rather than the language shipping one directly.</p>
-<h2 id="how-this-changes-day-to-day-c-development">How This Changes Day-to-Day C++ Development</h2>
-<p>For most working C++ developers, the honest near-term impact is smaller than the feature list suggests, and that&rsquo;s fine — it&rsquo;s normal for major standards to take years to show up in daily work:</p>
+    <span style="color:#ff79c6">return</span> std<span style="color:#ff79c6">::</span>pair{args...[<span style="color:#bd93f9">0</span>], args...[<span style="color:#bd93f9">1</span>]};
+}
+
+std<span style="color:#ff79c6">::</span>tuple<span style="color:#ff79c6">&lt;</span><span style="color:#8be9fd">int</span>, <span style="color:#8be9fd">int</span>, <span style="color:#8be9fd">int</span><span style="color:#ff79c6">&gt;</span> parse_result() { <span style="color:#ff79c6">return</span> {<span style="color:#bd93f9">1</span>, <span style="color:#bd93f9">2</span>, <span style="color:#bd93f9">42</span>}; }
+
+<span style="color:#6272a4">// #embed: put the bytes of a file into an array
+</span><span style="color:#6272a4"></span><span style="color:#ff79c6">constexpr</span> <span style="color:#8be9fd">unsigned</span> <span style="color:#8be9fd">char</span> self[] <span style="color:#ff79c6">=</span> {
+<span style="color:#ff79c6">#embed __FILE__ limit(8)
+</span><span style="color:#ff79c6"></span>};
+
+<span style="color:#8be9fd">int</span> <span style="color:#50fa7b">main</span>() {
+    <span style="color:#ff79c6">auto</span> [a, b] <span style="color:#ff79c6">=</span> first_two(<span style="color:#bd93f9">10</span>, <span style="color:#f1fa8c">&#39;x&#39;</span>, <span style="color:#bd93f9">3.5</span>);
+    <span style="color:#ff79c6">auto</span> [_, _, count] <span style="color:#ff79c6">=</span> parse_result();  <span style="color:#6272a4">// ignore the first two values
+</span><span style="color:#6272a4"></span>    std<span style="color:#ff79c6">::</span>cout <span style="color:#ff79c6">&lt;&lt;</span> a <span style="color:#ff79c6">&lt;&lt;</span> <span style="color:#f1fa8c">&#34; &#34;</span> <span style="color:#ff79c6">&lt;&lt;</span> b <span style="color:#ff79c6">&lt;&lt;</span> <span style="color:#f1fa8c">&#34; &#34;</span> <span style="color:#ff79c6">&lt;&lt;</span> count <span style="color:#ff79c6">&lt;&lt;</span> <span style="color:#f1fa8c">&#34; &#34;</span> <span style="color:#ff79c6">&lt;&lt;</span> <span style="color:#ff79c6">sizeof</span>(self) <span style="color:#ff79c6">&lt;&lt;</span> <span style="color:#f1fa8c">&#34;</span><span style="color:#f1fa8c">\n</span><span style="color:#f1fa8c">&#34;</span>;
+}
+</code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text">10 x 42 8
+</code></pre></div><p>The program embeds the first 8 bytes of its own source file. In a real project you&rsquo;d embed an icon, a shader or a certificate.</p>
+<h2 id="uninitialized-variables-become-less-dangerous">Uninitialized Variables Become Less Dangerous</h2>
+<p>Reading an uninitialized <code>int</code> used to be undefined behavior, so the compiler could assume it never happens. In C++26 it&rsquo;s <strong>erroneous behavior</strong>: still a bug, but the variable holds a fixed value chosen by the compiler. That value isn&rsquo;t guaranteed to be zero, so keep initializing your variables.</p>
+<h2 id="what-isnt-in-c26">What Isn&rsquo;t in C++26?</h2>
+<p><strong>Pattern matching</strong> with <code>match</code> or <code>inspect</code> didn&rsquo;t make it. If a tutorial shows it as a C++26 feature, the tutorial is out of date.</p>
+<p>Some library features that did make it, such as <code>std::execution</code>, hazard pointers and <code>std::linalg</code>, aren&rsquo;t in the <a href="https://gcc.gnu.org/gcc-16/changes.html" target="_blank" rel="noopener">GCC 16 release notes</a>. Check your standard library before you plan around them.</p>
+<h2 id="should-you-use-c26-in-production">Should You Use C++26 in Production?</h2>
+<p>Use it to learn and for small internal tools. For production code:</p>
 <ul>
-<li><strong>Compiler support lags the standard.</strong> Expect GCC and Clang to ship experimental reflection and contracts support behind flags well before it&rsquo;s on by default, and MSVC typically trails both. Don&rsquo;t plan production code around C++26 features until your toolchain&rsquo;s release notes explicitly say &ldquo;stable.&rdquo;</li>
-<li><strong>Library authors move first.</strong> Serialization, ORM, and RPC libraries will be the first real-world consumers of reflection — you&rsquo;ll likely use reflection <em>through</em> a library&rsquo;s API long before you write raw <code>^</code>/<code>[:...:]</code> code yourself.</li>
-<li><strong>Contracts are the more immediately practical one.</strong> Once compiler support lands, contracts are a drop-in upgrade over <code>assert()</code>-based interface documentation for any team already disciplined about pre/postcondition comments — the syntax is close enough to what people already write in doc comments that adoption friction should be low.</li>
-<li><strong>This is a multi-year rollout</strong>, the same way concepts (C++20) and coroutines (C++20) took a couple of years past ratification to become genuinely usable across GCC, Clang, and MSVC simultaneously.</li>
+<li>Pack indexing and <code>_</code> are the easiest to adopt, if all your compilers are new enough.</li>
+<li>Wait on reflection if you need Clang, because it isn&rsquo;t supported there yet.</li>
+<li>Wait on contracts until the second ballot is finished.</li>
 </ul>
-<h2 id="common-misconceptions-about-c26">Common Misconceptions About C++26</h2>
-<p><strong>&ldquo;Reflection means C++ now has runtime reflection like Java.&quot;</strong> No — it&rsquo;s compile-time only. There&rsquo;s no <code>typeid</code>-style runtime type inspection added here; the reflection value exists and is queried entirely during compilation.</p>
-<p><strong>&ldquo;Contracts replace exceptions or error handling.&quot;</strong> No — contracts are about documenting and (optionally) checking assumptions about function interfaces, not about propagating recoverable errors. A contract violation is a programming bug being caught, not an expected runtime condition to handle and continue from.</p>
-<p><strong>&ldquo;C++26 is already fully supported, I can use it today.&quot;</strong> Not yet, for the headline features. As of writing, reflection and contracts support is experimental at best across major compilers. Smaller features like <code>#embed</code> and pack indexing are further along.</p>
-<p><strong>&ldquo;Pattern matching is in C++26.&quot;</strong> It isn&rsquo;t — see above. This is the single most common inaccuracy floating around in &ldquo;C++26 preview&rdquo; content right now.</p>
-<h2 id="faq">FAQ</h2>
-<p><strong>When is C++26 officially released?</strong>
-The ISO C++ committee is targeting ratification in 2026, following the usual cadence of a new standard roughly every three years since C++11. Final publication timing depends on the remaining committee meetings and national body ballots.</p>
-<p><strong>Do I need to learn reflection to use C++26 effectively?</strong>
-Not immediately. Most developers will consume reflection through libraries (serializers, ORMs) rather than writing raw reflection code. Learning the primitives becomes worthwhile once you&rsquo;re building or maintaining that kind of library-level infrastructure.</p>
-<p><strong>Are contracts a replacement for unit tests?</strong>
-No. Contracts check interface assumptions at the boundary of a function call — they complement tests, they don&rsquo;t replace them. A passing contract tells you the function&rsquo;s stated assumptions held; it says nothing about whether the function&rsquo;s actual behavior is correct for a given input.</p>
-<p><strong>Which compiler should I use to try C++26 features today?</strong>
-Recent Clang and GCC trunk builds have the most active experimental work on reflection and contracts — check each compiler&rsquo;s C++26 feature-support table before assuming a specific paper is implemented, since support lands paper-by-paper, not all at once.</p>
-<p><strong>Is C++26 a bigger change than C++11 was?</strong>
-In terms of how fundamentally reflection changes what&rsquo;s possible without external tooling, it&rsquo;s comparable — C++11 gave the language move semantics, lambdas, and <code>auto</code>; C++26 gives it a standard way to introspect and generate code at compile time. Both are the kind of change that reshapes idioms across the ecosystem over the following decade, not just the release itself.</p>
-<h2 id="closing-thought">Closing thought</h2>
-<p>C++26 is the first standard in a long time where the headline features aren&rsquo;t quality-of-life syntax sugar — they&rsquo;re capabilities the language genuinely didn&rsquo;t have before, filling gaps that libraries and macros have been papering over for decades. It&rsquo;ll take a couple of years past ratification for compiler support and library ecosystems to catch up, same as every major standard before it. But reflection and contracts are worth understanding now, before they show up in a library you depend on and you&rsquo;re debugging <code>^T</code> syntax with no context for what it means.</p>
+<p><strong>Read next:</strong> <a href="/blog/cpp26-reflection-gcc-16-tutorial/">C++26 Reflection with GCC 16: Enum to String, Struct Iteration</a> · <a href="/blog/cpp23-std-expected-error-handling-tutorial/">std::expected in C++23: Error Handling Without Exceptions</a></p>
 <div class="post-share-strip">
     <span class="post-share-label">Share</span>
 
@@ -619,7 +701,7 @@ In terms of how fundamentally reflection changes what&rsquo;s possible without e
     </button>
 
     
-    <a href="https://twitter.com/intent/tweet?text=What%27s&#43;Coming&#43;in&#43;C%2B%2B26%3A&#43;Reflection%2C&#43;Contracts%2C&#43;and&#43;the&#43;Biggest&#43;Standard&#43;Update&#43;in&#43;Years&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fcpp26-reflection-contracts%2F"
+    <a href="https://twitter.com/intent/tweet?text=C%2B%2B26&#43;Features&#43;You&#43;Can&#43;Try&#43;Today&#43;on&#43;GCC&#43;16&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fcpp26-reflection-contracts%2F"
        target="_blank" rel="noopener" class="post-share-btn" title="Share on X / Twitter">
         <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
@@ -710,6 +792,12 @@ function postCopyLink(btn) {
             
             
         
+            
+                
+            
+            
+            
+        
 
         
         <div class="post-nav">
@@ -725,7 +813,7 @@ function postCopyLink(btn) {
                     Previous
                 </span>
                 <span class="post-nav-playlist">Modern CPP and Systems Programming</span>
-                <span class="post-nav-title">C&#43;&#43; vs Rust vs Go in 2026: Which One Should You Actually Learn?</span>
+                <span class="post-nav-title">C&#43;&#43; vs Rust vs Go: Which One Should You Actually Learn?</span>
             </a>
             
 
@@ -740,7 +828,7 @@ function postCopyLink(btn) {
                     </svg>
                 </span>
                 <span class="post-nav-playlist">Modern CPP and Systems Programming</span>
-                <span class="post-nav-title">Modern C&#43;&#43; Memory Management in 2026: unique_ptr, shared_ptr, and When You Still Need Raw Pointers</span>
+                <span class="post-nav-title">C&#43;&#43; Smart Pointers: unique_ptr, shared_ptr and Raw Pointers</span>
             </a>
             
 
@@ -764,15 +852,18 @@ function postCopyLink(btn) {
             </div>
             <nav id="TableOfContents">
   <ul>
-    <li><a href="#why-c26-is-the-biggest-standard-update-in-years">Why C++26 Is the Biggest Standard Update in Years</a></li>
-    <li><a href="#c26-reflection-what-static-reflection-actually-lets-you-do">C++26 Reflection: What Static Reflection Actually Lets You Do</a></li>
-    <li><a href="#c26-contracts-pre-post-and-contract_assert-explained">C++26 Contracts: pre, post, and contract_assert Explained</a></li>
-    <li><a href="#other-major-c26-features-you-should-know-about">Other Major C++26 Features You Should Know About</a></li>
-    <li><a href="#what-got-left-out-of-c26">What Got Left Out of C++26</a></li>
-    <li><a href="#how-this-changes-day-to-day-c-development">How This Changes Day-to-Day C++ Development</a></li>
-    <li><a href="#common-misconceptions-about-c26">Common Misconceptions About C++26</a></li>
-    <li><a href="#faq">FAQ</a></li>
-    <li><a href="#closing-thought">Closing thought</a></li>
+    <li><a href="#is-c26-released">Is C++26 Released?</a></li>
+    <li><a href="#which-compilers-support-c26">Which Compilers Support C++26?</a></li>
+    <li><a href="#reflection-print-any-struct">Reflection: Print Any Struct</a></li>
+    <li><a href="#contracts-check-a-functions-promises">Contracts: Check a Function&rsquo;s Promises</a>
+      <ul>
+        <li><a href="#watch-out-observe-doesnt-protect-you">Watch out: &ldquo;observe&rdquo; doesn&rsquo;t protect you</a></li>
+      </ul>
+    </li>
+    <li><a href="#three-small-features-in-one-program">Three Small Features in One Program</a></li>
+    <li><a href="#uninitialized-variables-become-less-dangerous">Uninitialized Variables Become Less Dangerous</a></li>
+    <li><a href="#what-isnt-in-c26">What Isn&rsquo;t in C++26?</a></li>
+    <li><a href="#should-you-use-c26-in-production">Should You Use C++26 in Production?</a></li>
   </ul>
 </nav>
         </div>
@@ -789,14 +880,33 @@ function postCopyLink(btn) {
         <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
         <div class="recent-widget-line"></div>
     </div>
-    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+    <a href="/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/cpp26-contracts-gcc-16.webp" alt="C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify</div>
+            <div class="recent-post-title">C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 27, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Examples" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Examples</div>
             <div class="recent-post-date">
                 
   
@@ -811,11 +921,11 @@ function postCopyLink(btn) {
     <a href="/blog/run-qwen4-35b-a3b-locally-ollama-llama-cpp/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp</div>
+            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup</div>
             <div class="recent-post-date">
                 
   
@@ -830,11 +940,11 @@ function postCopyLink(btn) {
     <a href="/blog/python-3-15-frozendict-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Built-In Immutable Dict" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install</div>
+            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Built-In Immutable Dict</div>
             <div class="recent-post-date">
                 
   
@@ -849,30 +959,11 @@ function postCopyLink(btn) {
     <a href="/blog/kotlin-2-5-0-new-features-android-upgrade/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects</div>
-            <div class="recent-post-date">
-                
-  
-    Dec 26, 26
-  
-
-
-            </div>
-        </div>
-
-    </a>
-    <a href="/blog/flutter-agp-9-built-in-kotlin-migration-fix/" class="recent-post-item">
-
-        
-        <img class="recent-post-thumb" src="/thumbs/flutter-agp-9-built-in-kotlin.webp" alt="Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide" loading="lazy" />
-        
-
-        <div class="recent-post-info">
-            <div class="recent-post-title">Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide</div>
+            <div class="recent-post-title">Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide</div>
             <div class="recent-post-date">
                 
   
@@ -972,7 +1063,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/cpp26-reflection-gcc-16-tutorial/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/cpp26-reflection-gcc16.webp" alt="C&#43;&#43;26 Reflection Hands-On with GCC 16: Enum to String, Struct Iteration and More" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/cpp26-reflection-gcc16.webp" alt="C&#43;&#43;26 Reflection with GCC 16: Enum to String, Struct Iteration" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1001,7 +1092,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/cpp26-reflection-gcc-16-tutorial/" class="card-content-link">
-            <h3 class="card-title">C&#43;&#43;26 Reflection Hands-On with GCC 16: Enum to String, Struct Iteration and More</h3>
+            <h3 class="card-title">C&#43;&#43;26 Reflection with GCC 16: Enum to String, Struct Iteration</h3>
 
             
             <div class="card-desc">Hands-on C&#43;&#43;26 static reflection with GCC 16: the ^^ operator, splicers, std::meta functions, template for, and real examples like enum to string.</div>
@@ -1035,8 +1126,72 @@ function postCopyLink(btn) {
 <article class="blog-card">
 
     
+    <a href="https://anooptube.in/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/cpp26-contracts-gcc-16.webp" alt="C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 27, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/cpp/" class="card-tag">cpp</a>
+            
+            <a href="/tags/c&#43;&#43;26/" class="card-tag">c&#43;&#43;26</a>
+            
+            <a href="/tags/contracts/" class="card-tag">contracts</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/" class="card-content-link">
+            <h3 class="card-title">C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened</h3>
+
+            
+            <div class="card-desc">The C&#43;&#43;26 draft was rejected in October 2026, but contracts are staying. See what happened, then try pre, post and contract_assert in GCC 16.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        9 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
     <a href="https://anooptube.in/blog/cpp23-std-expected-error-handling-tutorial/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/cpp23-std-expected-2026.webp" alt="std::expected in C&#43;&#43;23: Error Handling Without Exceptions (With Examples)" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/cpp23-std-expected-2026.webp" alt="std::expected in C&#43;&#43;23: Error Handling Without Exceptions" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1065,7 +1220,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/cpp23-std-expected-error-handling-tutorial/" class="card-content-link">
-            <h3 class="card-title">std::expected in C&#43;&#43;23: Error Handling Without Exceptions (With Examples)</h3>
+            <h3 class="card-title">std::expected in C&#43;&#43;23: Error Handling Without Exceptions</h3>
 
             
             <div class="card-desc">A hands-on guide to C&#43;&#43;23 std::expected: return values or errors, chain and_then, transform and or_else, and compare to exceptions and error codes.</div>
@@ -1100,7 +1255,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/modern-cpp-smart-pointers-memory-management/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/cpp-memory-management.webp" alt="Modern C&#43;&#43; Memory Management in 2026: unique_ptr, shared_ptr, and When You Still Need Raw Pointers" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/cpp-memory-management.webp" alt="C&#43;&#43; Smart Pointers: unique_ptr, shared_ptr and Raw Pointers" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1129,7 +1284,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/modern-cpp-smart-pointers-memory-management/" class="card-content-link">
-            <h3 class="card-title">Modern C&#43;&#43; Memory Management in 2026: unique_ptr, shared_ptr, and When You Still Need Raw Pointers</h3>
+            <h3 class="card-title">C&#43;&#43; Smart Pointers: unique_ptr, shared_ptr and Raw Pointers</h3>
 
             
             <div class="card-desc">A practical 2026 guide to modern C&#43;&#43; memory management — unique_ptr, shared_ptr, weak_ptr, RAII, and move semantics, plus when raw pointers still make sense.</div>
@@ -1164,7 +1319,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/cpp-vs-rust-vs-go-2026/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/cpp_rust_go.webp" alt="C&#43;&#43; vs Rust vs Go in 2026: Which One Should You Actually Learn?" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/cpp_rust_go.webp" alt="C&#43;&#43; vs Rust vs Go: Which One Should You Actually Learn?" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1193,7 +1348,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/cpp-vs-rust-vs-go-2026/" class="card-content-link">
-            <h3 class="card-title">C&#43;&#43; vs Rust vs Go in 2026: Which One Should You Actually Learn?</h3>
+            <h3 class="card-title">C&#43;&#43; vs Rust vs Go: Which One Should You Actually Learn?</h3>
 
             
             <div class="card-desc">C&#43;&#43; vs Rust vs Go in 2026 compared for performance, memory safety, and real use cases — which systems language is worth learning right now.</div>
@@ -1228,7 +1383,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/cpp-strategy-design-pattern/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/cpp-strategy-design-pattern.webp" alt="Strategy Design Pattern in C&#43;&#43;: Classic, std::function and Template Versions" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/cpp-strategy-design-pattern.webp" alt="Strategy Design Pattern in C&#43;&#43;: Classic, std::function, Templates" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1257,7 +1412,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/cpp-strategy-design-pattern/" class="card-content-link">
-            <h3 class="card-title">Strategy Design Pattern in C&#43;&#43;: Classic, std::function and Template Versions</h3>
+            <h3 class="card-title">Strategy Design Pattern in C&#43;&#43;: Classic, std::function, Templates</h3>
 
             
             <div class="card-desc">Learn the Strategy design pattern in C&#43;&#43; with examples: classic virtual interface, std::function and lambdas, policy templates with concepts, and std::variant.</div>
@@ -1288,70 +1443,6 @@ function postCopyLink(btn) {
       
 
 </article>
-<article class="blog-card">
-
-    
-    <a href="https://anooptube.in/blog/cpp-observer-design-pattern/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/observer_design_pattern.webp" alt="Observer Design Pattern in C&#43;&#43;" loading="lazy" decoding="async" width="1280" height="720" />
-        
-        <span class="card-date-badge">
-            
-  
-    Aug 29, 25
-  
-
-
-        </span>
-        
-    </a>
-    
-
-    <div class="card-body">
-
-        
-        <div class="card-tags">
-            
-            <a href="/tags/cpp/" class="card-tag">cpp</a>
-            
-            <a href="/tags/c&#43;&#43;/" class="card-tag">c&#43;&#43;</a>
-            
-            <a href="/tags/design-pattern/" class="card-tag">design pattern</a>
-            
-        </div>
-        
-
-        <a href="https://anooptube.in/blog/cpp-observer-design-pattern/" class="card-content-link">
-            <h3 class="card-title">Observer Design Pattern in C&#43;&#43;</h3>
-
-            
-            <div class="card-desc">Observer Design Pattern in C&#43;&#43; Explained with Examples</div>
-            
-
-            <div class="card-footer">
-                <span class="flex items-center gap-1.5 flex-wrap">
-                    
-                    <span class="flex items-center gap-1">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
-                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-                            <circle cx="12" cy="12" r="9"/>
-                            <polyline points="12 7 12 12 15 15"/>
-                        </svg>
-                        5 min read
-                    </span>
-                </span>
-                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-                    <line x1="5" y1="12" x2="19" y2="12"/>
-                    <polyline points="12 5 19 12 12 19"/>
-                </svg>
-            </div>
-        </a>
-
-    </div>
-
-      
-
-</article>
 
     </div>
 
@@ -1363,17 +1454,17 @@ function postCopyLink(btn) {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "inLanguage": "en-us",
-  "wordCount":  2018 ,
+  "wordCount":  900 ,
   "keywords": "cpp, c++, c++26, reflection, contracts",
   "articleSection": "Modern CPP and Systems Programming",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://anooptube.in/blog/cpp26-reflection-contracts/"
   },
-  "headline": "What's Coming in C++26: Reflection, Contracts, and the Biggest Standard Update in Years",
-  "description": "C++26 explained: static reflection, contracts (pre/post/contract_assert), #embed, pack indexing, and every major feature landing in the next C++ standard.",
+  "headline": "C++26 Features You Can Try Today on GCC 16",
+  "description": "Try C++26 reflection, contracts, #embed and pack indexing on GCC 16, with working code and real output, plus which features Clang supports.",
   "datePublished": "2026-08-22T15:45:50\u002b05:30",
-  "dateModified": "2026-08-22T15:45:50\u002b05:30",
+  "dateModified": "2026-12-27T18:30:00\u002b05:30",
   "author": {
     "@type": "Person",
     "@id": "https://anooptube.in/#person",
@@ -1396,7 +1487,7 @@ function postCopyLink(btn) {
   },
   "image": {
     "@type": "ImageObject",
-    "url": "https://anooptube.in/thumbs/cpp26.webp",
+    "url": "https://anooptube.in/thumbs/cpp26-features-gcc-16.webp",
     "width":  1536 ,
     "height":  1024 
   },

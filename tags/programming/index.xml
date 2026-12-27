@@ -6,9 +6,20 @@
     <description>Recent content in programming on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Sat, 26 Dec 2026 13:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/programming/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 27 Dec 2026 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/programming/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects</title>
+      <title>C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened</title>
+      <link>https://anooptube.in/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/</link>
+      <pubDate>Sun, 27 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/</guid>
+      <description>In October 2026 something happened that, according to C++ trainer Mateusz Pusz, had never happened before: a finished C++ draft was voted down.
+The reason was one feature, contracts. Some countries&#39; experts wanted it changed or removed. A few weeks later the committee met in Brazil, argued about it and decided to keep it, with one addition.
+So are contracts good or bad? The best way to have an opinion is to use them.</description>
+    </item>
+    
+    <item>
+      <title>Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide</title>
       <link>https://anooptube.in/blog/kotlin-2-5-0-new-features-android-upgrade/</link>
       <pubDate>Sat, 26 Dec 2026 13:00:00 +0530</pubDate>
       
@@ -18,7 +29,7 @@ error: running Kotlin compiler using JDK 11 will not be supported in future vers
     </item>
     
     <item>
-      <title>Is Semantic Versioning Dead? SemVer vs CalVer vs DateVer in the Age of AI</title>
+      <title>Is Semantic Versioning Dead? SemVer vs CalVer vs DateVer</title>
       <link>https://anooptube.in/blog/semantic-versioning-dead-semver-vs-calver/</link>
       <pubDate>Wed, 23 Dec 2026 17:00:00 +0530</pubDate>
       
@@ -28,7 +39,7 @@ So when Mike Dalessio, a maintainer of Nokogiri, the popular Ruby XML/HTML libra
     </item>
     
     <item>
-      <title>Mojo 1.3 for Python Developers: Enums, Python Interop and How to Get Started</title>
+      <title>Mojo 1.3 for Python Developers: Enums, Interop, Getting Started</title>
       <link>https://anooptube.in/blog/mojo-1-3-for-python-developers/</link>
       <pubDate>Wed, 23 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -38,7 +49,7 @@ Mojo hit 1.0 in August 2026, and Mojo 1.3.0 came out on 17 December 2026 with en
     </item>
     
     <item>
-      <title>What&#39;s New in Go 1.28: Faster Builds, SIMD, Composite Literal Inference and More</title>
+      <title>What&#39;s New in Go 1.28: Faster Builds, SIMD and More</title>
       <link>https://anooptube.in/blog/go-1-28-new-features/</link>
       <pubDate>Tue, 22 Dec 2026 17:00:00 +0530</pubDate>
       
@@ -48,26 +59,26 @@ The first release candidate, go1.28rc1, is now available, and the final release 
     </item>
     
     <item>
-      <title>Three Bugs in Rattle&#39;s Verified Parser: What Formal Verification Can&#39;t Prove</title>
+      <title>Three Bugs in Rattle&#39;s Verified Parser: What Proofs Can&#39;t Catch</title>
       <link>https://anooptube.in/blog/rattle-verified-parser-bugs-formal-verification-limits/</link>
       <pubDate>Tue, 22 Dec 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/rattle-verified-parser-bugs-formal-verification-limits/</guid>
-      <description>Two days ago I wrote about Rattle, Anthropic&amp;amp;rsquo;s Rust-like language that proves code down to x86 . One of the caveats I pointed out was that Rattle&amp;rsquo;s front end is trusted, and that &amp;ldquo;proved&amp;rdquo; always means &amp;ldquo;proved against a specification&amp;rdquo;. Within a day of the release, someone showed exactly what that means in practice.
+      <description>Two days ago I wrote about Rattle, Anthropic&amp;rsquo;s Rust-like language that proves code down to x86. One of the caveats I pointed out was that Rattle&amp;rsquo;s front end is trusted, and that &amp;ldquo;proved&amp;rdquo; always means &amp;ldquo;proved against a specification&amp;rdquo;. Within a day of the release, someone showed exactly what that means in practice.
 Modestas Valauskas published &amp;ldquo;Three bugs in Anthropic&amp;rsquo;s verified Rattle parser&amp;rdquo;, and it made the Hacker News front page.</description>
     </item>
     
     <item>
-      <title>Rattle Programming Language: Anthropic&#39;s Rust-Like Language That Proves Code Down to x86</title>
+      <title>Rattle: Anthropic&#39;s Rust-Like Language That Proves Code to x86</title>
       <link>https://anooptube.in/blog/rattle-programming-language-anthropic/</link>
       <pubDate>Sun, 20 Dec 2026 20:10:59 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/rattle-programming-language-anthropic/</guid>
-      <description>On 17 December 2026, Anthropic quietly pushed a repository called Rattle to GitHub. No launch post, just one commit, an Apache 2.0 license and a README with a big claim: a Rust-like language whose programs can be proved correct all the way down to the bytes the processor runs. I write a lot about C&amp;#43;&amp;#43; and Rust , so I went through the repo, the README and the language guide to understand what Rattle actually is.</description>
+      <description>On 17 December 2026, Anthropic quietly pushed a repository called Rattle to GitHub. No launch post, just one commit, an Apache 2.0 license and a README with a big claim: a Rust-like language whose programs can be proved correct all the way down to the bytes the processor runs. I write a lot about C++ and Rust, so I went through the repo, the README and the language guide to understand what Rattle actually is.</description>
     </item>
     
     <item>
-      <title>std::expected in C&#43;&#43;23: Error Handling Without Exceptions (With Examples)</title>
+      <title>std::expected in C&#43;&#43;23: Error Handling Without Exceptions</title>
       <link>https://anooptube.in/blog/cpp23-std-expected-error-handling-tutorial/</link>
       <pubDate>Wed, 16 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -77,7 +88,7 @@ C++23 finally gives us a standard answer for the &amp;ldquo;this can fail, and f
     </item>
     
     <item>
-      <title>Python 3.15 Lazy Imports Tutorial: How the New lazy Keyword (PEP 810) Speeds Up Startup</title>
+      <title>Python 3.15 Lazy Imports Tutorial: The lazy Keyword (PEP 810)</title>
       <link>https://anooptube.in/blog/python-3-15-lazy-imports-pep-810-tutorial/</link>
       <pubDate>Sun, 13 Dec 2026 09:53:00 +0530</pubDate>
       
@@ -87,7 +98,7 @@ Python 3.15, released on October 9, 2026, finally gives us a proper fix: explici
     </item>
     
     <item>
-      <title>Python asyncio in 2026: A Practical Guide to Async/Await</title>
+      <title>Python asyncio: A Practical Guide to async/await</title>
       <link>https://anooptube.in/blog/python-asyncio-guide/</link>
       <pubDate>Mon, 23 Nov 2026 09:00:00 +0530</pubDate>
       
@@ -96,7 +107,7 @@ Python 3.15, released on October 9, 2026, finally gives us a proper fix: explici
     </item>
     
     <item>
-      <title>Python 3.14: New Features Every Developer Should Know in 2026</title>
+      <title>Python 3.14: New Features Every Developer Should Know</title>
       <link>https://anooptube.in/blog/python-3-14-new-features/</link>
       <pubDate>Wed, 19 Aug 2026 09:45:24 +0530</pubDate>
       

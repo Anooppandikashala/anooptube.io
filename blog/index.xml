@@ -6,9 +6,20 @@
     <description>Recent content in All Articles on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Sun, 27 Dec 2026 13:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/blog/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 27 Dec 2026 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/blog/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify</title>
+      <title>C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened</title>
+      <link>https://anooptube.in/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/</link>
+      <pubDate>Sun, 27 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/</guid>
+      <description>In October 2026 something happened that, according to C++ trainer Mateusz Pusz, had never happened before: a finished C++ draft was voted down.
+The reason was one feature, contracts. Some countries&#39; experts wanted it changed or removed. A few weeks later the committee met in Brazil, argued about it and decided to keep it, with one addition.
+So are contracts good or bad? The best way to have an opinion is to use them.</description>
+    </item>
+    
+    <item>
+      <title>Claude Code Hooks Tutorial: 5 Copy-Paste Examples</title>
       <link>https://anooptube.in/blog/claude-code-hooks-tutorial-examples/</link>
       <pubDate>Sun, 27 Dec 2026 13:00:00 +0530</pubDate>
       
@@ -19,7 +30,7 @@ Hooks are small commands that Claude Code runs automatically at fixed moments: b
     </item>
     
     <item>
-      <title>Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp</title>
+      <title>Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup</title>
       <link>https://anooptube.in/blog/run-qwen4-35b-a3b-locally-ollama-llama-cpp/</link>
       <pubDate>Sun, 27 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -30,7 +41,7 @@ In this guide I&amp;rsquo;ll explain the numbers in plain English, help you choo
     </item>
     
     <item>
-      <title>Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install</title>
+      <title>Python 3.15 frozendict Tutorial: The Built-In Immutable Dict</title>
       <link>https://anooptube.in/blog/python-3-15-frozendict-tutorial/</link>
       <pubDate>Sat, 26 Dec 2026 17:00:00 +0530</pubDate>
       
@@ -41,7 +52,7 @@ Python 3.15 finally adds it. frozendict is a built-in type, defined in PEP 814, 
     </item>
     
     <item>
-      <title>Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects</title>
+      <title>Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide</title>
       <link>https://anooptube.in/blog/kotlin-2-5-0-new-features-android-upgrade/</link>
       <pubDate>Sat, 26 Dec 2026 13:00:00 +0530</pubDate>
       
@@ -51,7 +62,7 @@ error: running Kotlin compiler using JDK 11 will not be supported in future vers
     </item>
     
     <item>
-      <title>Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide</title>
+      <title>Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter</title>
       <link>https://anooptube.in/blog/flutter-agp-9-built-in-kotlin-migration-fix/</link>
       <pubDate>Sat, 26 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -62,7 +73,7 @@ Failed to apply plugin &amp;#39;org.jetbrains.kotlin.android&amp;#39;. &amp;gt; 
     </item>
     
     <item>
-      <title>SpannerCG: Does Google&#39;s Code Graph Really Cut Claude Code and Codex Tokens by 50%?</title>
+      <title>SpannerCG: Does It Really Cut Claude Code Tokens by 50%?</title>
       <link>https://anooptube.in/blog/google-spannercg-code-graph-token-savings/</link>
       <pubDate>Fri, 25 Dec 2026 17:00:00 +0530</pubDate>
       
@@ -73,7 +84,7 @@ Two days later, a developer named Max Nardit ran 72 agent sessions to check the 
     </item>
     
     <item>
-      <title>PHP2Shell: Is Your PHP Server Vulnerable? How to Check and Update (CVE-2026-109618)</title>
+      <title>PHP2Shell (CVE-2026-109618): Is Your PHP Server Vulnerable?</title>
       <link>https://anooptube.in/blog/php2shell-cve-2026-109618-check-and-update/</link>
       <pubDate>Fri, 25 Dec 2026 13:00:00 +0530</pubDate>
       
@@ -83,7 +94,7 @@ PHP2Shell is the nickname for two critical flaws, CVE-2026-109618 and CVE-2026-1
     </item>
     
     <item>
-      <title>Linux on M1 to M6 Macs: Aurora Silicon vs Asahi Linux, and Which One to Install</title>
+      <title>Linux on M1 to M6 Macs: Aurora Silicon vs Asahi Linux</title>
       <link>https://anooptube.in/blog/linux-on-apple-silicon-mac-aurora-vs-asahi/</link>
       <pubDate>Fri, 25 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -93,7 +104,7 @@ On 22 December 2026 that changed. A project called Aurora Silicon released a pub
     </item>
     
     <item>
-      <title>Fake AI Agent Skills Are Spreading Malware: How to Vet a Skill Before You Install It</title>
+      <title>Fake AI Agent Skills Spread Malware: How to Vet a Skill</title>
       <link>https://anooptube.in/blog/malicious-ai-agent-skills-how-to-vet/</link>
       <pubDate>Thu, 24 Dec 2026 17:00:00 +0530</pubDate>
       
@@ -103,7 +114,7 @@ On 21 December 2026, researchers at JFrog reported that thousands of fake skills
     </item>
     
     <item>
-      <title>Bun 1.5 Wants to Replace tsc, ESLint, Prettier and Vitest: What&#39;s New and Should You Switch?</title>
+      <title>Bun 1.5 vs tsc, ESLint, Prettier and Vitest: Should You Switch?</title>
       <link>https://anooptube.in/blog/bun-1-5-new-features-vs-nodejs/</link>
       <pubDate>Thu, 24 Dec 2026 13:00:00 +0530</pubDate>
       
@@ -113,7 +124,7 @@ Bun 1.5, released on 18 December 2026, wants to replace nearly all of them with 
     </item>
     
     <item>
-      <title>PyMilvus 3.0.6 Was Hacked: How to Check If You&#39;re Affected and What to Rotate</title>
+      <title>PyMilvus 3.0.6 Was Hacked: Check If You&#39;re Affected</title>
       <link>https://anooptube.in/blog/pymilvus-3-0-6-compromised-check-and-fix/</link>
       <pubDate>Thu, 24 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -123,7 +134,7 @@ If you build RAG apps, vector search or anything on top of Milvus, this one is w
     </item>
     
     <item>
-      <title>Is Semantic Versioning Dead? SemVer vs CalVer vs DateVer in the Age of AI</title>
+      <title>Is Semantic Versioning Dead? SemVer vs CalVer vs DateVer</title>
       <link>https://anooptube.in/blog/semantic-versioning-dead-semver-vs-calver/</link>
       <pubDate>Wed, 23 Dec 2026 17:00:00 +0530</pubDate>
       
@@ -133,7 +144,7 @@ So when Mike Dalessio, a maintainer of Nokogiri, the popular Ruby XML/HTML libra
     </item>
     
     <item>
-      <title>Mojo 1.3 for Python Developers: Enums, Python Interop and How to Get Started</title>
+      <title>Mojo 1.3 for Python Developers: Enums, Interop, Getting Started</title>
       <link>https://anooptube.in/blog/mojo-1-3-for-python-developers/</link>
       <pubDate>Wed, 23 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -143,7 +154,7 @@ Mojo hit 1.0 in August 2026, and Mojo 1.3.0 came out on 17 December 2026 with en
     </item>
     
     <item>
-      <title>What&#39;s New in Go 1.28: Faster Builds, SIMD, Composite Literal Inference and More</title>
+      <title>What&#39;s New in Go 1.28: Faster Builds, SIMD and More</title>
       <link>https://anooptube.in/blog/go-1-28-new-features/</link>
       <pubDate>Tue, 22 Dec 2026 17:00:00 +0530</pubDate>
       
@@ -153,17 +164,17 @@ The first release candidate, go1.28rc1, is now available, and the final release 
     </item>
     
     <item>
-      <title>Three Bugs in Rattle&#39;s Verified Parser: What Formal Verification Can&#39;t Prove</title>
+      <title>Three Bugs in Rattle&#39;s Verified Parser: What Proofs Can&#39;t Catch</title>
       <link>https://anooptube.in/blog/rattle-verified-parser-bugs-formal-verification-limits/</link>
       <pubDate>Tue, 22 Dec 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/rattle-verified-parser-bugs-formal-verification-limits/</guid>
-      <description>Two days ago I wrote about Rattle, Anthropic&amp;amp;rsquo;s Rust-like language that proves code down to x86 . One of the caveats I pointed out was that Rattle&amp;rsquo;s front end is trusted, and that &amp;ldquo;proved&amp;rdquo; always means &amp;ldquo;proved against a specification&amp;rdquo;. Within a day of the release, someone showed exactly what that means in practice.
+      <description>Two days ago I wrote about Rattle, Anthropic&amp;rsquo;s Rust-like language that proves code down to x86. One of the caveats I pointed out was that Rattle&amp;rsquo;s front end is trusted, and that &amp;ldquo;proved&amp;rdquo; always means &amp;ldquo;proved against a specification&amp;rdquo;. Within a day of the release, someone showed exactly what that means in practice.
 Modestas Valauskas published &amp;ldquo;Three bugs in Anthropic&amp;rsquo;s verified Rattle parser&amp;rdquo;, and it made the Hacker News front page.</description>
     </item>
     
     <item>
-      <title>How to Run Muse Glimmer 1.5 Locally: Meta&#39;s 30B Open Model on One GPU</title>
+      <title>How to Run Muse Glimmer 1.5 Locally: Meta&#39;s 30B Model on One GPU</title>
       <link>https://anooptube.in/blog/run-muse-glimmer-1-5-locally/</link>
       <pubDate>Mon, 21 Dec 2026 17:00:00 +0530</pubDate>
       
@@ -173,7 +184,7 @@ I&amp;rsquo;ve written about running local LLMs with Ollama and Gemma 4 on your 
     </item>
     
     <item>
-      <title>orjson Vulnerabilities: How to Check If Your Python App Is Affected and Migrate</title>
+      <title>orjson Vulnerabilities: Check If You&#39;re Affected and Migrate</title>
       <link>https://anooptube.in/blog/orjson-vulnerabilities-check-and-migrate/</link>
       <pubDate>Mon, 21 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -183,16 +194,16 @@ On 10 December 2026, Trail of Bits and OpenAI disclosed unpatched vulnerabilitie
     </item>
     
     <item>
-      <title>Rattle Programming Language: Anthropic&#39;s Rust-Like Language That Proves Code Down to x86</title>
+      <title>Rattle: Anthropic&#39;s Rust-Like Language That Proves Code to x86</title>
       <link>https://anooptube.in/blog/rattle-programming-language-anthropic/</link>
       <pubDate>Sun, 20 Dec 2026 20:10:59 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/rattle-programming-language-anthropic/</guid>
-      <description>On 17 December 2026, Anthropic quietly pushed a repository called Rattle to GitHub. No launch post, just one commit, an Apache 2.0 license and a README with a big claim: a Rust-like language whose programs can be proved correct all the way down to the bytes the processor runs. I write a lot about C&amp;#43;&amp;#43; and Rust , so I went through the repo, the README and the language guide to understand what Rattle actually is.</description>
+      <description>On 17 December 2026, Anthropic quietly pushed a repository called Rattle to GitHub. No launch post, just one commit, an Apache 2.0 license and a README with a big claim: a Rust-like language whose programs can be proved correct all the way down to the bytes the processor runs. I write a lot about C++ and Rust, so I went through the repo, the README and the language guide to understand what Rattle actually is.</description>
     </item>
     
     <item>
-      <title>Strategy Design Pattern in C&#43;&#43;: Classic, std::function and Template Versions</title>
+      <title>Strategy Design Pattern in C&#43;&#43;: Classic, std::function, Templates</title>
       <link>https://anooptube.in/blog/cpp-strategy-design-pattern/</link>
       <pubDate>Sun, 20 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -212,7 +223,7 @@ Then I switched to uv. It&amp;rsquo;s one binary that replaces all five tools, a
     </item>
     
     <item>
-      <title>Android WorkManager Tutorial in Kotlin: Background Tasks That Survive App Restarts</title>
+      <title>Android WorkManager Tutorial in Kotlin: Background Tasks</title>
       <link>https://anooptube.in/blog/android-workmanager-kotlin-tutorial/</link>
       <pubDate>Fri, 18 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -231,7 +242,7 @@ The problem wasn&amp;rsquo;t the network. It was jsonDecode and the mapping into
     </item>
     
     <item>
-      <title>std::expected in C&#43;&#43;23: Error Handling Without Exceptions (With Examples)</title>
+      <title>std::expected in C&#43;&#43;23: Error Handling Without Exceptions</title>
       <link>https://anooptube.in/blog/cpp23-std-expected-error-handling-tutorial/</link>
       <pubDate>Wed, 16 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -241,7 +252,7 @@ C++23 finally gives us a standard answer for the &amp;ldquo;this can fail, and f
     </item>
     
     <item>
-      <title>How to Read PostgreSQL EXPLAIN ANALYZE: A Practical Guide to Query Plans</title>
+      <title>How to Read PostgreSQL EXPLAIN ANALYZE: Query Plans Explained</title>
       <link>https://anooptube.in/blog/postgresql-explain-analyze-how-to-read-query-plans/</link>
       <pubDate>Tue, 15 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -261,7 +272,7 @@ That&amp;rsquo;s what moved me to systemd timers. They&amp;rsquo;re already on a
     </item>
     
     <item>
-      <title>Python 3.15 Lazy Imports Tutorial: How the New lazy Keyword (PEP 810) Speeds Up Startup</title>
+      <title>Python 3.15 Lazy Imports Tutorial: The lazy Keyword (PEP 810)</title>
       <link>https://anooptube.in/blog/python-3-15-lazy-imports-pep-810-tutorial/</link>
       <pubDate>Sun, 13 Dec 2026 09:53:00 +0530</pubDate>
       
@@ -271,17 +282,17 @@ Python 3.15, released on October 9, 2026, finally gives us a proper fix: explici
     </item>
     
     <item>
-      <title>CocoaPods Is Read-Only: How to Migrate Your Flutter App and Plugins to Swift Package Manager</title>
+      <title>How to Migrate Flutter from CocoaPods to Swift Package Manager</title>
       <link>https://anooptube.in/blog/flutter-cocoapods-to-swift-package-manager-migration/</link>
       <pubDate>Sat, 12 Dec 2026 09:52:00 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/flutter-cocoapods-to-swift-package-manager-migration/</guid>
       <description>On December 2, 2026, the CocoaPods trunk stopped accepting new podspecs for good. If you&amp;rsquo;ve built a Flutter app for iOS any time in the last eight years, CocoaPods was doing quiet work in the background: pod install, a Podfile you never really read, and a Pods/ folder that occasionally needed deleting to fix a weird build error.
-When I wrote my Flutter 3.50 migration guide , I mentioned the CocoaPods deadline in one line.</description>
+When I wrote my Flutter 3.50 migration guide, I mentioned the CocoaPods deadline in one line.</description>
     </item>
     
     <item>
-      <title>OpenSSH Is Switching the Default ssh-keygen Key from Ed25519 to ECDSA P-384: What Changes for You</title>
+      <title>OpenSSH Default Key Is Switching from Ed25519 to ECDSA P-384</title>
       <link>https://anooptube.in/blog/openssh-default-ssh-keygen-key-ecdsa-p384/</link>
       <pubDate>Fri, 11 Dec 2026 10:51:06 +0530</pubDate>
       
@@ -291,7 +302,7 @@ When I saw the headline I had two questions: do I need to replace my keys, and w
     </item>
     
     <item>
-      <title>GitHub Actions pull_request_target Blocked by Default: Why Your Workflow Stopped and How to Fix It</title>
+      <title>GitHub Actions pull_request_target Blocked: Why and How to Fix</title>
       <link>https://anooptube.in/blog/github-actions-pull-request-target-blocked-fix/</link>
       <pubDate>Thu, 10 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -311,17 +322,17 @@ I have a couple of open-source projects with workflows that label PRs and post c
     </item>
     
     <item>
-      <title>Android AppFunctions Tutorial: Expose Your App to On-Device AI Agents in Android 17</title>
+      <title>Android AppFunctions Tutorial: Expose Your App to AI Agents</title>
       <link>https://anooptube.in/blog/android-appfunctions-tutorial-ai-agents/</link>
       <pubDate>Tue, 08 Dec 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/android-appfunctions-tutorial-ai-agents/</guid>
-      <description>A few months ago I wrote about MCP, the Model Context Protocol , and how it lets AI agents call tools on servers. The obvious follow-up question for Android developers was: what&amp;rsquo;s the equivalent on a phone? How does an assistant like Gemini actually do something inside my app, instead of just opening it?
+      <description>A few months ago I wrote about MCP, the Model Context Protocol, and how it lets AI agents call tools on servers. The obvious follow-up question for Android developers was: what&amp;rsquo;s the equivalent on a phone? How does an assistant like Gemini actually do something inside my app, instead of just opening it?
 Android&amp;rsquo;s answer is AppFunctions. The docs describe apps that use it as behaving &amp;ldquo;like on-device MCP servers&amp;rdquo;: your app declares functions, the system indexes them, and authorised agents can discover and call them.</description>
     </item>
     
     <item>
-      <title>C&#43;&#43;26 Reflection Hands-On with GCC 16: Enum to String, Struct Iteration and More</title>
+      <title>C&#43;&#43;26 Reflection with GCC 16: Enum to String, Struct Iteration</title>
       <link>https://anooptube.in/blog/cpp26-reflection-gcc-16-tutorial/</link>
       <pubDate>Mon, 07 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -331,7 +342,7 @@ C++26 static reflection changes that — and with GCC 16.</description>
     </item>
     
     <item>
-      <title>PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas</title>
+      <title>PostgreSQL 19 for Developers: REPACK CONCURRENTLY and Upgrades</title>
       <link>https://anooptube.in/blog/postgresql-19-new-features-repack-upgrade/</link>
       <pubDate>Sun, 06 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -341,7 +352,7 @@ This post skips the marketing summary and goes through the features developers w
     </item>
     
     <item>
-      <title>Flutter 3.50 Migration Guide: Moving to material_ui, cupertino_ui and package:web</title>
+      <title>Flutter 3.50 Migration: material_ui, cupertino_ui, package:web</title>
       <link>https://anooptube.in/blog/flutter-3-50-material-ui-cupertino-ui-migration/</link>
       <pubDate>Sat, 05 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -365,29 +376,32 @@ I opened one of my own Flutter apps after upgrading and got a wall of deprecatio
       <pubDate>Thu, 03 Dec 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/rust-in-cpython-python-3-16/</guid>
-      <description>I saw the headline &amp;ldquo;Rust is coming to CPython&amp;rdquo; and, like a lot of people, my first assumption was wrong — I pictured Python code needing a Rust toolchain to even run. It doesn&amp;rsquo;t. The actual proposal is narrower, more deliberate, and further out than the headlines suggest. Since this touches the interpreter every Python developer already depends on, I went through the actual PEP discussion and the Python Insider updates to separate what&amp;rsquo;s really happening from what&amp;rsquo;s speculation.</description>
+      <description>Short answer: Python isn&amp;rsquo;t being rewritten in Rust. The plan is to add one optional Rust module, a faster version of zlib, in Python 3.16, due in October 2027. The existing C code stays as a fallback. The proposal is still a draft, and Rust wouldn&amp;rsquo;t be required to build CPython before Python 3.18 in 2029 at the earliest.
+ Correction, December 27, 2026: An earlier version of this post said building Python from source would never need a Rust compiler because dependencies are bundled.</description>
     </item>
     
     <item>
-      <title>Running Gemma 4 Locally: Open-Source AI On Your Own Hardware in 2026</title>
+      <title>How to Run Gemma 4 Locally: Hardware, Model Sizes and Ollama</title>
       <link>https://anooptube.in/blog/run-gemma-4-locally/</link>
       <pubDate>Wed, 02 Dec 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/run-gemma-4-locally/</guid>
-      <description>I finally moved a document-summarization tool off a paid API and onto a local model this month, mostly triggered by Google releasing Gemma 4 under a genuinely permissive Apache 2.0 license. Local, self-hosted AI stopped being a hobbyist curiosity a while back — it&amp;rsquo;s now a real cost and privacy lever teams are pulling in 2026 — and Gemma 4 is one of the more capable options landing on that side of the ledger right now.</description>
+      <description>Short answer: Install Ollama and run ollama run gemma4. That downloads the default E4B model, which is 6.6 GB to 9.5 GB depending on the build. Use E2B on small machines, 12B on an 8 GB to 12 GB GPU, and 26B or 31B if you have about 24 GB of GPU or unified memory.
+ Correction, December 27, 2026: An earlier version of this post listed 2B, 9B and 27B models.</description>
     </item>
     
     <item>
-      <title>Hexagonal Architecture (Ports &amp; Adapters) Explained: When to Use It in 2026</title>
+      <title>Hexagonal Architecture in Python: Ports and Adapters</title>
       <link>https://anooptube.in/blog/hexagonal-architecture-ports-adapters/</link>
       <pubDate>Tue, 01 Dec 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/hexagonal-architecture-ports-adapters/</guid>
-      <description>I inherited a codebase a few years back where every business rule was tangled directly into database calls and HTTP handlers — testing a pricing rule meant spinning up a real database, and swapping the payment provider meant touching code in a dozen unrelated files. Hexagonal architecture is the pattern that&amp;rsquo;s meant to prevent exactly that, and it keeps showing up in 2026 architecture roundups next to microservices and event-driven design for a reason.</description>
+      <description>Short answer: Hexagonal architecture keeps your business rules separate from the database, web framework and other outside tools. The rules talk to a small interface called a port. An adapter connects that port to a real tool, such as SQLite. You can then test the rules without a database, or change the database without touching the rules.
+Alistair Cockburn described the pattern in 2005 under the name Ports and Adapters. The hexagon is only a drawing with room for several ports.</description>
     </item>
     
     <item>
-      <title>Serverless and WebAssembly Edge Functions in 2026: A Practical Guide</title>
+      <title>WebAssembly Edge Functions: A Practical Serverless Guide</title>
       <link>https://anooptube.in/blog/serverless-webassembly-edge-functions/</link>
       <pubDate>Mon, 30 Nov 2026 09:00:00 +0530</pubDate>
       
@@ -396,25 +410,27 @@ I opened one of my own Flutter apps after upgrading and got a wall of deprecatio
     </item>
     
     <item>
-      <title>Claude Opus 5 and Terminal AI Agents: What Changed for Coding in 2026</title>
+      <title>Claude Opus 5 for Coding: Price, Effort and Security Scans</title>
       <link>https://anooptube.in/blog/claude-opus-5-terminal-ai-agents/</link>
       <pubDate>Sun, 29 Nov 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/claude-opus-5-terminal-ai-agents/</guid>
-      <description>I&amp;rsquo;ve been running Claude Code as my daily driver for over a year, and this month was the first time I noticed the tool itself change my workflow rather than just get incrementally better at autocomplete. Opus 5 shipped at half the price of the previous flagship, Claude Code picked up a built-in security scanner, and the whole terminal-agent category quietly matured from &amp;ldquo;impressive demo&amp;rdquo; to &amp;ldquo;thing I trust with a real refactor.</description>
+      <description>Short answer: Claude Opus 5 came out on 24 July 2026 at $5 per million input tokens and $25 per million output tokens. That is half the price of Claude Fable 5 and the same as Opus 4.8. If you&amp;rsquo;re choosing today, look at Opus 5.6 first: it&amp;rsquo;s newer and costs less, at $4 and $20.
+ Correction, December 27, 2026: An earlier version of this post said Opus 5 halved the price of the model it replaced, and that GPT-5.</description>
     </item>
     
     <item>
-      <title>Zig 1.0 in 2026: The C Alternative Systems Programmers Are Embracing</title>
+      <title>Is Zig Ready for Production? Zig vs C and C&#43;&#43; Before 1.0</title>
       <link>https://anooptube.in/blog/zig-1-0-c-alternative/</link>
       <pubDate>Sat, 28 Nov 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/zig-1-0-c-alternative/</guid>
-      <description>I&amp;rsquo;ve spent two decades writing C++, and every few years something shows up promising to be &amp;ldquo;the thing that fixes C.&amp;rdquo; Most of them quietly disappear. Zig didn&amp;rsquo;t — it just hit 1.0 in 2026, locked its core language guarantees, and jumped from TIOBE rank 61 to 42 in a single year. That kind of momentum made me actually sit down and read the language instead of skimming another &amp;ldquo;new C alternative&amp;rdquo; headline.</description>
+      <description>Short answer: Zig has not reached 1.0. The current release is 0.17.1, from November 2026, and new versions still break existing code. It&amp;rsquo;s a good fit for small tools, C projects and learning, but a production team has to pin a compiler version and budget time for upgrades.
+ Correction, December 27, 2026: An earlier version of this post said Zig 1.0 had been released. It hasn&amp;rsquo;t. I&amp;rsquo;ve corrected the post, updated the C interop section for Zig 0.</description>
     </item>
     
     <item>
-      <title>CQRS and Event Sourcing in 2026: When the Complexity Is Worth It</title>
+      <title>CQRS and Event Sourcing: When the Complexity Is Worth It</title>
       <link>https://anooptube.in/blog/cqrs-event-sourcing/</link>
       <pubDate>Fri, 27 Nov 2026 09:00:00 +0530</pubDate>
       
@@ -423,7 +439,7 @@ I opened one of my own Flutter apps after upgrading and got a wall of deprecatio
     </item>
     
     <item>
-      <title>Android 16 in 2026: Predictive Back, Material 3 Expressive, and What&#39;s New for Developers</title>
+      <title>Android 16: Predictive Back and Material 3 Expressive</title>
       <link>https://anooptube.in/blog/android-16-predictive-back-material-3-expressive/</link>
       <pubDate>Thu, 26 Nov 2026 09:00:00 +0530</pubDate>
       
@@ -432,7 +448,7 @@ I opened one of my own Flutter apps after upgrading and got a wall of deprecatio
     </item>
     
     <item>
-      <title>PostgreSQL High Availability in 2026: Patroni, pgBouncer, and Replication Strategies</title>
+      <title>PostgreSQL High Availability: Patroni, PgBouncer, Replication</title>
       <link>https://anooptube.in/blog/postgresql-high-availability-patroni-pgbouncer/</link>
       <pubDate>Wed, 25 Nov 2026 09:00:00 +0530</pubDate>
       
@@ -441,7 +457,7 @@ I opened one of my own Flutter apps after upgrading and got a wall of deprecatio
     </item>
     
     <item>
-      <title>tmux vs Zellij: Modern Terminal Multiplexers for Linux in 2026</title>
+      <title>tmux vs Zellij: Which Linux Terminal Multiplexer to Use</title>
       <link>https://anooptube.in/blog/tmux-vs-zellij/</link>
       <pubDate>Tue, 24 Nov 2026 09:00:00 +0530</pubDate>
       
@@ -450,7 +466,7 @@ I opened one of my own Flutter apps after upgrading and got a wall of deprecatio
     </item>
     
     <item>
-      <title>Python asyncio in 2026: A Practical Guide to Async/Await</title>
+      <title>Python asyncio: A Practical Guide to async/await</title>
       <link>https://anooptube.in/blog/python-asyncio-guide/</link>
       <pubDate>Mon, 23 Nov 2026 09:00:00 +0530</pubDate>
       
@@ -459,7 +475,7 @@ I opened one of my own Flutter apps after upgrading and got a wall of deprecatio
     </item>
     
     <item>
-      <title>Modern C&#43;&#43; Memory Management in 2026: unique_ptr, shared_ptr, and When You Still Need Raw Pointers</title>
+      <title>C&#43;&#43; Smart Pointers: unique_ptr, shared_ptr and Raw Pointers</title>
       <link>https://anooptube.in/blog/modern-cpp-smart-pointers-memory-management/</link>
       <pubDate>Sun, 22 Nov 2026 09:00:00 +0530</pubDate>
       
@@ -468,7 +484,7 @@ I opened one of my own Flutter apps after upgrading and got a wall of deprecatio
     </item>
     
     <item>
-      <title>PostgreSQL Indexing Strategies in 2026: B-tree vs GIN vs BRIN vs Hash</title>
+      <title>PostgreSQL Indexing: B-tree vs GIN vs BRIN vs Hash</title>
       <link>https://anooptube.in/blog/postgresql-indexing-btree-gin-brin-hash/</link>
       <pubDate>Sat, 21 Nov 2026 09:00:00 +0530</pubDate>
       
@@ -477,7 +493,7 @@ I opened one of my own Flutter apps after upgrading and got a wall of deprecatio
     </item>
     
     <item>
-      <title>Flutter State Management in 2026: Riverpod vs Bloc vs Signals</title>
+      <title>Flutter State Management: Riverpod vs Bloc vs Signals</title>
       <link>https://anooptube.in/blog/flutter-state-management-riverpod-bloc-signals/</link>
       <pubDate>Fri, 20 Nov 2026 09:00:00 +0530</pubDate>
       
@@ -486,7 +502,7 @@ I opened one of my own Flutter apps after upgrading and got a wall of deprecatio
     </item>
     
     <item>
-      <title>Podman and Rootless Containers in 2026: The Docker Alternative Sysadmins Are Switching To</title>
+      <title>Podman and Rootless Containers: A Practical Docker Alternative</title>
       <link>https://anooptube.in/blog/podman-rootless-containers/</link>
       <pubDate>Thu, 19 Nov 2026 09:00:00 +0530</pubDate>
       
@@ -495,7 +511,7 @@ I opened one of my own Flutter apps after upgrading and got a wall of deprecatio
     </item>
     
     <item>
-      <title>Microservices vs Modular Monolith in 2026: Which Architecture Actually Wins</title>
+      <title>Microservices vs Modular Monolith: Which Should You Choose?</title>
       <link>https://anooptube.in/blog/microservices-vs-modular-monolith/</link>
       <pubDate>Wed, 18 Nov 2026 09:00:00 +0530</pubDate>
       
@@ -504,7 +520,7 @@ I opened one of my own Flutter apps after upgrading and got a wall of deprecatio
     </item>
     
     <item>
-      <title>Kotlin Coroutines and Structured Concurrency in 2026: A Deep Dive for Android Developers</title>
+      <title>Kotlin Coroutines and Structured Concurrency: A Deep Dive</title>
       <link>https://anooptube.in/blog/kotlin-coroutines-structured-concurrency/</link>
       <pubDate>Tue, 17 Nov 2026 09:45:00 +0530</pubDate>
       
@@ -513,7 +529,7 @@ I opened one of my own Flutter apps after upgrading and got a wall of deprecatio
     </item>
     
     <item>
-      <title>Rust for Web Backends in 2026: Axum vs Actix vs Rocket</title>
+      <title>Rust Web Frameworks Compared: Axum vs Actix vs Rocket</title>
       <link>https://anooptube.in/blog/rust-web-frameworks-axum-actix-rocket/</link>
       <pubDate>Mon, 16 Nov 2026 09:00:00 +0530</pubDate>
       
@@ -522,7 +538,7 @@ I opened one of my own Flutter apps after upgrading and got a wall of deprecatio
     </item>
     
     <item>
-      <title>Clean Architecture in the Age of AI-Generated Code: Why Structure Matters More Than Ever in 2026</title>
+      <title>Clean Architecture for AI-Generated Code: Why Structure Matters</title>
       <link>https://anooptube.in/blog/clean-architecture-ai-generated-code/</link>
       <pubDate>Sat, 22 Aug 2026 16:10:00 +0530</pubDate>
       
@@ -531,16 +547,18 @@ I opened one of my own Flutter apps after upgrading and got a wall of deprecatio
     </item>
     
     <item>
-      <title>What&#39;s Coming in C&#43;&#43;26: Reflection, Contracts, and the Biggest Standard Update in Years</title>
+      <title>C&#43;&#43;26 Features You Can Try Today on GCC 16</title>
       <link>https://anooptube.in/blog/cpp26-reflection-contracts/</link>
       <pubDate>Sat, 22 Aug 2026 15:45:50 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/cpp26-reflection-contracts/</guid>
-      <description>Every C++ standard since C++11 has been &amp;ldquo;the incremental one&amp;rdquo; — C++17 tidied things up, C++20 gave us concepts and coroutines, C++23 was mostly cleanup. C++26 is different. Two features landing in it — static reflection and contracts — have been on the wishlist since before C++11 shipped, and they&amp;rsquo;re finally real. I went through the accepted papers and current compiler support to figure out what actually changes for people writing C++ day to day, not just what sounds impressive on a slide.</description>
+      <description>Short answer: GCC 16 already supports the two biggest C++26 features, reflection and contracts, behind compiler flags. Smaller features such as #embed, pack indexing and the _ placeholder work with just -std=c++26. The standard itself isn&amp;rsquo;t published yet.
+The main examples below were compiled with GCC 16.2 on Compiler Explorer, and the output is copied from there.
+ Correction, December 27, 2026: An earlier version used the wrong reflection operator (^ instead of ^^), listed the wrong contract modes and said C++26 was close to publication.</description>
     </item>
     
     <item>
-      <title>eBPF in 2026: The Linux Superpower Every Backend Developer Should Understand</title>
+      <title>What Is eBPF? A Practical Linux Guide for Backend Developers</title>
       <link>https://anooptube.in/blog/ebpf-linux-guide/</link>
       <pubDate>Sat, 22 Aug 2026 15:45:26 +0530</pubDate>
       
@@ -549,7 +567,7 @@ I opened one of my own Flutter apps after upgrading and got a wall of deprecatio
     </item>
     
     <item>
-      <title>Python 3.14: New Features Every Developer Should Know in 2026</title>
+      <title>Python 3.14: New Features Every Developer Should Know</title>
       <link>https://anooptube.in/blog/python-3-14-new-features/</link>
       <pubDate>Wed, 19 Aug 2026 09:45:24 +0530</pubDate>
       
@@ -558,7 +576,7 @@ I opened one of my own Flutter apps after upgrading and got a wall of deprecatio
     </item>
     
     <item>
-      <title>PostgreSQL 18 and pgvector: Building AI-Native Applications on Postgres in 2026</title>
+      <title>PostgreSQL 18 and pgvector: Build AI-Native Apps on Postgres</title>
       <link>https://anooptube.in/blog/postgresql-18-pgvector-ai/</link>
       <pubDate>Wed, 19 Aug 2026 09:45:08 +0530</pubDate>
       
@@ -567,7 +585,7 @@ I opened one of my own Flutter apps after upgrading and got a wall of deprecatio
     </item>
     
     <item>
-      <title>Kotlin Multiplatform in 2026: Sharing Code Between Android and iOS Without Compromise</title>
+      <title>Kotlin Multiplatform: Share Code Between Android and iOS</title>
       <link>https://anooptube.in/blog/kotlin-multiplatform-android-ios/</link>
       <pubDate>Wed, 19 Aug 2026 09:44:53 +0530</pubDate>
       
@@ -576,7 +594,7 @@ I opened one of my own Flutter apps after upgrading and got a wall of deprecatio
     </item>
     
     <item>
-      <title>How to Run a Local LLM in 2026: Ollama, Hardware Requirements, and Picking the Right Model</title>
+      <title>How to Run a Local LLM with Ollama: Hardware and Model Guide</title>
       <link>https://anooptube.in/blog/run-local-llm-ollama/</link>
       <pubDate>Tue, 18 Aug 2026 15:00:45 +0530</pubDate>
       
@@ -585,7 +603,7 @@ I opened one of my own Flutter apps after upgrading and got a wall of deprecatio
     </item>
     
     <item>
-      <title>What Is MCP (Model Context Protocol) and Why It Became AI&#39;s Most Important Protocol in 2026</title>
+      <title>What Is MCP (Model Context Protocol) and Why Does It Matter?</title>
       <link>https://anooptube.in/blog/what-is-mcp-model-context-protocol/</link>
       <pubDate>Tue, 18 Aug 2026 15:00:34 +0530</pubDate>
       
@@ -594,7 +612,7 @@ I opened one of my own Flutter apps after upgrading and got a wall of deprecatio
     </item>
     
     <item>
-      <title>OpenClaw: The Open-Source Project That Exploded to 200K&#43; GitHub Stars in 2026</title>
+      <title>What Is OpenClaw? The Open-Source AI Agent With 200K&#43; Stars</title>
       <link>https://anooptube.in/blog/openclaw-open-source-ai/</link>
       <pubDate>Tue, 18 Aug 2026 15:00:21 +0530</pubDate>
       
@@ -603,7 +621,7 @@ I opened one of my own Flutter apps after upgrading and got a wall of deprecatio
     </item>
     
     <item>
-      <title>5 Agentic AI Design Patterns Every Developer Should Know in 2026</title>
+      <title>5 Agentic AI Design Patterns Every Developer Should Know</title>
       <link>https://anooptube.in/blog/agentic-ai-design-patterns/</link>
       <pubDate>Mon, 17 Aug 2026 15:00:17 +0530</pubDate>
       
@@ -612,16 +630,17 @@ I opened one of my own Flutter apps after upgrading and got a wall of deprecatio
     </item>
     
     <item>
-      <title>Jetpack Compose Goes Compose-First in 2026: What Android Developers Need to Know</title>
+      <title>Android Is Now Compose-First: What Changes for You</title>
       <link>https://anooptube.in/blog/jetpack-compose-first-2026/</link>
       <pubDate>Mon, 17 Aug 2026 15:00:04 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/jetpack-compose-first-2026/</guid>
-      <description>I spent last week migrating a legacy RecyclerView screen to Compose, and about halfway through I realized I wasn&amp;rsquo;t doing it because I felt like it anymore — I was doing it because Google just told the entire Android ecosystem that Views is no longer where new work happens. That&amp;rsquo;s a bigger deal than another Compose point release, so I want to walk through what actually changed at I/O 2026, what&amp;rsquo;s new in Compose 1.</description>
+      <description>Short answer: Since May 2026, Google builds new Android UI features for Jetpack Compose only. Views are in maintenance mode: they still work and get critical fixes, but no new features. Write new screens in Compose, and convert old screens when you have another reason to change them.
+ Correction, December 27, 2026: The earlier version had Grid and Credential Manager code that used APIs which don&amp;rsquo;t exist, and performance numbers I can&amp;rsquo;t find a source for.</description>
     </item>
     
     <item>
-      <title>Modern CSS in 2026: Container Queries, :has(), and Cascade Layers</title>
+      <title>Modern CSS: Container Queries, :has() and Cascade Layers</title>
       <link>https://anooptube.in/blog/modern-css-container-queries-has-cascade-layers/</link>
       <pubDate>Mon, 17 Aug 2026 14:59:57 +0530</pubDate>
       
@@ -630,26 +649,27 @@ I opened one of my own Flutter apps after upgrading and got a wall of deprecatio
     </item>
     
     <item>
-      <title>Best AI Coding Assistants in 2026: Claude Code vs Cursor vs Kilo Code</title>
+      <title>Claude Code vs Cursor (Now Grok Build) vs Kilo Code</title>
       <link>https://anooptube.in/blog/best-ai-coding-assistants-2026/</link>
       <pubDate>Sun, 16 Aug 2026 13:11:18 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/best-ai-coding-assistants-2026/</guid>
-      <description>I&amp;rsquo;ve been rotating between three AI coding tools for the past few weeks, and every time someone asks me &amp;ldquo;which one should I use,&amp;rdquo; my answer starts with &amp;ldquo;depends what you&amp;rsquo;re actually trying to do&amp;rdquo; — because these three aren&amp;rsquo;t really competing for the same job anymore.
-That answer used to annoy people. They wanted a single winner. But after using all three on real projects — not demos, not toy repos, actual client work and my own side projects — I&amp;rsquo;ve come around to the idea that the &amp;ldquo;best AI coding assistant&amp;rdquo; question is the wrong question.</description>
+      <description>Short answer: Choose Claude Code if you want to hand over whole tasks and are happy with Claude models. Choose Grok Build, the new name for Cursor, if you want an AI-focused editor with models from several companies. Choose Kilo Code if you want open source, your own API keys or a local model.
+ Update, December 27, 2026: Cursor was renamed Grok Build on 30 November 2026, and its plans changed.</description>
     </item>
     
     <item>
-      <title>Linux Kernel 7.0 Didn&#39;t Halve PostgreSQL Throughput — Here&#39;s What Actually Happened</title>
+      <title>Did Linux 7.0 Halve PostgreSQL Throughput? What Really Happened</title>
       <link>https://anooptube.in/blog/linux-kernel-7-postgresql-performance/</link>
       <pubDate>Sun, 16 Aug 2026 13:11:18 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/linux-kernel-7-postgresql-performance/</guid>
-      <description>A headline went around a few weeks ago claiming Linux Kernel 7.0 &amp;ldquo;halved PostgreSQL throughput.&amp;rdquo; If you run any kind of production database on Linux, that&amp;rsquo;s the kind of sentence that ruins your afternoon. I dug into it because I was about to upgrade a few boxes myself, and the real story is a lot less scary than the headline. It&amp;rsquo;s also a much better story if you actually care about where Linux is heading, because the headline buried the genuinely interesting part — stable Rust support landing in the kernel — under a benchmark scare that mostly wasn&amp;rsquo;t about the kernel at all.</description>
+      <description>Short answer: Linux 7.0 did cut PostgreSQL throughput to 0.51x in one real benchmark, but only in a narrow setup: a 96-vCPU server, 1,024 clients, a very large buffer pool, and huge pages turned off. Turning huge pages on made the regression disappear. Most PostgreSQL servers don&amp;rsquo;t need to hold back the upgrade.
+ Correction, December 27, 2026: An earlier version of this post blamed I/O scheduler defaults, old postgresql.conf settings and PostgreSQL 18&amp;rsquo;s async I/O.</description>
     </item>
     
     <item>
-      <title>What&#39;s New in Flutter 3.44 and Dart 3.12: Agentic Hot Reload and Genkit AI</title>
+      <title>Flutter 3.44 and Dart 3.12: Agentic Hot Reload and Genkit AI</title>
       <link>https://anooptube.in/blog/flutter-3-44-dart-3-12-whats-new/</link>
       <pubDate>Sun, 16 Aug 2026 13:11:18 +0530</pubDate>
       
@@ -668,7 +688,7 @@ Turns out it&amp;rsquo;s not much code. The core loop fits in about 60 lines. Th
     </item>
     
     <item>
-      <title>C&#43;&#43; vs Rust vs Go in 2026: Which One Should You Actually Learn?</title>
+      <title>C&#43;&#43; vs Rust vs Go: Which One Should You Actually Learn?</title>
       <link>https://anooptube.in/blog/cpp-vs-rust-vs-go-2026/</link>
       <pubDate>Sat, 15 Aug 2026 19:48:00 +0530</pubDate>
       
@@ -694,7 +714,8 @@ The shift nobody announced I still write code every day. I just don&amp;rsquo;t 
       
       <guid>https://anooptube.in/blog/invoiso-v3-4-2-release/</guid>
       <description>One of the best things about working on Invoiso, a free offline invoice and billing tool available for Windows and Linux operating systems, has been “building in public.” This month has been particularly fruitful as a mix of long-pending features, quality-of-life enhancements, and critical bug fixes were included.
-All Changes in v3.4.2 👇  🔗 GitHub · Website · Download   💡 The Focus This Month This release is all about:</description>
+All Changes in v3.4.2 👇  🔗 GitHub · Website · Download
+  💡 The Focus This Month This release is all about:</description>
     </item>
     
     <item>
@@ -727,7 +748,7 @@ I kept running into this. Copying a piece of text, copying something else on top
       <guid>https://anooptube.in/blog/invoiso-offline-flutter-invoice-app/</guid>
       <description>Every time I needed to invoice a client, I ran into the same wall: every decent invoice tool either locks your data in the cloud, wants a monthly subscription, or both. I just wanted something that works offline, keeps my data on my machine, and doesn&amp;rsquo;t cost me anything.
 So I built it.
-Invoiso  is a free, open-source desktop invoice app for Windows and Linux. No account. No internet. No recurring fee.</description>
+Invoiso is a free, open-source desktop invoice app for Windows and Linux. No account. No internet. No recurring fee.</description>
     </item>
     
     <item>
@@ -773,7 +794,7 @@ The Adapter Pattern acts as a bridge between two incompatible interfaces. It all
     </item>
     
     <item>
-      <title>Mastering std::list in C&#43;&#43;</title>
+      <title>std::list in C&#43;&#43;: Complete Guide with Examples</title>
       <link>https://anooptube.in/blog/cpp-std-list/</link>
       <pubDate>Mon, 11 Aug 2025 10:32:09 +0530</pubDate>
       
@@ -784,7 +805,7 @@ It allows fast insertion and deletion anywhere in the sequence, but does not all
     </item>
     
     <item>
-      <title>Mastering std::set in C&#43;&#43;</title>
+      <title>std::set in C&#43;&#43;: Complete Guide with Examples</title>
       <link>https://anooptube.in/blog/cpp-std-set/</link>
       <pubDate>Sun, 10 Aug 2025 10:17:49 +0530</pubDate>
       
@@ -795,18 +816,18 @@ It’s a powerful associative container when you need quick lookups, automatic s
     </item>
     
     <item>
-      <title>std::map in C&#43;&#43;</title>
+      <title>std::map in C&#43;&#43;: Complete Guide with Examples</title>
       <link>https://anooptube.in/blog/cpp-std-map/</link>
       <pubDate>Sat, 09 Aug 2025 18:14:55 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/cpp-std-map/</guid>
       <description>When you need to store key-value pairs in C++ while maintaining the keys in sorted order, the STL’s std::map is your go-to container.
-It’s part of the associative containers family, using a balanced binary search tree (typically a Red-Black Tree ) under the hood.
+It’s part of the associative containers family, using a balanced binary search tree (typically a Red-Black Tree) under the hood.
     Watch on YouTube    1. Overview of std::map Key Features  Stores elements as key → value pairs Keys are unique (duplicates are not allowed) Automatically sorts keys in ascending order (custom comparators allowed) Logarithmic time complexity for insert, search, and delete Uses &amp;lt;map&amp;gt; header  Syntax:</description>
     </item>
     
     <item>
-      <title>std::pair and std::tuple in C&#43;&#43;</title>
+      <title>std::pair and std::tuple in C&#43;&#43; with Examples</title>
       <link>https://anooptube.in/blog/cpp-std-pair-tuple/</link>
       <pubDate>Sat, 09 Aug 2025 10:35:10 +0530</pubDate>
       
@@ -880,7 +901,8 @@ Basic Structure: The basic structure of an awk command is as follows:</descripti
       <pubDate>Tue, 20 Feb 2024 17:42:17 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/install-python3-pycharm-ubuntu/</guid>
-      <description>https://doruffleton.com/4/7118622 Python is a versatile and widely-used programming language, and Ubuntu is one of the most popular Linux distributions.
+      <description>https://doruffleton.com/4/7118622
+Python is a versatile and widely-used programming language, and Ubuntu is one of the most popular Linux distributions.
 In this blog post, we will walk you through the process of
  Installing Python 3 on Ubuntu Setting up PyCharm Community Edition, a powerful Python IDE.       Watch on YouTube     Part 1: Installing Python 3 on Ubuntu Step 1: Update Package Lists Before installing Python 3, it&amp;rsquo;s a good practice to update the package lists to ensure you get the latest information.</description>
     </item>
@@ -1003,7 +1025,7 @@ Syntax: virtual return_type functionName() { //body of the function  return stat
       <pubDate>Sun, 16 Apr 2023 18:38:24 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/ghost-hunter-javascript-game-part-2/</guid>
-      <description>Part-1 link  Code Related Explanations   First we have to create a Project Directory TheGhostHunter.
+      <description>Part-1 link Code Related Explanations   First we have to create a Project Directory TheGhostHunter.
   Create 3 directories (folders)
  assets This folder for storing all resources like images, fonts etc. css This folder for storing all stylesheets related with html files. js This folder for storing all javascripts related with html files.    Create a file called index.html in TheGhostHunter (called root directory for this project).</description>
     </item>
@@ -1076,7 +1098,8 @@ Each shape has two properties, for example area and perimeter. And child classes
       <pubDate>Mon, 26 Dec 2022 19:07:45 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/c-vs-cpp-differences/</guid>
-      <description>1. File Extension:  C - Files are saved with .c extension. C++ - Files are saved with .cpp extension.  2. Area of usage:  C - Embedded devices And system-level code. C++ - Gaming,networking and server-side applications.  3. Compatibility:  C - The C compiler isn’t able to execute the C++ code. C++ - C++ is a superset of C so C++ is able to run most C code.</description>
+      <description>C is a procedural language, while C++ grew out of C and adds classes, function overloading, templates, references, exceptions and namespaces. Most C code can be adapted to compile as C++, but C++ is not a strict superset of C.
+1. File Extension:  C - Files are saved with .c extension. C++ - Files are saved with .cpp extension.  2. Area of usage:  C - Embedded devices And system-level code.</description>
     </item>
     
     <item>
@@ -1085,8 +1108,9 @@ Each shape has two properties, for example area and perimeter. And child classes
       <pubDate>Wed, 14 Dec 2022 19:36:41 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/cpp-input-output-cin-cout/</guid>
-      <description>1. Output Functions. The output functions display the results to the user.
-User ---/ Result/Output -- Syntax: #include &amp;lt;iostream&amp;gt; std::cout &amp;lt;&amp;lt; &amp;#34;message&amp;#34; ; std::cout &amp;lt;&amp;lt; variables; Example: #include &amp;lt;iostream&amp;gt; int main() { // print strings  std::cout &amp;lt;&amp;lt; &amp;#34;Welcome to #anooptube\n&amp;#34;; int age = 18; double salary = 12000.50; // print the variables  std::cout &amp;lt;&amp;lt; age &amp;lt;&amp;lt; std::endl; std::cout &amp;lt;&amp;lt; salary &amp;lt;&amp;lt; std::endl; // print two or more variables  std::cout &amp;lt;&amp;lt; &amp;#34;Your age is: &amp;#34; &amp;lt;&amp;lt; age &amp;lt;&amp;lt; &amp;#34; and salary is: &amp;#34; &amp;lt;&amp;lt; salary &amp;lt;&amp;lt; std::endl; return 0; } To print a new line, use std::endl or \n</description>
+      <description>C++ reads input with std::cin and the &amp;gt;&amp;gt; operator, and prints output with std::cout and the &amp;lt;&amp;lt; operator. Both are declared in the &amp;lt;iostream&amp;gt; header.
+1. Output Functions. The output functions display the results to the user.
+User ---/ Result/Output -- Syntax: #include &amp;lt;iostream&amp;gt; std::cout &amp;lt;&amp;lt; &amp;#34;message&amp;#34; ; std::cout &amp;lt;&amp;lt; variables; Example: #include &amp;lt;iostream&amp;gt; int main() { // print strings  std::cout &amp;lt;&amp;lt; &amp;#34;Welcome to #anooptube\n&amp;#34;; int age = 18; double salary = 12000.</description>
     </item>
     
     <item>
@@ -1095,9 +1119,8 @@ User ---/ Result/Output -- Syntax: #include &amp;lt;iostream&amp;gt; std::cout &
       <pubDate>Sat, 03 Dec 2022 14:52:58 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/cpp-abstraction-encapsulation/</guid>
-      <description>1. Abstraction Data Abstraction involves presenting only the essential details to the outside world, i.e., representing only the essential details inside the program, and hiding the other details.
-How to achieve Abstraction 1. By Header files. Example:
- Create a header file person.h  // person.h  #ifndef ANOOP_TUBE_PERSON_H #define ANOOP_TUBE_PERSON_H  #include&amp;lt;iostream&amp;gt; class Person { public: Person(std::string name_); std::string getName(); void setName(std::string name_); private: std::string name; }; #endif create a file person.</description>
+      <description>Abstraction in C++ shows only what a user of a class needs and hides how it works. Encapsulation bundles data with the functions that use it and controls access through public, private and protected. Encapsulation is one of the main tools for achieving abstraction.
+1. Abstraction Data Abstraction involves presenting only the essential details to the outside world, i.e., representing only the essential details inside the program, and hiding the other details.</description>
     </item>
     
     <item>
@@ -1130,7 +1153,8 @@ Syntax: namespace namespace_name { // code here } Example: namespace anooptube_n
       <pubDate>Fri, 18 Nov 2022 22:51:46 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/cpp-string-and-boolean/</guid>
-      <description>1. Boolean  bool is a data type which can hold the values true or false.  Syntax: bool varName = value; Example: #include &amp;lt;iostream&amp;gt; int main() { bool varName1 = true; bool varName2 = false; std::cout &amp;lt;&amp;lt; varName1 &amp;lt;&amp;lt; std::endl; std::cout &amp;lt;&amp;lt; varName2 &amp;lt;&amp;lt; std::endl; int age; std::cout &amp;lt;&amp;lt; &amp;#34;Enter your age:&amp;#34;; std::cin &amp;gt;&amp;gt; age; bool isGreater18 = age &amp;gt;= 18; std::cout &amp;lt;&amp;lt; &amp;#34;isGreater18: &amp;#34; &amp;lt;&amp;lt; isGreater18; } Related videos: link 2.</description>
+      <description>In C++, bool stores true or false. Text can be stored either as a C-style string, which is a char array ending in a null character, or as a std::string, which manages its own memory and is the better default in modern code.
+1. Boolean  bool is a data type which can hold the values true or false.  Syntax: bool varName = value; Example: #include &amp;lt;iostream&amp;gt; int main() { bool varName1 = true; bool varName2 = false; std::cout &amp;lt;&amp;lt; varName1 &amp;lt;&amp;lt; std::endl; std::cout &amp;lt;&amp;lt; varName2 &amp;lt;&amp;lt; std::endl; int age; std::cout &amp;lt;&amp;lt; &amp;#34;Enter your age:&amp;#34;; std::cin &amp;gt;&amp;gt; age; bool isGreater18 = age &amp;gt;= 18; std::cout &amp;lt;&amp;lt; &amp;#34;isGreater18: &amp;#34; &amp;lt;&amp;lt; isGreater18; } Related videos: Watch: String and Boolean in C++ (video in Malayalam)</description>
     </item>
     
     <item>
@@ -1139,9 +1163,9 @@ Syntax: namespace namespace_name { // code here } Example: namespace anooptube_n
       <pubDate>Fri, 18 Nov 2022 22:45:30 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/cpp-class-and-objects/</guid>
-      <description>1. Class   A class is a template(prototype) for the object.
-  class is collection of data and its functions/methods
-  Related videos link --  --  -- Syntax: class ClassName { // body of class  access_specifier: // data  // methods / functions  }; Example: class Rectangle { public: // data members  double length; double width; // functions / methods  double getArea() { return length * width; } }; 2.</description>
+      <description>A class in C++ is a blueprint that groups data and the functions that work on it. An object is one instance of that class, with its own copy of the data. You define the class once and can create as many objects from it as you need.
+1. Class   A class is a template(prototype) for the object.
+  class is collection of data and its functions/methods</description>
     </item>
     
     <item>
@@ -1150,7 +1174,8 @@ Syntax: namespace namespace_name { // code here } Example: namespace anooptube_n
       <pubDate>Fri, 18 Nov 2022 22:45:26 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/cpp-constructor-destructor/</guid>
-      <description>1. Constructor  A special type of member function. Constructor called automatically when an object is created. Constructor Name is same as Class Name. Constructor has no return type.  Related videos link Constructor Types  Default Constructor. Parameterized Constructor.  2. Destructor  A special type of member function. Destructor called automatically when an object is deleted. Destructor Name is same as Class Name. Destructor has no return type.  atOptions = { &#39;key&#39; : &#39;7bcf1a30bafb5e9c097af1c911fd1119&#39;, &#39;format&#39; : &#39;iframe&#39;, &#39;height&#39; : 250, &#39;width&#39; : 300, &#39;params&#39; : {} };   Example Program class Rectangle { public: // Default Constructor  Rectangle() { std::cout &amp;lt;&amp;lt; &amp;#34;Default Constructor called&amp;#34; &amp;lt;&amp;lt; std::endl; length = 0; width = 0; } // Parameterized Constructor  Rectangle(int len, int wid) { std::cout &amp;lt;&amp;lt; &amp;#34;Parameterized Constructor called&amp;#34; &amp;lt;&amp;lt; std::endl; length = len; width = wid; } // Destructor  ~Rectangle() { std::cout &amp;lt;&amp;lt; &amp;#34;Destructor called &amp;#34; &amp;lt;&amp;lt; std::endl; } // functions  double getArea() { return length * width; } // data members  double length; double width; }; int main() { // Program start here  Rectangle r1(20,20); // accessing the members  // dot operator &amp;#34;.</description>
+      <description>A constructor is a special member function that runs automatically when an object is created, usually to initialise its data. A destructor runs automatically when the object is destroyed, usually to release resources. Both share the class name, the destructor has a leading ~, and neither has a return type.
+1. Constructor  A special type of member function. Constructor called automatically when an object is created. Constructor Name is same as Class Name.</description>
     </item>
     
     <item>
@@ -1159,9 +1184,9 @@ Syntax: namespace namespace_name { // code here } Example: namespace anooptube_n
       <pubDate>Fri, 18 Nov 2022 22:45:15 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/cpp-operator-overloading/</guid>
-      <description>A special function  operator  can be used to overload operators.
-Related videos  Part-1 - link  Part-2 - link   Syntax return_type operator operator_symbol(arguments) { //body  return value } where operator_symbol can be
-%, +, -, *, / , ++, --, !, ==, !=, &amp;gt;=, &amp;lt;= , &amp;amp;&amp;amp; , || , =, +=,*=, /=,-=, %= , [ ], &amp;amp;, |, &amp;lt;&amp;lt;, &amp;gt;&amp;gt;, ^, ~ 4 operators that cannot be overloaded in C++ 1.</description>
+      <description>Operator overloading in C++ lets you define what operators such as +, == or &amp;lt;&amp;lt; do for your own classes. You write a function named operator followed by the symbol, and at least one operand must be a class or enum type.
+A special function  operator  can be used to overload operators.
+Related videos  Watch: Operator Overloading in C++, part 1 (video in Malayalam) Watch: Operator Overloading in C++, part 2 (video in Malayalam)  Syntax return_type operator operator_symbol(arguments) { //body  return value } where operator_symbol can be</description>
     </item>
     
     <item>
@@ -1170,11 +1195,10 @@ Related videos  Part-1 - link  Part-2 - link   Syntax return_type operator opera
       <pubDate>Fri, 18 Nov 2022 20:04:52 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/cpp-function-constructor-overloading/</guid>
-      <description>Types Of Overloading   Constructor Overloading
+      <description>Overloading in C++ means giving several functions, or several constructors, the same name but different parameter lists. The compiler picks the right one from the number and types of the arguments you pass. The return type alone is not enough to tell two overloads apart.
+Types Of Overloading   Constructor Overloading
   Function Overloading
-  Related video link 1. Constructor Overloading   All constructors have same name but
-  different number of arguments
-  #include&amp;lt;iostream&amp;gt; class Rectangle { public: // Constructor  Rectangle() { length = 0; width = 0; } Rectangle(double len, double wid) { length = len; width = wid; } Rectangle(double side) { length = side; width = side; } void print() { std::cout &amp;lt;&amp;lt; &amp;#34;length: &amp;#34;&amp;lt;&amp;lt; length &amp;lt;&amp;lt; std::endl; std::cout &amp;lt;&amp;lt; &amp;#34;width: &amp;#34;&amp;lt;&amp;lt; width &amp;lt;&amp;lt; std::endl; } double length; double width; }; int main(int argc, char const *argv[]) { Rectangle r1; r1.</description>
+  Related video Watch: Function and Constructor Overloading in C++ (video in Malayalam)</description>
     </item>
     
     <item>
@@ -1183,8 +1207,9 @@ Related videos  Part-1 - link  Part-2 - link   Syntax return_type operator opera
       <pubDate>Thu, 17 Nov 2022 23:12:05 +0530</pubDate>
       
       <guid>https://anooptube.in/blog/cpp-access-modifiers/</guid>
-      <description>Types Of Access Specifiers  Public Private Protected  Related videos link 1. Public public members can be access from any part of the program.
-class Rectangle { public: Rectangle() { length = 0; width = 0; } Rectangle(double l, double w) { length = l; width = w; } double getArea() { return length * width; } double length, width; }; int main(int argc, char const *argv[]) { Rectangle r1(10,20); std::cout &amp;lt;&amp;lt; &amp;#34;length :&amp;#34; &amp;lt;&amp;lt; r1.</description>
+      <description>C++ has three access specifiers. public members can be used from anywhere, private members only inside the class and its friends, and protected members inside the class and the classes derived from it. If you don&amp;rsquo;t write one, class members are private and struct members are public.
+Types Of Access Specifiers  Public Private Protected  Related videos Watch: Access Modifiers in C++ (video in Malayalam)
+1. Public public members can be access from any part of the program.</description>
     </item>
     
   </channel>

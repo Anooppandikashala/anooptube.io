@@ -18,7 +18,7 @@ The problem wasn&amp;rsquo;t the network. It was jsonDecode and the mapping into
     </item>
     
     <item>
-      <title>Flutter 3.50 Migration Guide: Moving to material_ui, cupertino_ui and package:web</title>
+      <title>Flutter 3.50 Migration: material_ui, cupertino_ui, package:web</title>
       <link>https://anooptube.in/blog/flutter-3-50-material-ui-cupertino-ui-migration/</link>
       <pubDate>Sat, 05 Dec 2026 09:00:00 +0530</pubDate>
       

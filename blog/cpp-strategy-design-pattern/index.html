@@ -6,9 +6,7 @@
     <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
 
     <link rel="icon" href="https://anooptube.in/favicon.svg">
-    <link rel="canonical" href="https://anooptube.in/blog/cpp-strategy-design-pattern/" />
-
-    <title>Strategy Design Pattern in C&#43;&#43;: Classic, std::function and Template Versions | #anooptube</title>
+    <link rel="canonical" href="https://anooptube.in/blog/cpp-strategy-design-pattern/" /><title>Strategy Design Pattern in C&#43;&#43;: Classic, std::function, Templates</title>
 
     <script>
      
@@ -25,7 +23,7 @@
     
     
 
-    <meta property="og:title" content="Strategy Design Pattern in C&#43;&#43;: Classic, std::function and Template Versions" />
+    <meta property="og:title" content="Strategy Design Pattern in C&#43;&#43;: Classic, std::function, Templates" />
 <meta property="og:description" content="Learn the Strategy design pattern in C&#43;&#43; with examples: classic virtual interface, std::function and lambdas, policy templates with concepts, and std::variant." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://anooptube.in/blog/cpp-strategy-design-pattern/" /><meta property="article:section" content="blog" />
@@ -41,9 +39,9 @@
     <meta property="og:image" content="https://anooptube.in/thumbs/cpp-strategy-design-pattern.webp" />
     <meta property="og:image:width" content="1536" />
     <meta property="og:image:height" content="1024" />
-    <meta property="og:image:alt" content="Strategy Design Pattern in C&#43;&#43;: Classic, std::function and Template Versions" />
+    <meta property="og:image:alt" content="Strategy Design Pattern in C&#43;&#43;: Classic, std::function, Templates" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Strategy Design Pattern in C&#43;&#43;: Classic, std::function and Template Versions" />
+    <meta name="twitter:title" content="Strategy Design Pattern in C&#43;&#43;: Classic, std::function, Templates" />
     <meta name="twitter:description" content="Learn the Strategy design pattern in C&#43;&#43; with examples: classic virtual interface, std::function and lambdas, policy templates with concepts, and std::variant." />
     <meta name="twitter:image" content="https://anooptube.in/thumbs/cpp-strategy-design-pattern.webp" />
     <link rel="preload" as="image" href="/thumbs/cpp-strategy-design-pattern.webp" fetchpriority="high" />
@@ -197,7 +195,10 @@
     
     
     <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
-    <span class="post-breadcrumbs-current" title="Strategy Design Pattern in C&#43;&#43;: Classic, std::function and Template Versions">Strategy Design Pattern in C&#43;&#43;: Classic, std::function and Template Versions</span>
+    <a href="/playlists/design-patterns/">Design Patterns</a>
+    
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <span class="post-breadcrumbs-current" title="Strategy Design Pattern in C&#43;&#43;: Classic, std::function, Templates">Strategy Design Pattern in C&#43;&#43;: Classic, std::function, Templates</span>
 </nav>
 
 <script type="application/ld+json">
@@ -220,14 +221,20 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Strategy Design Pattern in C++: Classic, std::function and Template Versions",
+      "name": "Design Patterns",
+      "item": "https://anooptube.in/playlists/design-patterns/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Strategy Design Pattern in C++: Classic, std::function, Templates",
       "item": "https://anooptube.in/blog/cpp-strategy-design-pattern/"
     }
     
   ]
 }
 </script>
-<h1 class="post-title">Strategy Design Pattern in C&#43;&#43;: Classic, std::function and Template Versions</h1>
+<h1 class="post-title">Strategy Design Pattern in C&#43;&#43;: Classic, std::function, Templates</h1>
                 <p class="post-lead">Learn the Strategy design pattern in C&#43;&#43; with examples: classic virtual interface, std::function and lambdas, policy templates with concepts, and std::variant.</p>
                 
                 <div class="post-meta-strip">
@@ -266,7 +273,7 @@
                             <line x1="12" y1="6" x2="12" y2="19"/>
                             <line x1="21" y1="6" x2="21" y2="19"/>
                         </svg>
-                        2207 words
+                        2204 words
                     </span>
                     
                     <span class="flex items-center gap-1" id="post-view-count" style="display:none!important">
@@ -296,7 +303,7 @@
                 
                 
                 <figure class="post-hero">
-                    <img src="/thumbs/cpp-strategy-design-pattern.webp" alt="Strategy Design Pattern in C&#43;&#43;: Classic, std::function and Template Versions" fetchpriority="high" decoding="async" width="1536" height="1024" />
+                    <img src="/thumbs/cpp-strategy-design-pattern.webp" alt="Strategy Design Pattern in C&#43;&#43;: Classic, std::function, Templates" fetchpriority="high" decoding="async" width="1536" height="1024" />
                 </figure>
                 
                 <div id="ad-post-top" class="ad-container"></div>
@@ -315,6 +322,128 @@
                     document.getElementById('ad-post-top').appendChild(s);
                 });
                 </script>
+
+  
+  
+  
+  
+    
+    
+
+    
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+        
+      
+    
+
+    <div class="series-nav" role="navigation" aria-label="Series navigation">
+      
+      <details class="series-nav-details" open>
+        <summary class="series-nav-summary">
+          <span class="series-nav-summary-left">
+            <svg class="series-nav-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+            <span class="series-nav-title">Design Patterns</span>
+          </span>
+          <span class="series-nav-badge">5 / 5</span>
+        </summary>
+
+        <ol class="series-nav-list">
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp-prototype-design-pattern/" class="series-nav-link">
+                <span class="series-nav-num">1</span>
+                <span class="series-nav-name">Prototype Design Pattern in C&#43;&#43;</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp-adapter-design-pattern/" class="series-nav-link">
+                <span class="series-nav-num">2</span>
+                <span class="series-nav-name">Adapter Design Pattern in C&#43;&#43;</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp-observer-design-pattern/" class="series-nav-link">
+                <span class="series-nav-num">3</span>
+                <span class="series-nav-name">Observer Design Pattern in C&#43;&#43;</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/hexagonal-architecture-ports-adapters/" class="series-nav-link">
+                <span class="series-nav-num">4</span>
+                <span class="series-nav-name">Hexagonal Architecture in Python: Ports and Adapters</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item series-nav-item--active">
+              
+              <span class="series-nav-link series-nav-link--active" aria-current="page">
+                <span class="series-nav-num">5</span>
+                <span class="series-nav-name">Strategy Design Pattern in C&#43;&#43;: Classic, std::function, Templates</span>
+                <span class="series-nav-here">← here</span>
+              </span>
+              
+            </li>
+          
+        </ol>
+
+        <a href="https://anooptube.in/playlists/design-patterns/" class="series-nav-footer-link">
+          View all in "Design Patterns" →
+        </a>
+
+      </details>
+    </div>
+
+    <script>
+    (function () {
+      var details = document.querySelector('.series-nav-details');
+      if (!details) return;
+      function scrollActive() {
+        var active = details.querySelector('.series-nav-item--active');
+        var list   = details.querySelector('.series-nav-list');
+        if (!active || !list) return;
+        var itemTop    = active.offsetTop;
+        var listHeight = list.clientHeight;
+        list.scrollTop = itemTop - listHeight / 2 + active.clientHeight / 2;
+      }
+      if (details.open) {
+        scrollActive();
+      } else {
+        details.addEventListener('toggle', function () {
+          if (details.open) scrollActive();
+        }, { once: true });
+      }
+    })();
+    </script>
+  
 
 
 
@@ -351,10 +480,7 @@
                 </details>
                 
                 <p>I was working on a small order-processing module, and the shipping cost function had grown into a wall of <code>if</code>/<code>else</code>. Standard shipping, express, same-day, free over a threshold, a special rule for one region. Every new rule meant editing the same function, re-testing all the old branches, and hoping I didn&rsquo;t break anything. That&rsquo;s exactly the problem the <strong>Strategy design pattern</strong> solves.</p>
-<p>In this post I&rsquo;ll show the Strategy pattern in C++ four ways: the classic object-oriented version with a virtual interface, a lighter version with <code>std::function</code> and lambdas, a compile-time version with templates and C++20 concepts, and a closed-set version with <code>std::variant</code>. This continues my design patterns series after <a href="/blog/cpp-observer-design-pattern/">Observer</a>
-, <a href="/blog/cpp-adapter-design-pattern/">Adapter</a>
- and <a href="/blog/cpp-prototype-design-pattern/">Prototype</a>
-.</p>
+<p>In this post I&rsquo;ll show the Strategy pattern in C++ four ways: the classic object-oriented version with a virtual interface, a lighter version with <code>std::function</code> and lambdas, a compile-time version with templates and C++20 concepts, and a closed-set version with <code>std::variant</code>. This continues my design patterns series after <a href="/blog/cpp-observer-design-pattern/">Observer</a>, <a href="/blog/cpp-adapter-design-pattern/">Adapter</a> and <a href="/blog/cpp-prototype-design-pattern/">Prototype</a>.</p>
 <h2 id="what-is-the-strategy-design-pattern">What Is the Strategy Design Pattern?</h2>
 <p>The Strategy pattern defines a <strong>family of algorithms</strong>, puts each one in its own class (or function), and makes them <strong>interchangeable</strong>. The code that uses the algorithm, called the <strong>context</strong>, doesn&rsquo;t know which concrete algorithm it has. It just calls it.</p>
 <p>There are three roles:</p>
@@ -383,8 +509,7 @@
 }
 </code></pre></div><p>It doesn&rsquo;t look terrible with four cases. But every new rule makes it longer, every branch needs its own test inside the same function, and two developers adding two shipping types at the same time will get merge conflicts on the same lines. The logic for &ldquo;express&rdquo; is mixed with the logic for &ldquo;same-day&rdquo;, so you can&rsquo;t test one without the other being in the way.</p>
 <h2 id="strategy-pattern-c-example-the-classic-virtual-interface">Strategy Pattern C++ Example: The Classic Virtual Interface</h2>
-<p>The classic version uses an abstract base class with a pure virtual function. If you need a refresher on that, see my post on <a href="/blog/cpp-pure-virtual-functions/">pure virtual functions and abstract classes</a>
-.</p>
+<p>The classic version uses an abstract base class with a pure virtual function. If you need a refresher on that, see my post on <a href="/blog/cpp-pure-virtual-functions/">pure virtual functions and abstract classes</a>.</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp"><span style="color:#ff79c6">#include</span> <span style="color:#ff79c6">&lt;iostream&gt;</span><span style="color:#ff79c6">
 </span><span style="color:#ff79c6">#include</span> <span style="color:#ff79c6">&lt;memory&gt;</span><span style="color:#ff79c6">
 </span><span style="color:#ff79c6">#include</span> <span style="color:#ff79c6">&lt;stdexcept&gt;</span><span style="color:#ff79c6">
@@ -445,12 +570,11 @@
 </code></pre></div><p>A few details worth calling out:</p>
 <ul>
 <li>The base class has a <strong>virtual destructor</strong>. Without it, destroying a <code>StandardShipping</code> through a <code>ShippingStrategy*</code> is undefined behaviour.</li>
-<li><code>Checkout</code> owns its strategy through <code>std::unique_ptr</code>. Ownership is clear and there&rsquo;s no manual <code>delete</code>. My <a href="/blog/modern-cpp-smart-pointers-memory-management/">smart pointers post</a>
- covers why this is the default choice.</li>
+<li><code>Checkout</code> owns its strategy through <code>std::unique_ptr</code>. Ownership is clear and there&rsquo;s no manual <code>delete</code>. My <a href="/blog/modern-cpp-smart-pointers-memory-management/">smart pointers post</a> covers why this is the default choice.</li>
 <li><code>setShipping</code> lets you <strong>swap the algorithm at runtime</strong>. The user picks express at checkout, you swap the strategy, and nothing else changes.</li>
 </ul>
 <p>Adding a new shipping option now means writing one new class. <code>Checkout</code> doesn&rsquo;t change. The other strategies don&rsquo;t change.</p>
-<p><picture><source srcset="/blogs-images/cpp-strategy-pattern-uml.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/cpp-strategy-pattern-uml.jpg" alt="Strategy design pattern UML in C&#43;&#43;: Checkout context holds a ShippingStrategy interface with Standard, Express and SameDay concrete strategies"></picture></p>
+<p><picture><source srcset="/blogs-images/cpp-strategy-pattern-uml.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/cpp-strategy-pattern-uml.jpg" alt="Strategy design pattern UML in C&#43;&#43;: Checkout context holds a ShippingStrategy interface with Standard, Express and SameDay concrete strategies"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
 <h2 id="strategy-pattern-in-modern-c-with-stdfunction-and-lambdas">Strategy Pattern in Modern C++ with std::function and Lambdas</h2>
 <p>The classic version is solid, but it&rsquo;s a lot of ceremony when each strategy is a one-line formula. In modern C++, a strategy is often just <strong>a callable</strong>. <code>std::function</code> can hold any function, lambda or functor with the right signature:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp"><span style="color:#ff79c6">#include</span> <span style="color:#ff79c6">&lt;functional&gt;</span><span style="color:#ff79c6">
@@ -479,8 +603,7 @@
 </span><span style="color:#6272a4"></span>    });
     std<span style="color:#ff79c6">::</span>cout <span style="color:#ff79c6">&lt;&lt;</span> checkout.total(order) <span style="color:#ff79c6">&lt;&lt;</span> <span style="color:#f1fa8c">&#39;\n&#39;</span>;
 }
-</code></pre></div><p>No base class, no inheritance, no <code>make_unique</code>. The &ldquo;free over threshold&rdquo; strategy even captures its configuration directly in the lambda. Plain functions and <a href="/blog/cpp-function-objects-functors/">function objects (functors)</a>
- work too.</p>
+</code></pre></div><p>No base class, no inheritance, no <code>make_unique</code>. The &ldquo;free over threshold&rdquo; strategy even captures its configuration directly in the lambda. Plain functions and <a href="/blog/cpp-function-objects-functors/">function objects (functors)</a> work too.</p>
 <p>You&rsquo;ve already used this style of Strategy many times without calling it that. The comparator you pass to <code>std::sort</code> is a strategy:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp">std<span style="color:#ff79c6">::</span>sort(orders.begin(), orders.end(),
           [](<span style="color:#ff79c6">const</span> Order<span style="color:#ff79c6">&amp;</span> a, <span style="color:#ff79c6">const</span> Order<span style="color:#ff79c6">&amp;</span> b) { <span style="color:#ff79c6">return</span> a.subtotal <span style="color:#ff79c6">&gt;</span> b.subtotal; });
@@ -538,7 +661,7 @@ Checkout<span style="color:#ff79c6">&lt;</span>ExpressPolicy<span style="color:#
 Shipping s <span style="color:#ff79c6">=</span> Express{};
 s <span style="color:#ff79c6">=</span> Free{};   <span style="color:#6272a4">// swap at runtime, no heap allocation
 </span></code></pre></div><p>You get runtime swapping, value semantics and no heap allocation. The price is that the list of strategies is closed: adding a new one means editing the <code>variant</code> type, which brings back part of the problem we started with. I use this when the set of options is part of the domain (like a fixed list of payment methods) and won&rsquo;t grow from outside code.</p>
-<p><picture><source srcset="/blogs-images/cpp-strategy-pattern-four-ways.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/cpp-strategy-pattern-four-ways.jpg" alt="Strategy pattern in modern C&#43;&#43; compared: virtual interface, std::function, template policy and std::variant"></picture></p>
+<p><picture><source srcset="/blogs-images/cpp-strategy-pattern-four-ways.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/cpp-strategy-pattern-four-ways.jpg" alt="Strategy pattern in modern C&#43;&#43; compared: virtual interface, std::function, template policy and std::variant"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
 <h2 id="runtime-vs-compile-time-polymorphism-in-c-which-strategy-style-to-pick">Runtime vs Compile-Time Polymorphism in C++: Which Strategy Style to Pick</h2>
 <p>Here&rsquo;s how the four versions compare:</p>
 <table>
@@ -587,7 +710,7 @@ s <span style="color:#ff79c6">=</span> Free{};   <span style="color:#6272a4">// 
 <p>These three patterns get mixed up a lot because the code can look similar.</p>
 <p><strong>Strategy vs State.</strong> Both replace conditionals with objects. The difference is <em>who</em> changes the object. In Strategy, the <strong>client</strong> chooses the algorithm from outside (&ldquo;use express shipping&rdquo;). In State, the object <strong>changes its own state</strong> internally as things happen (&ldquo;order moved from Paid to Shipped, so now <code>cancel()</code> behaves differently&rdquo;). Strategies usually don&rsquo;t know about each other; states often know which state comes next.</p>
 <p><strong>Strategy vs Template Method.</strong> Template Method uses <strong>inheritance</strong>: a base class defines the skeleton of an algorithm and subclasses override some steps. Strategy uses <strong>composition</strong>: the context holds a separate object for the whole algorithm. Template Method is fixed when you pick the subclass. Strategy can be swapped at any time. In modern C++ I almost always prefer Strategy, because composition is easier to test and change.</p>
-<p><picture><source srcset="/blogs-images/cpp-strategy-vs-state-vs-template-method.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/cpp-strategy-vs-state-vs-template-method.jpg" alt="Strategy vs State vs Template Method design patterns compared: who picks the behaviour and composition vs inheritance"></picture></p>
+<p><picture><source srcset="/blogs-images/cpp-strategy-vs-state-vs-template-method.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/cpp-strategy-vs-state-vs-template-method.jpg" alt="Strategy vs State vs Template Method design patterns compared: who picks the behaviour and composition vs inheritance"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
 <h2 id="real-world-uses-of-the-strategy-pattern">Real-World Uses of the Strategy Pattern</h2>
 <p>Places I&rsquo;ve used or seen Strategy in real C++ code:</p>
 <ul>
@@ -634,7 +757,7 @@ s <span style="color:#ff79c6">=</span> Free{};   <span style="color:#6272a4">// 
     </button>
 
     
-    <a href="https://twitter.com/intent/tweet?text=Strategy&#43;Design&#43;Pattern&#43;in&#43;C%2B%2B%3A&#43;Classic%2C&#43;std%3A%3Afunction&#43;and&#43;Template&#43;Versions&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fcpp-strategy-design-pattern%2F"
+    <a href="https://twitter.com/intent/tweet?text=Strategy&#43;Design&#43;Pattern&#43;in&#43;C%2B%2B%3A&#43;Classic%2C&#43;std%3A%3Afunction%2C&#43;Templates&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fcpp-strategy-design-pattern%2F"
        target="_blank" rel="noopener" class="post-share-btn" title="Share on X / Twitter">
         <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
@@ -667,6 +790,70 @@ function postCopyLink(btn) {
 </script>
 
 
+
+    
+    
+    
+        
+        
+        
+        
+        
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+                
+            
+            
+        
+
+        
+        <div class="post-nav">
+
+            
+            <a href="/blog/hexagonal-architecture-ports-adapters/" class="post-nav-link">
+                <span class="post-nav-label">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <line x1="19" y1="12" x2="5" y2="12"/>
+                        <polyline points="12 19 5 12 12 5"/>
+                    </svg>
+                    Previous
+                </span>
+                <span class="post-nav-playlist">Design Patterns</span>
+                <span class="post-nav-title">Hexagonal Architecture in Python: Ports and Adapters</span>
+            </a>
+            
+
+            
+
+        </div>
+        
+    
 
 </article>
 
@@ -724,14 +911,33 @@ function postCopyLink(btn) {
         <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
         <div class="recent-widget-line"></div>
     </div>
-    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+    <a href="/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/cpp26-contracts-gcc-16.webp" alt="C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify</div>
+            <div class="recent-post-title">C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 27, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Examples" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Examples</div>
             <div class="recent-post-date">
                 
   
@@ -746,11 +952,11 @@ function postCopyLink(btn) {
     <a href="/blog/run-qwen4-35b-a3b-locally-ollama-llama-cpp/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp</div>
+            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup</div>
             <div class="recent-post-date">
                 
   
@@ -765,11 +971,11 @@ function postCopyLink(btn) {
     <a href="/blog/python-3-15-frozendict-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Built-In Immutable Dict" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install</div>
+            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Built-In Immutable Dict</div>
             <div class="recent-post-date">
                 
   
@@ -784,30 +990,11 @@ function postCopyLink(btn) {
     <a href="/blog/kotlin-2-5-0-new-features-android-upgrade/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects</div>
-            <div class="recent-post-date">
-                
-  
-    Dec 26, 26
-  
-
-
-            </div>
-        </div>
-
-    </a>
-    <a href="/blog/flutter-agp-9-built-in-kotlin-migration-fix/" class="recent-post-item">
-
-        
-        <img class="recent-post-thumb" src="/thumbs/flutter-agp-9-built-in-kotlin.webp" alt="Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide" loading="lazy" />
-        
-
-        <div class="recent-post-info">
-            <div class="recent-post-title">Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide</div>
+            <div class="recent-post-title">Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide</div>
             <div class="recent-post-date">
                 
   
@@ -939,7 +1126,7 @@ function postCopyLink(btn) {
             <h3 class="card-title">Observer Design Pattern in C&#43;&#43;</h3>
 
             
-            <div class="card-desc">Observer Design Pattern in C&#43;&#43; Explained with Examples</div>
+            <div class="card-desc">Learn the Observer design pattern in C&#43;&#43;: how a subject notifies its observers when its state changes, with a complete code example.</div>
             
 
             <div class="card-footer">
@@ -1003,7 +1190,7 @@ function postCopyLink(btn) {
             <h3 class="card-title">Adapter Design Pattern in C&#43;&#43;</h3>
 
             
-            <div class="card-desc">Adapter Design Pattern in C&#43;&#43; with Media Player Example</div>
+            <div class="card-desc">Learn the Adapter design pattern in C&#43;&#43;: connect two incompatible interfaces without rewriting them, using a media player example.</div>
             
 
             <div class="card-footer">
@@ -1067,7 +1254,7 @@ function postCopyLink(btn) {
             <h3 class="card-title">Prototype Design Pattern in C&#43;&#43;</h3>
 
             
-            <div class="card-desc">Prototype Design Pattern in C&#43;&#43;: A Complete Guide with Examples</div>
+            <div class="card-desc">Learn the Prototype design pattern in C&#43;&#43;: create new objects by cloning existing ones, with a complete document-cloning code example.</div>
             
 
             <div class="card-footer">
@@ -1099,7 +1286,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/cpp23-std-expected-error-handling-tutorial/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/cpp23-std-expected-2026.webp" alt="std::expected in C&#43;&#43;23: Error Handling Without Exceptions (With Examples)" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/cpp23-std-expected-2026.webp" alt="std::expected in C&#43;&#43;23: Error Handling Without Exceptions" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1128,7 +1315,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/cpp23-std-expected-error-handling-tutorial/" class="card-content-link">
-            <h3 class="card-title">std::expected in C&#43;&#43;23: Error Handling Without Exceptions (With Examples)</h3>
+            <h3 class="card-title">std::expected in C&#43;&#43;23: Error Handling Without Exceptions</h3>
 
             
             <div class="card-desc">A hands-on guide to C&#43;&#43;23 std::expected: return values or errors, chain and_then, transform and or_else, and compare to exceptions and error codes.</div>
@@ -1163,7 +1350,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/cpp26-reflection-gcc-16-tutorial/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/cpp26-reflection-gcc16.webp" alt="C&#43;&#43;26 Reflection Hands-On with GCC 16: Enum to String, Struct Iteration and More" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/cpp26-reflection-gcc16.webp" alt="C&#43;&#43;26 Reflection with GCC 16: Enum to String, Struct Iteration" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1192,7 +1379,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/cpp26-reflection-gcc-16-tutorial/" class="card-content-link">
-            <h3 class="card-title">C&#43;&#43;26 Reflection Hands-On with GCC 16: Enum to String, Struct Iteration and More</h3>
+            <h3 class="card-title">C&#43;&#43;26 Reflection with GCC 16: Enum to String, Struct Iteration</h3>
 
             
             <div class="card-desc">Hands-on C&#43;&#43;26 static reflection with GCC 16: the ^^ operator, splicers, std::meta functions, template for, and real examples like enum to string.</div>
@@ -1227,7 +1414,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/modern-cpp-smart-pointers-memory-management/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/cpp-memory-management.webp" alt="Modern C&#43;&#43; Memory Management in 2026: unique_ptr, shared_ptr, and When You Still Need Raw Pointers" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/cpp-memory-management.webp" alt="C&#43;&#43; Smart Pointers: unique_ptr, shared_ptr and Raw Pointers" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1256,7 +1443,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/modern-cpp-smart-pointers-memory-management/" class="card-content-link">
-            <h3 class="card-title">Modern C&#43;&#43; Memory Management in 2026: unique_ptr, shared_ptr, and When You Still Need Raw Pointers</h3>
+            <h3 class="card-title">C&#43;&#43; Smart Pointers: unique_ptr, shared_ptr and Raw Pointers</h3>
 
             
             <div class="card-desc">A practical 2026 guide to modern C&#43;&#43; memory management — unique_ptr, shared_ptr, weak_ptr, RAII, and move semantics, plus when raw pointers still make sense.</div>
@@ -1298,14 +1485,14 @@ function postCopyLink(btn) {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "inLanguage": "en-us",
-  "wordCount":  2207 ,
+  "wordCount":  2204 ,
   "keywords": "cpp, c++, design pattern, strategy",
-  
+  "articleSection": "Design Patterns",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://anooptube.in/blog/cpp-strategy-design-pattern/"
   },
-  "headline": "Strategy Design Pattern in C++: Classic, std::function and Template Versions",
+  "headline": "Strategy Design Pattern in C++: Classic, std::function, Templates",
   "description": "Learn the Strategy design pattern in C++ with examples: classic virtual interface, std::function and lambdas, policy templates with concepts, and std::variant.",
   "datePublished": "2026-12-20T09:00:00\u002b05:30",
   "dateModified": "2026-12-20T09:00:00\u002b05:30",

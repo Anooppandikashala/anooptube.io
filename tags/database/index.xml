@@ -8,7 +8,7 @@
     <language>en-us</language>
     <lastBuildDate>Tue, 15 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/database/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>How to Read PostgreSQL EXPLAIN ANALYZE: A Practical Guide to Query Plans</title>
+      <title>How to Read PostgreSQL EXPLAIN ANALYZE: Query Plans Explained</title>
       <link>https://anooptube.in/blog/postgresql-explain-analyze-how-to-read-query-plans/</link>
       <pubDate>Tue, 15 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -18,7 +18,7 @@ Reading a query plan is a skill, and it&amp;rsquo;s a much smaller one than it l
     </item>
     
     <item>
-      <title>PostgreSQL 19 for Developers: REPACK CONCURRENTLY, Sequence Replication and Upgrade Gotchas</title>
+      <title>PostgreSQL 19 for Developers: REPACK CONCURRENTLY and Upgrades</title>
       <link>https://anooptube.in/blog/postgresql-19-new-features-repack-upgrade/</link>
       <pubDate>Sun, 06 Dec 2026 09:00:00 +0530</pubDate>
       
@@ -28,7 +28,7 @@ This post skips the marketing summary and goes through the features developers w
     </item>
     
     <item>
-      <title>PostgreSQL High Availability in 2026: Patroni, pgBouncer, and Replication Strategies</title>
+      <title>PostgreSQL High Availability: Patroni, PgBouncer, Replication</title>
       <link>https://anooptube.in/blog/postgresql-high-availability-patroni-pgbouncer/</link>
       <pubDate>Wed, 25 Nov 2026 09:00:00 +0530</pubDate>
       
@@ -37,7 +37,7 @@ This post skips the marketing summary and goes through the features developers w
     </item>
     
     <item>
-      <title>PostgreSQL Indexing Strategies in 2026: B-tree vs GIN vs BRIN vs Hash</title>
+      <title>PostgreSQL Indexing: B-tree vs GIN vs BRIN vs Hash</title>
       <link>https://anooptube.in/blog/postgresql-indexing-btree-gin-brin-hash/</link>
       <pubDate>Sat, 21 Nov 2026 09:00:00 +0530</pubDate>
       
@@ -46,7 +46,7 @@ This post skips the marketing summary and goes through the features developers w
     </item>
     
     <item>
-      <title>PostgreSQL 18 and pgvector: Building AI-Native Applications on Postgres in 2026</title>
+      <title>PostgreSQL 18 and pgvector: Build AI-Native Apps on Postgres</title>
       <link>https://anooptube.in/blog/postgresql-18-pgvector-ai/</link>
       <pubDate>Wed, 19 Aug 2026 09:45:08 +0530</pubDate>
       

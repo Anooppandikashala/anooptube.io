@@ -1,30 +1,167 @@
 # anooptube.in
 
-> Coding tutorials and developer content by Anoop P — software developer and educator based in Palakkad, Kerala, India. Topics: Python, C++, Java, Flutter, Android, PostgreSQL, Git, Linux, and Design Patterns.
+> Practical programming tutorials on C++, Python, Flutter, Android, Linux, PostgreSQL, Rust and software design, with free video lessons on YouTube. Written by Anoop P, a software developer and educator from Kerala, India.
 
-## Key Pages
+## Key pages
 
-- [Home](https://anooptube.in/): Latest posts and playlist overview
-- [Blog](https://anooptube.in/blog/): All tutorial posts
-- [About](https://anooptube.in/page/about/): Author background and credentials
-- [Projects](https://anooptube.in/page/projects/): Open-source apps by Anoop P
+- [Home](https://anooptube.in/): Latest articles and topics
+- [All articles](https://anooptube.in/blog/): 118 tutorials, newest first
+- [About the author](https://anooptube.in/page/about/): Background, projects and contact links
 
-## Tutorial Playlists
+## Basics of CPP Development
 
-- [C++ Basics](https://anooptube.in/playlists/basics-of-cpp-development/): Fundamentals through advanced C++
-- [Flutter](https://anooptube.in/playlists/flutter/): Cross-platform mobile development with Dart
-- [Python](https://anooptube.in/playlists/python/): Scripting and application development
-- [Design Patterns](https://anooptube.in/playlists/design-patterns/): Observer, Adapter, Prototype in C++
-- [PostgreSQL](https://anooptube.in/playlists/postgresql/): Database CRUD with Python and Neon
-- [Android](https://anooptube.in/playlists/android/): Native Android app development in Java
-- [Linux](https://anooptube.in/playlists/linux/): Command-line tools, AWK, Ubuntu
+- [Access Modifiers in C++: public, private and protected](https://anooptube.in/blog/cpp-access-modifiers/): Learn C++ access specifiers (public, private and protected) with simple examples showing who can access class members.
+- [Function and Constructor Overloading in C++](https://anooptube.in/blog/cpp-function-constructor-overloading/): Function and constructor overloading in C++ explained: what overloading means, which signatures are allowed, and beginner-friendly code examples.
+- [Operator Overloading in C++ with Examples](https://anooptube.in/blog/cpp-operator-overloading/): Operator overloading in C++ explained: syntax, binary and unary operators, operators that cannot be overloaded, and a full example program.
+- [Constructor and Destructor in C++ with Examples](https://anooptube.in/blog/cpp-constructor-destructor/): Learn constructors and destructors in C++: constructor types, when the destructor runs, and a complete example program.
+- [Class and Objects in C++ with Examples](https://anooptube.in/blog/cpp-class-and-objects/): Learn classes and objects in C++: syntax, creating objects, and accessing data members and member functions, with examples.
+- [String and Boolean in C++: bool, C-Style Strings and std::string](https://anooptube.in/blog/cpp-string-and-boolean/): Learn the bool type and strings in C++: C-style character arrays vs the standard string class, with syntax and examples.
+- [How to Create a Namespace in C++ with Examples](https://anooptube.in/blog/cpp-namespace/): Create custom namespaces in C++ step by step, including nested namespaces and the using keyword, with short, complete code examples.
+- [How to Create Header Files in C++](https://anooptube.in/blog/cpp-header-files/): Learn system and user-defined header files in C++, make your own header file, and fix multiple definition errors with header guards.
+- [Abstraction and Encapsulation in C++](https://anooptube.in/blog/cpp-abstraction-encapsulation/): Abstraction and encapsulation in C++ explained: how to achieve them with header files, classes and access specifiers.
+- [Input and Output in C++: cin and cout Explained](https://anooptube.in/blog/cpp-input-output-cin-cout/): Learn basic input and output in C++ with cin and cout: the syntax, short examples and a complete sample program you can compile and run.
+- [C vs C++: 10 Key Differences Explained](https://anooptube.in/blog/c-vs-cpp-differences/): C vs C++ compared on 10 points: file extensions, OOP support, exception handling, strings, default arguments, I/O functions and more.
+- [Inheritance in C++ with Examples](https://anooptube.in/blog/cpp-inheritance/): Learn inheritance in C++: base and derived classes, the protected access specifier, the syntax, and a full example program built on shapes.
+- [Function Overriding in C++ with Examples](https://anooptube.in/blog/cpp-function-overriding/): Learn function overriding in C++: how a derived class overrides a base class function, with a full example program.
+- [Pointers in C++ for Beginners](https://anooptube.in/blog/cpp-pointers-basics/): Learn C++ pointers from scratch: memory addresses, declaring pointers, and reading and modifying values through a pointer.
+- [new and delete Operators in C++: Stack vs Heap Memory](https://anooptube.in/blog/cpp-new-delete-operators/): Learn dynamic memory in C++: stack vs heap memory, allocating with new and freeing with delete, with example code.
+- [Arrow Operator (->) in C++ with Examples](https://anooptube.in/blog/cpp-arrow-operator/): Learn the arrow operator (->) in C++: accessing class members through pointers and using new with constructors, with a full example.
+- [Virtual Functions in C++ with Examples](https://anooptube.in/blog/cpp-virtual-functions/): Learn virtual functions in C++ and how runtime polymorphism works, using a Shape base class, several child classes and full example code.
+- [Pure Virtual Functions and Abstract Classes in C++](https://anooptube.in/blog/cpp-pure-virtual-functions/): Learn pure virtual functions in C++: the = 0 syntax, what makes a class abstract, and a complete Shape and Circle example program.
+- [Friend Function in C++ with Examples](https://anooptube.in/blog/cpp-friend-function/): Learn friend functions in C++: how to access private members from outside a class, when that is useful, with syntax and working examples.
+- [Function Objects (Functors) in C++](https://anooptube.in/blog/cpp-function-objects-functors/): Learn function objects (functors) in C++: how overloading operator() works, the syntax, and practical examples you can reuse in your code.
+- [Recursion in C++ with Examples](https://anooptube.in/blog/cpp-recursion/): Learn recursion in C++ by comparing a for-loop solution with a recursive one, including the base case, with full example code you can run.
+- [Reference and const Reference in C++](https://anooptube.in/blog/cpp-reference-const-reference/): Learn references (&) and const references in C++: initialization rules, binding to lvalues and rvalues, with examples.
+- [const in C++: Constant Variables and Constant Pointers](https://anooptube.in/blog/cpp-const-constants/): Learn the const keyword in C++: constant variables, pointer to const, const pointer, and const pointer to const, with examples.
+- [std::vector in C++: Complete Guide with Examples](https://anooptube.in/blog/cpp-std-vector/): Learn std::vector in C++: how the dynamic array grows, the most useful member functions, and practical examples for everyday code.
+- [std::pair and std::tuple in C++ with Examples](https://anooptube.in/blog/cpp-std-pair-tuple/): Learn std::pair and std::tuple in C++: how to create them, access their elements and choose between them, with practical examples.
+- [std::map in C++: Complete Guide with Examples](https://anooptube.in/blog/cpp-std-map/): Learn std::map in C++: how sorted key-value pairs work, plus inserting, finding and iterating over elements, with practical examples.
+- [std::set in C++: Complete Guide with Examples](https://anooptube.in/blog/cpp-std-set/): Learn std::set in C++: how unique, sorted elements work, the key member functions and performance notes, with detailed code examples.
+- [std::list in C++: Complete Guide with Examples](https://anooptube.in/blog/cpp-std-list/): Learn std::list in C++: how the doubly linked list works, the key member functions and performance notes, with detailed code examples.
 
-## Author
+## Python
 
-- Name: Anoop P (ANOOP P)
-- Role: Software Developer & Educator, Associate Software Developer at Kefas
-- Location: Palakkad, Kerala, India
+- [Build a To-Do List CLI App in Python](https://anooptube.in/blog/python-todo-list-cli-app/): Build a command-line to-do list app in Python that can add, list, remove and label tasks. Step-by-step tutorial with the full source code.
+- [Automate YouTube Thumbnail Changes with Python](https://anooptube.in/blog/python-youtube-thumbnail-automation/): Use Python and the YouTube Data API to update the thumbnails of every video in a playlist automatically, with the full script explained.
+- [Install Python 3 and PyCharm Community Edition on Ubuntu](https://anooptube.in/blog/install-python3-pycharm-ubuntu/): Install Python 3 on Ubuntu and set up PyCharm Community Edition, step by step, so you are ready to write and run your first Python project.
+- [5 Powerful Python Functions: enumerate, zip, filter, map and lambda](https://anooptube.in/blog/python-enumerate-zip-filter-map-lambda/): Learn 5 built-in Python tools every developer should know (enumerate, zip, filter, map and lambda) with examples and output.
+- [Build a Simple AI Agent in Python (No Framework Needed)](https://anooptube.in/blog/python-ai-agent-from-scratch/): Step-by-step guide to building an AI agent in Python from scratch using the ReAct pattern — no LangChain, no LangGraph, just Python and an LLM API.
+- [Python 3.14: New Features Every Developer Should Know](https://anooptube.in/blog/python-3-14-new-features/): Python 3.14's biggest language and runtime changes explained — template strings, free-threaded Python, subinterpreters, lazy annotations, and more.
+- [Python asyncio: A Practical Guide to async/await](https://anooptube.in/blog/python-asyncio-guide/): A practical guide to Python asyncio: how the event loop works, async/await, tasks, gather, common pitfalls, and when to use threads instead.
+- [Rust Is Coming to CPython: The Python 3.16 Roadmap Explained](https://anooptube.in/blog/rust-in-cpython-python-3-16/): CPython plans to add Rust code in Python 3.16. The actual PEP timeline, what changes under the hood, and what it means if you only write Python.
+- [ty 1.0 Is Here: Astral's Python Type Checker vs mypy vs Pyright](https://anooptube.in/blog/ty-python-type-checker-vs-mypy-pyright/): Astral's ty 1.0 is production-ready. How it compares to mypy and Pyright, how to install and configure it, and how to migrate an existing project safely.
+- [Python 3.15 Lazy Imports Tutorial: The lazy Keyword (PEP 810)](https://anooptube.in/blog/python-3-15-lazy-imports-pep-810-tutorial/): A hands-on guide to Python 3.15 lazy imports (PEP 810): the lazy keyword, __lazy_modules__, -X lazy_imports, the rules, error behavior and real pitfalls.
+- [uv Python Tutorial: Replace pip, venv and pyenv with One Fast Tool](https://anooptube.in/blog/uv-python-package-manager-tutorial/): A hands-on uv tutorial: install Python versions, create projects, add and lock dependencies, run scripts and tools, and migrate from pip.
+- [orjson Vulnerabilities: Check If You're Affected and Migrate](https://anooptube.in/blog/orjson-vulnerabilities-check-and-migrate/): orjson has unpatched code execution and JWT forgery flaws. Find it in your dependencies and migrate to json, jiter or the meteorjson fork, step by step.
+- [Mojo 1.3 for Python Developers: Enums, Interop, Getting Started](https://anooptube.in/blog/mojo-1-3-for-python-developers/): Mojo 1.3 brings enums, unions, guard statements and typed exceptions. Learn Mojo basics as a Python developer: install, syntax, ownership and interop.
+- [PyMilvus 3.0.6 Was Hacked: Check If You're Affected](https://anooptube.in/blog/pymilvus-3-0-6-compromised-check-and-fix/): PyMilvus 3.0.6 on PyPI shipped a credential stealer on Dec 22, 2026. Check your machines, CI and lockfiles in five minutes, then fix it step by step.
+- [Python 3.15 frozendict Tutorial: The Built-In Immutable Dict](https://anooptube.in/blog/python-3-15-frozendict-tutorial/): Python 3.15 adds frozendict as a built-in. Learn to create, update and hash it, use it for safe defaults and cache keys, and avoid one common trap.
+
+## Linux
+
+- [Essential Linux Commands for Beginners, Exams and Interviews](https://anooptube.in/blog/linux-commands-guide/): Learn the essential Linux commands (ls, cd, pwd, cp, mv, rm, mkdir and more) with examples for exams and interviews.
+- [AWK Command in Linux: Beginner's Guide with Examples](https://anooptube.in/blog/linux-awk-command-guide/): Learn the awk command in Linux: basic structure, built-in variables, BEGIN and END, if/else, loops and built-in functions, with examples.
+- [Did Linux 7.0 Halve PostgreSQL Throughput? What Really Happened](https://anooptube.in/blog/linux-kernel-7-postgresql-performance/): Linux 7.0 cut one PostgreSQL benchmark to 0.51x. The cause was lazy preemption plus missing huge pages. Here is who is affected and the fix.
+- [How to Run a Local LLM with Ollama: Hardware and Model Guide](https://anooptube.in/blog/run-local-llm-ollama/): A practical 2026 guide to running local LLMs with Ollama — hardware requirements, VRAM math, and how to pick the right model for your laptop or GPU.
+- [What Is eBPF? A Practical Linux Guide for Backend Developers](https://anooptube.in/blog/ebpf-linux-guide/): What eBPF is, how it traces a running Linux kernel safely, and the bpftrace basics every backend developer should have in their toolkit.
+- [Podman and Rootless Containers: A Practical Docker Alternative](https://anooptube.in/blog/podman-rootless-containers/): Why sysadmins are migrating to Podman in 2026 — rootless containers, a daemonless architecture, Docker CLI compatibility, and systemd quadlets for production.
+- [tmux vs Zellij: Which Linux Terminal Multiplexer to Use](https://anooptube.in/blog/tmux-vs-zellij/): tmux vs Zellij compared: classic panes and sessions versus WASM plugins, built-in layouts and session persistence, and which one to pick.
+- [Fix "connection is not using a post-quantum key exchange algorithm" in OpenSSH](https://anooptube.in/blog/openssh-post-quantum-key-exchange-warning-fix/): Seeing OpenSSH's post-quantum key exchange warning? What it means, how to check which kex your SSH connection uses, and how to fix it on Linux.
+- [OpenSSH Default Key Is Switching from Ed25519 to ECDSA P-384](https://anooptube.in/blog/openssh-default-ssh-keygen-key-ecdsa-p384/): OpenSSH is changing the default ssh-keygen key type from Ed25519 to ECDSA P-384. What changed, what breaks in scripts, and how to stay in control.
+- [systemd Timers vs Cron: How to Schedule Jobs on Linux the Modern Way](https://anooptube.in/blog/systemd-timers-vs-cron-linux-tutorial/): A practical systemd timers tutorial: write .timer and .service units, use OnCalendar and Persistent, debug with journalctl, and see when cron still wins.
+- [Linux on M1 to M6 Macs: Aurora Silicon vs Asahi Linux](https://anooptube.in/blog/linux-on-apple-silicon-mac-aurora-vs-asahi/): Aurora Silicon's beta brings native Linux to M1-M6 Macs and the MacBook Neo. See what works, what's broken, and whether to pick Aurora or Asahi Linux.
+
+## Flutter
+
+- [Build Your First Flutter App: Login and Home Page](https://anooptube.in/blog/flutter-first-app-login-page/): Build your first Flutter app step by step: a simple login page and home page, from project setup to running the app.
+- [Understanding Stateless and Stateful Widgets in Flutter](https://anooptube.in/blog/flutter-stateless-vs-stateful-widgets/): Stateless vs stateful widgets in Flutter explained: what each one is, when to use which, and the key differences, with code examples.
+- [I Built a Free, Offline Invoice App with Flutter](https://anooptube.in/blog/invoiso-offline-flutter-invoice-app/): How I built Invoiso, a fully offline, open-source desktop invoice app for Windows and Linux, using Flutter: the features and the choices.
+- [What I Shipped This Month Building Invoiso (v3.4.2)](https://anooptube.in/blog/invoiso-v3-4-2-release/): A full breakdown of everything shipped in Invoiso v3.4.2 - multi-currency, payment tracking, UPI QR codes, RBAC, and more. Building in public
+- [Flutter 3.44 and Dart 3.12: Agentic Hot Reload and Genkit AI](https://anooptube.in/blog/flutter-3-44-dart-3-12-whats-new/): Flutter 3.44 and Dart 3.12 bring Agentic Hot Reload and Genkit AI integration for building AI-ready apps — here's what changed and how to try it.
+- [Flutter State Management: Riverpod vs Bloc vs Signals](https://anooptube.in/blog/flutter-state-management-riverpod-bloc-signals/): Riverpod, Bloc, and Signals compared for Flutter state management in 2026 — boilerplate, testability, rebuild granularity, and when to pick each.
+- [Flutter 3.50 Migration: material_ui, cupertino_ui, package:web](https://anooptube.in/blog/flutter-3-50-material-ui-cupertino-ui-migration/): Flutter 3.50 deprecates the built-in Material and Cupertino libraries and dart:html. A step-by-step guide to material_ui, cupertino_ui and package:web.
+- [How to Migrate Flutter from CocoaPods to Swift Package Manager](https://anooptube.in/blog/flutter-cocoapods-to-swift-package-manager-migration/): CocoaPods trunk went read-only on December 2, 2026. A step-by-step guide to moving Flutter iOS and macOS apps and plugins to Swift Package Manager.
+- [Flutter Isolates Tutorial: Fix UI Jank with Isolate.run() and compute()](https://anooptube.in/blog/flutter-isolates-isolate-run-compute-tutorial/): A practical Flutter isolates tutorial: why heavy work janks your UI, how to move it off the main thread with Isolate.run() and compute(), and when to spawn one.
+- [Fix "Failed to apply plugin 'org.jetbrains.kotlin.android'" in Flutter](https://anooptube.in/blog/flutter-agp-9-built-in-kotlin-migration-fix/): Flutter Android build failing after moving to AGP 9? Fix the kotlin-android plugin error in two minutes, then migrate to built-in Kotlin the right way.
+
+## Android
+
+- [I Built an Android App Because Android Kept Deleting My Clipboard](https://anooptube.in/blog/copyduo-android-clipboard-manager/): The story behind CopyDuo - a clipboard history manager I built after losing one too many copied texts. And why building it was harder than I expected.
+- [I built a free Android soundboard that works with an External keyboard](https://anooptube.in/blog/ctunes-android-soundboard-keyboard/): Turn an external keyboard into a soundboard with a free Android app. See how it works, why I built it, and how to map sounds to keys.
+- [Android Is Now Compose-First: What Changes for You](https://anooptube.in/blog/jetpack-compose-first-2026/): Google now builds new Android UI features for Jetpack Compose only. What happens to Views, what Compose 1.12 adds, and when to migrate your app.
+- [Kotlin Multiplatform: Share Code Between Android and iOS](https://anooptube.in/blog/kotlin-multiplatform-android-ios/): Kotlin Multiplatform in 2026 lets you share business logic between Android and iOS while keeping native UI or going fully shared with Compose Multiplatform.
+- [Kotlin Coroutines and Structured Concurrency: A Deep Dive](https://anooptube.in/blog/kotlin-coroutines-structured-concurrency/): A practical guide to Kotlin coroutines and structured concurrency: suspend functions, Flow, dispatchers and common Android pitfalls.
+- [Android 16: Predictive Back and Material 3 Expressive](https://anooptube.in/blog/android-16-predictive-back-material-3-expressive/): Android 16 brings predictive back navigation to every app, Material 3 Expressive theming, and stricter target SDK rules. Here's what changes for developers.
+- [Android AppFunctions Tutorial: Expose Your App to AI Agents](https://anooptube.in/blog/android-appfunctions-tutorial-ai-agents/): Android AppFunctions let AI agents like Gemini call your app's features. A Kotlin tutorial: setup, @AppFunctionDeclaration, manifest and testing.
+- [Android WorkManager Tutorial in Kotlin: Background Tasks](https://anooptube.in/blog/android-workmanager-kotlin-tutorial/): A practical WorkManager tutorial in Kotlin: CoroutineWorker, constraints, retries, periodic and unique work, chaining, Hilt and testing.
+- [Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide](https://anooptube.in/blog/kotlin-2-5-0-new-features-android-upgrade/): Kotlin 2.5.0 warns about ignored results, adds name-based destructuring and stops building on JDK 11. See tested examples and Android upgrade steps.
+
+## Modern CPP and Systems Programming
+
+- [C++ vs Rust vs Go: Which One Should You Actually Learn?](https://anooptube.in/blog/cpp-vs-rust-vs-go-2026/): C++ vs Rust vs Go in 2026 compared for performance, memory safety, and real use cases — which systems language is worth learning right now.
+- [C++26 Features You Can Try Today on GCC 16](https://anooptube.in/blog/cpp26-reflection-contracts/): Try C++26 reflection, contracts, #embed and pack indexing on GCC 16, with working code and real output, plus which features Clang supports.
+- [C++ Smart Pointers: unique_ptr, shared_ptr and Raw Pointers](https://anooptube.in/blog/modern-cpp-smart-pointers-memory-management/): A practical 2026 guide to modern C++ memory management — unique_ptr, shared_ptr, weak_ptr, RAII, and move semantics, plus when raw pointers still make sense.
+- [Is Zig Ready for Production? Zig vs C and C++ Before 1.0](https://anooptube.in/blog/zig-1-0-c-alternative/): Zig has not reached 1.0 yet; the current release is 0.17.1. See how it compares with C and C++, what still changes, and when to use it.
+- [C++26 Reflection with GCC 16: Enum to String, Struct Iteration](https://anooptube.in/blog/cpp26-reflection-gcc-16-tutorial/): Hands-on C++26 static reflection with GCC 16: the ^^ operator, splicers, std::meta functions, template for, and real examples like enum to string.
+- [std::expected in C++23: Error Handling Without Exceptions](https://anooptube.in/blog/cpp23-std-expected-error-handling-tutorial/): A hands-on guide to C++23 std::expected: return values or errors, chain and_then, transform and or_else, and compare to exceptions and error codes.
+- [Rattle: Anthropic's Rust-Like Language That Proves Code to x86](https://anooptube.in/blog/rattle-programming-language-anthropic/): What is Rattle, Anthropic's new Rust-like, dependently typed language? Contracts, AnTT proofs, the verified x86 backend, setup steps and caveats.
+- [Three Bugs in Rattle's Verified Parser: What Proofs Can't Catch](https://anooptube.in/blog/rattle-verified-parser-bugs-formal-verification-limits/): A researcher found three bugs in Anthropic's formally verified Rattle parser, yet the proofs still hold. Here's why, and what it teaches about specs.
+- [C++26 Failed Its Ballot Over Contracts: What Happened](https://anooptube.in/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/): The C++26 draft was rejected in October 2026, but contracts are staying. See what happened, then try pre, post and contract_assert in GCC 16.
+
+## PostgreSQL
+
+- [PostgreSQL CRUD App with Python & Neon](https://anooptube.in/blog/postgresql-crud-python-neon/): Build a PostgreSQL CRUD app with Python and Neon: create, read, update and delete rows in a cloud database, with no local install needed.
+- [PostgreSQL 18 and pgvector: Build AI-Native Apps on Postgres](https://anooptube.in/blog/postgresql-18-pgvector-ai/): How PostgreSQL 18's async I/O and pgvector's latest features turn Postgres into a real production vector database for RAG and AI apps in 2026.
+- [PostgreSQL Indexing: B-tree vs GIN vs BRIN vs Hash](https://anooptube.in/blog/postgresql-indexing-btree-gin-brin-hash/): A practical guide to PostgreSQL index types in 2026 — when to reach for B-tree, GIN, GiST, BRIN, or Hash, with real query examples and EXPLAIN ANALYZE output.
+- [PostgreSQL High Availability: Patroni, PgBouncer, Replication](https://anooptube.in/blog/postgresql-high-availability-patroni-pgbouncer/): A practical guide to PostgreSQL high availability: streaming replication, failover with Patroni, pooling with PgBouncer, and split-brain.
+- [PostgreSQL 19 for Developers: REPACK CONCURRENTLY and Upgrades](https://anooptube.in/blog/postgresql-19-new-features-repack-upgrade/): PostgreSQL 19 is out. A hands-on look at REPACK CONCURRENTLY, faster foreign keys, sequence replication, pg_plan_advice and upgrade gotchas.
+- [How to Read PostgreSQL EXPLAIN ANALYZE: Query Plans Explained](https://anooptube.in/blog/postgresql-explain-analyze-how-to-read-query-plans/): Learn to read PostgreSQL EXPLAIN ANALYZE output: cost vs actual time, rows and loops, BUFFERS, scan and join nodes, and how to find slow parts of a query.
+
+## Design Patterns
+
+- [Prototype Design Pattern in C++](https://anooptube.in/blog/cpp-prototype-design-pattern/): Learn the Prototype design pattern in C++: create new objects by cloning existing ones, with a complete document-cloning code example.
+- [Adapter Design Pattern in C++](https://anooptube.in/blog/cpp-adapter-design-pattern/): Learn the Adapter design pattern in C++: connect two incompatible interfaces without rewriting them, using a media player example.
+- [Observer Design Pattern in C++](https://anooptube.in/blog/cpp-observer-design-pattern/): Learn the Observer design pattern in C++: how a subject notifies its observers when its state changes, with a complete code example.
+- [Hexagonal Architecture in Python: Ports and Adapters](https://anooptube.in/blog/hexagonal-architecture-ports-adapters/): Learn hexagonal architecture with a small Python program you can run: ports, adapters, a test without a database, and when to skip the pattern.
+- [Strategy Design Pattern in C++: Classic, std::function, Templates](https://anooptube.in/blog/cpp-strategy-design-pattern/): Learn the Strategy design pattern in C++ with examples: classic virtual interface, std::function and lambdas, policy templates with concepts, and std::variant.
+
+## Game Development
+
+- [Build a Ghost Hunter Game in JavaScript - Part 1](https://anooptube.in/blog/ghost-hunter-javascript-game-part-1/): Build a Ghost Hunter browser game with HTML, CSS and JavaScript. Part 1: game requirements, screens, gameplay mechanics and win/lose rules.
+- [Build a Ghost Hunter Game in JavaScript - Part 2](https://anooptube.in/blog/ghost-hunter-javascript-game-part-2/): Build a Ghost Hunter browser game with HTML, CSS and JavaScript. Part 2: the full source code explained, with a playable online demo.
+
+## software
+
+- [What I Shipped This Month Building Invoiso (v3.4.2)](https://anooptube.in/blog/invoiso-v3-4-2-release/): A full breakdown of everything shipped in Invoiso v3.4.2 - multi-currency, payment tracking, UPI QR codes, RBAC, and more. Building in public
+
+## More articles
+
+- [Claude Code Hooks Tutorial: 5 Copy-Paste Examples](https://anooptube.in/blog/claude-code-hooks-tutorial-examples/): Learn Claude Code hooks with 5 ready examples: desktop alerts, auto-format, blocking rm -rf, protecting .env files and keeping context after compaction.
+- [Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup](https://anooptube.in/blog/run-qwen4-35b-a3b-locally-ollama-llama-cpp/): Qwen4-35B-A3B is a 37 GB download in Ollama but can run in 21-25 GB with llama.cpp. See why, pick the right size for your PC and copy the commands.
+- [SpannerCG: Does It Really Cut Claude Code Tokens by 50%?](https://anooptube.in/blog/google-spannercg-code-graph-token-savings/): Google says SpannerCG cuts AI coding agent tokens by up to 50%. An independent test found the opposite on most tasks. Setup, numbers and who needs it.
+- [PHP2Shell (CVE-2026-109618): Is Your PHP Server Vulnerable?](https://anooptube.in/blog/php2shell-cve-2026-109618-check-and-update/): PHP2Shell lets attackers run code on PHP servers without logging in. Check your version, see which releases fix it, and what to do if you can't update.
+- [Fake AI Agent Skills Spread Malware: How to Vet a Skill](https://anooptube.in/blog/malicious-ai-agent-skills-how-to-vet/): Thousands of fake skills on skills.sh told Claude Code, Cursor and Codex to run a Windows stealer. Check your machine and vet skills safely in 6 steps.
+- [Bun 1.5 vs tsc, ESLint, Prettier and Vitest: Should You Switch?](https://anooptube.in/blog/bun-1-5-new-features-vs-nodejs/): Bun 1.5 adds a type checker, linter, formatter and native compiler. I tried each command: here's what works, the limits, and whether to leave Node.js.
+- [Is Semantic Versioning Dead? SemVer vs CalVer vs DateVer](https://anooptube.in/blog/semantic-versioning-dead-semver-vs-calver/): A Nokogiri maintainer says Semantic Versioning is dead and is moving to date versions. SemVer vs CalVer vs DateVer: the arguments, trade-offs and tools.
+- [What's New in Go 1.28: Faster Builds, SIMD and More](https://anooptube.in/blog/go-1-28-new-features/): Go 1.28 RC1 is out: 20% faster builds, SIMD packages, composite literal type inference, the procmem profile, sync.Counter and how to try it today.
+- [How to Run Muse Glimmer 1.5 Locally: Meta's 30B Model on One GPU](https://anooptube.in/blog/run-muse-glimmer-1-5-locally/): Run Meta's Muse Glimmer 1.5 locally: hardware and VRAM needs, INT4 vs NVFP4, muse-inference, vLLM and SGLang setup, and what changed from 1.0.
+- [GitHub Actions pull_request_target Blocked: Why and How to Fix](https://anooptube.in/blog/github-actions-pull-request-target-blocked-fix/): Since December 2, 2026, GitHub Actions blocks pull_request_target in public repos by default. Why it happened and how to fix your workflows safely.
+- [How to Run Gemma 4 Locally: Hardware, Model Sizes and Ollama](https://anooptube.in/blog/run-gemma-4-locally/): Run Google's Gemma 4 locally with Ollama: real model sizes from E2B to 31B, how much memory you need, setup commands, and when an API wins.
+- [WebAssembly Edge Functions: A Practical Serverless Guide](https://anooptube.in/blog/serverless-webassembly-edge-functions/): How WebAssembly edge functions cut latency and cold starts, how they differ from traditional serverless, and when they are worth adopting.
+- [Claude Opus 5 for Coding: Price, Effort and Security Scans](https://anooptube.in/blog/claude-opus-5-terminal-ai-agents/): Claude Opus 5 costs half of Fable 5, not half of the last Opus. What the price, effort levels and Claude Code security scans mean for coding work.
+- [CQRS and Event Sourcing: When the Complexity Is Worth It](https://anooptube.in/blog/cqrs-event-sourcing/): CQRS and event sourcing explained with real use cases and pitfalls: when splitting reads from writes and replaying events actually pays off.
+- [Microservices vs Modular Monolith: Which Should You Choose?](https://anooptube.in/blog/microservices-vs-modular-monolith/): Microservices vs modular monolith: how team size, deployment complexity and the distributed systems tax decide which architecture fits you.
+- [Rust Web Frameworks Compared: Axum vs Actix vs Rocket](https://anooptube.in/blog/rust-web-frameworks-axum-actix-rocket/): Axum vs Actix-web vs Rocket compared for 2026 — performance, ergonomics, async runtime choices, and which Rust web framework to pick for your next backend.
+- [Clean Architecture for AI-Generated Code: Why Structure Matters](https://anooptube.in/blog/clean-architecture-ai-generated-code/): Why clean architecture, clear boundaries, and testability matter more, not less, when Claude Code and Cursor are writing large chunks of your codebase in 2026.
+- [What Is MCP (Model Context Protocol) and Why Does It Matter?](https://anooptube.in/blog/what-is-mcp-model-context-protocol/): MCP explained plainly: what the Model Context Protocol is, how it connects AI models to real data and tools, and why the industry adopted it.
+- [What Is OpenClaw? The Open-Source AI Agent With 200K+ Stars](https://anooptube.in/blog/openclaw-open-source-ai/): OpenClaw went from 9,000 to 60,000 GitHub stars in days and has since passed 210,000 — here's what the open-source project actually does and why it went viral.
+- [5 Agentic AI Design Patterns Every Developer Should Know](https://anooptube.in/blog/agentic-ai-design-patterns/): The 5 core agentic AI design patterns: ReAct, Plan-and-Execute, Reflection, Tool Use and Multi-Agent Orchestration, with trade-offs and code.
+- [Modern CSS: Container Queries, :has() and Cascade Layers](https://anooptube.in/blog/modern-css-container-queries-has-cascade-layers/): A practical guide to modern CSS: container queries, :has() and cascade layers, and how they replace JavaScript and build-tool workarounds.
+- [Claude Code vs Cursor (Now Grok Build) vs Kilo Code](https://anooptube.in/blog/best-ai-coding-assistants-2026/): Cursor is now called Grok Build. Compare it with Claude Code and Kilo Code on price, editors, model choice, local models and code privacy.
+- [Vibe Coding Is Dead, Long Live Agentic Engineering](https://anooptube.in/blog/vibe-coding-agentic-engineering/): What agentic AI development actually looks like day to day in 2026 — the Plan-Execute-Verify loop, multi-agent workflows, and where the human still matters.
+
+## Author profiles
+
 - YouTube: https://www.youtube.com/anooptube
 - GitHub: https://github.com/Anooppandikashala
 - LinkedIn: https://www.linkedin.com/in/anooppandikashala/
-- Instagram: https://www.instagram.com/anoop_p_krishnan/

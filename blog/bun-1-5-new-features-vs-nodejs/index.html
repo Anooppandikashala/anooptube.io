@@ -6,9 +6,7 @@
     <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
 
     <link rel="icon" href="https://anooptube.in/favicon.svg">
-    <link rel="canonical" href="https://anooptube.in/blog/bun-1-5-new-features-vs-nodejs/" />
-
-    <title>Bun 1.5 Wants to Replace tsc, ESLint, Prettier and Vitest: What&#39;s New and Should You Switch? | #anooptube</title>
+    <link rel="canonical" href="https://anooptube.in/blog/bun-1-5-new-features-vs-nodejs/" /><title>Bun 1.5 vs tsc, ESLint, Prettier and Vitest: Should You Switch?</title>
 
     <script>
      
@@ -25,7 +23,7 @@
     
     
 
-    <meta property="og:title" content="Bun 1.5 Wants to Replace tsc, ESLint, Prettier and Vitest: What&#39;s New and Should You Switch?" />
+    <meta property="og:title" content="Bun 1.5 vs tsc, ESLint, Prettier and Vitest: Should You Switch?" />
 <meta property="og:description" content="Bun 1.5 adds a type checker, linter, formatter and native compiler. I tried each command: here&#39;s what works, the limits, and whether to leave Node.js." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://anooptube.in/blog/bun-1-5-new-features-vs-nodejs/" /><meta property="article:section" content="blog" />
@@ -41,9 +39,9 @@
     <meta property="og:image" content="https://anooptube.in/thumbs/bun-1-5-whats-new.webp" />
     <meta property="og:image:width" content="1536" />
     <meta property="og:image:height" content="1024" />
-    <meta property="og:image:alt" content="Bun 1.5 Wants to Replace tsc, ESLint, Prettier and Vitest: What&#39;s New and Should You Switch?" />
+    <meta property="og:image:alt" content="Bun 1.5 vs tsc, ESLint, Prettier and Vitest: Should You Switch?" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Bun 1.5 Wants to Replace tsc, ESLint, Prettier and Vitest: What&#39;s New and Should You Switch?" />
+    <meta name="twitter:title" content="Bun 1.5 vs tsc, ESLint, Prettier and Vitest: Should You Switch?" />
     <meta name="twitter:description" content="Bun 1.5 adds a type checker, linter, formatter and native compiler. I tried each command: here&#39;s what works, the limits, and whether to leave Node.js." />
     <meta name="twitter:image" content="https://anooptube.in/thumbs/bun-1-5-whats-new.webp" />
     <link rel="preload" as="image" href="/thumbs/bun-1-5-whats-new.webp" fetchpriority="high" />
@@ -197,7 +195,7 @@
     
     
     <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
-    <span class="post-breadcrumbs-current" title="Bun 1.5 Wants to Replace tsc, ESLint, Prettier and Vitest: What&#39;s New and Should You Switch?">Bun 1.5 Wants to Replace tsc, ESLint, Prettier and Vitest: What&#39;s New and Should You Switch?</span>
+    <span class="post-breadcrumbs-current" title="Bun 1.5 vs tsc, ESLint, Prettier and Vitest: Should You Switch?">Bun 1.5 vs tsc, ESLint, Prettier and Vitest: Should You Switch?</span>
 </nav>
 
 <script type="application/ld+json">
@@ -220,14 +218,14 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Bun 1.5 Wants to Replace tsc, ESLint, Prettier and Vitest: What's New and Should You Switch?",
+      "name": "Bun 1.5 vs tsc, ESLint, Prettier and Vitest: Should You Switch?",
       "item": "https://anooptube.in/blog/bun-1-5-new-features-vs-nodejs/"
     }
     
   ]
 }
 </script>
-<h1 class="post-title">Bun 1.5 Wants to Replace tsc, ESLint, Prettier and Vitest: What&#39;s New and Should You Switch?</h1>
+<h1 class="post-title">Bun 1.5 vs tsc, ESLint, Prettier and Vitest: Should You Switch?</h1>
                 <p class="post-lead">Bun 1.5 adds a type checker, linter, formatter and native compiler. I tried each command: here&#39;s what works, the limits, and whether to leave Node.js.</p>
                 
                 <div class="post-meta-strip">
@@ -266,7 +264,7 @@
                             <line x1="12" y1="6" x2="12" y2="19"/>
                             <line x1="21" y1="6" x2="21" y2="19"/>
                         </svg>
-                        1559 words
+                        1558 words
                     </span>
                     
                     <span class="flex items-center gap-1" id="post-view-count" style="display:none!important">
@@ -296,7 +294,7 @@
                 
                 
                 <figure class="post-hero">
-                    <img src="/thumbs/bun-1-5-whats-new.webp" alt="Bun 1.5 Wants to Replace tsc, ESLint, Prettier and Vitest: What&#39;s New and Should You Switch?" fetchpriority="high" decoding="async" width="1536" height="1024" />
+                    <img src="/thumbs/bun-1-5-whats-new.webp" alt="Bun 1.5 vs tsc, ESLint, Prettier and Vitest: Should You Switch?" fetchpriority="high" decoding="async" width="1536" height="1024" />
                 </figure>
                 
                 <div id="ad-post-top" class="ad-container"></div>
@@ -401,7 +399,7 @@ curl -fsSL https://bun.sh/install | bash
 
 <span style="color:#6272a4"># already have Bun</span>
 bun upgrade
-</code></pre></div><p><picture><source srcset="/blogs-images/bun-1-5-toolchain-overview.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/bun-1-5-toolchain-overview.jpg" alt="Bun 1.5 new commands bun check, bun lint, bun fmt, bun test and bun compile and the TypeScript tools they replace"></picture></p>
+</code></pre></div><p><picture><source srcset="/blogs-images/bun-1-5-toolchain-overview.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/bun-1-5-toolchain-overview.jpg" alt="Bun 1.5 new commands bun check, bun lint, bun fmt, bun test and bun compile and the TypeScript tools they replace"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
 <h2 id="bun-check-typescript-type-checking-without-tsc">bun check: TypeScript Type Checking Without tsc</h2>
 <p>Until now, Bun ran TypeScript by removing the types. It never told you if they were wrong. <code>bun check</code> fixes that. It&rsquo;s a port of the Go-based TypeScript compiler.</p>
 <p>I gave it this deliberately bad file:</p>
@@ -535,7 +533,7 @@ console.log(<span style="color:#f1fa8c">`Hello, </span><span style="color:#f1fa8
 </table>
 <p>The pattern to notice is that the biggest wins are in the <strong>developer tools</strong>, not in the server. Linting that drops from 37 seconds to under one changes how you work.</p>
 <p>There&rsquo;s a cost, too: in that test benchmark, Bun used 5.96 GB of memory at its peak, against 3.38 GB for Vitest in its <code>forks</code> mode. On a small CI machine, that could matter.</p>
-<p><picture><source srcset="/blogs-images/bun-1-5-benchmarks.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/bun-1-5-benchmarks.jpg" alt="Bun 1.5 benchmark numbers published by Bun compared with Node.js, tsc, ESLint, Prettier and Vitest"></picture></p>
+<p><picture><source srcset="/blogs-images/bun-1-5-benchmarks.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/bun-1-5-benchmarks.jpg" alt="Bun 1.5 benchmark numbers published by Bun compared with Node.js, tsc, ESLint, Prettier and Vitest"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
 <h2 id="bun-15-breaking-changes">Bun 1.5 Breaking Changes</h2>
 <p>If you already use Bun, read this before upgrading:</p>
 <ul>
@@ -592,7 +590,7 @@ console.log(<span style="color:#f1fa8c">`Hello, </span><span style="color:#f1fa8
 <li>Only then think about running the app itself on Bun.</li>
 </ol>
 <p>Steps 1 to 4 don&rsquo;t touch your production runtime at all.</p>
-<p><picture><source srcset="/blogs-images/bun-vs-nodejs-when-to-switch.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/bun-vs-nodejs-when-to-switch.jpg" alt="Decision guide for switching from Node.js to Bun 1.5 for scripts, CLI tools, side projects and production servers"></picture></p>
+<p><picture><source srcset="/blogs-images/bun-vs-nodejs-when-to-switch.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/bun-vs-nodejs-when-to-switch.jpg" alt="Decision guide for switching from Node.js to Bun 1.5 for scripts, CLI tools, side projects and production servers"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
 <h2 id="bun-15-faq">Bun 1.5 FAQ</h2>
 <h3 id="is-bun-15-stable-for-production">Is Bun 1.5 stable for production?</h3>
 <p>It&rsquo;s a stable release, but it&rsquo;s days old and has many new parts. Test your own app, especially if it uses native modules.</p>
@@ -608,14 +606,11 @@ console.log(<span style="color:#f1fa8c">`Hello, </span><span style="color:#f1fa8
 <p>I expected the compiler to be the star, but it&rsquo;s <code>bun lint</code> that I keep thinking about. It needs no migration, it reads the config you already have, and it could remove the slowest step from a lot of pull requests.</p>
 <p>My plan is boring: formatter and linter first, tests next, runtime last.</p>
 <p><strong>What&rsquo;s the slowest tool in your JavaScript project right now?</strong> If you try Bun 1.5 on a real codebase, post your before and after times in the comments. Real numbers beat vendor benchmarks every time.</p>
-<p>If you like this &ldquo;one fast tool&rdquo; idea, Python has its own version of the story: <a href="/blog/uv-python-package-manager-tutorial/">uv, which replaces pip, venv and pyenv</a>
-.</p>
+<p>If you like this &ldquo;one fast tool&rdquo; idea, Python has its own version of the story: <a href="/blog/uv-python-package-manager-tutorial/">uv, which replaces pip, venv and pyenv</a>.</p>
 <h2 id="further-reading">Further Reading</h2>
 <ul>
-<li><a href="https://bun.com/blog/bun-v1.5" target="_blank" rel="noopener">Bun 1.5 release post</a>
-</li>
-<li><a href="https://github.com/oven-sh/bun/releases" target="_blank" rel="noopener">Bun releases on GitHub</a>
-</li>
+<li><a href="https://bun.com/blog/bun-v1.5" target="_blank" rel="noopener">Bun 1.5 release post</a></li>
+<li><a href="https://github.com/oven-sh/bun/releases" target="_blank" rel="noopener">Bun releases on GitHub</a></li>
 </ul>
 <div class="post-share-strip">
     <span class="post-share-label">Share</span>
@@ -631,7 +626,7 @@ console.log(<span style="color:#f1fa8c">`Hello, </span><span style="color:#f1fa8
     </button>
 
     
-    <a href="https://twitter.com/intent/tweet?text=Bun&#43;1.5&#43;Wants&#43;to&#43;Replace&#43;tsc%2C&#43;ESLint%2C&#43;Prettier&#43;and&#43;Vitest%3A&#43;What%27s&#43;New&#43;and&#43;Should&#43;You&#43;Switch%3F&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fbun-1-5-new-features-vs-nodejs%2F"
+    <a href="https://twitter.com/intent/tweet?text=Bun&#43;1.5&#43;vs&#43;tsc%2C&#43;ESLint%2C&#43;Prettier&#43;and&#43;Vitest%3A&#43;Should&#43;You&#43;Switch%3F&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fbun-1-5-new-features-vs-nodejs%2F"
        target="_blank" rel="noopener" class="post-share-btn" title="Share on X / Twitter">
         <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
@@ -725,14 +720,33 @@ function postCopyLink(btn) {
         <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
         <div class="recent-widget-line"></div>
     </div>
-    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+    <a href="/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/cpp26-contracts-gcc-16.webp" alt="C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify</div>
+            <div class="recent-post-title">C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 27, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Examples" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Examples</div>
             <div class="recent-post-date">
                 
   
@@ -747,11 +761,11 @@ function postCopyLink(btn) {
     <a href="/blog/run-qwen4-35b-a3b-locally-ollama-llama-cpp/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp</div>
+            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup</div>
             <div class="recent-post-date">
                 
   
@@ -766,11 +780,11 @@ function postCopyLink(btn) {
     <a href="/blog/python-3-15-frozendict-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Built-In Immutable Dict" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install</div>
+            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Built-In Immutable Dict</div>
             <div class="recent-post-date">
                 
   
@@ -785,30 +799,11 @@ function postCopyLink(btn) {
     <a href="/blog/kotlin-2-5-0-new-features-android-upgrade/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects</div>
-            <div class="recent-post-date">
-                
-  
-    Dec 26, 26
-  
-
-
-            </div>
-        </div>
-
-    </a>
-    <a href="/blog/flutter-agp-9-built-in-kotlin-migration-fix/" class="recent-post-item">
-
-        
-        <img class="recent-post-thumb" src="/thumbs/flutter-agp-9-built-in-kotlin.webp" alt="Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide" loading="lazy" />
-        
-
-        <div class="recent-post-info">
-            <div class="recent-post-title">Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide</div>
+            <div class="recent-post-title">Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide</div>
             <div class="recent-post-date">
                 
   
@@ -902,14 +897,14 @@ function postCopyLink(btn) {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "inLanguage": "en-us",
-  "wordCount":  1559 ,
+  "wordCount":  1558 ,
   "keywords": "javascript, typescript, bun, nodejs, developer-tools",
   
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://anooptube.in/blog/bun-1-5-new-features-vs-nodejs/"
   },
-  "headline": "Bun 1.5 Wants to Replace tsc, ESLint, Prettier and Vitest: What's New and Should You Switch?",
+  "headline": "Bun 1.5 vs tsc, ESLint, Prettier and Vitest: Should You Switch?",
   "description": "Bun 1.5 adds a type checker, linter, formatter and native compiler. I tried each command: here's what works, the limits, and whether to leave Node.js.",
   "datePublished": "2026-12-24T13:00:00\u002b05:30",
   "dateModified": "2026-12-24T13:00:00\u002b05:30",

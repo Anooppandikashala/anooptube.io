@@ -6,15 +6,13 @@
     <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
 
     <link rel="icon" href="https://anooptube.in/favicon.svg">
-    <link rel="canonical" href="https://anooptube.in/blog/kotlin-coroutines-structured-concurrency/" />
-
-    <title>Kotlin Coroutines and Structured Concurrency in 2026: A Deep Dive for Android Developers | #anooptube</title>
+    <link rel="canonical" href="https://anooptube.in/blog/kotlin-coroutines-structured-concurrency/" /><title>Kotlin Coroutines and Structured Concurrency: A Deep Dive</title>
 
     <script>
      
     try { if (localStorage.getItem('darkmode') !== 'light') document.documentElement.classList.add('dark'); }
     catch (e) { document.documentElement.classList.add('dark'); }
-    </script><meta name="description" content="A practical 2026 guide to Kotlin coroutines and structured concurrency — suspend functions, Flow, dispatchers, and the pitfalls that still trip up Android developers." />
+    </script><meta name="description" content="A practical guide to Kotlin coroutines and structured concurrency: suspend functions, Flow, dispatchers and common Android pitfalls." />
     <meta name="keywords" content="Kotlin coroutines 2026, structured concurrency Kotlin, suspend functions explained, Kotlin Flow vs LiveData, CoroutineScope best practices, Kotlin Dispatchers.IO vs Default, coroutine cancellation Android, viewModelScope lifecycleScope, Kotlin coroutine exception handling, SupervisorJob vs Job, Kotlin coroutine testing, Kotlin concurrency pitfalls" />
     <meta name="author" content="ANOOP P" /><link rel="stylesheet" href="https://anooptube.in/css/styles.min.cbd5e7222b04ee6ec4b2adf221d658e42b8448faaeb693a28763b13501115360.css" integrity="sha256-y9XnIisE7m7Esq3yIdZY5CuESPqutpOih2OxNQERU2A=" />
     
@@ -25,8 +23,8 @@
     
     
 
-    <meta property="og:title" content="Kotlin Coroutines and Structured Concurrency in 2026: A Deep Dive for Android Developers" />
-<meta property="og:description" content="A practical 2026 guide to Kotlin coroutines and structured concurrency — suspend functions, Flow, dispatchers, and the pitfalls that still trip up Android developers." />
+    <meta property="og:title" content="Kotlin Coroutines and Structured Concurrency: A Deep Dive" />
+<meta property="og:description" content="A practical guide to Kotlin coroutines and structured concurrency: suspend functions, Flow, dispatchers and common Android pitfalls." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://anooptube.in/blog/kotlin-coroutines-structured-concurrency/" /><meta property="article:section" content="blog" />
 <meta property="article:published_time" content="2026-11-17T09:45:00+05:30" />
@@ -41,10 +39,10 @@
     <meta property="og:image" content="https://anooptube.in/thumbs/kotlin-coroutines.webp" />
     <meta property="og:image:width" content="1536" />
     <meta property="og:image:height" content="1024" />
-    <meta property="og:image:alt" content="Kotlin Coroutines and Structured Concurrency in 2026: A Deep Dive for Android Developers" />
+    <meta property="og:image:alt" content="Kotlin Coroutines and Structured Concurrency: A Deep Dive" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Kotlin Coroutines and Structured Concurrency in 2026: A Deep Dive for Android Developers" />
-    <meta name="twitter:description" content="A practical 2026 guide to Kotlin coroutines and structured concurrency — suspend functions, Flow, dispatchers, and the pitfalls that still trip up Android developers." />
+    <meta name="twitter:title" content="Kotlin Coroutines and Structured Concurrency: A Deep Dive" />
+    <meta name="twitter:description" content="A practical guide to Kotlin coroutines and structured concurrency: suspend functions, Flow, dispatchers and common Android pitfalls." />
     <meta name="twitter:image" content="https://anooptube.in/thumbs/kotlin-coroutines.webp" />
     <link rel="preload" as="image" href="/thumbs/kotlin-coroutines.webp" fetchpriority="high" />
 
@@ -200,7 +198,7 @@
     <a href="/playlists/android/">Android</a>
     
     <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
-    <span class="post-breadcrumbs-current" title="Kotlin Coroutines and Structured Concurrency in 2026: A Deep Dive for Android Developers">Kotlin Coroutines and Structured Concurrency in 2026: A Deep Dive for Android Developers</span>
+    <span class="post-breadcrumbs-current" title="Kotlin Coroutines and Structured Concurrency: A Deep Dive">Kotlin Coroutines and Structured Concurrency: A Deep Dive</span>
 </nav>
 
 <script type="application/ld+json">
@@ -229,15 +227,15 @@
     {
       "@type": "ListItem",
       "position": 4,
-      "name": "Kotlin Coroutines and Structured Concurrency in 2026: A Deep Dive for Android Developers",
+      "name": "Kotlin Coroutines and Structured Concurrency: A Deep Dive",
       "item": "https://anooptube.in/blog/kotlin-coroutines-structured-concurrency/"
     }
     
   ]
 }
 </script>
-<h1 class="post-title">Kotlin Coroutines and Structured Concurrency in 2026: A Deep Dive for Android Developers</h1>
-                <p class="post-lead">A practical 2026 guide to Kotlin coroutines and structured concurrency — suspend functions, Flow, dispatchers, and the pitfalls that still trip up Android developers.</p>
+<h1 class="post-title">Kotlin Coroutines and Structured Concurrency: A Deep Dive</h1>
+                <p class="post-lead">A practical guide to Kotlin coroutines and structured concurrency: suspend functions, Flow, dispatchers and common Android pitfalls.</p>
                 
                 <div class="post-meta-strip">
                     
@@ -275,7 +273,7 @@
                             <line x1="12" y1="6" x2="12" y2="19"/>
                             <line x1="21" y1="6" x2="21" y2="19"/>
                         </svg>
-                        2261 words
+                        2279 words
                     </span>
                     
                     <span class="flex items-center gap-1" id="post-view-count" style="display:none!important">
@@ -305,7 +303,7 @@
                 
                 
                 <figure class="post-hero">
-                    <img src="/thumbs/kotlin-coroutines.webp" alt="Kotlin Coroutines and Structured Concurrency in 2026: A Deep Dive for Android Developers" fetchpriority="high" decoding="async" width="1536" height="1024" />
+                    <img src="/thumbs/kotlin-coroutines.webp" alt="Kotlin Coroutines and Structured Concurrency: A Deep Dive" fetchpriority="high" decoding="async" width="1536" height="1024" />
                 </figure>
                 
                 <div id="ad-post-top" class="ad-container"></div>
@@ -397,7 +395,7 @@
               
               <a href="https://anooptube.in/blog/jetpack-compose-first-2026/" class="series-nav-link">
                 <span class="series-nav-num">3</span>
-                <span class="series-nav-name">Jetpack Compose Goes Compose-First in 2026: What Android Developers Need to Know</span>
+                <span class="series-nav-name">Android Is Now Compose-First: What Changes for You</span>
               </a>
               
             </li>
@@ -407,7 +405,7 @@
               
               <a href="https://anooptube.in/blog/kotlin-multiplatform-android-ios/" class="series-nav-link">
                 <span class="series-nav-num">4</span>
-                <span class="series-nav-name">Kotlin Multiplatform in 2026: Sharing Code Between Android and iOS Without Compromise</span>
+                <span class="series-nav-name">Kotlin Multiplatform: Share Code Between Android and iOS</span>
               </a>
               
             </li>
@@ -417,7 +415,7 @@
               
               <span class="series-nav-link series-nav-link--active" aria-current="page">
                 <span class="series-nav-num">5</span>
-                <span class="series-nav-name">Kotlin Coroutines and Structured Concurrency in 2026: A Deep Dive for Android Developers</span>
+                <span class="series-nav-name">Kotlin Coroutines and Structured Concurrency: A Deep Dive</span>
                 <span class="series-nav-here">← here</span>
               </span>
               
@@ -428,7 +426,7 @@
               
               <a href="https://anooptube.in/blog/android-16-predictive-back-material-3-expressive/" class="series-nav-link">
                 <span class="series-nav-num">6</span>
-                <span class="series-nav-name">Android 16 in 2026: Predictive Back, Material 3 Expressive, and What&#39;s New for Developers</span>
+                <span class="series-nav-name">Android 16: Predictive Back and Material 3 Expressive</span>
               </a>
               
             </li>
@@ -438,7 +436,7 @@
               
               <a href="https://anooptube.in/blog/android-appfunctions-tutorial-ai-agents/" class="series-nav-link">
                 <span class="series-nav-num">7</span>
-                <span class="series-nav-name">Android AppFunctions Tutorial: Expose Your App to On-Device AI Agents in Android 17</span>
+                <span class="series-nav-name">Android AppFunctions Tutorial: Expose Your App to AI Agents</span>
               </a>
               
             </li>
@@ -448,7 +446,7 @@
               
               <a href="https://anooptube.in/blog/android-workmanager-kotlin-tutorial/" class="series-nav-link">
                 <span class="series-nav-num">8</span>
-                <span class="series-nav-name">Android WorkManager Tutorial in Kotlin: Background Tasks That Survive App Restarts</span>
+                <span class="series-nav-name">Android WorkManager Tutorial in Kotlin: Background Tasks</span>
               </a>
               
             </li>
@@ -458,7 +456,7 @@
               
               <a href="https://anooptube.in/blog/kotlin-2-5-0-new-features-android-upgrade/" class="series-nav-link">
                 <span class="series-nav-num">9</span>
-                <span class="series-nav-name">Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects</span>
+                <span class="series-nav-name">Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide</span>
               </a>
               
             </li>
@@ -537,7 +535,7 @@
     }
 }
 </code></pre></div><p>Here, <code>user</code> and <code>posts</code> run concurrently, but they&rsquo;re both children of the same <code>viewModelScope</code> coroutine. If the <code>ViewModel</code> is cleared while both calls are in flight, <code>viewModelScope</code> cancels — and both the <code>user</code> and <code>posts</code> coroutines are cancelled with it. No manual bookkeeping, no <code>CompositeDisposable</code>, no dangling network callback trying to write to a dead object. This is the entire point of structured concurrency: <strong>a coroutine&rsquo;s lifetime is bound to the lifetime of its scope</strong>, and scopes are bound to something meaningful in your app — a screen, a use case, a request.</p>
-<p><picture><source srcset="/blogs-images/kotlin-structured-concurrency-tree-diagram.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/kotlin-structured-concurrency-tree-diagram.jpg" alt="Kotlin structured concurrency parent-child coroutine tree diagram"></picture></p>
+<p><picture><source srcset="/blogs-images/kotlin-structured-concurrency-tree-diagram.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/kotlin-structured-concurrency-tree-diagram.jpg" alt="Kotlin structured concurrency parent-child coroutine tree diagram"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
 <p>Compare this to <code>GlobalScope.launch { ... }</code>, which is structured concurrency&rsquo;s opposite: a coroutine with no parent, tied to the application&rsquo;s entire lifetime, that nothing will cancel for you. <code>GlobalScope</code> isn&rsquo;t banned, but if you reach for it, ask yourself whether you actually mean &ldquo;this should outlive the screen&rdquo; or whether you just wanted to skip writing the scope. Nine times out of ten it&rsquo;s the latter, and it&rsquo;s how leaks like the one I opened with happen.</p>
 <h2 id="coroutinescope-best-practices-viewmodelscope-lifecyclescope-and-building-your-own">CoroutineScope best practices: viewModelScope, lifecycleScope, and building your own</h2>
 <p>Android gives you two scopes out of the box that already do the right thing:</p>
@@ -689,6 +687,7 @@
 <p><strong>Does <code>withContext</code> create a new coroutine?</strong> No — it suspends the current coroutine, switches the dispatcher for the block inside, and resumes on the original dispatcher when the block completes. It&rsquo;s a context switch, not a new child in the coroutine tree, which is why it&rsquo;s the right tool for &ldquo;do this part on a different dispatcher&rdquo; rather than <code>launch</code> plus manual joining.</p>
 <h2 id="closing-thought">Closing thought</h2>
 <p>Coroutines don&rsquo;t remove complexity from concurrent code — they relocate it, from tangled callback chains and manual thread bookkeeping into the type system and the scope hierarchy, where the compiler and the structured concurrency rules can actually help you catch mistakes. The leak I described at the start wasn&rsquo;t a coroutines bug; it was a scope bug, and once you start seeing every <code>launch</code> call as &ldquo;what tree does this belong to, and who&rsquo;s responsible for cancelling it,&rdquo; most of the classic Android concurrency bugs stop happening on their own. That mental shift, more than any specific API, is what structured concurrency is actually asking of you.</p>
+<p><strong>Read next:</strong> <a href="/blog/android-workmanager-kotlin-tutorial/">Android WorkManager Tutorial in Kotlin: Background Tasks</a> · <a href="/blog/kotlin-multiplatform-android-ios/">Kotlin Multiplatform: Share Code Between Android and iOS</a></p>
 <div class="post-share-strip">
     <span class="post-share-label">Share</span>
 
@@ -703,7 +702,7 @@
     </button>
 
     
-    <a href="https://twitter.com/intent/tweet?text=Kotlin&#43;Coroutines&#43;and&#43;Structured&#43;Concurrency&#43;in&#43;2026%3A&#43;A&#43;Deep&#43;Dive&#43;for&#43;Android&#43;Developers&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fkotlin-coroutines-structured-concurrency%2F"
+    <a href="https://twitter.com/intent/tweet?text=Kotlin&#43;Coroutines&#43;and&#43;Structured&#43;Concurrency%3A&#43;A&#43;Deep&#43;Dive&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fkotlin-coroutines-structured-concurrency%2F"
        target="_blank" rel="noopener" class="post-share-btn" title="Share on X / Twitter">
         <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
@@ -815,7 +814,7 @@ function postCopyLink(btn) {
                     Previous
                 </span>
                 <span class="post-nav-playlist">Android</span>
-                <span class="post-nav-title">Kotlin Multiplatform in 2026: Sharing Code Between Android and iOS Without Compromise</span>
+                <span class="post-nav-title">Kotlin Multiplatform: Share Code Between Android and iOS</span>
             </a>
             
 
@@ -830,7 +829,7 @@ function postCopyLink(btn) {
                     </svg>
                 </span>
                 <span class="post-nav-playlist">Android</span>
-                <span class="post-nav-title">Android 16 in 2026: Predictive Back, Material 3 Expressive, and What&#39;s New for Developers</span>
+                <span class="post-nav-title">Android 16: Predictive Back and Material 3 Expressive</span>
             </a>
             
 
@@ -880,14 +879,33 @@ function postCopyLink(btn) {
         <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
         <div class="recent-widget-line"></div>
     </div>
-    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+    <a href="/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/cpp26-contracts-gcc-16.webp" alt="C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Hooks to Auto-Format, Block and Notify</div>
+            <div class="recent-post-title">C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 27, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Examples" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Examples</div>
             <div class="recent-post-date">
                 
   
@@ -902,11 +920,11 @@ function postCopyLink(btn) {
     <a href="/blog/run-qwen4-35b-a3b-locally-ollama-llama-cpp/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/qwen4-35b-a3b-run-locally.webp" alt="Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Setup With Ollama and llama.cpp</div>
+            <div class="recent-post-title">Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup</div>
             <div class="recent-post-date">
                 
   
@@ -921,11 +939,11 @@ function postCopyLink(btn) {
     <a href="/blog/python-3-15-frozendict-tutorial/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/python-3-15-frozendict.webp" alt="Python 3.15 frozendict Tutorial: The Built-In Immutable Dict" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Immutable Dict You No Longer Need to Install</div>
+            <div class="recent-post-title">Python 3.15 frozendict Tutorial: The Built-In Immutable Dict</div>
             <div class="recent-post-date">
                 
   
@@ -940,30 +958,11 @@ function postCopyLink(btn) {
     <a href="/blog/kotlin-2-5-0-new-features-android-upgrade/" class="recent-post-item">
 
         
-        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects" loading="lazy" />
+        <img class="recent-post-thumb" src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide" loading="lazy" decoding="async" width="1536" height="1024" />
         
 
         <div class="recent-post-info">
-            <div class="recent-post-title">Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects</div>
-            <div class="recent-post-date">
-                
-  
-    Dec 26, 26
-  
-
-
-            </div>
-        </div>
-
-    </a>
-    <a href="/blog/flutter-agp-9-built-in-kotlin-migration-fix/" class="recent-post-item">
-
-        
-        <img class="recent-post-thumb" src="/thumbs/flutter-agp-9-built-in-kotlin.webp" alt="Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide" loading="lazy" />
-        
-
-        <div class="recent-post-info">
-            <div class="recent-post-title">Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide</div>
+            <div class="recent-post-title">Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide</div>
             <div class="recent-post-date">
                 
   
@@ -1063,7 +1062,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/kotlin-2-5-0-new-features-android-upgrade/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1092,7 +1091,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/kotlin-2-5-0-new-features-android-upgrade/" class="card-content-link">
-            <h3 class="card-title">Kotlin 2.5.0 Is Out: New Features, the JDK 17 Build Error and How to Upgrade Android Projects</h3>
+            <h3 class="card-title">Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide</h3>
 
             
             <div class="card-desc">Kotlin 2.5.0 warns about ignored results, adds name-based destructuring and stops building on JDK 11. See tested examples and Android upgrade steps.</div>
@@ -1127,7 +1126,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/android-workmanager-kotlin-tutorial/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/android-workmanager-kotlin-tutorial.webp" alt="Android WorkManager Tutorial in Kotlin: Background Tasks That Survive App Restarts" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/android-workmanager-kotlin-tutorial.webp" alt="Android WorkManager Tutorial in Kotlin: Background Tasks" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1156,10 +1155,10 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/android-workmanager-kotlin-tutorial/" class="card-content-link">
-            <h3 class="card-title">Android WorkManager Tutorial in Kotlin: Background Tasks That Survive App Restarts</h3>
+            <h3 class="card-title">Android WorkManager Tutorial in Kotlin: Background Tasks</h3>
 
             
-            <div class="card-desc">A practical WorkManager tutorial in Kotlin: CoroutineWorker, constraints, retries, periodic and unique work, chaining, progress, Hilt and testing, with examples.</div>
+            <div class="card-desc">A practical WorkManager tutorial in Kotlin: CoroutineWorker, constraints, retries, periodic and unique work, chaining, Hilt and testing.</div>
             
 
             <div class="card-footer">
@@ -1191,7 +1190,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/android-appfunctions-tutorial-ai-agents/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/android-appfunctions-2026.webp" alt="Android AppFunctions Tutorial: Expose Your App to On-Device AI Agents in Android 17" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/android-appfunctions-2026.webp" alt="Android AppFunctions Tutorial: Expose Your App to AI Agents" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1220,7 +1219,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/android-appfunctions-tutorial-ai-agents/" class="card-content-link">
-            <h3 class="card-title">Android AppFunctions Tutorial: Expose Your App to On-Device AI Agents in Android 17</h3>
+            <h3 class="card-title">Android AppFunctions Tutorial: Expose Your App to AI Agents</h3>
 
             
             <div class="card-desc">Android AppFunctions let AI agents like Gemini call your app&#39;s features. A Kotlin tutorial: setup, @AppFunctionDeclaration, manifest and testing.</div>
@@ -1255,7 +1254,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/kotlin-multiplatform-android-ios/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/kotlin-multiplatform.webp" alt="Kotlin Multiplatform in 2026: Sharing Code Between Android and iOS Without Compromise" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/kotlin-multiplatform.webp" alt="Kotlin Multiplatform: Share Code Between Android and iOS" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1284,7 +1283,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/kotlin-multiplatform-android-ios/" class="card-content-link">
-            <h3 class="card-title">Kotlin Multiplatform in 2026: Sharing Code Between Android and iOS Without Compromise</h3>
+            <h3 class="card-title">Kotlin Multiplatform: Share Code Between Android and iOS</h3>
 
             
             <div class="card-desc">Kotlin Multiplatform in 2026 lets you share business logic between Android and iOS while keeping native UI or going fully shared with Compose Multiplatform.</div>
@@ -1319,7 +1318,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/jetpack-compose-first-2026/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/compose_first_2026.webp" alt="Jetpack Compose Goes Compose-First in 2026: What Android Developers Need to Know" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/android-compose-first-views-maintenance.webp" alt="Android Is Now Compose-First: What Changes for You" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1348,10 +1347,10 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/jetpack-compose-first-2026/" class="card-content-link">
-            <h3 class="card-title">Jetpack Compose Goes Compose-First in 2026: What Android Developers Need to Know</h3>
+            <h3 class="card-title">Android Is Now Compose-First: What Changes for You</h3>
 
             
-            <div class="card-desc">Google declared Android UI development Compose-first at I/O 2026. Here&#39;s what Jetpack Compose 1.12, Kotlin 2.2, and the Views maintenance-mode shift mean for you.</div>
+            <div class="card-desc">Google now builds new Android UI features for Jetpack Compose only. What happens to Views, what Compose 1.12 adds, and when to migrate your app.</div>
             
 
             <div class="card-footer">
@@ -1363,7 +1362,7 @@ function postCopyLink(btn) {
                             <circle cx="12" cy="12" r="9"/>
                             <polyline points="12 7 12 12 15 15"/>
                         </svg>
-                        10 min read
+                        4 min read
                     </span>
                 </span>
                 <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -1383,7 +1382,7 @@ function postCopyLink(btn) {
 
     
     <a href="https://anooptube.in/blog/flutter-agp-9-built-in-kotlin-migration-fix/" class="card-img-wrap" style="text-decoration:none;display:block;">
-        <img src="/thumbs/flutter-agp-9-built-in-kotlin.webp" alt="Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide" loading="lazy" decoding="async" width="1536" height="1024" />
+        <img src="/thumbs/flutter-agp-9-built-in-kotlin.webp" alt="Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter" loading="lazy" decoding="async" width="1536" height="1024" />
         
         <span class="card-date-badge">
             
@@ -1412,7 +1411,7 @@ function postCopyLink(btn) {
         
 
         <a href="https://anooptube.in/blog/flutter-agp-9-built-in-kotlin-migration-fix/" class="card-content-link">
-            <h3 class="card-title">Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter: AGP 9 Built-in Kotlin Guide</h3>
+            <h3 class="card-title">Fix &#34;Failed to apply plugin &#39;org.jetbrains.kotlin.android&#39;&#34; in Flutter</h3>
 
             
             <div class="card-desc">Flutter Android build failing after moving to AGP 9? Fix the kotlin-android plugin error in two minutes, then migrate to built-in Kotlin the right way.</div>
@@ -1454,15 +1453,15 @@ function postCopyLink(btn) {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "inLanguage": "en-us",
-  "wordCount":  2261 ,
+  "wordCount":  2279 ,
   "keywords": "kotlin, android, coroutines",
   "articleSection": "Android",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://anooptube.in/blog/kotlin-coroutines-structured-concurrency/"
   },
-  "headline": "Kotlin Coroutines and Structured Concurrency in 2026: A Deep Dive for Android Developers",
-  "description": "A practical 2026 guide to Kotlin coroutines and structured concurrency — suspend functions, Flow, dispatchers, and the pitfalls that still trip up Android developers.",
+  "headline": "Kotlin Coroutines and Structured Concurrency: A Deep Dive",
+  "description": "A practical guide to Kotlin coroutines and structured concurrency: suspend functions, Flow, dispatchers and common Android pitfalls.",
   "datePublished": "2026-11-17T09:45:00\u002b05:30",
   "dateModified": "2026-11-17T09:45:00\u002b05:30",
   "author": {

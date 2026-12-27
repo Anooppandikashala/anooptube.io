@@ -8,7 +8,7 @@
     <language>en-us</language>
     <lastBuildDate>Tue, 22 Dec 2026 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/go/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>What&#39;s New in Go 1.28: Faster Builds, SIMD, Composite Literal Inference and More</title>
+      <title>What&#39;s New in Go 1.28: Faster Builds, SIMD and More</title>
       <link>https://anooptube.in/blog/go-1-28-new-features/</link>
       <pubDate>Tue, 22 Dec 2026 17:00:00 +0530</pubDate>
       
@@ -18,7 +18,7 @@ The first release candidate, go1.28rc1, is now available, and the final release 
     </item>
     
     <item>
-      <title>C&#43;&#43; vs Rust vs Go in 2026: Which One Should You Actually Learn?</title>
+      <title>C&#43;&#43; vs Rust vs Go: Which One Should You Actually Learn?</title>
       <link>https://anooptube.in/blog/cpp-vs-rust-vs-go-2026/</link>
       <pubDate>Sat, 15 Aug 2026 19:48:00 +0530</pubDate>
       
