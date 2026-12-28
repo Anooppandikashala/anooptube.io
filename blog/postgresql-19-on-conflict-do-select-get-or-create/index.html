@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
+
+    <link rel="icon" href="https://anooptube.in/favicon.svg">
+    <link rel="canonical" href="https://anooptube.in/blog/postgresql-19-on-conflict-do-select-get-or-create/" /><title>PostgreSQL 19 ON CONFLICT DO SELECT: Get-or-Create in One Query</title>
+
+    <script>
+     
+    try { if (localStorage.getItem('darkmode') !== 'light') document.documentElement.classList.add('dark'); }
+    catch (e) { document.documentElement.classList.add('dark'); }
+    </script><meta name="description" content="ON CONFLICT DO NOTHING returns no row when it exists. PostgreSQL 19&#39;s DO SELECT fixes that. Tested examples, a created flag, locking and gotchas." />
+    <meta name="keywords" content="postgresql on conflict do select, postgresql get or create, on conflict do nothing returning no rows, postgresql insert if not exists return id, postgresql 19 new features, idempotent insert postgresql, postgresql upsert returning id, on conflict do update vs do select, insert or select postgresql, postgresql returning old new, postgresql insert existing row id, postgresql race condition insert" />
+    <meta name="author" content="ANOOP P" /><link rel="stylesheet" href="https://anooptube.in/css/styles.min.cbd5e7222b04ee6ec4b2adf221d658e42b8448faaeb693a28763b13501115360.css" integrity="sha256-y9XnIisE7m7Esq3yIdZY5CuESPqutpOih2OxNQERU2A=" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet" />
+
+    
+    
+
+    <meta property="og:title" content="PostgreSQL 19 ON CONFLICT DO SELECT: Get-or-Create in One Query" />
+<meta property="og:description" content="ON CONFLICT DO NOTHING returns no row when it exists. PostgreSQL 19&#39;s DO SELECT fixes that. Tested examples, a created flag, locking and gotchas." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://anooptube.in/blog/postgresql-19-on-conflict-do-select-get-or-create/" /><meta property="article:section" content="blog" />
+<meta property="article:published_time" content="2026-12-28T13:00:00+05:30" />
+<meta property="article:modified_time" content="2026-12-28T13:00:00+05:30" />
+
+
+
+
+    
+
+    
+    <meta property="og:image" content="https://anooptube.in/thumbs/postgresql-19-on-conflict-do-select.webp" />
+    <meta property="og:image:width" content="1536" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:alt" content="PostgreSQL 19 ON CONFLICT DO SELECT: Get-or-Create in One Query" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PostgreSQL 19 ON CONFLICT DO SELECT: Get-or-Create in One Query" />
+    <meta name="twitter:description" content="ON CONFLICT DO NOTHING returns no row when it exists. PostgreSQL 19&#39;s DO SELECT fixes that. Tested examples, a created flag, locking and gotchas." />
+    <meta name="twitter:image" content="https://anooptube.in/thumbs/postgresql-19-on-conflict-do-select.webp" />
+    <link rel="preload" as="image" href="/thumbs/postgresql-19-on-conflict-do-select.webp" fetchpriority="high" />
+
+    
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    
+
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CT7Q0CNLC2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-CT7Q0CNLC2', { 'anonymize_ip': true });
+    </script>
+
+    
+    <script data-goatcounter="https://anooptube.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9749303862760552" crossorigin="anonymous"></script>
+
+    
+    <script>
+    (function () {
+      function scaleAd(container) {
+        var iframe = container.querySelector('iframe');
+        if (!iframe) return;
+        var adW = parseInt(iframe.getAttribute('width') || iframe.offsetWidth || 728, 10);
+        var adH = parseInt(iframe.getAttribute('height') || iframe.offsetHeight || 90, 10);
+        var cW = container.offsetWidth;
+        if (cW > 0 && cW < adW) {
+          var ratio = cW / adW;
+          iframe.style.transform = 'scale(' + ratio + ')';
+          iframe.style.transformOrigin = 'left top';
+          container.style.height = Math.ceil(adH * ratio) + 'px';
+        } else {
+          iframe.style.transform = '';
+          container.style.height = '';
+        }
+      }
+
+      function initAdScaling() {
+        var containers = document.querySelectorAll('.ad-container');
+        if (!containers.length) return;
+        var observer = new MutationObserver(function (mutations) {
+          mutations.forEach(function (m) {
+            m.addedNodes.forEach(function (node) {
+              if (node.nodeType === 1) {
+                var iframe = node.tagName === 'IFRAME' ? node : node.querySelector('iframe');
+                if (iframe) scaleAd(iframe.closest('.ad-container') || iframe.parentElement);
+              }
+            });
+          });
+        });
+        containers.forEach(function (c) {
+          observer.observe(c, { childList: true, subtree: true });
+        });
+        window.addEventListener('resize', function () {
+          containers.forEach(scaleAd);
+        }, { passive: true });
+      }
+
+      document.addEventListener('DOMContentLoaded', initAdScaling);
+    })();
+    </script>
+
+</head><body class="dark:bg-gray-800 dark:text-white relative flex flex-col min-h-screen"><div id="scroll-progress"></div>
+<header class="anooptube-sticky">
+    <div class="container flex max-w-6xl justify-between gap-4 flex-wrap px-6 py-4 mx-auto relative">
+        <a href="https://anooptube.in/" class="capitalize font-extrabold text-2xl flex items-center" aria-label="#anooptube home">
+            <img src="/logo.webp" alt="#anooptube" width="691" height="160" class="max-w-full anooptube-logo logo-light" />
+            <img src="/logo_dark.webp" alt="#anooptube" width="691" height="160" class="max-w-full anooptube-logo logo-dark" />
+        </a>
+
+        <button class="mobile-menu-button md:hidden" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                <line x1="4" y1="8" x2="20" y2="8" />
+                <line x1="4" y1="16" x2="20" y2="16" />
+            </svg>
+        </button>
+
+        <ul id="mobile-menu" class="mobile-menu absolute z-10 px-6 pb-6 md:p-0 top-full left-0 w-full md:w-auto md:relative hidden md:flex flex-col md:flex-row items-end md:items-center gap-4 lg:gap-7 bg-white dark:bg-gray-900">
+
+            
+            <li>
+                <a href="/"
+                  
+                  >
+                  Home
+                </a>
+            </li>
+            
+            <li>
+                <a href="/blog/"
+                  
+                  >
+                  Blogs
+                </a>
+            </li>
+            
+            <li>
+                <a href="/page/about/"
+                  
+                  >
+                  About
+                </a>
+            </li>
+            
+            <li>
+                <a href="https://anooppandikashala.github.io/"
+                  target="_blank"
+                  rel="noopener">
+                  Portfolio
+                </a>
+            </li>
+            
+
+            
+
+
+            <li class="grid place-items-center">
+                <a href="/blog/?q=" class="header-search-btn" aria-label="Search articles">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><line x1="21" y1="21" x2="15" y2="15"/></svg>
+                    <span class="md:hidden">Search</span>
+                </a>
+            </li>
+            
+            <li class="grid place-items-center">
+                <button class="toggle-dark-mode cursor-pointer opacity-60 hover:opacity-100 transition-opacity bg-transparent border-0 p-0 leading-none" id="anooptube-dark-mode-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+                </button>
+            </li>
+            
+        </ul>
+    </div>
+</header>
+<main class="flex-1">   
+
+
+
+<div class="container px-4 md:px-6 mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-6">
+    <div class="col-span-3">
+
+        <article class="prose lg:prose-lg anooptube-bg mx-auto my-8 dark:prose-dark px-2 md:px-4"><nav class="post-breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <a href="/blog/">Blog</a>
+    
+    
+    
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <a href="/playlists/postgresql/">PostgreSQL</a>
+    
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <span class="post-breadcrumbs-current" title="PostgreSQL 19 ON CONFLICT DO SELECT: Get-or-Create in One Query">PostgreSQL 19 ON CONFLICT DO SELECT: Get-or-Create in One Query</span>
+</nav>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://anooptube.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://anooptube.in/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "PostgreSQL",
+      "item": "https://anooptube.in/playlists/postgresql/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "PostgreSQL 19 ON CONFLICT DO SELECT: Get-or-Create in One Query",
+      "item": "https://anooptube.in/blog/postgresql-19-on-conflict-do-select-get-or-create/"
+    }
+    
+  ]
+}
+</script>
+<h1 class="post-title">PostgreSQL 19 ON CONFLICT DO SELECT: Get-or-Create in One Query</h1>
+                <p class="post-lead">ON CONFLICT DO NOTHING returns no row when it exists. PostgreSQL 19&#39;s DO SELECT fixes that. Tested examples, a created flag, locking and gotchas.</p>
+                
+                <div class="post-meta-strip">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <rect x="4" y="5" width="16" height="16" rx="2"/>
+                            <line x1="16" y1="3" x2="16" y2="7"/>
+                            <line x1="8" y1="3" x2="8" y2="7"/>
+                            <line x1="4" y1="11" x2="20" y2="11"/>
+                        </svg>
+                        
+  
+    December 28, 2026
+  
+
+
+                    </span>
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        8 min read
+                    </span>
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/>
+                            <path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/>
+                            <line x1="3" y1="6" x2="3" y2="19"/>
+                            <line x1="12" y1="6" x2="12" y2="19"/>
+                            <line x1="21" y1="6" x2="21" y2="19"/>
+                        </svg>
+                        1643 words
+                    </span>
+                    
+                    <span class="flex items-center gap-1" id="post-view-count" style="display:none!important">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="2"/>
+                            <path d="M22 12c-2.667 4.667-6 7-10 7s-7.333-2.333-10-7c2.667-4.667 6-7 10-7s7.333 2.333 10 7"/>
+                        </svg>
+                        <span id="post-view-count-text"></span>
+                    </span>
+                    <script>
+                    (window.requestIdleCallback || function(fn){ setTimeout(fn, 200); })(function () {
+                        fetch('https://anooptube.goatcounter.com/counter/' + encodeURIComponent(window.location.pathname) + '.json')
+                            .then(function (r) { return r.ok ? r.json() : null; })
+                            .then(function (d) {
+                                if (d && parseInt(d.count, 10) > 0) {
+                                    document.getElementById('post-view-count-text').textContent = d.count + ' views';
+                                    document.getElementById('post-view-count').style.removeProperty('display');
+                                }
+                            })
+                            .catch(function () {});
+                    });
+                    </script>
+                    
+                      
+                </div>
+                
+                
+                <figure class="post-hero">
+                    <img src="/thumbs/postgresql-19-on-conflict-do-select.webp" alt="PostgreSQL 19 ON CONFLICT DO SELECT: Get-or-Create in One Query" fetchpriority="high" decoding="async" width="1536" height="1024" />
+                </figure>
+                
+                <div id="ad-post-top" class="ad-container"></div>
+                <script>
+                window.addEventListener('load', function () {
+                    window.atOptions = {
+                        'key': '502480a173cea121c3fa59819e26fc88',
+                        'format': 'iframe',
+                        'height': 90,
+                        'width': 728,
+                        'params': {}
+                    };
+                    var s = document.createElement('script');
+                    s.type = 'text/javascript';
+                    s.src = '//www.highperformanceformat.com/502480a173cea121c3fa59819e26fc88/invoke.js';
+                    document.getElementById('ad-post-top').appendChild(s);
+                });
+                </script>
+
+  
+  
+  
+  
+    
+    
+
+    
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+        
+      
+    
+
+    <div class="series-nav" role="navigation" aria-label="Series navigation">
+      
+      <details class="series-nav-details" >
+        <summary class="series-nav-summary">
+          <span class="series-nav-summary-left">
+            <svg class="series-nav-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+            <span class="series-nav-title">PostgreSQL</span>
+          </span>
+          <span class="series-nav-badge">7 / 7</span>
+        </summary>
+
+        <ol class="series-nav-list">
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/postgresql-crud-python-neon/" class="series-nav-link">
+                <span class="series-nav-num">1</span>
+                <span class="series-nav-name">PostgreSQL CRUD App with Python &amp; Neon</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/postgresql-18-pgvector-ai/" class="series-nav-link">
+                <span class="series-nav-num">2</span>
+                <span class="series-nav-name">PostgreSQL 18 and pgvector: Build AI-Native Apps on Postgres</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/postgresql-indexing-btree-gin-brin-hash/" class="series-nav-link">
+                <span class="series-nav-num">3</span>
+                <span class="series-nav-name">PostgreSQL Indexing: B-tree vs GIN vs BRIN vs Hash</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/postgresql-high-availability-patroni-pgbouncer/" class="series-nav-link">
+                <span class="series-nav-num">4</span>
+                <span class="series-nav-name">PostgreSQL High Availability: Patroni, PgBouncer, Replication</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/postgresql-19-new-features-repack-upgrade/" class="series-nav-link">
+                <span class="series-nav-num">5</span>
+                <span class="series-nav-name">PostgreSQL 19 for Developers: REPACK CONCURRENTLY and Upgrades</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/postgresql-explain-analyze-how-to-read-query-plans/" class="series-nav-link">
+                <span class="series-nav-num">6</span>
+                <span class="series-nav-name">How to Read PostgreSQL EXPLAIN ANALYZE: Query Plans Explained</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item series-nav-item--active">
+              
+              <span class="series-nav-link series-nav-link--active" aria-current="page">
+                <span class="series-nav-num">7</span>
+                <span class="series-nav-name">PostgreSQL 19 ON CONFLICT DO SELECT: Get-or-Create in One Query</span>
+                <span class="series-nav-here">← here</span>
+              </span>
+              
+            </li>
+          
+        </ol>
+
+        <a href="https://anooptube.in/playlists/postgresql/" class="series-nav-footer-link">
+          View all in "PostgreSQL" →
+        </a>
+
+      </details>
+    </div>
+
+    <script>
+    (function () {
+      var details = document.querySelector('.series-nav-details');
+      if (!details) return;
+      function scrollActive() {
+        var active = details.querySelector('.series-nav-item--active');
+        var list   = details.querySelector('.series-nav-list');
+        if (!active || !list) return;
+        var itemTop    = active.offsetTop;
+        var listHeight = list.clientHeight;
+        list.scrollTop = itemTop - listHeight / 2 + active.clientHeight / 2;
+      }
+      if (details.open) {
+        scrollActive();
+      } else {
+        details.addEventListener('toggle', function () {
+          if (details.open) scrollActive();
+        }, { once: true });
+      }
+    })();
+    </script>
+  
+
+
+
+                <details class="toc-mobile lg:hidden">
+                    <summary>On this page</summary>
+                    <nav >
+  <ul>
+    <li><a href="#the-problem-on-conflict-do-nothing-returns-no-rows">The Problem: ON CONFLICT DO NOTHING Returns No Rows</a></li>
+    <li><a href="#the-solution-on-conflict-do-select">The Solution: ON CONFLICT DO SELECT</a></li>
+    <li><a href="#how-to-know-if-the-row-was-created-or-already-existed">How to Know If the Row Was Created or Already Existed</a></li>
+    <li><a href="#a-real-example-save-a-post-with-its-tags">A Real Example: Save a Post With Its Tags</a>
+      <ul>
+        <li><a href="#get-or-create-from-python">Get-or-create from Python</a></li>
+      </ul>
+    </li>
+    <li><a href="#how-to-lock-the-existing-row-with-for-update">How to Lock the Existing Row With FOR UPDATE</a>
+      <ul>
+        <li><a href="#filter-the-result-with-where">Filter the result with WHERE</a></li>
+      </ul>
+    </li>
+    <li><a href="#why-not-use-on-conflict-do-update">Why Not Use ON CONFLICT DO UPDATE?</a>
+      <ul>
+        <li><a href="#which-on-conflict-action-should-you-use">Which ON CONFLICT action should you use?</a></li>
+      </ul>
+    </li>
+    <li><a href="#on-conflict-do-select-gotchas">ON CONFLICT DO SELECT Gotchas</a>
+      <ul>
+        <li><a href="#you-must-have-returning">You must have RETURNING</a></li>
+        <li><a href="#you-must-name-the-conflict-target">You must name the conflict target</a></li>
+        <li><a href="#your-ids-will-have-gaps">Your IDs will have gaps</a></li>
+        <li><a href="#duplicates-in-the-same-statement-are-fine">Duplicates in the same statement are fine</a></li>
+      </ul>
+    </li>
+    <li><a href="#get-or-create-on-postgresql-18-and-older">Get-or-Create on PostgreSQL 18 and Older</a></li>
+    <li><a href="#postgresql-do-select-faq">PostgreSQL DO SELECT FAQ</a>
+      <ul>
+        <li><a href="#which-postgresql-version-has-on-conflict-do-select">Which PostgreSQL version has ON CONFLICT DO SELECT?</a></li>
+        <li><a href="#is-on-conflict-do-select-safe-with-concurrent-requests">Is ON CONFLICT DO SELECT safe with concurrent requests?</a></li>
+        <li><a href="#does-it-work-with-multiple-rows">Does it work with multiple rows?</a></li>
+        <li><a href="#which-privileges-does-do-select-need">Which privileges does DO SELECT need?</a></li>
+        <li><a href="#can-i-use-it-with-my-orm">Can I use it with my ORM?</a></li>
+      </ul>
+    </li>
+    <li><a href="#final-thoughts">Final Thoughts</a></li>
+    <li><a href="#further-reading">Further Reading</a></li>
+  </ul>
+</nav>
+                </details>
+                
+                <p>&ldquo;Give me the ID of this tag. If it doesn&rsquo;t exist, create it.&rdquo;</p>
+<p>It sounds like the easiest query in the world. In PostgreSQL it has been oddly difficult for years, and nearly every backend developer has written a slightly wrong version of it. I certainly have.</p>
+<p><strong>PostgreSQL 19 finally solves it</strong> with one new clause: <code>ON CONFLICT DO SELECT</code>. In this post I&rsquo;ll show the problem, the new solution, a trick to find out whether the row was created, and what to use if you&rsquo;re still on an older version. I ran all examples on PostgreSQL 19.0, so the results are real.</p>
+<h2 id="the-problem-on-conflict-do-nothing-returns-no-rows">The Problem: ON CONFLICT DO NOTHING Returns No Rows</h2>
+<p>Here&rsquo;s a simple table for blog tags:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-sql" data-lang="sql"><span style="color:#ff79c6">CREATE</span> <span style="color:#ff79c6">TABLE</span> tags (
+  id   <span style="color:#8be9fd;font-style:italic">bigint</span> <span style="color:#ff79c6">GENERATED</span> ALWAYS <span style="color:#ff79c6">AS</span> <span style="color:#ff79c6">IDENTITY</span> <span style="color:#ff79c6">PRIMARY</span> <span style="color:#ff79c6">KEY</span>,
+  name <span style="color:#8be9fd;font-style:italic">text</span>   <span style="color:#ff79c6">NOT</span> <span style="color:#ff79c6">NULL</span> <span style="color:#ff79c6">UNIQUE</span>,
+  uses <span style="color:#8be9fd;font-style:italic">int</span>    <span style="color:#ff79c6">NOT</span> <span style="color:#ff79c6">NULL</span> <span style="color:#ff79c6">DEFAULT</span> <span style="color:#bd93f9">0</span>
+);
+
+<span style="color:#ff79c6">INSERT</span> <span style="color:#ff79c6">INTO</span> tags (name) <span style="color:#ff79c6">VALUES</span> (<span style="color:#f1fa8c">&#39;python&#39;</span>);
+</code></pre></div><p>Now we want the ID for <code>python</code>, whether it exists or not. The natural attempt:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-sql" data-lang="sql"><span style="color:#ff79c6">INSERT</span> <span style="color:#ff79c6">INTO</span> tags (name) <span style="color:#ff79c6">VALUES</span> (<span style="color:#f1fa8c">&#39;python&#39;</span>)
+<span style="color:#ff79c6">ON</span> CONFLICT (name) <span style="color:#ff79c6">DO</span> <span style="color:#ff79c6">NOTHING</span>
+RETURNING id, name;
+</code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text"> id | name
+----+------
+(0 rows)
+</code></pre></div><p><strong>Nothing.</strong> The row exists, so nothing was inserted, so there&rsquo;s nothing to return. Your application code expected an ID and got an empty result.</p>
+<h2 id="the-solution-on-conflict-do-select">The Solution: ON CONFLICT DO SELECT</h2>
+<p>Change two words:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-sql" data-lang="sql"><span style="color:#ff79c6">INSERT</span> <span style="color:#ff79c6">INTO</span> tags (name) <span style="color:#ff79c6">VALUES</span> (<span style="color:#f1fa8c">&#39;python&#39;</span>)
+<span style="color:#ff79c6">ON</span> CONFLICT (name) <span style="color:#ff79c6">DO</span> <span style="color:#ff79c6">SELECT</span>
+RETURNING id, name;
+</code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text"> id |  name
+----+--------
+  1 | python
+</code></pre></div><p>And with a tag that doesn&rsquo;t exist yet:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-sql" data-lang="sql"><span style="color:#ff79c6">INSERT</span> <span style="color:#ff79c6">INTO</span> tags (name) <span style="color:#ff79c6">VALUES</span> (<span style="color:#f1fa8c">&#39;rust&#39;</span>)
+<span style="color:#ff79c6">ON</span> CONFLICT (name) <span style="color:#ff79c6">DO</span> <span style="color:#ff79c6">SELECT</span>
+RETURNING id, name;
+</code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text"> id | name
+----+------
+  4 | rust
+</code></pre></div><p>One query, one round trip, and you always get a row back. The documentation calls this an &ldquo;idempotent insert&rdquo; or &ldquo;get or create&rdquo;, and describes it as <strong>atomic</strong>: you get either the insert or the select, even when several clients do it at once.</p>
+<p>Did you notice that <code>rust</code> got ID 4 and not 2? I&rsquo;ll come back to that.</p>
+<p><picture><source srcset="/blogs-images/postgresql-do-nothing-vs-do-select.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/postgresql-do-nothing-vs-do-select.jpg" alt="PostgreSQL ON CONFLICT DO NOTHING returns zero rows for an existing row while ON CONFLICT DO SELECT returns the existing row"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
+<h2 id="how-to-know-if-the-row-was-created-or-already-existed">How to Know If the Row Was Created or Already Existed</h2>
+<p>Often you need to know which of the two happened, for example to return HTTP <code>201 Created</code> or <code>200 OK</code>.</p>
+<p>Since PostgreSQL 18, <code>RETURNING</code> can access the <code>old</code> and <code>new</code> versions of a row. For a freshly inserted row there is no old version, so its values are <code>NULL</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-sql" data-lang="sql"><span style="color:#ff79c6">INSERT</span> <span style="color:#ff79c6">INTO</span> tags (name) <span style="color:#ff79c6">VALUES</span> (<span style="color:#f1fa8c">&#39;python&#39;</span>), (<span style="color:#f1fa8c">&#39;go&#39;</span>)
+<span style="color:#ff79c6">ON</span> CONFLICT (name) <span style="color:#ff79c6">DO</span> <span style="color:#ff79c6">SELECT</span>
+RETURNING id, name, (<span style="color:#ff79c6">old</span>.id <span style="color:#ff79c6">IS</span> <span style="color:#ff79c6">NULL</span>) <span style="color:#ff79c6">AS</span> created;
+</code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text"> id |  name  | created
+----+--------+---------
+  1 | python | f
+  6 | go     | t
+</code></pre></div><p>Use a column that can never be null, like the primary key. With a nullable column you couldn&rsquo;t tell &ldquo;new row&rdquo; from &ldquo;old row with an empty value&rdquo;.</p>
+<p>It also works with several rows at once, as you can see.</p>
+<h2 id="a-real-example-save-a-post-with-its-tags">A Real Example: Save a Post With Its Tags</h2>
+<p>This is where it really pays off. Say you&rsquo;re saving a blog post with a list of tags. Some of them exist, some don&rsquo;t. The <code>posts</code> table holds the posts, and <code>post_tags</code> links each post to its tags. In the past this meant a loop, or three separate queries. Now:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-sql" data-lang="sql"><span style="color:#ff79c6">WITH</span> new_post <span style="color:#ff79c6">AS</span> (
+  <span style="color:#ff79c6">INSERT</span> <span style="color:#ff79c6">INTO</span> posts (title) <span style="color:#ff79c6">VALUES</span> (<span style="color:#f1fa8c">&#39;Hello&#39;</span>)
+  RETURNING id
+), tag_ids <span style="color:#ff79c6">AS</span> (
+  <span style="color:#ff79c6">INSERT</span> <span style="color:#ff79c6">INTO</span> tags (name) <span style="color:#ff79c6">VALUES</span> (<span style="color:#f1fa8c">&#39;python&#39;</span>), (<span style="color:#f1fa8c">&#39;new&#39;</span>)
+  <span style="color:#ff79c6">ON</span> CONFLICT (name) <span style="color:#ff79c6">DO</span> <span style="color:#ff79c6">SELECT</span>
+  RETURNING id
+)
+<span style="color:#ff79c6">INSERT</span> <span style="color:#ff79c6">INTO</span> post_tags (post_id, tag_id)
+<span style="color:#ff79c6">SELECT</span> new_post.id, tag_ids.id
+<span style="color:#ff79c6">FROM</span> new_post, tag_ids
+RETURNING <span style="color:#ff79c6">*</span>;
+</code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text"> post_id | tag_id
+---------+--------
+       1 |      1
+       1 |     12
+</code></pre></div><p>Tag 1 already existed, tag 12 was created, and both are linked to the post. One statement, one round trip, no loop.</p>
+<h3 id="get-or-create-from-python">Get-or-create from Python</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#ff79c6">def</span> <span style="color:#50fa7b">get_or_create_tag</span>(conn, name: <span style="color:#8be9fd;font-style:italic">str</span>) <span style="color:#ff79c6">-&gt;</span> <span style="color:#8be9fd;font-style:italic">tuple</span>[<span style="color:#8be9fd;font-style:italic">int</span>, <span style="color:#8be9fd;font-style:italic">bool</span>]:
+    row <span style="color:#ff79c6">=</span> conn<span style="color:#ff79c6">.</span>execute(
+        <span style="color:#f1fa8c">&#34;&#34;&#34;
+</span><span style="color:#f1fa8c">        INSERT INTO tags (name) VALUES (</span><span style="color:#f1fa8c">%s</span><span style="color:#f1fa8c">)
+</span><span style="color:#f1fa8c">        ON CONFLICT (name) DO SELECT
+</span><span style="color:#f1fa8c">        RETURNING id, (old.id IS NULL) AS created
+</span><span style="color:#f1fa8c">        &#34;&#34;&#34;</span>,
+        (name,),
+    )<span style="color:#ff79c6">.</span>fetchone()
+    <span style="color:#ff79c6">return</span> row[<span style="color:#bd93f9">0</span>], row[<span style="color:#bd93f9">1</span>]
+</code></pre></div><p>That&rsquo;s for psycopg 3. If you&rsquo;ve used Django&rsquo;s <code>get_or_create()</code>, the return value will look familiar.</p>
+<h2 id="how-to-lock-the-existing-row-with-for-update">How to Lock the Existing Row With FOR UPDATE</h2>
+<p>Sometimes you want to get the row and then change it safely, for example with an account balance or a job. Add a lock:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-sql" data-lang="sql"><span style="color:#ff79c6">BEGIN</span>;
+
+<span style="color:#ff79c6">INSERT</span> <span style="color:#ff79c6">INTO</span> tags (name) <span style="color:#ff79c6">VALUES</span> (<span style="color:#f1fa8c">&#39;python&#39;</span>)
+<span style="color:#ff79c6">ON</span> CONFLICT (name) <span style="color:#ff79c6">DO</span> <span style="color:#ff79c6">SELECT</span> <span style="color:#ff79c6">FOR</span> <span style="color:#ff79c6">UPDATE</span>
+RETURNING id, uses;
+
+<span style="color:#6272a4">-- nobody else can change this row until you commit
+</span><span style="color:#6272a4"></span>
+<span style="color:#ff79c6">COMMIT</span>;
+</code></pre></div><p>You can also use <code>FOR NO KEY UPDATE</code>, <code>FOR SHARE</code> and <code>FOR KEY SHARE</code>, which work as they do in a normal <code>SELECT</code>. The lock needs the <code>UPDATE</code> privilege on at least one column, in addition to <code>SELECT</code>.</p>
+<h3 id="filter-the-result-with-where">Filter the result with WHERE</h3>
+<p>You can also return the existing row only when a condition is true:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-sql" data-lang="sql"><span style="color:#ff79c6">INSERT</span> <span style="color:#ff79c6">INTO</span> tags (name, uses) <span style="color:#ff79c6">VALUES</span> (<span style="color:#f1fa8c">&#39;python&#39;</span>, <span style="color:#bd93f9">5</span>)
+<span style="color:#ff79c6">ON</span> CONFLICT (name) <span style="color:#ff79c6">DO</span> <span style="color:#ff79c6">SELECT</span>
+<span style="color:#ff79c6">WHERE</span> tags.uses <span style="color:#ff79c6">&lt;&gt;</span> EXCLUDED.uses
+RETURNING id, uses;
+</code></pre></div><p><code>EXCLUDED</code> is the row you tried to insert. This returns the existing row only if its value is different from yours. If it&rsquo;s the same, you get zero rows again, so don&rsquo;t add a <code>WHERE</code> if your code always expects a result.</p>
+<h2 id="why-not-use-on-conflict-do-update">Why Not Use ON CONFLICT DO UPDATE?</h2>
+<p>This is the workaround you&rsquo;ll find in most older answers:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-sql" data-lang="sql"><span style="color:#ff79c6">INSERT</span> <span style="color:#ff79c6">INTO</span> tags (name) <span style="color:#ff79c6">VALUES</span> (<span style="color:#f1fa8c">&#39;python&#39;</span>)
+<span style="color:#ff79c6">ON</span> CONFLICT (name) <span style="color:#ff79c6">DO</span> <span style="color:#ff79c6">UPDATE</span> <span style="color:#ff79c6">SET</span> name <span style="color:#ff79c6">=</span> EXCLUDED.name
+RETURNING id;
+</code></pre></div><p>It &ldquo;updates&rdquo; the name to the same name, just to make <code>RETURNING</code> work. It does return the ID, but it isn&rsquo;t free. PostgreSQL writes a <strong>new version of the row</strong> each time, even when nothing changed.</p>
+<p>You can see this with <code>ctid</code>, the physical position of a row:</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th><code>ctid</code> afterwards</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before</td>
+<td><code>(0,1)</code></td>
+</tr>
+<tr>
+<td>After <code>DO SELECT</code></td>
+<td><code>(0,1)</code>, not moved</td>
+</tr>
+<tr>
+<td>After the <code>DO UPDATE</code> trick</td>
+<td><code>(0,6)</code>, rewritten</td>
+</tr>
+</tbody>
+</table>
+<p>For popular tags that are requested thousands of times a day, that&rsquo;s thousands of dead rows for vacuum to clean up. It also fires your update triggers, so an <code>updated_at</code> column would change even though nothing really happened.</p>
+<p><code>DO UPDATE</code> is still exactly right when you <strong>do</strong> want to change something, such as increasing a counter.</p>
+<p><picture><source srcset="/blogs-images/postgresql-on-conflict-options-compared.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/postgresql-on-conflict-options-compared.jpg" alt="PostgreSQL ON CONFLICT options compared: DO NOTHING, DO UPDATE and DO SELECT by returned row, new row version and best use"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
+<h3 id="which-on-conflict-action-should-you-use">Which ON CONFLICT action should you use?</h3>
+<table>
+<thead>
+<tr>
+<th>You want to&hellip;</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Insert if missing, and don&rsquo;t need the row</td>
+<td><code>DO NOTHING</code></td>
+</tr>
+<tr>
+<td>Insert if missing, and need the row either way</td>
+<td><code>DO SELECT</code></td>
+</tr>
+<tr>
+<td>Insert, or change the existing row</td>
+<td><code>DO UPDATE</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="on-conflict-do-select-gotchas">ON CONFLICT DO SELECT Gotchas</h2>
+<h3 id="you-must-have-returning">You must have RETURNING</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text">ERROR:  ON CONFLICT DO SELECT requires a RETURNING clause
+</code></pre></div><p>That makes sense. Selecting a row and not returning it would be pointless.</p>
+<h3 id="you-must-name-the-conflict-target">You must name the conflict target</h3>
+<p><code>DO NOTHING</code> works without a target. <code>DO SELECT</code> doesn&rsquo;t:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text">ERROR:  ON CONFLICT DO SELECT requires inference specification or constraint name
+HINT:  For example, ON CONFLICT (column_name).
+</code></pre></div><p>The column needs a <strong>unique index or constraint</strong>. Without one, PostgreSQL has nothing to detect a conflict with. Exclusion constraints and deferrable constraints aren&rsquo;t supported.</p>
+<h3 id="your-ids-will-have-gaps">Your IDs will have gaps</h3>
+<p>Here&rsquo;s the answer to the earlier question. <code>rust</code> got ID 4 because PostgreSQL takes a number from the sequence <em>before</em> it discovers the conflict, and never gives it back. Each conflicting insert uses up one ID.</p>
+<p>This isn&rsquo;t new. <code>DO NOTHING</code> and <code>DO UPDATE</code> do the same. With <code>bigint</code> it doesn&rsquo;t matter. With an old <code>integer</code> column and a very busy table, you could eventually run out, so check first. For data that nearly always exists already, a plain <code>SELECT</code> first, and the insert only if it finds nothing, avoids the waste.</p>
+<h3 id="duplicates-in-the-same-statement-are-fine">Duplicates in the same statement are fine</h3>
+<p>I tried inserting <code>('zig'), ('zig')</code> in one statement, expecting an error. It worked, and returned the same row twice:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text"> id | name
+----+------
+  9 | zig
+  9 | zig
+</code></pre></div><p>That&rsquo;s good to know if you join on the result, because you may need <code>DISTINCT</code>.</p>
+<h2 id="get-or-create-on-postgresql-18-and-older">Get-or-Create on PostgreSQL 18 and Older</h2>
+<p>No PostgreSQL 19 yet? The common pattern combines an insert with a select:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-sql" data-lang="sql"><span style="color:#ff79c6">WITH</span> ins <span style="color:#ff79c6">AS</span> (
+  <span style="color:#ff79c6">INSERT</span> <span style="color:#ff79c6">INTO</span> tags (name) <span style="color:#ff79c6">VALUES</span> (<span style="color:#f1fa8c">&#39;python&#39;</span>)
+  <span style="color:#ff79c6">ON</span> CONFLICT (name) <span style="color:#ff79c6">DO</span> <span style="color:#ff79c6">NOTHING</span>
+  RETURNING id
+)
+<span style="color:#ff79c6">SELECT</span> id <span style="color:#ff79c6">FROM</span> ins
+<span style="color:#ff79c6">UNION</span> <span style="color:#ff79c6">ALL</span>
+<span style="color:#ff79c6">SELECT</span> id <span style="color:#ff79c6">FROM</span> tags <span style="color:#ff79c6">WHERE</span> name <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">&#39;python&#39;</span>
+<span style="color:#ff79c6">LIMIT</span> <span style="color:#bd93f9">1</span>;
+</code></pre></div><p>It works well most of the time, but has a small race condition. If another transaction inserts the same tag at just the wrong moment, the insert finds a conflict, while the select still can&rsquo;t see the new row. You get <strong>zero rows</strong>. The usual answer is to run it again when the result is empty.</p>
+<p>And please avoid the version that lives in so many codebases:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">tag <span style="color:#ff79c6">=</span> find_tag(name)
+<span style="color:#ff79c6">if</span> tag <span style="color:#ff79c6">is</span> <span style="color:#ff79c6">None</span>:
+    tag <span style="color:#ff79c6">=</span> insert_tag(name)   <span style="color:#6272a4"># two requests can both get here</span>
+</code></pre></div><p>With a unique constraint, one of the two requests crashes. Without one, you get duplicate tags. <strong>Whichever version you use, always have the unique constraint.</strong></p>
+<h2 id="postgresql-do-select-faq">PostgreSQL DO SELECT FAQ</h2>
+<h3 id="which-postgresql-version-has-on-conflict-do-select">Which PostgreSQL version has ON CONFLICT DO SELECT?</h3>
+<p>PostgreSQL 19, released in November 2026. Earlier versions give a syntax error.</p>
+<h3 id="is-on-conflict-do-select-safe-with-concurrent-requests">Is ON CONFLICT DO SELECT safe with concurrent requests?</h3>
+<p>Yes. The documentation describes it as an atomic insert-or-select.</p>
+<h3 id="does-it-work-with-multiple-rows">Does it work with multiple rows?</h3>
+<p>Yes, as in the tags example. Each input row gives you one output row, unless a <code>WHERE</code> filters it out.</p>
+<h3 id="which-privileges-does-do-select-need">Which privileges does DO SELECT need?</h3>
+<p><code>INSERT</code> and <code>SELECT</code> on the table. For locking you also need <code>UPDATE</code> on at least one column.</p>
+<h3 id="can-i-use-it-with-my-orm">Can I use it with my ORM?</h3>
+<p>Your ORM may need time to add support. Until then, use its raw SQL function, as in the Python example.</p>
+<h2 id="final-thoughts">Final Thoughts</h2>
+<p>It&rsquo;s a small feature. It won&rsquo;t be on any conference slide next to parallel vacuum. But I&rsquo;ve probably written this pattern in every backend I&rsquo;ve worked on, and now it&rsquo;s one line that I can explain to a junior developer without drawing a race condition on a whiteboard.</p>
+<p>If you&rsquo;re planning the upgrade, my <a href="/blog/postgresql-19-new-features-repack-upgrade/">PostgreSQL 19 guide</a> covers the other big changes and the things to check first.</p>
+<p><strong>How do you handle get-or-create today?</strong> The <code>DO UPDATE</code> trick, a retry loop, or fingers crossed? Tell me in the comments.</p>
+<h2 id="further-reading">Further Reading</h2>
+<ul>
+<li><a href="https://www.postgresql.org/docs/19/sql-insert.html" target="_blank" rel="noopener">PostgreSQL 19 documentation: INSERT</a></li>
+<li><a href="https://www.postgresql.org/docs/19/release-19.html" target="_blank" rel="noopener">PostgreSQL 19 release notes</a></li>
+</ul>
+<div class="post-share-strip">
+    <span class="post-share-label">Share</span>
+
+    
+    <button id="post-copy-btn" class="post-share-btn" onclick="postCopyLink(this)" title="Copy link to clipboard">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+            <path d="M10 13a5 5 0 0 0 7.54 .54l3 -3a5 5 0 0 0 -7.07 -7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0 -7.54 -.54l-3 3a5 5 0 0 0 7.07 7.07l1.71 -1.71"/>
+        </svg>
+        <span id="post-copy-label">Copy link</span>
+    </button>
+
+    
+    <a href="https://twitter.com/intent/tweet?text=PostgreSQL&#43;19&#43;ON&#43;CONFLICT&#43;DO&#43;SELECT%3A&#43;Get-or-Create&#43;in&#43;One&#43;Query&url=https%3A%2F%2Fanooptube.in%2Fblog%2Fpostgresql-19-on-conflict-do-select-get-or-create%2F"
+       target="_blank" rel="noopener" class="post-share-btn" title="Share on X / Twitter">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        X / Twitter
+    </a>
+
+    
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fanooptube.in%2Fblog%2Fpostgresql-19-on-conflict-do-select-get-or-create%2F"
+       target="_blank" rel="noopener" class="post-share-btn" title="Share on LinkedIn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        LinkedIn
+    </a>
+</div>
+
+<script>
+function postCopyLink(btn) {
+    navigator.clipboard.writeText(window.location.href).then(function () {
+        var label = document.getElementById('post-copy-label');
+        btn.classList.add('share-copied');
+        label.textContent = 'Copied!';
+        setTimeout(function () {
+            btn.classList.remove('share-copied');
+            label.textContent = 'Copy link';
+        }, 2000);
+    });
+}
+</script>
+
+
+
+    
+    
+    
+        
+        
+        
+        
+        
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+                
+            
+            
+        
+
+        
+        <div class="post-nav">
+
+            
+            <a href="/blog/postgresql-explain-analyze-how-to-read-query-plans/" class="post-nav-link">
+                <span class="post-nav-label">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <line x1="19" y1="12" x2="5" y2="12"/>
+                        <polyline points="12 19 5 12 12 5"/>
+                    </svg>
+                    Previous
+                </span>
+                <span class="post-nav-playlist">PostgreSQL</span>
+                <span class="post-nav-title">How to Read PostgreSQL EXPLAIN ANALYZE: Query Plans Explained</span>
+            </a>
+            
+
+            
+
+        </div>
+        
+    
+
+</article>
+
+
+    </div>
+
+    
+    <div class="hidden lg:block lg:col-span-1">
+
+        
+        <div class="toc-widget">
+            <div class="toc-widget-header">
+                <span class="toc-widget-title anooptube-blogtitle-fontFamily-Michroma">Contents</span>
+                <div class="toc-widget-line"></div>
+            </div>
+            <nav id="TableOfContents">
+  <ul>
+    <li><a href="#the-problem-on-conflict-do-nothing-returns-no-rows">The Problem: ON CONFLICT DO NOTHING Returns No Rows</a></li>
+    <li><a href="#the-solution-on-conflict-do-select">The Solution: ON CONFLICT DO SELECT</a></li>
+    <li><a href="#how-to-know-if-the-row-was-created-or-already-existed">How to Know If the Row Was Created or Already Existed</a></li>
+    <li><a href="#a-real-example-save-a-post-with-its-tags">A Real Example: Save a Post With Its Tags</a>
+      <ul>
+        <li><a href="#get-or-create-from-python">Get-or-create from Python</a></li>
+      </ul>
+    </li>
+    <li><a href="#how-to-lock-the-existing-row-with-for-update">How to Lock the Existing Row With FOR UPDATE</a>
+      <ul>
+        <li><a href="#filter-the-result-with-where">Filter the result with WHERE</a></li>
+      </ul>
+    </li>
+    <li><a href="#why-not-use-on-conflict-do-update">Why Not Use ON CONFLICT DO UPDATE?</a>
+      <ul>
+        <li><a href="#which-on-conflict-action-should-you-use">Which ON CONFLICT action should you use?</a></li>
+      </ul>
+    </li>
+    <li><a href="#on-conflict-do-select-gotchas">ON CONFLICT DO SELECT Gotchas</a>
+      <ul>
+        <li><a href="#you-must-have-returning">You must have RETURNING</a></li>
+        <li><a href="#you-must-name-the-conflict-target">You must name the conflict target</a></li>
+        <li><a href="#your-ids-will-have-gaps">Your IDs will have gaps</a></li>
+        <li><a href="#duplicates-in-the-same-statement-are-fine">Duplicates in the same statement are fine</a></li>
+      </ul>
+    </li>
+    <li><a href="#get-or-create-on-postgresql-18-and-older">Get-or-Create on PostgreSQL 18 and Older</a></li>
+    <li><a href="#postgresql-do-select-faq">PostgreSQL DO SELECT FAQ</a>
+      <ul>
+        <li><a href="#which-postgresql-version-has-on-conflict-do-select">Which PostgreSQL version has ON CONFLICT DO SELECT?</a></li>
+        <li><a href="#is-on-conflict-do-select-safe-with-concurrent-requests">Is ON CONFLICT DO SELECT safe with concurrent requests?</a></li>
+        <li><a href="#does-it-work-with-multiple-rows">Does it work with multiple rows?</a></li>
+        <li><a href="#which-privileges-does-do-select-need">Which privileges does DO SELECT need?</a></li>
+        <li><a href="#can-i-use-it-with-my-orm">Can I use it with my ORM?</a></li>
+      </ul>
+    </li>
+    <li><a href="#final-thoughts">Final Thoughts</a></li>
+    <li><a href="#further-reading">Further Reading</a></li>
+  </ul>
+</nav>
+        </div>
+        
+
+        
+        
+                
+                
+
+<div class="recent-widget">
+
+    <div class="recent-widget-header">
+        <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
+        <div class="recent-widget-line"></div>
+    </div>
+    <a href="/blog/cpp-factory-design-pattern/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/cpp-factory-design-pattern.webp" alt="Factory Design Pattern in C&#43;&#43;: Simple, Factory Method, Registry" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Factory Design Pattern in C&#43;&#43;: Simple, Factory Method, Registry</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 28, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/postgresql-19-on-conflict-do-select-get-or-create/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/postgresql-19-on-conflict-do-select.webp" alt="PostgreSQL 19 ON CONFLICT DO SELECT: Get-or-Create in One Query" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">PostgreSQL 19 ON CONFLICT DO SELECT: Get-or-Create in One Query</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 28, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/linux-mint-27-whats-new-how-to-upgrade/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/linux-mint-27-upgrade.webp" alt="Linux Mint 27 &#34;Adrien&#34;: What&#39;s New and How to Upgrade Safely" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Linux Mint 27 &#34;Adrien&#34;: What&#39;s New and How to Upgrade Safely</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 28, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/cpp26-contracts-gcc-16.webp" alt="C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 27, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/claude-code-hooks-tutorial-examples/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/claude-code-hooks-tutorial.webp" alt="Claude Code Hooks Tutorial: 5 Copy-Paste Examples" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Claude Code Hooks Tutorial: 5 Copy-Paste Examples</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 27, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+
+</div>
+
+<div class="ad-container">
+<script type="text/javascript">
+    atOptions = {
+        'key' : '7bcf1a30bafb5e9c097af1c911fd1119',
+        'format' : 'iframe',
+        'height' : 250,
+        'width' : 300,
+        'params' : {}
+    };
+</script>
+<script async type="text/javascript" src="//www.highperformanceformat.com/7bcf1a30bafb5e9c097af1c911fd1119/invoke.js"></script>
+</div>
+
+            
+        
+
+    </div>
+
+</div>
+
+<script>
+(function () {
+    var tocLinks = document.querySelectorAll('.toc-widget #TableOfContents a');
+    if (!tocLinks.length) return;
+
+    var headings = [];
+    tocLinks.forEach(function (link) {
+        var id = decodeURIComponent(link.getAttribute('href').substring(1));
+        var el = document.getElementById(id);
+        if (el) headings.push({ el: el, link: link });
+    });
+    if (!headings.length) return;
+
+    var activeLink = null;
+    function setActive(link) {
+        if (activeLink === link) return;
+        if (activeLink) activeLink.classList.remove('toc-active');
+        activeLink = link;
+        if (activeLink) {
+            activeLink.classList.add('toc-active');
+            
+            var widget = document.querySelector('.toc-widget');
+            if (widget) {
+                var linkTop = activeLink.offsetTop;
+                var widgetScroll = widget.scrollTop;
+                var widgetHeight = widget.clientHeight;
+                if (linkTop < widgetScroll + 48 || linkTop > widgetScroll + widgetHeight - 48) {
+                    widget.scrollTo({ top: linkTop - widgetHeight / 2, behavior: 'smooth' });
+                }
+            }
+        }
+    }
+
+    
+    setActive(headings[0].link);
+
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                var found = headings.find(function (h) { return h.el === entry.target; });
+                if (found) setActive(found.link);
+            }
+        });
+    }, { rootMargin: '-64px 0px -55% 0px', threshold: 0 });
+
+    headings.forEach(function (h) { observer.observe(h.el); });
+})();
+</script>
+
+
+
+
+
+<div class="container px-4 md:px-6 mx-auto max-w-6xl py-10">
+
+    <div class="section-header mb-6">
+        <h2 class="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 anooptube-blogtitle-fontFamily-Michroma anooptube-letter-spacing-for-michroma whitespace-nowrap">Keep reading</h2>
+        <div class="section-header-line"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/postgresql-explain-analyze-how-to-read-query-plans/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/postgresql-explain-analyze-2026.webp" alt="How to Read PostgreSQL EXPLAIN ANALYZE: Query Plans Explained" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 15, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/postgresql/" class="card-tag">postgresql</a>
+            
+            <a href="/tags/postgres/" class="card-tag">postgres</a>
+            
+            <a href="/tags/database/" class="card-tag">database</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/postgresql-explain-analyze-how-to-read-query-plans/" class="card-content-link">
+            <h3 class="card-title">How to Read PostgreSQL EXPLAIN ANALYZE: Query Plans Explained</h3>
+
+            
+            <div class="card-desc">Learn to read PostgreSQL EXPLAIN ANALYZE output: cost vs actual time, rows and loops, BUFFERS, scan and join nodes, and how to find slow parts of a query.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        12 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/postgresql-19-new-features-repack-upgrade/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/postgresql-19-2026.webp" alt="PostgreSQL 19 for Developers: REPACK CONCURRENTLY and Upgrades" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 6, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/postgresql/" class="card-tag">postgresql</a>
+            
+            <a href="/tags/postgres/" class="card-tag">postgres</a>
+            
+            <a href="/tags/database/" class="card-tag">database</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/postgresql-19-new-features-repack-upgrade/" class="card-content-link">
+            <h3 class="card-title">PostgreSQL 19 for Developers: REPACK CONCURRENTLY and Upgrades</h3>
+
+            
+            <div class="card-desc">PostgreSQL 19 is out. A hands-on look at REPACK CONCURRENTLY, faster foreign keys, sequence replication, pg_plan_advice and upgrade gotchas.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        8 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/postgresql-indexing-btree-gin-brin-hash/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/postgresql-indexing.webp" alt="PostgreSQL Indexing: B-tree vs GIN vs BRIN vs Hash" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Nov 21, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/postgresql/" class="card-tag">postgresql</a>
+            
+            <a href="/tags/postgres/" class="card-tag">postgres</a>
+            
+            <a href="/tags/database/" class="card-tag">database</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/postgresql-indexing-btree-gin-brin-hash/" class="card-content-link">
+            <h3 class="card-title">PostgreSQL Indexing: B-tree vs GIN vs BRIN vs Hash</h3>
+
+            
+            <div class="card-desc">A practical guide to PostgreSQL index types in 2026 — when to reach for B-tree, GIN, GiST, BRIN, or Hash, with real query examples and EXPLAIN ANALYZE output.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        11 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/postgresql-high-availability-patroni-pgbouncer/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/postgresql-ha.webp" alt="PostgreSQL High Availability: Patroni, PgBouncer, Replication" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Nov 25, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/postgresql/" class="card-tag">postgresql</a>
+            
+            <a href="/tags/postgres/" class="card-tag">postgres</a>
+            
+            <a href="/tags/database/" class="card-tag">database</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/postgresql-high-availability-patroni-pgbouncer/" class="card-content-link">
+            <h3 class="card-title">PostgreSQL High Availability: Patroni, PgBouncer, Replication</h3>
+
+            
+            <div class="card-desc">A practical guide to PostgreSQL high availability: streaming replication, failover with Patroni, pooling with PgBouncer, and split-brain.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        11 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/postgresql-18-pgvector-ai/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/pg18-pgvector.webp" alt="PostgreSQL 18 and pgvector: Build AI-Native Apps on Postgres" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Aug 19, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/postgresql/" class="card-tag">postgresql</a>
+            
+            <a href="/tags/postgres/" class="card-tag">postgres</a>
+            
+            <a href="/tags/pgvector/" class="card-tag">pgvector</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/postgresql-18-pgvector-ai/" class="card-content-link">
+            <h3 class="card-title">PostgreSQL 18 and pgvector: Build AI-Native Apps on Postgres</h3>
+
+            
+            <div class="card-desc">How PostgreSQL 18&#39;s async I/O and pgvector&#39;s latest features turn Postgres into a real production vector database for RAG and AI apps in 2026.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        10 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/postgresql-crud-python-neon/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/postgresql_crud.webp" alt="PostgreSQL CRUD App with Python &amp; Neon" loading="lazy" decoding="async" width="1280" height="720" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 29, 25
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/python/" class="card-tag">python</a>
+            
+            <a href="/tags/postgres/" class="card-tag">postgres</a>
+            
+            <a href="/tags/postgresql/" class="card-tag">postgresql</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/postgresql-crud-python-neon/" class="card-content-link">
+            <h3 class="card-title">PostgreSQL CRUD App with Python &amp; Neon</h3>
+
+            
+            <div class="card-desc">Build a PostgreSQL CRUD app with Python and Neon: create, read, update and delete rows in a cloud database, with no local install needed.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        4 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+
+    </div>
+
+</div>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "inLanguage": "en-us",
+  "wordCount":  1643 ,
+  "keywords": "postgresql, sql, database, backend, tutorial",
+  "articleSection": "PostgreSQL",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://anooptube.in/blog/postgresql-19-on-conflict-do-select-get-or-create/"
+  },
+  "headline": "PostgreSQL 19 ON CONFLICT DO SELECT: Get-or-Create in One Query",
+  "description": "ON CONFLICT DO NOTHING returns no row when it exists. PostgreSQL 19's DO SELECT fixes that. Tested examples, a created flag, locking and gotchas.",
+  "datePublished": "2026-12-28T13:00:00\u002b05:30",
+  "dateModified": "2026-12-28T13:00:00\u002b05:30",
+  "author": {
+    "@type": "Person",
+    "@id": "https://anooptube.in/#person",
+    "name": "ANOOP P",
+    "url": "https://anooptube.in/page/about/",
+    "sameAs": [
+      "https://www.youtube.com/anooptube",
+      "https://github.com/Anooppandikashala",
+      "https://www.linkedin.com/in/anooppandikashala/"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "#anooptube",
+    "url": "https://anooptube.in/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://anooptube.in/logo.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://anooptube.in/thumbs/postgresql-19-on-conflict-do-select.webp",
+    "width":  1536 ,
+    "height":  1024 
+  },
+  "url": "https://anooptube.in/blog/postgresql-19-on-conflict-do-select-get-or-create/"
+}
+</script>
+
+
+
+
+    </main>
+<footer class="site-footer mt-12">
+    <div class="container mx-auto max-w-6xl px-6 pt-12 pb-8 grid gap-10 md:grid-cols-4">
+        <div class="md:col-span-2">
+            <a href="https://anooptube.in/" class="inline-block mb-3" aria-label="#anooptube home">
+                <img src="/logo.webp" alt="#anooptube" width="691" height="160" loading="lazy" class="footer-logo logo-light" />
+                <img src="/logo_dark.webp" alt="#anooptube" width="691" height="160" loading="lazy" class="footer-logo logo-dark" />
+            </a>
+            <p class="footer-blurb">Practical programming tutorials on C&#43;&#43;, Python, Flutter, Android, Linux, PostgreSQL, Rust and software design, with free video lessons on YouTube.</p>
+            <ul class="footer-social">
+                <li><a href="https://www.youtube.com/anooptube" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a></li>
+                <li><a href="https://github.com/Anooppandikashala" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a></li>
+                <li><a href="https://www.linkedin.com/in/anooppandikashala/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a></li>
+                <li><a href="https://www.instagram.com/anoop_p_krishnan/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+                <li><a href="https://anooppandikashala.github.io/anoop/" target="_blank" rel="noopener" aria-label="Portfolio"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></a></li>
+                <li><a href="https://www.buymeacoffee.com/anoopp" target="_blank" rel="noopener" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg></a></li>
+            </ul>
+        </div>
+        <nav aria-label="Topics">
+            <h2 class="footer-head">Topics</h2>
+            <ul class="footer-links">
+                
+                <li><a href="/playlists/basics-of-cpp-development/">Basics of CPP Development</a></li>
+                
+                <li><a href="/playlists/python/">Python</a></li>
+                
+                <li><a href="/playlists/linux/">Linux</a></li>
+                
+                <li><a href="/playlists/flutter/">Flutter</a></li>
+                
+                <li><a href="/playlists/android/">Android</a></li>
+                
+                <li><a href="/playlists/modern-cpp-and-systems-programming/">Modern CPP and Systems Programming</a></li>
+                
+                <li><a href="/playlists/postgresql/">PostgreSQL</a></li>
+                
+            </ul>
+        </nav>
+        <nav aria-label="Site">
+            <h2 class="footer-head">Site</h2>
+            <ul class="footer-links">
+                <li><a href="/blog/">All articles</a></li>
+                <li><a href="/tags/">Tags</a></li>
+                <li><a href="/page/about/#projects">Projects</a></li>
+                <li><a href="/page/about/">About</a></li>
+                <li><a href="https://anooptube.in/privacy/">Privacy Policy</a></li>
+                <li><a href="/index.xml">RSS feed</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="footer-bottom">
+        <div class="container mx-auto max-w-6xl px-6 py-5 text-sm">
+            Copyright © 2026 - #anooptube · All rights reserved
+        </div>
+    </div>
+</footer>
+
+<div class="search-ui absolute top-4 left-0 w-full h-full bg-white dark:bg-gray-800 hidden">
+  <div class="container max-w-3xl mx-auto p-12">
+    <div class="relative">
+      <div class="my-4 text-center text-2xl font-bold">Search</div>
+
+      <button class="p-2 absolute right-0 top-0 cursor-pointer close-search bg-transparent border-0" aria-label="Close search">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"
+          stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <label for="search-query" class="sr-only">Search posts</label>
+    <input id="search-query" type="search" class="py-2 px-3 w-full anooptube-corner-rad dark:text-black border dark:border-transparent"
+      placeholder="Enter search query" />
+
+    <div class="search-results text-lg font-medium my-4 hidden">Results</div>
+    <ul class="search-list my-2">
+
+    </ul>
+
+    <div class="no-results text-center my-8 hidden">
+      <div class="text-xl font-semibold mb-2">No results found</div>
+      <p class="font-light text-sm">Try adjusting your search query</p>
+    </div>
+  </div>
+</div>
+
+
+<span class="open-search" style="display:none" aria-hidden="true"></span>
+
+
+
+
+
+<script src="https://anooptube.in/js/scripts.min.js"></script>   
+<script>
+    
+    const darkmode = document.querySelector('.toggle-dark-mode');
+
+    const darkModeIcon = '<svg class="svg-icon" style="width: 1em; height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="M623.709091 46.545455C826.181818 97.745455 977.454545 283.927273 977.454545 505.018182 977.454545 765.672727 768 977.454545 512 977.454545 267.636364 977.454545 67.490909 786.618182 48.872727 542.254545c-2.327273-2.327273-2.327273-4.654545-2.327272-9.30909 0-16.290909 11.636364-27.927273 27.927272-27.927273 13.963636 0 23.272727 9.309091 27.927273 20.945454 51.2 123.345455 172.218182 209.454545 311.854545 209.454546 186.181818 0 337.454545-153.6 337.454546-344.436364 0-121.018182-60.509091-225.745455-153.6-288.581818-9.309091-4.654545-16.290909-16.290909-16.290909-25.6 0-16.290909 13.963636-30.254545 27.927273-30.254545h13.963636z"  /></svg>';
+    const lightModeIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"> <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <circle cx="12" cy="12" r="3" /> <line x1="12" y1="5" x2="12" y2="5.01" /> <line x1="17" y1="7" x2="17" y2="7.01" /> <line x1="19" y1="12" x2="19" y2="12.01" /> <line x1="17" y1="17" x2="17" y2="17.01" /> <line x1="12" y1="19" x2="12" y2="19.01" /> <line x1="7" y1="17" x2="7" y2="7.01" /> <line x1="5" y1="12" x2="5" y2="12.01" /> <line x1="7" y1="7" x2="7" y2="7.01" /> </svg>';
+
+    function syncDarkIcon() {
+        var btn = document.getElementById("anooptube-dark-mode-toggle");
+        var isDark = document.documentElement.classList.contains('dark');
+        btn.innerHTML = isDark ? lightModeIcon : darkModeIcon;
+        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    }
+
+    function toggleDarkMode() {
+        var isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('darkmode', isDark ? 'dark' : 'light'); } catch (e) {}
+        syncDarkIcon();
+    }
+    if (darkmode) {
+        darkmode.addEventListener('click', toggleDarkMode);
+        syncDarkIcon();
+    }
+
+    const highlights = document.querySelectorAll("div.highlight")
+
+    highlights.forEach(div => {
+        const copy = document.createElement("button")
+        copy.innerHTML = 'Copy'
+        copy.addEventListener("click", handleCopyClick)
+
+        const spanCopy = document.createElement("span")
+        spanCopy.innerHTML = 'Copied'
+        spanCopy.setAttribute("class", "custom-tooltip")
+
+        div.append(spanCopy)
+        div.append(copy)
+    });
+
+    const copyToClipboard = str => {
+        const el = document.createElement("textarea")
+        el.value = str
+        el.setAttribute("readonly", "")
+        el.style.position = "absolute"
+        el.style.left = "-9999px"
+        document.body.appendChild(el)
+        const selected =
+            document.getSelection().rangeCount > 0
+            ?
+            document.getSelection().getRangeAt(0)
+            :
+            false
+        el.select()
+        document.execCommand("copy")
+        document.body.removeChild(el)
+        if (selected) {
+            document.getSelection().removeAllRanges()
+            document.getSelection().addRange(selected)
+        }
+    }
+
+    function handleCopyClick(evt) {
+        const { children } = evt.target.parentElement
+        const { innerText } = Array.from(children)[0]
+        copyToClipboard(innerText)
+
+        const parent = evt.target.parentElement
+        var x = parent.getElementsByClassName('custom-tooltip')[0].style.display = 'block'
+        setTimeout(function() {
+            parent.getElementsByClassName('custom-tooltip')[0].style.display = "none";
+        }, 1000);
+    }
+</script>
+
+
+<script>
+    
+    (function () {
+        var bar = document.getElementById('scroll-progress');
+        if (!bar) return;
+        function update() {
+            var scrollTop = window.scrollY || document.documentElement.scrollTop;
+            var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            bar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+        }
+        var ticking = false;
+        window.addEventListener('scroll', function () {
+            if (!ticking) {
+                requestAnimationFrame(function () { update(); ticking = false; });
+                ticking = true;
+            }
+        }, { passive: true });
+        update();
+    })();
+</script>
+
+
+<script>
+    const mobileMenuButton = document.querySelector('.mobile-menu-button')
+    const mobileMenu = document.querySelector('.mobile-menu')
+
+    function toggleMenu() {
+        mobileMenu.classList.toggle('hidden');
+        mobileMenu.classList.toggle('flex');
+    }
+    if (mobileMenu && mobileMenuButton) {
+        mobileMenuButton.addEventListener('click', toggleMenu)
+    }
+</script>
+<button id="back-to-top" aria-label="Back to top">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
+    </button>
+    <script>
+    (function () {
+      var btn = document.getElementById('back-to-top');
+      window.addEventListener('scroll', function () {
+        btn.classList.toggle('back-to-top--visible', window.scrollY > 400);
+      }, { passive: true });
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+    </script>
+</body>
+
+</html>

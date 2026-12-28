@@ -5,7 +5,7 @@
 ## Key pages
 
 - [Home](https://anooptube.in/): Latest articles and topics
-- [All articles](https://anooptube.in/blog/): 119 tutorials, newest first
+- [All articles](https://anooptube.in/blog/): 121 tutorials, newest first
 - [About the author](https://anooptube.in/page/about/): Background, projects and contact links
 
 ## Basics of CPP Development
@@ -117,6 +117,7 @@
 - [PostgreSQL High Availability: Patroni, PgBouncer, Replication](https://anooptube.in/blog/postgresql-high-availability-patroni-pgbouncer/): A practical guide to PostgreSQL high availability: streaming replication, failover with Patroni, pooling with PgBouncer, and split-brain.
 - [PostgreSQL 19 for Developers: REPACK CONCURRENTLY and Upgrades](https://anooptube.in/blog/postgresql-19-new-features-repack-upgrade/): PostgreSQL 19 is out. A hands-on look at REPACK CONCURRENTLY, faster foreign keys, sequence replication, pg_plan_advice and upgrade gotchas.
 - [How to Read PostgreSQL EXPLAIN ANALYZE: Query Plans Explained](https://anooptube.in/blog/postgresql-explain-analyze-how-to-read-query-plans/): Learn to read PostgreSQL EXPLAIN ANALYZE output: cost vs actual time, rows and loops, BUFFERS, scan and join nodes, and how to find slow parts of a query.
+- [PostgreSQL 19 ON CONFLICT DO SELECT: Get-or-Create in One Query](https://anooptube.in/blog/postgresql-19-on-conflict-do-select-get-or-create/): ON CONFLICT DO NOTHING returns no row when it exists. PostgreSQL 19's DO SELECT fixes that. Tested examples, a created flag, locking and gotchas.
 
 ## Design Patterns
 
@@ -125,6 +126,7 @@
 - [Observer Design Pattern in C++](https://anooptube.in/blog/cpp-observer-design-pattern/): Learn the Observer design pattern in C++: how a subject notifies its observers when its state changes, with a complete code example.
 - [Hexagonal Architecture in Python: Ports and Adapters](https://anooptube.in/blog/hexagonal-architecture-ports-adapters/): Learn hexagonal architecture with a small Python program you can run: ports, adapters, a test without a database, and when to skip the pattern.
 - [Strategy Design Pattern in C++: Classic, std::function, Templates](https://anooptube.in/blog/cpp-strategy-design-pattern/): Learn the Strategy design pattern in C++ with examples: classic virtual interface, std::function and lambdas, policy templates with concepts, and std::variant.
+- [Factory Design Pattern in C++: Simple, Factory Method, Registry](https://anooptube.in/blog/cpp-factory-design-pattern/): Learn the Factory pattern in modern C++ with one example built three ways: simple factory, factory method and a registry, plus testing and mistakes.
 
 ## Game Development
 

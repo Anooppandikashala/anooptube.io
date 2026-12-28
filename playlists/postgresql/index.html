@@ -12,7 +12,7 @@
      
     try { if (localStorage.getItem('darkmode') !== 'light') document.documentElement.classList.add('dark'); }
     catch (e) { document.documentElement.classList.add('dark'); }
-    </script><meta name="description" content="6 articles on PostgreSQL, including: How to Read PostgreSQL EXPLAIN ANALYZE: Query Plans Explained." /><meta name="author" content="ANOOP P" /><link rel="stylesheet" href="https://anooptube.in/css/styles.min.cbd5e7222b04ee6ec4b2adf221d658e42b8448faaeb693a28763b13501115360.css" integrity="sha256-y9XnIisE7m7Esq3yIdZY5CuESPqutpOih2OxNQERU2A=" />
+    </script><meta name="description" content="7 articles on PostgreSQL, including: PostgreSQL 19 ON CONFLICT DO SELECT: Get-or-Create in One Query." /><meta name="author" content="ANOOP P" /><link rel="stylesheet" href="https://anooptube.in/css/styles.min.cbd5e7222b04ee6ec4b2adf221d658e42b8448faaeb693a28763b13501115360.css" integrity="sha256-y9XnIisE7m7Esq3yIdZY5CuESPqutpOih2OxNQERU2A=" />
     
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -39,7 +39,7 @@
     <meta property="og:image:alt" content="PostgreSQL" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="PostgreSQL" />
-    <meta name="twitter:description" content="6 articles on PostgreSQL, including: How to Read PostgreSQL EXPLAIN ANALYZE: Query Plans Explained." />
+    <meta name="twitter:description" content="7 articles on PostgreSQL, including: PostgreSQL 19 ON CONFLICT DO SELECT: Get-or-Create in One Query." />
     <meta name="twitter:image" content="https://anooptube.in/hero.png" />
 
     
@@ -194,7 +194,7 @@
     <p class="hero-eyebrow anooptube-blogtitle-fontFamily-Michroma">Series</p>
     <h1 class="list-title">PostgreSQL</h1>
     <p class="list-sub">
-      6 articles in this series, in reading order.
+      7 articles in this series, in reading order.
       
       
     </p>
@@ -224,10 +224,10 @@
       <a href="/playlists/modern-cpp-and-systems-programming/" class="topic-chip">Modern CPP and Systems Programming <span>9</span></a>
       
       
-      <a href="/playlists/postgresql/" class="topic-chip is-active" aria-current="page">PostgreSQL <span>6</span></a>
+      <a href="/playlists/postgresql/" class="topic-chip is-active" aria-current="page">PostgreSQL <span>7</span></a>
       
       
-      <a href="/playlists/design-patterns/" class="topic-chip">Design Patterns <span>5</span></a>
+      <a href="/playlists/design-patterns/" class="topic-chip">Design Patterns <span>6</span></a>
       
       
       <a href="/playlists/game-development/" class="topic-chip">Game Development <span>2</span></a>
@@ -640,6 +640,71 @@
 
 </article>
 
+    <article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/postgresql-19-on-conflict-do-select-get-or-create/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/postgresql-19-on-conflict-do-select.webp" alt="PostgreSQL 19 ON CONFLICT DO SELECT: Get-or-Create in One Query" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 28, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/postgresql/" class="card-tag">postgresql</a>
+            
+            <a href="/tags/sql/" class="card-tag">sql</a>
+            
+            <a href="/tags/database/" class="card-tag">database</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/postgresql-19-on-conflict-do-select-get-or-create/" class="card-content-link">
+            <h3 class="card-title">PostgreSQL 19 ON CONFLICT DO SELECT: Get-or-Create in One Query</h3>
+
+            
+            <div class="card-desc">ON CONFLICT DO NOTHING returns no row when it exists. PostgreSQL 19&#39;s DO SELECT fixes that. Tested examples, a created flag, locking and gotchas.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        8 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+
     
   </div>
 
@@ -740,7 +805,7 @@
   "isPartOf": { "@id": "https://anooptube.in/#website" },
   "mainEntity": {
     "@type": "ItemList",
-    "numberOfItems":  6 ,
+    "numberOfItems":  7 ,
     "itemListElement": [
       
       { "@type": "ListItem", "position":  1 , "url": "https://anooptube.in/blog/postgresql-crud-python-neon/", "name": "PostgreSQL CRUD App with Python \u0026 Neon" },
@@ -748,7 +813,8 @@
       { "@type": "ListItem", "position":  3 , "url": "https://anooptube.in/blog/postgresql-indexing-btree-gin-brin-hash/", "name": "PostgreSQL Indexing: B-tree vs GIN vs BRIN vs Hash" },
       { "@type": "ListItem", "position":  4 , "url": "https://anooptube.in/blog/postgresql-high-availability-patroni-pgbouncer/", "name": "PostgreSQL High Availability: Patroni, PgBouncer, Replication" },
       { "@type": "ListItem", "position":  5 , "url": "https://anooptube.in/blog/postgresql-19-new-features-repack-upgrade/", "name": "PostgreSQL 19 for Developers: REPACK CONCURRENTLY and Upgrades" },
-      { "@type": "ListItem", "position":  6 , "url": "https://anooptube.in/blog/postgresql-explain-analyze-how-to-read-query-plans/", "name": "How to Read PostgreSQL EXPLAIN ANALYZE: Query Plans Explained" }
+      { "@type": "ListItem", "position":  6 , "url": "https://anooptube.in/blog/postgresql-explain-analyze-how-to-read-query-plans/", "name": "How to Read PostgreSQL EXPLAIN ANALYZE: Query Plans Explained" },
+      { "@type": "ListItem", "position":  7 , "url": "https://anooptube.in/blog/postgresql-19-on-conflict-do-select-get-or-create/", "name": "PostgreSQL 19 ON CONFLICT DO SELECT: Get-or-Create in One Query" }
     ]
   }
 }

@@ -6,7 +6,79 @@
     <description>Recent content in Tags on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Mon, 28 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Mon, 28 Dec 2026 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>cpp</title>
+      <link>https://anooptube.in/tags/cpp/</link>
+      <pubDate>Mon, 28 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/cpp/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>design-patterns</title>
+      <link>https://anooptube.in/tags/design-patterns/</link>
+      <pubDate>Mon, 28 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/design-patterns/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>programming</title>
+      <link>https://anooptube.in/tags/programming/</link>
+      <pubDate>Mon, 28 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/programming/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>tutorial</title>
+      <link>https://anooptube.in/tags/tutorial/</link>
+      <pubDate>Mon, 28 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/tutorial/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>backend</title>
+      <link>https://anooptube.in/tags/backend/</link>
+      <pubDate>Mon, 28 Dec 2026 13:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/backend/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>database</title>
+      <link>https://anooptube.in/tags/database/</link>
+      <pubDate>Mon, 28 Dec 2026 13:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/database/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>postgresql</title>
+      <link>https://anooptube.in/tags/postgresql/</link>
+      <pubDate>Mon, 28 Dec 2026 13:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/postgresql/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>sql</title>
+      <link>https://anooptube.in/tags/sql/</link>
+      <pubDate>Mon, 28 Dec 2026 13:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/sql/</guid>
+      <description></description>
+    </item>
+    
     <item>
       <title>linux</title>
       <link>https://anooptube.in/tags/linux/</link>
@@ -31,15 +103,6 @@
       <pubDate>Mon, 28 Dec 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/opensource/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>tutorial</title>
-      <link>https://anooptube.in/tags/tutorial/</link>
-      <pubDate>Mon, 28 Dec 2026 09:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/tutorial/</guid>
       <description></description>
     </item>
     
@@ -71,29 +134,11 @@
     </item>
     
     <item>
-      <title>cpp</title>
-      <link>https://anooptube.in/tags/cpp/</link>
-      <pubDate>Sun, 27 Dec 2026 17:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/cpp/</guid>
-      <description></description>
-    </item>
-    
-    <item>
       <title>gcc</title>
       <link>https://anooptube.in/tags/gcc/</link>
       <pubDate>Sun, 27 Dec 2026 17:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/gcc/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>programming</title>
-      <link>https://anooptube.in/tags/programming/</link>
-      <pubDate>Sun, 27 Dec 2026 17:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/programming/</guid>
       <description></description>
     </item>
     
@@ -404,15 +449,6 @@
     </item>
     
     <item>
-      <title>backend</title>
-      <link>https://anooptube.in/tags/backend/</link>
-      <pubDate>Tue, 22 Dec 2026 17:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/backend/</guid>
-      <description></description>
-    </item>
-    
-    <item>
       <title>go</title>
       <link>https://anooptube.in/tags/go/</link>
       <pubDate>Tue, 22 Dec 2026 17:00:00 +0530</pubDate>
@@ -629,38 +665,11 @@
     </item>
     
     <item>
-      <title>database</title>
-      <link>https://anooptube.in/tags/database/</link>
-      <pubDate>Tue, 15 Dec 2026 09:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/database/</guid>
-      <description></description>
-    </item>
-    
-    <item>
       <title>postgres</title>
       <link>https://anooptube.in/tags/postgres/</link>
       <pubDate>Tue, 15 Dec 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/postgres/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>postgresql</title>
-      <link>https://anooptube.in/tags/postgresql/</link>
-      <pubDate>Tue, 15 Dec 2026 09:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/postgresql/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>sql</title>
-      <link>https://anooptube.in/tags/sql/</link>
-      <pubDate>Tue, 15 Dec 2026 09:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/sql/</guid>
       <description></description>
     </item>
     
@@ -877,15 +886,6 @@
       <pubDate>Tue, 01 Dec 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/architecture/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>design patterns</title>
-      <link>https://anooptube.in/tags/design-patterns/</link>
-      <pubDate>Tue, 01 Dec 2026 09:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/design-patterns/</guid>
       <description></description>
     </item>
     

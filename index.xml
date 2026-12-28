@@ -6,7 +6,28 @@
     <description>Recent content on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Mon, 28 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Mon, 28 Dec 2026 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Factory Design Pattern in C&#43;&#43;: Simple, Factory Method, Registry</title>
+      <link>https://anooptube.in/blog/cpp-factory-design-pattern/</link>
+      <pubDate>Mon, 28 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/cpp-factory-design-pattern/</guid>
+      <description>Search your codebase for new or make_unique followed by an if that decides which class to create. If you find the same if in three different files, you need a factory.
+The Factory pattern is probably the most used design pattern, and also the most confusing one, because people use the same word for three different things. In this post we&amp;rsquo;ll build one small example in all three ways: a simple factory, the &amp;ldquo;real&amp;rdquo; Factory Method from the Gang of Four book, and a registry that you can extend without touching old code.</description>
+    </item>
+    
+    <item>
+      <title>PostgreSQL 19 ON CONFLICT DO SELECT: Get-or-Create in One Query</title>
+      <link>https://anooptube.in/blog/postgresql-19-on-conflict-do-select-get-or-create/</link>
+      <pubDate>Mon, 28 Dec 2026 13:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/postgresql-19-on-conflict-do-select-get-or-create/</guid>
+      <description>&amp;ldquo;Give me the ID of this tag. If it doesn&amp;rsquo;t exist, create it.&amp;rdquo;
+It sounds like the easiest query in the world. In PostgreSQL it has been oddly difficult for years, and nearly every backend developer has written a slightly wrong version of it. I certainly have.
+PostgreSQL 19 finally solves it with one new clause: ON CONFLICT DO SELECT. In this post I&amp;rsquo;ll show the problem, the new solution, a trick to find out whether the row was created, and what to use if you&amp;rsquo;re still on an older version.</description>
+    </item>
+    
     <item>
       <title>Linux Mint 27 &#34;Adrien&#34;: What&#39;s New and How to Upgrade Safely</title>
       <link>https://anooptube.in/blog/linux-mint-27-whats-new-how-to-upgrade/</link>

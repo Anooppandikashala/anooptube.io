@@ -6,7 +6,17 @@
     <description>Recent content in cpp on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Sun, 27 Dec 2026 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/cpp/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Mon, 28 Dec 2026 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/cpp/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Factory Design Pattern in C&#43;&#43;: Simple, Factory Method, Registry</title>
+      <link>https://anooptube.in/blog/cpp-factory-design-pattern/</link>
+      <pubDate>Mon, 28 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/cpp-factory-design-pattern/</guid>
+      <description>Search your codebase for new or make_unique followed by an if that decides which class to create. If you find the same if in three different files, you need a factory.
+The Factory pattern is probably the most used design pattern, and also the most confusing one, because people use the same word for three different things. In this post we&amp;rsquo;ll build one small example in all three ways: a simple factory, the &amp;ldquo;real&amp;rdquo; Factory Method from the Gang of Four book, and a registry that you can extend without touching old code.</description>
+    </item>
+    
     <item>
       <title>C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened</title>
       <link>https://anooptube.in/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/</link>
