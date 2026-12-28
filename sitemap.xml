@@ -2,11 +2,35 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://anooptube.in/</loc>
-    <lastmod>2026-12-27T18:30:00+05:30</lastmod>
+    <lastmod>2026-12-28T09:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/</loc>
-    <lastmod>2026-12-27T18:30:00+05:30</lastmod>
+    <lastmod>2026-12-28T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/playlists/linux/</loc>
+    <lastmod>2026-12-28T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/linux/</loc>
+    <lastmod>2026-12-28T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/blog/linux-mint-27-whats-new-how-to-upgrade/</loc>
+    <lastmod>2026-12-28T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/opensource/</loc>
+    <lastmod>2026-12-28T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/</loc>
+    <lastmod>2026-12-28T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/tutorial/</loc>
+    <lastmod>2026-12-28T09:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/</loc>
@@ -23,10 +47,6 @@
   <url>
     <loc>https://anooptube.in/tags/programming/</loc>
     <lastmod>2026-12-27T17:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/</loc>
-    <lastmod>2026-12-27T18:30:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/tags/ai/</loc>
@@ -85,16 +105,8 @@
     <lastmod>2026-12-26T09:00:00+05:30</lastmod>
   </url>
   <url>
-    <loc>https://anooptube.in/tags/opensource/</loc>
-    <lastmod>2026-12-27T14:00:00+05:30</lastmod>
-  </url>
-  <url>
     <loc>https://anooptube.in/blog/google-spannercg-code-graph-token-savings/</loc>
     <lastmod>2026-12-25T17:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/linux/</loc>
-    <lastmod>2026-12-27T14:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/php2shell-cve-2026-109618-check-and-update/</loc>
@@ -103,10 +115,6 @@
   <url>
     <loc>https://anooptube.in/tags/security/</loc>
     <lastmod>2026-12-25T13:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/playlists/linux/</loc>
-    <lastmod>2026-12-27T14:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/linux-on-apple-silicon-mac-aurora-vs-asahi/</loc>

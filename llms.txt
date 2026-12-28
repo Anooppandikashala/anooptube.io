@@ -5,7 +5,7 @@
 ## Key pages
 
 - [Home](https://anooptube.in/): Latest articles and topics
-- [All articles](https://anooptube.in/blog/): 118 tutorials, newest first
+- [All articles](https://anooptube.in/blog/): 119 tutorials, newest first
 - [About the author](https://anooptube.in/page/about/): Background, projects and contact links
 
 ## Basics of CPP Development
@@ -70,6 +70,7 @@
 - [OpenSSH Default Key Is Switching from Ed25519 to ECDSA P-384](https://anooptube.in/blog/openssh-default-ssh-keygen-key-ecdsa-p384/): OpenSSH is changing the default ssh-keygen key type from Ed25519 to ECDSA P-384. What changed, what breaks in scripts, and how to stay in control.
 - [systemd Timers vs Cron: How to Schedule Jobs on Linux the Modern Way](https://anooptube.in/blog/systemd-timers-vs-cron-linux-tutorial/): A practical systemd timers tutorial: write .timer and .service units, use OnCalendar and Persistent, debug with journalctl, and see when cron still wins.
 - [Linux on M1 to M6 Macs: Aurora Silicon vs Asahi Linux](https://anooptube.in/blog/linux-on-apple-silicon-mac-aurora-vs-asahi/): Aurora Silicon's beta brings native Linux to M1-M6 Macs and the MacBook Neo. See what works, what's broken, and whether to pick Aurora or Asahi Linux.
+- [Linux Mint 27 "Adrien": What's New and How to Upgrade Safely](https://anooptube.in/blog/linux-mint-27-whats-new-how-to-upgrade/): Linux Mint 27 brings full Wayland support, new apps and hibernation. See what changed, whether to upgrade now, and the safe steps from Mint 22.3.
 
 ## Flutter
 

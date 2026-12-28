@@ -6,7 +6,17 @@
     <description>Recent content in Linux on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Fri, 25 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/playlists/linux/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Mon, 28 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/playlists/linux/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Linux Mint 27 &#34;Adrien&#34;: What&#39;s New and How to Upgrade Safely</title>
+      <link>https://anooptube.in/blog/linux-mint-27-whats-new-how-to-upgrade/</link>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/linux-mint-27-whats-new-how-to-upgrade/</guid>
+      <description>Linux Mint is the distro I&amp;rsquo;d hand to someone leaving Windows without expecting a phone call the next day. So when a new major version arrives, a lot of people ask the same two things: what do I get? and will the upgrade break my computer?
+Linux Mint 27, codename &amp;ldquo;Adrien&amp;rdquo;, was released on 18 December 2026. The upgrade path from 22.3 opened one day later. The big change is that Wayland is now fully supported in the Cinnamon desktop, and there&amp;rsquo;s a surprising number of new apps.</description>
+    </item>
+    
     <item>
       <title>Linux on M1 to M6 Macs: Aurora Silicon vs Asahi Linux</title>
       <link>https://anooptube.in/blog/linux-on-apple-silicon-mac-aurora-vs-asahi/</link>
