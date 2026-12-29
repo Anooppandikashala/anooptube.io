@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>release on #anooptube</title>
+    <link>https://anooptube.in/tags/release/</link>
+    <description>Recent content in release on #anooptube</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 29 Dec 2026 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/release/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Rust 1.100: The Never Type Is Stable, Plus DropGuard</title>
+      <link>https://anooptube.in/blog/rust-1-100-never-type-stable-new-features/</link>
+      <pubDate>Tue, 29 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/rust-1-100-never-type-stable-new-features/</guid>
+      <description>Rust 1.100 is the first three-digit Rust release, and it lands a feature I honestly thought I&amp;rsquo;d never see stable: the never type, !. The release post sums it up: &amp;ldquo;After 10 years and 5 failed stabilization attempts, the never type is finally stable.&amp;rdquo;
+That&amp;rsquo;s not the only thing in this release. Rust 1.100.0 (November 12, 2026) also stabilizes DropGuard, the core of the Allocator API for Vec and Box, and two Cargo features I&amp;rsquo;ll use on every project: an unused dependency lint and dependency cooldowns.</description>
+    </item>
+    
+  </channel>
+</rss>

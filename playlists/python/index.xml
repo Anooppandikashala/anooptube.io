@@ -6,7 +6,18 @@
     <description>Recent content in Python on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Sat, 26 Dec 2026 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/playlists/python/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Tue, 29 Dec 2026 13:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/playlists/python/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Python&#39;s ?? Operator: PEP 824 None-Coalescing Explained</title>
+      <link>https://anooptube.in/blog/python-pep-824-none-coalescing-operator/</link>
+      <pubDate>Tue, 29 Dec 2026 13:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/python-pep-824-none-coalescing-operator/</guid>
+      <description>I&amp;rsquo;ve lost count of how many times I&amp;rsquo;ve written this in Python:
+timeout = config.get(&amp;#34;timeout&amp;#34;) if timeout is None: timeout = 30 Or the shorter version that quietly breaks when someone sets the timeout to 0:
+timeout = config.get(&amp;#34;timeout&amp;#34;) or 30 # 0 becomes 30. Oops. JavaScript, C#, Swift, Kotlin and PHP all have an operator for this. Python finally gets one too. On November 24, 2026, the Python Steering Council accepted PEP 824, which adds the ?</description>
+    </item>
+    
     <item>
       <title>Python 3.15 frozendict Tutorial: The Built-In Immutable Dict</title>
       <link>https://anooptube.in/blog/python-3-15-frozendict-tutorial/</link>

@@ -2,18 +2,50 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://anooptube.in/</loc>
-    <lastmod>2026-12-29T09:00:00+05:30</lastmod>
+    <lastmod>2026-12-29T17:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/</loc>
-    <lastmod>2026-12-29T09:00:00+05:30</lastmod>
+    <lastmod>2026-12-29T17:00:00+05:30</lastmod>
   </url>
   <url>
-    <loc>https://anooptube.in/tags/security/</loc>
-    <lastmod>2026-12-29T09:00:00+05:30</lastmod>
+    <loc>https://anooptube.in/playlists/modern-cpp-and-systems-programming/</loc>
+    <lastmod>2026-12-29T17:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/programming/</loc>
+    <lastmod>2026-12-29T17:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/rust/</loc>
+    <lastmod>2026-12-29T17:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/blog/rust-1-100-never-type-stable-new-features/</loc>
+    <lastmod>2026-12-29T17:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/tags/</loc>
+    <lastmod>2026-12-29T17:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/tutorial/</loc>
+    <lastmod>2026-12-29T17:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/playlists/python/</loc>
+    <lastmod>2026-12-29T13:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/python/</loc>
+    <lastmod>2026-12-29T13:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/blog/python-pep-824-none-coalescing-operator/</loc>
+    <lastmod>2026-12-29T13:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/security/</loc>
     <lastmod>2026-12-29T09:00:00+05:30</lastmod>
   </url>
   <url>
@@ -30,14 +62,6 @@
   </url>
   <url>
     <loc>https://anooptube.in/blog/cpp-factory-design-pattern/</loc>
-    <lastmod>2026-12-28T17:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/programming/</loc>
-    <lastmod>2026-12-28T17:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/tutorial/</loc>
     <lastmod>2026-12-28T17:00:00+05:30</lastmod>
   </url>
   <url>
@@ -81,10 +105,6 @@
     <lastmod>2026-12-27T17:00:00+05:30</lastmod>
   </url>
   <url>
-    <loc>https://anooptube.in/playlists/modern-cpp-and-systems-programming/</loc>
-    <lastmod>2026-12-27T18:30:00+05:30</lastmod>
-  </url>
-  <url>
     <loc>https://anooptube.in/tags/ai/</loc>
     <lastmod>2026-12-27T18:30:00+05:30</lastmod>
   </url>
@@ -99,14 +119,6 @@
   <url>
     <loc>https://anooptube.in/tags/llm/</loc>
     <lastmod>2026-12-27T18:30:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/playlists/python/</loc>
-    <lastmod>2026-12-27T14:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/python/</loc>
-    <lastmod>2026-12-27T14:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/python-3-15-frozendict-tutorial/</loc>
@@ -183,10 +195,6 @@
   <url>
     <loc>https://anooptube.in/blog/go-1-28-new-features/</loc>
     <lastmod>2026-12-22T17:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/rust/</loc>
-    <lastmod>2026-12-27T14:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/rattle-verified-parser-bugs-formal-verification-limits/</loc>

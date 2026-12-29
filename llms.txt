@@ -5,7 +5,7 @@
 ## Key pages
 
 - [Home](https://anooptube.in/): Latest articles and topics
-- [All articles](https://anooptube.in/blog/): 122 tutorials, newest first
+- [All articles](https://anooptube.in/blog/): 124 tutorials, newest first
 - [About the author](https://anooptube.in/page/about/): Background, projects and contact links
 
 ## Basics of CPP Development
@@ -56,6 +56,7 @@
 - [Mojo 1.3 for Python Developers: Enums, Interop, Getting Started](https://anooptube.in/blog/mojo-1-3-for-python-developers/): Mojo 1.3 brings enums, unions, guard statements and typed exceptions. Learn Mojo basics as a Python developer: install, syntax, ownership and interop.
 - [PyMilvus 3.0.6 Was Hacked: Check If You're Affected](https://anooptube.in/blog/pymilvus-3-0-6-compromised-check-and-fix/): PyMilvus 3.0.6 on PyPI shipped a credential stealer on Dec 22, 2026. Check your machines, CI and lockfiles in five minutes, then fix it step by step.
 - [Python 3.15 frozendict Tutorial: The Built-In Immutable Dict](https://anooptube.in/blog/python-3-15-frozendict-tutorial/): Python 3.15 adds frozendict as a built-in. Learn to create, update and hash it, use it for safe defaults and cache keys, and avoid one common trap.
+- [Python's ?? Operator: PEP 824 None-Coalescing Explained](https://anooptube.in/blog/python-pep-824-none-coalescing-operator/): PEP 824 adds a ?? None-coalescing operator to Python 3.16. Learn how ?? differs from or, its precedence rules, why ??= was dropped and what to use today.
 
 ## Linux
 
@@ -85,18 +86,6 @@
 - [Flutter Isolates Tutorial: Fix UI Jank with Isolate.run() and compute()](https://anooptube.in/blog/flutter-isolates-isolate-run-compute-tutorial/): A practical Flutter isolates tutorial: why heavy work janks your UI, how to move it off the main thread with Isolate.run() and compute(), and when to spawn one.
 - [Fix "Failed to apply plugin 'org.jetbrains.kotlin.android'" in Flutter](https://anooptube.in/blog/flutter-agp-9-built-in-kotlin-migration-fix/): Flutter Android build failing after moving to AGP 9? Fix the kotlin-android plugin error in two minutes, then migrate to built-in Kotlin the right way.
 
-## Android
-
-- [I Built an Android App Because Android Kept Deleting My Clipboard](https://anooptube.in/blog/copyduo-android-clipboard-manager/): The story behind CopyDuo - a clipboard history manager I built after losing one too many copied texts. And why building it was harder than I expected.
-- [I built a free Android soundboard that works with an External keyboard](https://anooptube.in/blog/ctunes-android-soundboard-keyboard/): Turn an external keyboard into a soundboard with a free Android app. See how it works, why I built it, and how to map sounds to keys.
-- [Android Is Now Compose-First: What Changes for You](https://anooptube.in/blog/jetpack-compose-first-2026/): Google now builds new Android UI features for Jetpack Compose only. What happens to Views, what Compose 1.12 adds, and when to migrate your app.
-- [Kotlin Multiplatform: Share Code Between Android and iOS](https://anooptube.in/blog/kotlin-multiplatform-android-ios/): Kotlin Multiplatform in 2026 lets you share business logic between Android and iOS while keeping native UI or going fully shared with Compose Multiplatform.
-- [Kotlin Coroutines and Structured Concurrency: A Deep Dive](https://anooptube.in/blog/kotlin-coroutines-structured-concurrency/): A practical guide to Kotlin coroutines and structured concurrency: suspend functions, Flow, dispatchers and common Android pitfalls.
-- [Android 16: Predictive Back and Material 3 Expressive](https://anooptube.in/blog/android-16-predictive-back-material-3-expressive/): Android 16 brings predictive back navigation to every app, Material 3 Expressive theming, and stricter target SDK rules. Here's what changes for developers.
-- [Android AppFunctions Tutorial: Expose Your App to AI Agents](https://anooptube.in/blog/android-appfunctions-tutorial-ai-agents/): Android AppFunctions let AI agents like Gemini call your app's features. A Kotlin tutorial: setup, @AppFunctionDeclaration, manifest and testing.
-- [Android WorkManager Tutorial in Kotlin: Background Tasks](https://anooptube.in/blog/android-workmanager-kotlin-tutorial/): A practical WorkManager tutorial in Kotlin: CoroutineWorker, constraints, retries, periodic and unique work, chaining, Hilt and testing.
-- [Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide](https://anooptube.in/blog/kotlin-2-5-0-new-features-android-upgrade/): Kotlin 2.5.0 warns about ignored results, adds name-based destructuring and stops building on JDK 11. See tested examples and Android upgrade steps.
-
 ## Modern CPP and Systems Programming
 
 - [C++ vs Rust vs Go: Which One Should You Actually Learn?](https://anooptube.in/blog/cpp-vs-rust-vs-go-2026/): C++ vs Rust vs Go in 2026 compared for performance, memory safety, and real use cases — which systems language is worth learning right now.
@@ -108,6 +97,19 @@
 - [Rattle: Anthropic's Rust-Like Language That Proves Code to x86](https://anooptube.in/blog/rattle-programming-language-anthropic/): What is Rattle, Anthropic's new Rust-like, dependently typed language? Contracts, AnTT proofs, the verified x86 backend, setup steps and caveats.
 - [Three Bugs in Rattle's Verified Parser: What Proofs Can't Catch](https://anooptube.in/blog/rattle-verified-parser-bugs-formal-verification-limits/): A researcher found three bugs in Anthropic's formally verified Rattle parser, yet the proofs still hold. Here's why, and what it teaches about specs.
 - [C++26 Failed Its Ballot Over Contracts: What Happened](https://anooptube.in/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/): The C++26 draft was rejected in October 2026, but contracts are staying. See what happened, then try pre, post and contract_assert in GCC 16.
+- [Rust 1.100: The Never Type Is Stable, Plus DropGuard](https://anooptube.in/blog/rust-1-100-never-type-stable-new-features/): Rust 1.100 stabilizes the never type after 10 years, plus DropGuard, the core Allocator API and Cargo dependency cooldowns. Examples and upgrade fixes inside.
+
+## Android
+
+- [I Built an Android App Because Android Kept Deleting My Clipboard](https://anooptube.in/blog/copyduo-android-clipboard-manager/): The story behind CopyDuo - a clipboard history manager I built after losing one too many copied texts. And why building it was harder than I expected.
+- [I built a free Android soundboard that works with an External keyboard](https://anooptube.in/blog/ctunes-android-soundboard-keyboard/): Turn an external keyboard into a soundboard with a free Android app. See how it works, why I built it, and how to map sounds to keys.
+- [Android Is Now Compose-First: What Changes for You](https://anooptube.in/blog/jetpack-compose-first-2026/): Google now builds new Android UI features for Jetpack Compose only. What happens to Views, what Compose 1.12 adds, and when to migrate your app.
+- [Kotlin Multiplatform: Share Code Between Android and iOS](https://anooptube.in/blog/kotlin-multiplatform-android-ios/): Kotlin Multiplatform in 2026 lets you share business logic between Android and iOS while keeping native UI or going fully shared with Compose Multiplatform.
+- [Kotlin Coroutines and Structured Concurrency: A Deep Dive](https://anooptube.in/blog/kotlin-coroutines-structured-concurrency/): A practical guide to Kotlin coroutines and structured concurrency: suspend functions, Flow, dispatchers and common Android pitfalls.
+- [Android 16: Predictive Back and Material 3 Expressive](https://anooptube.in/blog/android-16-predictive-back-material-3-expressive/): Android 16 brings predictive back navigation to every app, Material 3 Expressive theming, and stricter target SDK rules. Here's what changes for developers.
+- [Android AppFunctions Tutorial: Expose Your App to AI Agents](https://anooptube.in/blog/android-appfunctions-tutorial-ai-agents/): Android AppFunctions let AI agents like Gemini call your app's features. A Kotlin tutorial: setup, @AppFunctionDeclaration, manifest and testing.
+- [Android WorkManager Tutorial in Kotlin: Background Tasks](https://anooptube.in/blog/android-workmanager-kotlin-tutorial/): A practical WorkManager tutorial in Kotlin: CoroutineWorker, constraints, retries, periodic and unique work, chaining, Hilt and testing.
+- [Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide](https://anooptube.in/blog/kotlin-2-5-0-new-features-android-upgrade/): Kotlin 2.5.0 warns about ignored results, adds name-based destructuring and stops building on JDK 11. See tested examples and Android upgrade steps.
 
 ## PostgreSQL
 

@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
+
+    <link rel="icon" href="https://anooptube.in/favicon.svg">
+    <link rel="canonical" href="https://anooptube.in/blog/rust-1-100-never-type-stable-new-features/" /><title>Rust 1.100: The Never Type Is Stable, Plus DropGuard</title>
+
+    <script>
+     
+    try { if (localStorage.getItem('darkmode') !== 'light') document.documentElement.classList.add('dark'); }
+    catch (e) { document.documentElement.classList.add('dark'); }
+    </script><meta name="description" content="Rust 1.100 stabilizes the never type after 10 years, plus DropGuard, the core Allocator API and Cargo dependency cooldowns. Examples and upgrade fixes inside." />
+    <meta name="keywords" content="rust 1.100, rust never type stable, rust never type, result&lt;t, !&gt; rust, rust infallible alias, never type fallback, rust dropguard, rust allocator api stable, vec new_in allocator, cargo unused dependencies lint, cargo min publish age, rust 1.100 new features" />
+    <meta name="author" content="ANOOP P" /><link rel="stylesheet" href="https://anooptube.in/css/styles.min.cbd5e7222b04ee6ec4b2adf221d658e42b8448faaeb693a28763b13501115360.css" integrity="sha256-y9XnIisE7m7Esq3yIdZY5CuESPqutpOih2OxNQERU2A=" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet" />
+
+    
+    
+
+    <meta property="og:title" content="Rust 1.100: The Never Type Is Stable, Plus DropGuard" />
+<meta property="og:description" content="Rust 1.100 stabilizes the never type after 10 years, plus DropGuard, the core Allocator API and Cargo dependency cooldowns. Examples and upgrade fixes inside." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://anooptube.in/blog/rust-1-100-never-type-stable-new-features/" /><meta property="article:section" content="blog" />
+<meta property="article:published_time" content="2026-12-29T17:00:00+05:30" />
+<meta property="article:modified_time" content="2026-12-29T17:00:00+05:30" />
+
+
+
+
+    
+
+    
+    <meta property="og:image" content="https://anooptube.in/thumbs/rust-1-100-never-type.webp" />
+    <meta property="og:image:width" content="1536" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:alt" content="Rust 1.100: The Never Type Is Stable, Plus DropGuard" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Rust 1.100: The Never Type Is Stable, Plus DropGuard" />
+    <meta name="twitter:description" content="Rust 1.100 stabilizes the never type after 10 years, plus DropGuard, the core Allocator API and Cargo dependency cooldowns. Examples and upgrade fixes inside." />
+    <meta name="twitter:image" content="https://anooptube.in/thumbs/rust-1-100-never-type.webp" />
+    <link rel="preload" as="image" href="/thumbs/rust-1-100-never-type.webp" fetchpriority="high" />
+
+    
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    
+
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CT7Q0CNLC2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-CT7Q0CNLC2', { 'anonymize_ip': true });
+    </script>
+
+    
+    <script data-goatcounter="https://anooptube.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9749303862760552" crossorigin="anonymous"></script>
+
+    
+    <script>
+    (function () {
+      function scaleAd(container) {
+        var iframe = container.querySelector('iframe');
+        if (!iframe) return;
+        var adW = parseInt(iframe.getAttribute('width') || iframe.offsetWidth || 728, 10);
+        var adH = parseInt(iframe.getAttribute('height') || iframe.offsetHeight || 90, 10);
+        var cW = container.offsetWidth;
+        if (cW > 0 && cW < adW) {
+          var ratio = cW / adW;
+          iframe.style.transform = 'scale(' + ratio + ')';
+          iframe.style.transformOrigin = 'left top';
+          container.style.height = Math.ceil(adH * ratio) + 'px';
+        } else {
+          iframe.style.transform = '';
+          container.style.height = '';
+        }
+      }
+
+      function initAdScaling() {
+        var containers = document.querySelectorAll('.ad-container');
+        if (!containers.length) return;
+        var observer = new MutationObserver(function (mutations) {
+          mutations.forEach(function (m) {
+            m.addedNodes.forEach(function (node) {
+              if (node.nodeType === 1) {
+                var iframe = node.tagName === 'IFRAME' ? node : node.querySelector('iframe');
+                if (iframe) scaleAd(iframe.closest('.ad-container') || iframe.parentElement);
+              }
+            });
+          });
+        });
+        containers.forEach(function (c) {
+          observer.observe(c, { childList: true, subtree: true });
+        });
+        window.addEventListener('resize', function () {
+          containers.forEach(scaleAd);
+        }, { passive: true });
+      }
+
+      document.addEventListener('DOMContentLoaded', initAdScaling);
+    })();
+    </script>
+
+</head><body class="dark:bg-gray-800 dark:text-white relative flex flex-col min-h-screen"><div id="scroll-progress"></div>
+<header class="anooptube-sticky">
+    <div class="container flex max-w-6xl justify-between gap-4 flex-wrap px-6 py-4 mx-auto relative">
+        <a href="https://anooptube.in/" class="capitalize font-extrabold text-2xl flex items-center" aria-label="#anooptube home">
+            <img src="/logo.webp" alt="#anooptube" width="691" height="160" class="max-w-full anooptube-logo logo-light" />
+            <img src="/logo_dark.webp" alt="#anooptube" width="691" height="160" class="max-w-full anooptube-logo logo-dark" />
+        </a>
+
+        <button class="mobile-menu-button md:hidden" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                <line x1="4" y1="8" x2="20" y2="8" />
+                <line x1="4" y1="16" x2="20" y2="16" />
+            </svg>
+        </button>
+
+        <ul id="mobile-menu" class="mobile-menu absolute z-10 px-6 pb-6 md:p-0 top-full left-0 w-full md:w-auto md:relative hidden md:flex flex-col md:flex-row items-end md:items-center gap-4 lg:gap-7 bg-white dark:bg-gray-900">
+
+            
+            <li>
+                <a href="/"
+                  
+                  >
+                  Home
+                </a>
+            </li>
+            
+            <li>
+                <a href="/blog/"
+                  
+                  >
+                  Blogs
+                </a>
+            </li>
+            
+            <li>
+                <a href="/page/about/"
+                  
+                  >
+                  About
+                </a>
+            </li>
+            
+            <li>
+                <a href="https://anooppandikashala.github.io/"
+                  target="_blank"
+                  rel="noopener">
+                  Portfolio
+                </a>
+            </li>
+            
+
+            
+
+
+            <li class="grid place-items-center">
+                <a href="/blog/?q=" class="header-search-btn" aria-label="Search articles">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><line x1="21" y1="21" x2="15" y2="15"/></svg>
+                    <span class="md:hidden">Search</span>
+                </a>
+            </li>
+            
+            <li class="grid place-items-center">
+                <button class="toggle-dark-mode cursor-pointer opacity-60 hover:opacity-100 transition-opacity bg-transparent border-0 p-0 leading-none" id="anooptube-dark-mode-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+                </button>
+            </li>
+            
+        </ul>
+    </div>
+</header>
+<main class="flex-1">   
+
+
+
+<div class="container px-4 md:px-6 mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-6">
+    <div class="col-span-3">
+
+        <article class="prose lg:prose-lg anooptube-bg mx-auto my-8 dark:prose-dark px-2 md:px-4"><nav class="post-breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <a href="/blog/">Blog</a>
+    
+    
+    
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <a href="/playlists/modern-cpp-and-systems-programming/">Modern CPP and Systems Programming</a>
+    
+    <span class="post-breadcrumbs-sep" aria-hidden="true">›</span>
+    <span class="post-breadcrumbs-current" title="Rust 1.100: The Never Type Is Stable, Plus DropGuard">Rust 1.100: The Never Type Is Stable, Plus DropGuard</span>
+</nav>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://anooptube.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://anooptube.in/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Modern CPP and Systems Programming",
+      "item": "https://anooptube.in/playlists/modern-cpp-and-systems-programming/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Rust 1.100: The Never Type Is Stable, Plus DropGuard",
+      "item": "https://anooptube.in/blog/rust-1-100-never-type-stable-new-features/"
+    }
+    
+  ]
+}
+</script>
+<h1 class="post-title">Rust 1.100: The Never Type Is Stable, Plus DropGuard</h1>
+                <p class="post-lead">Rust 1.100 stabilizes the never type after 10 years, plus DropGuard, the core Allocator API and Cargo dependency cooldowns. Examples and upgrade fixes inside.</p>
+                
+                <div class="post-meta-strip">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <rect x="4" y="5" width="16" height="16" rx="2"/>
+                            <line x1="16" y1="3" x2="16" y2="7"/>
+                            <line x1="8" y1="3" x2="8" y2="7"/>
+                            <line x1="4" y1="11" x2="20" y2="11"/>
+                        </svg>
+                        
+  
+    December 29, 2026
+  
+
+
+                    </span>
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        9 min read
+                    </span>
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/>
+                            <path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/>
+                            <line x1="3" y1="6" x2="3" y2="19"/>
+                            <line x1="12" y1="6" x2="12" y2="19"/>
+                            <line x1="21" y1="6" x2="21" y2="19"/>
+                        </svg>
+                        1914 words
+                    </span>
+                    
+                    <span class="flex items-center gap-1" id="post-view-count" style="display:none!important">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="2"/>
+                            <path d="M22 12c-2.667 4.667-6 7-10 7s-7.333-2.333-10-7c2.667-4.667 6-7 10-7s7.333 2.333 10 7"/>
+                        </svg>
+                        <span id="post-view-count-text"></span>
+                    </span>
+                    <script>
+                    (window.requestIdleCallback || function(fn){ setTimeout(fn, 200); })(function () {
+                        fetch('https://anooptube.goatcounter.com/counter/' + encodeURIComponent(window.location.pathname) + '.json')
+                            .then(function (r) { return r.ok ? r.json() : null; })
+                            .then(function (d) {
+                                if (d && parseInt(d.count, 10) > 0) {
+                                    document.getElementById('post-view-count-text').textContent = d.count + ' views';
+                                    document.getElementById('post-view-count').style.removeProperty('display');
+                                }
+                            })
+                            .catch(function () {});
+                    });
+                    </script>
+                    
+                      
+                </div>
+                
+                
+                <figure class="post-hero">
+                    <img src="/thumbs/rust-1-100-never-type.webp" alt="Rust 1.100: The Never Type Is Stable, Plus DropGuard" fetchpriority="high" decoding="async" width="1536" height="1024" />
+                </figure>
+                
+                <div id="ad-post-top" class="ad-container"></div>
+                <script>
+                window.addEventListener('load', function () {
+                    window.atOptions = {
+                        'key': '502480a173cea121c3fa59819e26fc88',
+                        'format': 'iframe',
+                        'height': 90,
+                        'width': 728,
+                        'params': {}
+                    };
+                    var s = document.createElement('script');
+                    s.type = 'text/javascript';
+                    s.src = '//www.highperformanceformat.com/502480a173cea121c3fa59819e26fc88/invoke.js';
+                    document.getElementById('ad-post-top').appendChild(s);
+                });
+                </script>
+
+  
+  
+  
+  
+    
+    
+
+    
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+        
+      
+    
+
+    <div class="series-nav" role="navigation" aria-label="Series navigation">
+      
+      <details class="series-nav-details" >
+        <summary class="series-nav-summary">
+          <span class="series-nav-summary-left">
+            <svg class="series-nav-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+            <span class="series-nav-title">Modern CPP and Systems Programming</span>
+          </span>
+          <span class="series-nav-badge">10 / 10</span>
+        </summary>
+
+        <ol class="series-nav-list">
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp-vs-rust-vs-go-2026/" class="series-nav-link">
+                <span class="series-nav-num">1</span>
+                <span class="series-nav-name">C&#43;&#43; vs Rust vs Go: Which One Should You Actually Learn?</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp26-reflection-contracts/" class="series-nav-link">
+                <span class="series-nav-num">2</span>
+                <span class="series-nav-name">C&#43;&#43;26 Features You Can Try Today on GCC 16</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/modern-cpp-smart-pointers-memory-management/" class="series-nav-link">
+                <span class="series-nav-num">3</span>
+                <span class="series-nav-name">C&#43;&#43; Smart Pointers: unique_ptr, shared_ptr and Raw Pointers</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/zig-1-0-c-alternative/" class="series-nav-link">
+                <span class="series-nav-num">4</span>
+                <span class="series-nav-name">Is Zig Ready for Production? Zig vs C and C&#43;&#43; Before 1.0</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp26-reflection-gcc-16-tutorial/" class="series-nav-link">
+                <span class="series-nav-num">5</span>
+                <span class="series-nav-name">C&#43;&#43;26 Reflection with GCC 16: Enum to String, Struct Iteration</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp23-std-expected-error-handling-tutorial/" class="series-nav-link">
+                <span class="series-nav-num">6</span>
+                <span class="series-nav-name">std::expected in C&#43;&#43;23: Error Handling Without Exceptions</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/rattle-programming-language-anthropic/" class="series-nav-link">
+                <span class="series-nav-num">7</span>
+                <span class="series-nav-name">Rattle: Anthropic&#39;s Rust-Like Language That Proves Code to x86</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/rattle-verified-parser-bugs-formal-verification-limits/" class="series-nav-link">
+                <span class="series-nav-num">8</span>
+                <span class="series-nav-name">Three Bugs in Rattle&#39;s Verified Parser: What Proofs Can&#39;t Catch</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item">
+              
+              <a href="https://anooptube.in/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/" class="series-nav-link">
+                <span class="series-nav-num">9</span>
+                <span class="series-nav-name">C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened</span>
+              </a>
+              
+            </li>
+          
+            
+            <li class="series-nav-item series-nav-item--active">
+              
+              <span class="series-nav-link series-nav-link--active" aria-current="page">
+                <span class="series-nav-num">10</span>
+                <span class="series-nav-name">Rust 1.100: The Never Type Is Stable, Plus DropGuard</span>
+                <span class="series-nav-here">← here</span>
+              </span>
+              
+            </li>
+          
+        </ol>
+
+        <a href="https://anooptube.in/playlists/modern-cpp-and-systems-programming/" class="series-nav-footer-link">
+          View all in "Modern CPP and Systems Programming" →
+        </a>
+
+      </details>
+    </div>
+
+    <script>
+    (function () {
+      var details = document.querySelector('.series-nav-details');
+      if (!details) return;
+      function scrollActive() {
+        var active = details.querySelector('.series-nav-item--active');
+        var list   = details.querySelector('.series-nav-list');
+        if (!active || !list) return;
+        var itemTop    = active.offsetTop;
+        var listHeight = list.clientHeight;
+        list.scrollTop = itemTop - listHeight / 2 + active.clientHeight / 2;
+      }
+      if (details.open) {
+        scrollActive();
+      } else {
+        details.addEventListener('toggle', function () {
+          if (details.open) scrollActive();
+        }, { once: true });
+      }
+    })();
+    </script>
+  
+
+
+
+                <details class="toc-mobile lg:hidden">
+                    <summary>On this page</summary>
+                    <nav >
+  <ul>
+    <li><a href="#how-to-upgrade-to-rust-1100">How to Upgrade to Rust 1.100</a></li>
+    <li><a href="#what-is-the-never-type-in-rust">What Is the Never Type in Rust?</a></li>
+    <li><a href="#what-changed-in-rust-1100-you-can-write--anywhere">What Changed in Rust 1.100: You Can Write <code>!</code> Anywhere</a>
+      <ul>
+        <li><a href="#where-resultt--helps-in-real-code">Where Result&lt;T, !&gt; helps in real code</a></li>
+        <li><a href="#stdconvertinfallible-is-now-an-alias-for-">std::convert::Infallible is now an alias for !</a></li>
+        <li><a href="#a-gotcha-with-impl-trait-and-todo">A gotcha with impl Trait and todo!()</a></li>
+      </ul>
+    </li>
+    <li><a href="#the-never-type-fallback-change-what-can-break">The Never Type Fallback Change: What Can Break</a></li>
+    <li><a href="#dropguard-run-cleanup-on-every-exit-path">DropGuard: Run Cleanup on Every Exit Path</a></li>
+    <li><a href="#the-allocator-api-is-stable-for-vec-and-box">The Allocator API Is Stable for Vec and Box</a></li>
+    <li><a href="#cargo-in-rust-1100-unused-dependencies-and-dependency-cooldowns">Cargo in Rust 1.100: Unused Dependencies and Dependency Cooldowns</a>
+      <ul>
+        <li><a href="#cargo-unused_dependencies-lint">cargo unused_dependencies lint</a></li>
+        <li><a href="#cargo-min-publish-age-dependency-cooldowns">Cargo min-publish-age: dependency cooldowns</a></li>
+        <li><a href="#build-directory-layout-change">Build directory layout change</a></li>
+      </ul>
+    </li>
+    <li><a href="#other-stabilized-apis-in-rust-1100">Other Stabilized APIs in Rust 1.100</a></li>
+    <li><a href="#rust-1100-faq">Rust 1.100 FAQ</a>
+      <ul>
+        <li><a href="#what-is-the-never-type-in-rust-1">What is the never type in Rust?</a></li>
+        <li><a href="#what-does-resultt--mean">What does Result&lt;T, !&gt; mean?</a></li>
+        <li><a href="#will-rust-1100-break-my-code">Will Rust 1.100 break my code?</a></li>
+        <li><a href="#is-infallible-deprecated">Is Infallible deprecated?</a></li>
+        <li><a href="#how-do-i-set-a-dependency-cooldown-in-cargo">How do I set a dependency cooldown in Cargo?</a></li>
+      </ul>
+    </li>
+    <li><a href="#final-thoughts">Final Thoughts</a></li>
+    <li><a href="#further-reading">Further Reading</a></li>
+  </ul>
+</nav>
+                </details>
+                
+                <p>Rust 1.100 is the first three-digit Rust release, and it lands a feature I honestly thought I&rsquo;d never see stable: <strong>the never type, <code>!</code></strong>. The release post sums it up: &ldquo;After 10 years and 5 failed stabilization attempts, the never type is finally stable.&rdquo;</p>
+<p>That&rsquo;s not the only thing in this release. Rust 1.100.0 (November 12, 2026) also stabilizes <strong><code>DropGuard</code></strong>, the <strong>core of the Allocator API</strong> for <code>Vec</code> and <code>Box</code>, and two Cargo features I&rsquo;ll use on every project: an <strong>unused dependency lint</strong> and <strong>dependency cooldowns</strong>. In this post I&rsquo;ll go through each with examples, and cover the one change that can break older code when you upgrade.</p>
+<h2 id="how-to-upgrade-to-rust-1100">How to Upgrade to Rust 1.100</h2>
+<p>If you installed Rust with rustup:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">rustup update stable
+rustc --version   <span style="color:#6272a4"># rustc 1.100.0 (...)</span>
+</code></pre></div><p>If a project has a <code>rust-toolchain.toml</code>, it may pin an older version and override this. Check the file and bump the <code>channel</code> if needed. Rust ships every six weeks, so 1.101 follows close behind, but everything here applies from 1.100 onward.</p>
+<h2 id="what-is-the-never-type-in-rust">What Is the Never Type in Rust?</h2>
+<p><code>!</code> is the type of expressions that <strong>never produce a value</strong>. They never finish normally:</p>
+<ul>
+<li><code>return</code>, <code>break</code> and <code>continue</code></li>
+<li><code>panic!()</code>, <code>todo!()</code>, <code>unreachable!()</code></li>
+<li><code>std::process::exit()</code></li>
+<li>an infinite <code>loop {}</code> without a <code>break</code></li>
+</ul>
+<p>You&rsquo;ve used <code>!</code> for years without naming it, because functions could already be declared as returning it:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-rust" data-lang="rust"><span style="color:#ff79c6">fn</span> <span style="color:#50fa7b">fail</span>(msg: <span style="color:#ff79c6">&amp;</span><span style="color:#8be9fd">str</span>) -&gt; <span style="color:#ff79c6">!</span> {
+    panic!(<span style="color:#f1fa8c">&#34;fatal: {msg}&#34;</span>);
+}
+</code></pre></div><p>The special trick of <code>!</code> is that it <strong>coerces to any type</strong>. That&rsquo;s why this compiles:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-rust" data-lang="rust"><span style="color:#8be9fd;font-style:italic">let</span> n: <span style="color:#8be9fd">u32</span> <span style="color:#ff79c6">=</span> <span style="color:#ff79c6">match</span> input.parse() {
+    <span style="color:#8be9fd;font-style:italic">Ok</span>(n) <span style="color:#ff79c6">=&gt;</span> n,
+    <span style="color:#8be9fd;font-style:italic">Err</span>(_) <span style="color:#ff79c6">=&gt;</span> <span style="color:#ff79c6">return</span>,   <span style="color:#6272a4">// type `!`, coerces to u32
+</span><span style="color:#6272a4"></span>};
+</code></pre></div><p><code>!</code> is also <strong>uninhabited</strong>: no value of that type can ever exist. That sounds academic, but it&rsquo;s what makes the new things in 1.100 useful.</p>
+<h2 id="what-changed-in-rust-1100-you-can-write--anywhere">What Changed in Rust 1.100: You Can Write <code>!</code> Anywhere</h2>
+<p>Before 1.100, <code>!</code> was only allowed as a function return type. Now it&rsquo;s a normal type you can use in <strong>any position</strong>: generic arguments, struct fields, type aliases, trait impls.</p>
+<p>The release post&rsquo;s own example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-rust" data-lang="rust"><span style="color:#ff79c6">fn</span> <span style="color:#50fa7b">infallible_unwrap</span><span style="color:#ff79c6">&lt;</span>T<span style="color:#ff79c6">&gt;</span>(res: <span style="color:#8be9fd;font-style:italic">Result</span><span style="color:#ff79c6">&lt;</span>T, <span style="color:#ff79c6">!&gt;</span>) -&gt; <span style="color:#50fa7b">T</span> {
+    <span style="color:#6272a4">// writing `Result&lt;_, !&gt;` was not allowed before
+</span><span style="color:#6272a4"></span>    <span style="color:#8be9fd;font-style:italic">let</span> <span style="color:#8be9fd;font-style:italic">Ok</span>(v) <span style="color:#ff79c6">=</span> res;
+    v
+}
+</code></pre></div><p>Read that carefully. <code>Result&lt;T, !&gt;</code> is a result that <strong>cannot be an error</strong>, because no <code>!</code> value exists. So the pattern <code>let Ok(v) = res;</code> is irrefutable. No <code>match</code>, no <code>unwrap()</code>, no unreachable panic branch. The compiler knows the error case is impossible.</p>
+<p><picture><source srcset="/blogs-images/rust-never-type-result-infallible.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/rust-never-type-result-infallible.jpg" alt="Rust 1.100 never type: Result&lt;T, !&gt; can only be Ok, so let Ok(v) = res is irrefutable"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
+<h3 id="where-resultt--helps-in-real-code">Where Result&lt;T, !&gt; helps in real code</h3>
+<p>This shows up with traits that have an error type, when one implementation can&rsquo;t fail:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-rust" data-lang="rust"><span style="color:#ff79c6">trait</span> Source {
+    <span style="color:#ff79c6">type</span> <span style="color:#50fa7b">Error</span>;
+    <span style="color:#ff79c6">fn</span> <span style="color:#50fa7b">read</span>(<span style="color:#ff79c6">&amp;</span><span style="color:#ff79c6">mut</span> self) -&gt; <span style="color:#8be9fd;font-style:italic">Result</span><span style="color:#ff79c6">&lt;</span><span style="color:#8be9fd;font-style:italic">Vec</span><span style="color:#ff79c6">&lt;</span><span style="color:#8be9fd">u8</span><span style="color:#ff79c6">&gt;</span>, Self::Error<span style="color:#ff79c6">&gt;</span>;
+}
+
+<span style="color:#ff79c6">struct</span> <span style="color:#50fa7b">InMemory</span>(<span style="color:#8be9fd;font-style:italic">Vec</span><span style="color:#ff79c6">&lt;</span><span style="color:#8be9fd">u8</span><span style="color:#ff79c6">&gt;</span>);
+
+<span style="color:#ff79c6">impl</span> Source <span style="color:#ff79c6">for</span> InMemory {
+    <span style="color:#ff79c6">type</span> <span style="color:#50fa7b">Error</span> <span style="color:#ff79c6">=</span> <span style="color:#ff79c6">!</span>;   <span style="color:#6272a4">// reading from memory can&#39;t fail
+</span><span style="color:#6272a4"></span>    <span style="color:#ff79c6">fn</span> <span style="color:#50fa7b">read</span>(<span style="color:#ff79c6">&amp;</span><span style="color:#ff79c6">mut</span> self) -&gt; <span style="color:#8be9fd;font-style:italic">Result</span><span style="color:#ff79c6">&lt;</span><span style="color:#8be9fd;font-style:italic">Vec</span><span style="color:#ff79c6">&lt;</span><span style="color:#8be9fd">u8</span><span style="color:#ff79c6">&gt;</span>, <span style="color:#ff79c6">!&gt;</span> {
+        <span style="color:#8be9fd;font-style:italic">Ok</span>(self.<span style="color:#bd93f9">0.</span>clone())
+    }
+}
+
+<span style="color:#ff79c6">fn</span> <span style="color:#50fa7b">load</span>(mem: <span style="color:#ff79c6">&amp;</span><span style="color:#50fa7b">mut</span> InMemory) -&gt; <span style="color:#8be9fd;font-style:italic">Vec</span><span style="color:#ff79c6">&lt;</span><span style="color:#8be9fd">u8</span><span style="color:#ff79c6">&gt;</span> {
+    <span style="color:#8be9fd;font-style:italic">let</span> <span style="color:#8be9fd;font-style:italic">Ok</span>(bytes) <span style="color:#ff79c6">=</span> mem.read();   <span style="color:#6272a4">// no unwrap needed
+</span><span style="color:#6272a4"></span>    bytes
+}
+</code></pre></div><p>Generic code that works with any <code>Source</code> still handles errors, while code that uses <code>InMemory</code> directly gets a clean, panic-free path.</p>
+<h3 id="stdconvertinfallible-is-now-an-alias-for-">std::convert::Infallible is now an alias for !</h3>
+<p>The standard library used to have its own stand-in for &ldquo;can&rsquo;t fail&rdquo;: <code>std::convert::Infallible</code>, an empty enum. In 1.100, <strong><code>Infallible</code> is now an alias for <code>!</code></strong>. Existing code that uses <code>Infallible</code>, like <code>TryFrom</code> implementations that can&rsquo;t fail, keeps working, and those APIs now accept <code>!</code> directly.</p>
+<p><code>!</code> also implements a long list of standard traits, including <code>Clone</code>, <code>Copy</code>, <code>Debug</code>, <code>Display</code>, <code>Eq</code>, <code>Ord</code>, <code>Hash</code> and <code>Error</code>. So it fits wherever generic code asks for those bounds. The docs say it deliberately does <strong>not</strong> implement <code>Default</code>, since you can&rsquo;t create a value of it.</p>
+<h3 id="a-gotcha-with-impl-trait-and-todo">A gotcha with impl Trait and todo!()</h3>
+<p>The never type docs point out one surprise. This doesn&rsquo;t compile:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-rust" data-lang="rust"><span style="color:#ff79c6">fn</span> <span style="color:#50fa7b">numbers</span>() -&gt; <span style="color:#50fa7b">impl</span> <span style="color:#8be9fd;font-style:italic">Iterator</span><span style="color:#ff79c6">&lt;</span>Item <span style="color:#ff79c6">=</span> <span style="color:#8be9fd">f32</span><span style="color:#ff79c6">&gt;</span> {
+    todo!()   <span style="color:#6272a4">// error: `!` is not an iterator
+</span><span style="color:#6272a4"></span>}
+</code></pre></div><p><code>todo!()</code> has type <code>!</code>, and <code>!</code> doesn&rsquo;t implement <code>Iterator</code>, so the compiler can&rsquo;t pick a concrete type for the <code>impl Trait</code>. The fix from the docs is to give it one:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-rust" data-lang="rust"><span style="color:#ff79c6">fn</span> <span style="color:#50fa7b">numbers</span>() -&gt; <span style="color:#50fa7b">impl</span> <span style="color:#8be9fd;font-style:italic">Iterator</span><span style="color:#ff79c6">&lt;</span>Item <span style="color:#ff79c6">=</span> <span style="color:#8be9fd">f32</span><span style="color:#ff79c6">&gt;</span> {
+    todo!() <span style="color:#ff79c6">as</span> std::iter::Empty<span style="color:#ff79c6">&lt;</span>_<span style="color:#ff79c6">&gt;</span>
+}
+</code></pre></div><h2 id="the-never-type-fallback-change-what-can-break">The Never Type Fallback Change: What Can Break</h2>
+<p>This is the one part of 1.100 that can cause build errors after upgrading.</p>
+<p>When the compiler sees a <code>!</code>-typed expression whose type isn&rsquo;t pinned down by anything else, it has to pick a type. That&rsquo;s called <strong>fallback</strong>. For historical reasons it picked <code>()</code>. The 2024 edition already switched the fallback to <code>!</code>. <strong>In 1.100, editions 2015, 2018 and 2021 switch too.</strong></p>
+<p>The release post says this is &ldquo;largely unnoticeable.&rdquo; The classic case that does break looks like this:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-rust" data-lang="rust"><span style="color:#ff79c6">fn</span> <span style="color:#50fa7b">make</span><span style="color:#ff79c6">&lt;</span>T: <span style="color:#8be9fd;font-style:italic">Default</span><span style="color:#ff79c6">&gt;</span>() -&gt; <span style="color:#8be9fd;font-style:italic">Result</span><span style="color:#ff79c6">&lt;</span>T, ()<span style="color:#ff79c6">&gt;</span> {
+    <span style="color:#8be9fd;font-style:italic">Ok</span>(T::default())
+}
+
+<span style="color:#ff79c6">fn</span> <span style="color:#50fa7b">run</span>() -&gt; <span style="color:#8be9fd;font-style:italic">Result</span><span style="color:#ff79c6">&lt;</span>(), ()<span style="color:#ff79c6">&gt;</span> {
+    make()<span style="color:#ff79c6">?</span>;   <span style="color:#6272a4">// T is never named
+</span><span style="color:#6272a4"></span>    <span style="color:#8be9fd;font-style:italic">Ok</span>(())
+}
+</code></pre></div><p>Nothing tells the compiler what <code>T</code> is. With the old fallback, <code>T</code> became <code>()</code>, which implements <code>Default</code>, so it compiled. With the new fallback, <code>T</code> becomes <code>!</code>, which doesn&rsquo;t implement <code>Default</code>, so you get an error. The fix is to say what you meant:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-rust" data-lang="rust">make::<span style="color:#ff79c6">&lt;</span>()<span style="color:#ff79c6">&gt;</span>()<span style="color:#ff79c6">?</span>;
+</code></pre></div><p>Rust has been warning about this for a while through the 2024 edition lints <code>dependency_on_unit_never_type_fallback</code> and <code>never_type_fallback_flowing_into_unsafe</code>. If you fixed those warnings, you&rsquo;re fine. The new fallback can also make the compiler flag some code as <strong>unreachable</strong>, which shows up as new warnings, not errors.</p>
+<p><strong>If a dependency fails to build</strong>, run <code>cargo update -p &lt;crate&gt;</code> first. The Rust team says fixes were released for affected public crates ahead of time.</p>
+<p><picture><source srcset="/blogs-images/rust-never-type-fallback-change.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/rust-never-type-fallback-change.jpg" alt="Rust never type fallback change in 1.100: old editions now fall back to ! instead of (), and how to fix inference errors"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
+<h2 id="dropguard-run-cleanup-on-every-exit-path">DropGuard: Run Cleanup on Every Exit Path</h2>
+<p><code>std::mem::DropGuard</code> runs a closure when it goes out of scope, unless you dismiss it. It&rsquo;s the &ldquo;scope guard&rdquo; pattern that many of us copied from the <code>scopeguard</code> crate, now in the standard library.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-rust" data-lang="rust"><span style="color:#ff79c6">use</span> std::mem::DropGuard;
+<span style="color:#ff79c6">use</span> std::num::ParseIntError;
+
+<span style="color:#f1fa8c">/// Parse all strings into `nums`. On error, leave `nums` exactly as it was.
+</span><span style="color:#f1fa8c"></span><span style="color:#ff79c6">fn</span> <span style="color:#50fa7b">parse_all</span>(nums: <span style="color:#ff79c6">&amp;</span><span style="color:#50fa7b">mut</span> <span style="color:#8be9fd;font-style:italic">Vec</span><span style="color:#ff79c6">&lt;</span><span style="color:#8be9fd">u32</span><span style="color:#ff79c6">&gt;</span>, strings: <span style="color:#ff79c6">&amp;</span>[<span style="color:#ff79c6">&amp;</span><span style="color:#8be9fd">str</span>]) -&gt; <span style="color:#8be9fd;font-style:italic">Result</span><span style="color:#ff79c6">&lt;</span>(), ParseIntError<span style="color:#ff79c6">&gt;</span> {
+    <span style="color:#8be9fd;font-style:italic">let</span> original_len <span style="color:#ff79c6">=</span> nums.len();
+    <span style="color:#8be9fd;font-style:italic">let</span> <span style="color:#ff79c6">mut</span> guard <span style="color:#ff79c6">=</span> DropGuard::new(nums, <span style="color:#ff79c6">|</span>nums<span style="color:#ff79c6">|</span> nums.truncate(original_len));
+
+    <span style="color:#ff79c6">for</span> s <span style="color:#ff79c6">in</span> strings {
+        guard.push(s.parse()<span style="color:#ff79c6">?</span>);   <span style="color:#6272a4">// `?` returns early; the guard rolls back
+</span><span style="color:#6272a4"></span>    }
+
+    DropGuard::dismiss(guard);    <span style="color:#6272a4">// success: keep the new items
+</span><span style="color:#6272a4"></span>    <span style="color:#8be9fd;font-style:italic">Ok</span>(())
+}
+</code></pre></div><p>How it works:</p>
+<ul>
+<li><code>DropGuard::new(value, closure)</code> wraps the value. The guard implements <code>Deref</code> and <code>DerefMut</code>, so you use it like the value itself (<code>guard.push(...)</code> above).</li>
+<li>When the guard is dropped, by an early <code>return</code>, a <code>?</code>, or a panic unwinding, it calls the closure with the value.</li>
+<li><code>DropGuard::dismiss(guard)</code> gives the value back <strong>without</strong> running the closure.</li>
+</ul>
+<p><code>dismiss</code> is an associated function, not a method, on purpose. Because the guard derefs to your value, a <code>guard.dismiss()</code> method could collide with a method on the wrapped type.</p>
+<p>This is the Rust version of what C++ developers get from RAII and scope-exit helpers. If you&rsquo;re coming from C++, my post on <a href="/blog/modern-cpp-smart-pointers-memory-management/">smart pointers and RAII in modern C++</a> covers the same idea.</p>
+<h2 id="the-allocator-api-is-stable-for-vec-and-box">The Allocator API Is Stable for Vec and Box</h2>
+<p>Custom allocators have been a nightly-only feature for years. Rust 1.100 stabilizes the <strong>core</strong> of it:</p>
+<ul>
+<li>the <code>std::alloc::Allocator</code> trait</li>
+<li>the <code>Global</code> and <code>System</code> allocators</li>
+<li>allocator-aware constructors on <code>Vec</code> and <code>Box</code>, like <code>Vec::new_in</code>, <code>Vec::with_capacity_in</code> and <code>Box::new_in</code>, plus <code>allocator()</code> accessors</li>
+</ul>
+<p>Here&rsquo;s a small allocator that counts bytes and forwards to the system allocator:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-rust" data-lang="rust"><span style="color:#ff79c6">use</span> std::alloc::{AllocError, Allocator, Layout, System};
+<span style="color:#ff79c6">use</span> std::ptr::NonNull;
+<span style="color:#ff79c6">use</span> std::sync::atomic::{AtomicUsize, Ordering};
+
+<span style="color:#ff79c6">struct</span> <span style="color:#50fa7b">Counting</span> {
+    bytes: <span style="color:#50fa7b">AtomicUsize</span>,
+}
+
+<span style="color:#ff79c6">unsafe</span> <span style="color:#ff79c6">impl</span> Allocator <span style="color:#ff79c6">for</span> Counting {
+    <span style="color:#ff79c6">fn</span> <span style="color:#50fa7b">allocate</span>(<span style="color:#ff79c6">&amp;</span>self, layout: <span style="color:#50fa7b">Layout</span>) -&gt; <span style="color:#8be9fd;font-style:italic">Result</span><span style="color:#ff79c6">&lt;</span>NonNull<span style="color:#ff79c6">&lt;</span>[<span style="color:#8be9fd">u8</span>]<span style="color:#ff79c6">&gt;</span>, AllocError<span style="color:#ff79c6">&gt;</span> {
+        self.bytes.fetch_add(layout.size(), Ordering::Relaxed);
+        System.allocate(layout)
+    }
+
+    <span style="color:#ff79c6">unsafe</span> <span style="color:#ff79c6">fn</span> <span style="color:#50fa7b">deallocate</span>(<span style="color:#ff79c6">&amp;</span>self, ptr: <span style="color:#50fa7b">NonNull</span><span style="color:#ff79c6">&lt;</span><span style="color:#8be9fd">u8</span><span style="color:#ff79c6">&gt;</span>, layout: <span style="color:#50fa7b">Layout</span>) {
+        <span style="color:#ff79c6">unsafe</span> { System.deallocate(ptr, layout) }
+    }
+}
+
+<span style="color:#ff79c6">fn</span> <span style="color:#50fa7b">main</span>() {
+    <span style="color:#8be9fd;font-style:italic">let</span> alloc <span style="color:#ff79c6">=</span> Counting { bytes: <span style="color:#50fa7b">AtomicUsize</span>::new(<span style="color:#bd93f9">0</span>) };
+    <span style="color:#8be9fd;font-style:italic">let</span> <span style="color:#ff79c6">mut</span> v <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">Vec</span>::new_in(<span style="color:#ff79c6">&amp;</span>alloc);   <span style="color:#6272a4">// &amp;A implements Allocator too
+</span><span style="color:#6272a4"></span>    v.extend(<span style="color:#bd93f9">0</span><span style="color:#ff79c6">..</span><span style="color:#bd93f9">1000</span><span style="color:#ff79c6">u32</span>);
+    println!(<span style="color:#f1fa8c">&#34;allocated {} bytes&#34;</span>, alloc.bytes.load(Ordering::Relaxed));
+}
+</code></pre></div><p>The same works for arena or bump allocators: allocate a batch of short-lived objects into an arena and free them all at once. Only <code>Vec</code> and <code>Box</code> are covered so far. <code>HashMap</code>, <code>String</code> and the other collections are expected in later releases as part of the &ldquo;Allocators 1.0&rdquo; goal.</p>
+<h2 id="cargo-in-rust-1100-unused-dependencies-and-dependency-cooldowns">Cargo in Rust 1.100: Unused Dependencies and Dependency Cooldowns</h2>
+<p><picture><source srcset="/blogs-images/rust-1-100-cargo-features.webp" type="image/webp"><img src="https://anooptube.in/blogs-images/rust-1-100-cargo-features.jpg" alt="Cargo in Rust 1.100: the unused_dependencies lint and global-min-publish-age dependency cooldowns"  width="1672" height="941" loading="lazy" decoding="async"></picture></p>
+<h3 id="cargo-unused_dependencies-lint">cargo unused_dependencies lint</h3>
+<p>Cargo now warns about dependencies you declare but never use:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text">warning: unused dependency `tracing-subscriber`
+  = help: consider removing the dependency on `tracing-subscriber`
+</code></pre></div><p>It&rsquo;s the <code>cargo::unused_dependencies</code> lint, set to <code>warn</code> by default, and you configure it in the new <code>[lints.cargo]</code> table:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-toml" data-lang="toml"><span style="color:#6272a4"># Cargo.toml</span>
+[lints.cargo]
+unused_dependencies = <span style="color:#f1fa8c">&#34;deny&#34;</span>   <span style="color:#6272a4"># fail CI on unused deps</span>
+</code></pre></div><p>Two limits from the release notes: the warning only appears when <strong>all build targets</strong> are built (so <code>cargo check --bin foo</code> won&rsquo;t warn about <code>[dependencies]</code>), and it doesn&rsquo;t check <code>dev-dependencies</code>.</p>
+<h3 id="cargo-min-publish-age-dependency-cooldowns">Cargo min-publish-age: dependency cooldowns</h3>
+<p>This is the supply-chain feature I&rsquo;ve wanted. You can tell Cargo to <strong>skip versions that were published too recently</strong>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-toml" data-lang="toml"><span style="color:#6272a4"># .cargo/config.toml</span>
+[registry]
+global-min-publish-age = <span style="color:#f1fa8c">&#34;3 days&#34;</span>
+</code></pre></div><p>When a malicious version of a crate is published, it&rsquo;s usually caught and yanked within hours or days. With a cooldown, <code>cargo update</code> won&rsquo;t pick it up in that window, and Cargo tells you which versions it held back.</p>
+<p>If you need a fresh release right now, for example a security fix:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash"><span style="color:#8be9fd;font-style:italic">CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE</span><span style="color:#ff79c6">=</span>allow cargo update clap --precise 4.6.9
+</code></pre></div><p>Limits worth knowing: <code>cargo install</code> ignores the setting (pin with <code>cargo install foo@1.2.3</code>), and versions without publish-time data in the index are never held back. It&rsquo;s one layer of defence, not a full solution. We&rsquo;ve had plenty of package compromises this year, like the <a href="/blog/pymilvus-3-0-6-compromised-check-and-fix/">PyMilvus incident</a> on PyPI, so I&rsquo;m turning this on for every project.</p>
+<h3 id="build-directory-layout-change">Build directory layout change</h3>
+<p>Cargo also reorganised its build directory to fix cache collisions. Normal builds won&rsquo;t notice. If your scripts or tests reach into <code>target/</code> for specific intermediate files, check them after upgrading.</p>
+<h2 id="other-stabilized-apis-in-rust-1100">Other Stabilized APIs in Rust 1.100</h2>
+<p>A few smaller additions I expect to use:</p>
+<ul>
+<li><strong><code>bool::toggle</code></strong>: flip a <code>bool</code> in place.</li>
+<li><strong><code>Box::take</code></strong>, plus <strong><code>Box::map</code></strong>, <strong><code>Rc::map</code></strong> and <strong><code>Arc::map</code></strong>.</li>
+<li><strong><code>str::trim_prefix</code> / <code>str::trim_suffix</code></strong>, and the same for slices and <code>Path</code>. Unlike <code>strip_prefix</code>, which returns an <code>Option</code>, these return the value unchanged when the prefix isn&rsquo;t there.</li>
+<li><strong><code>Vec::from_fn</code></strong>: build a vector from a function of the index.</li>
+<li><strong><code>impl Default for std::sync::Once</code></strong>.</li>
+<li><strong><code>std::mem::conjure_zst</code></strong>: an <code>unsafe</code> way to create zero-sized type values, replacing transmute tricks.</li>
+<li><strong><code>UnsafeCell::replace</code></strong>, <strong><code>as_ref_unchecked</code></strong> and <strong><code>as_mut_unchecked</code></strong>.</li>
+</ul>
+<h2 id="rust-1100-faq">Rust 1.100 FAQ</h2>
+<h3 id="what-is-the-never-type-in-rust-1">What is the never type in Rust?</h3>
+<p><code>!</code> is the type of expressions that never return a value, like <code>panic!()</code>, <code>return</code> or an infinite loop. It coerces to any type, and since 1.100 you can use it anywhere a type is allowed.</p>
+<h3 id="what-does-resultt--mean">What does Result&lt;T, !&gt; mean?</h3>
+<p>A <code>Result</code> whose error can never happen. Because no value of type <code>!</code> exists, <code>let Ok(v) = res;</code> is always valid and needs no <code>unwrap()</code>.</p>
+<h3 id="will-rust-1100-break-my-code">Will Rust 1.100 break my code?</h3>
+<p>Most code builds unchanged. The never type fallback change can cause type inference errors in rare cases where a generic type was never named; fix them by naming the type, like <code>make::&lt;()&gt;()</code>.</p>
+<h3 id="is-infallible-deprecated">Is Infallible deprecated?</h3>
+<p>It&rsquo;s now an alias for <code>!</code>, so it still works. New code can use <code>!</code> directly.</p>
+<h3 id="how-do-i-set-a-dependency-cooldown-in-cargo">How do I set a dependency cooldown in Cargo?</h3>
+<p>Add <code>global-min-publish-age = &quot;3 days&quot;</code> under <code>[registry]</code> in <code>.cargo/config.toml</code>.</p>
+<h2 id="final-thoughts">Final Thoughts</h2>
+<p>The never type has been &ldquo;almost stable&rdquo; for as long as I&rsquo;ve been writing Rust, so 1.100 feels like the end of a long story. For day-to-day code, though, I think the Cargo changes will matter even more: unused dependency warnings keep <code>Cargo.toml</code> honest, and cooldowns are a cheap defence against supply-chain attacks. Update, fix any fallback errors with an explicit type, and turn on <code>global-min-publish-age</code> while you&rsquo;re at it.</p>
+<h2 id="further-reading">Further Reading</h2>
+<ul>
+<li><a href="https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/" target="_blank" rel="noopener">Announcing Rust 1.100.0</a></li>
+<li><a href="https://doc.rust-lang.org/std/primitive.never.html" target="_blank" rel="noopener">The never type in the standard library docs</a></li>
+<li><a href="https://doc.rust-lang.org/edition-guide/rust-2024/never-type-fallback.html" target="_blank" rel="noopener">Never type fallback in the Rust 2024 edition guide</a></li>
+<li><a href="https://infoq.com/news/2026/11/rust-1-100-never-types" target="_blank" rel="noopener">InfoQ: Rust 1.100 stabilises never types</a></li>
+</ul>
+<div class="post-share-strip">
+    <span class="post-share-label">Share</span>
+
+    
+    <button id="post-copy-btn" class="post-share-btn" onclick="postCopyLink(this)" title="Copy link to clipboard">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+            <path d="M10 13a5 5 0 0 0 7.54 .54l3 -3a5 5 0 0 0 -7.07 -7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0 -7.54 -.54l-3 3a5 5 0 0 0 7.07 7.07l1.71 -1.71"/>
+        </svg>
+        <span id="post-copy-label">Copy link</span>
+    </button>
+
+    
+    <a href="https://twitter.com/intent/tweet?text=Rust&#43;1.100%3A&#43;The&#43;Never&#43;Type&#43;Is&#43;Stable%2C&#43;Plus&#43;DropGuard&url=https%3A%2F%2Fanooptube.in%2Fblog%2Frust-1-100-never-type-stable-new-features%2F"
+       target="_blank" rel="noopener" class="post-share-btn" title="Share on X / Twitter">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        X / Twitter
+    </a>
+
+    
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fanooptube.in%2Fblog%2Frust-1-100-never-type-stable-new-features%2F"
+       target="_blank" rel="noopener" class="post-share-btn" title="Share on LinkedIn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        LinkedIn
+    </a>
+</div>
+
+<script>
+function postCopyLink(btn) {
+    navigator.clipboard.writeText(window.location.href).then(function () {
+        var label = document.getElementById('post-copy-label');
+        btn.classList.add('share-copied');
+        label.textContent = 'Copied!';
+        setTimeout(function () {
+            btn.classList.remove('share-copied');
+            label.textContent = 'Copy link';
+        }, 2000);
+    });
+}
+</script>
+
+
+
+    
+    
+    
+        
+        
+        
+        
+        
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+            
+                
+            
+        
+            
+            
+                
+            
+            
+        
+
+        
+        <div class="post-nav">
+
+            
+            <a href="/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/" class="post-nav-link">
+                <span class="post-nav-label">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <line x1="19" y1="12" x2="5" y2="12"/>
+                        <polyline points="12 19 5 12 12 5"/>
+                    </svg>
+                    Previous
+                </span>
+                <span class="post-nav-playlist">Modern CPP and Systems Programming</span>
+                <span class="post-nav-title">C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened</span>
+            </a>
+            
+
+            
+
+        </div>
+        
+    
+
+</article>
+
+
+    </div>
+
+    
+    <div class="hidden lg:block lg:col-span-1">
+
+        
+        <div class="toc-widget">
+            <div class="toc-widget-header">
+                <span class="toc-widget-title anooptube-blogtitle-fontFamily-Michroma">Contents</span>
+                <div class="toc-widget-line"></div>
+            </div>
+            <nav id="TableOfContents">
+  <ul>
+    <li><a href="#how-to-upgrade-to-rust-1100">How to Upgrade to Rust 1.100</a></li>
+    <li><a href="#what-is-the-never-type-in-rust">What Is the Never Type in Rust?</a></li>
+    <li><a href="#what-changed-in-rust-1100-you-can-write--anywhere">What Changed in Rust 1.100: You Can Write <code>!</code> Anywhere</a>
+      <ul>
+        <li><a href="#where-resultt--helps-in-real-code">Where Result&lt;T, !&gt; helps in real code</a></li>
+        <li><a href="#stdconvertinfallible-is-now-an-alias-for-">std::convert::Infallible is now an alias for !</a></li>
+        <li><a href="#a-gotcha-with-impl-trait-and-todo">A gotcha with impl Trait and todo!()</a></li>
+      </ul>
+    </li>
+    <li><a href="#the-never-type-fallback-change-what-can-break">The Never Type Fallback Change: What Can Break</a></li>
+    <li><a href="#dropguard-run-cleanup-on-every-exit-path">DropGuard: Run Cleanup on Every Exit Path</a></li>
+    <li><a href="#the-allocator-api-is-stable-for-vec-and-box">The Allocator API Is Stable for Vec and Box</a></li>
+    <li><a href="#cargo-in-rust-1100-unused-dependencies-and-dependency-cooldowns">Cargo in Rust 1.100: Unused Dependencies and Dependency Cooldowns</a>
+      <ul>
+        <li><a href="#cargo-unused_dependencies-lint">cargo unused_dependencies lint</a></li>
+        <li><a href="#cargo-min-publish-age-dependency-cooldowns">Cargo min-publish-age: dependency cooldowns</a></li>
+        <li><a href="#build-directory-layout-change">Build directory layout change</a></li>
+      </ul>
+    </li>
+    <li><a href="#other-stabilized-apis-in-rust-1100">Other Stabilized APIs in Rust 1.100</a></li>
+    <li><a href="#rust-1100-faq">Rust 1.100 FAQ</a>
+      <ul>
+        <li><a href="#what-is-the-never-type-in-rust-1">What is the never type in Rust?</a></li>
+        <li><a href="#what-does-resultt--mean">What does Result&lt;T, !&gt; mean?</a></li>
+        <li><a href="#will-rust-1100-break-my-code">Will Rust 1.100 break my code?</a></li>
+        <li><a href="#is-infallible-deprecated">Is Infallible deprecated?</a></li>
+        <li><a href="#how-do-i-set-a-dependency-cooldown-in-cargo">How do I set a dependency cooldown in Cargo?</a></li>
+      </ul>
+    </li>
+    <li><a href="#final-thoughts">Final Thoughts</a></li>
+    <li><a href="#further-reading">Further Reading</a></li>
+  </ul>
+</nav>
+        </div>
+        
+
+        
+        
+                
+                
+
+<div class="recent-widget">
+
+    <div class="recent-widget-header">
+        <span class="recent-widget-title anooptube-blogtitle-fontFamily-Michroma">Recent Posts</span>
+        <div class="recent-widget-line"></div>
+    </div>
+    <a href="/blog/rust-1-100-never-type-stable-new-features/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/rust-1-100-never-type.webp" alt="Rust 1.100: The Never Type Is Stable, Plus DropGuard" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Rust 1.100: The Never Type Is Stable, Plus DropGuard</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 29, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/python-pep-824-none-coalescing-operator/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/python-pep-824-none-coalescing.webp" alt="Python&#39;s ?? Operator: PEP 824 None-Coalescing Explained" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Python&#39;s ?? Operator: PEP 824 None-Coalescing Explained</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 29, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/vite-cve-2026-140097-check-and-fix/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/vite-cve-2026-140097-check.webp" alt="Vite CVE-2026-140097: Check and Protect Your Dev Server" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Vite CVE-2026-140097: Check and Protect Your Dev Server</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 29, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/cpp-factory-design-pattern/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/cpp-factory-design-pattern.webp" alt="Factory Design Pattern in C&#43;&#43;: Simple, Factory Method, Registry" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">Factory Design Pattern in C&#43;&#43;: Simple, Factory Method, Registry</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 28, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+    <a href="/blog/postgresql-19-on-conflict-do-select-get-or-create/" class="recent-post-item">
+
+        
+        <img class="recent-post-thumb" src="/thumbs/postgresql-19-on-conflict-do-select.webp" alt="PostgreSQL 19 ON CONFLICT DO SELECT: Get-or-Create in One Query" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+
+        <div class="recent-post-info">
+            <div class="recent-post-title">PostgreSQL 19 ON CONFLICT DO SELECT: Get-or-Create in One Query</div>
+            <div class="recent-post-date">
+                
+  
+    Dec 28, 26
+  
+
+
+            </div>
+        </div>
+
+    </a>
+
+</div>
+
+<div class="ad-container">
+<script type="text/javascript">
+    atOptions = {
+        'key' : '7bcf1a30bafb5e9c097af1c911fd1119',
+        'format' : 'iframe',
+        'height' : 250,
+        'width' : 300,
+        'params' : {}
+    };
+</script>
+<script async type="text/javascript" src="//www.highperformanceformat.com/7bcf1a30bafb5e9c097af1c911fd1119/invoke.js"></script>
+</div>
+
+            
+        
+
+    </div>
+
+</div>
+
+<script>
+(function () {
+    var tocLinks = document.querySelectorAll('.toc-widget #TableOfContents a');
+    if (!tocLinks.length) return;
+
+    var headings = [];
+    tocLinks.forEach(function (link) {
+        var id = decodeURIComponent(link.getAttribute('href').substring(1));
+        var el = document.getElementById(id);
+        if (el) headings.push({ el: el, link: link });
+    });
+    if (!headings.length) return;
+
+    var activeLink = null;
+    function setActive(link) {
+        if (activeLink === link) return;
+        if (activeLink) activeLink.classList.remove('toc-active');
+        activeLink = link;
+        if (activeLink) {
+            activeLink.classList.add('toc-active');
+            
+            var widget = document.querySelector('.toc-widget');
+            if (widget) {
+                var linkTop = activeLink.offsetTop;
+                var widgetScroll = widget.scrollTop;
+                var widgetHeight = widget.clientHeight;
+                if (linkTop < widgetScroll + 48 || linkTop > widgetScroll + widgetHeight - 48) {
+                    widget.scrollTo({ top: linkTop - widgetHeight / 2, behavior: 'smooth' });
+                }
+            }
+        }
+    }
+
+    
+    setActive(headings[0].link);
+
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                var found = headings.find(function (h) { return h.el === entry.target; });
+                if (found) setActive(found.link);
+            }
+        });
+    }, { rootMargin: '-64px 0px -55% 0px', threshold: 0 });
+
+    headings.forEach(function (h) { observer.observe(h.el); });
+})();
+</script>
+
+
+
+
+
+<div class="container px-4 md:px-6 mx-auto max-w-6xl py-10">
+
+    <div class="section-header mb-6">
+        <h2 class="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 anooptube-blogtitle-fontFamily-Michroma anooptube-letter-spacing-for-michroma whitespace-nowrap">Keep reading</h2>
+        <div class="section-header-line"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/rattle-verified-parser-bugs-formal-verification-limits/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/rattle-verified-parser-bugs.webp" alt="Three Bugs in Rattle&#39;s Verified Parser: What Proofs Can&#39;t Catch" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 22, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/rattle/" class="card-tag">rattle</a>
+            
+            <a href="/tags/formal-verification/" class="card-tag">formal verification</a>
+            
+            <a href="/tags/rust/" class="card-tag">rust</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/rattle-verified-parser-bugs-formal-verification-limits/" class="card-content-link">
+            <h3 class="card-title">Three Bugs in Rattle&#39;s Verified Parser: What Proofs Can&#39;t Catch</h3>
+
+            
+            <div class="card-desc">A researcher found three bugs in Anthropic&#39;s formally verified Rattle parser, yet the proofs still hold. Here&#39;s why, and what it teaches about specs.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        8 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/rattle-programming-language-anthropic/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/rattle-programming-language.webp" alt="Rattle: Anthropic&#39;s Rust-Like Language That Proves Code to x86" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 20, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/rattle/" class="card-tag">rattle</a>
+            
+            <a href="/tags/rust/" class="card-tag">rust</a>
+            
+            <a href="/tags/formal-verification/" class="card-tag">formal verification</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/rattle-programming-language-anthropic/" class="card-content-link">
+            <h3 class="card-title">Rattle: Anthropic&#39;s Rust-Like Language That Proves Code to x86</h3>
+
+            
+            <div class="card-desc">What is Rattle, Anthropic&#39;s new Rust-like, dependently typed language? Contracts, AnTT proofs, the verified x86 backend, setup steps and caveats.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        15 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/python-pep-824-none-coalescing-operator/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/python-pep-824-none-coalescing.webp" alt="Python&#39;s ?? Operator: PEP 824 None-Coalescing Explained" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 29, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/python/" class="card-tag">python</a>
+            
+            <a href="/tags/python-3-16/" class="card-tag">python-3-16</a>
+            
+            <a href="/tags/pep/" class="card-tag">pep</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/python-pep-824-none-coalescing-operator/" class="card-content-link">
+            <h3 class="card-title">Python&#39;s ?? Operator: PEP 824 None-Coalescing Explained</h3>
+
+            
+            <div class="card-desc">PEP 824 adds a ?? None-coalescing operator to Python 3.16. Learn how ?? differs from or, its precedence rules, why ??= was dropped and what to use today.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        9 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/cpp-factory-design-pattern/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/cpp-factory-design-pattern.webp" alt="Factory Design Pattern in C&#43;&#43;: Simple, Factory Method, Registry" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 28, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/cpp/" class="card-tag">cpp</a>
+            
+            <a href="/tags/design-patterns/" class="card-tag">design-patterns</a>
+            
+            <a href="/tags/programming/" class="card-tag">programming</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/cpp-factory-design-pattern/" class="card-content-link">
+            <h3 class="card-title">Factory Design Pattern in C&#43;&#43;: Simple, Factory Method, Registry</h3>
+
+            
+            <div class="card-desc">Learn the Factory pattern in modern C&#43;&#43; with one example built three ways: simple factory, factory method and a registry, plus testing and mistakes.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        8 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/kotlin-2-5-0-new-features-android-upgrade/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/kotlin-2-5-whats-new.webp" alt="Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 26, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/kotlin/" class="card-tag">kotlin</a>
+            
+            <a href="/tags/android/" class="card-tag">android</a>
+            
+            <a href="/tags/programming/" class="card-tag">programming</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/kotlin-2-5-0-new-features-android-upgrade/" class="card-content-link">
+            <h3 class="card-title">Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide</h3>
+
+            
+            <div class="card-desc">Kotlin 2.5.0 warns about ignored results, adds name-based destructuring and stops building on JDK 11. See tested examples and Android upgrade steps.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        9 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+<article class="blog-card">
+
+    
+    <a href="https://anooptube.in/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/" class="card-img-wrap" style="text-decoration:none;display:block;">
+        <img src="/thumbs/cpp26-contracts-gcc-16.webp" alt="C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened" loading="lazy" decoding="async" width="1536" height="1024" />
+        
+        <span class="card-date-badge">
+            
+  
+    Dec 27, 26
+  
+
+
+        </span>
+        
+    </a>
+    
+
+    <div class="card-body">
+
+        
+        <div class="card-tags">
+            
+            <a href="/tags/cpp/" class="card-tag">cpp</a>
+            
+            <a href="/tags/c&#43;&#43;26/" class="card-tag">c&#43;&#43;26</a>
+            
+            <a href="/tags/contracts/" class="card-tag">contracts</a>
+            
+        </div>
+        
+
+        <a href="https://anooptube.in/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/" class="card-content-link">
+            <h3 class="card-title">C&#43;&#43;26 Failed Its Ballot Over Contracts: What Happened</h3>
+
+            
+            <div class="card-desc">The C&#43;&#43;26 draft was rejected in October 2026, but contracts are staying. See what happened, then try pre, post and contract_assert in GCC 16.</div>
+            
+
+            <div class="card-footer">
+                <span class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 15"/>
+                        </svg>
+                        9 min read
+                    </span>
+                </span>
+                <svg class="card-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+      
+
+</article>
+
+    </div>
+
+</div>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "inLanguage": "en-us",
+  "wordCount":  1914 ,
+  "keywords": "rust, programming, release, systems-programming, tutorial",
+  "articleSection": "Modern CPP and Systems Programming",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://anooptube.in/blog/rust-1-100-never-type-stable-new-features/"
+  },
+  "headline": "Rust 1.100: The Never Type Is Stable, Plus DropGuard",
+  "description": "Rust 1.100 stabilizes the never type after 10 years, plus DropGuard, the core Allocator API and Cargo dependency cooldowns. Examples and upgrade fixes inside.",
+  "datePublished": "2026-12-29T17:00:00\u002b05:30",
+  "dateModified": "2026-12-29T17:00:00\u002b05:30",
+  "author": {
+    "@type": "Person",
+    "@id": "https://anooptube.in/#person",
+    "name": "ANOOP P",
+    "url": "https://anooptube.in/page/about/",
+    "sameAs": [
+      "https://www.youtube.com/anooptube",
+      "https://github.com/Anooppandikashala",
+      "https://www.linkedin.com/in/anooppandikashala/"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "#anooptube",
+    "url": "https://anooptube.in/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://anooptube.in/logo.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://anooptube.in/thumbs/rust-1-100-never-type.webp",
+    "width":  1536 ,
+    "height":  1024 
+  },
+  "url": "https://anooptube.in/blog/rust-1-100-never-type-stable-new-features/"
+}
+</script>
+
+
+
+
+    </main>
+<footer class="site-footer mt-12">
+    <div class="container mx-auto max-w-6xl px-6 pt-12 pb-8 grid gap-10 md:grid-cols-4">
+        <div class="md:col-span-2">
+            <a href="https://anooptube.in/" class="inline-block mb-3" aria-label="#anooptube home">
+                <img src="/logo.webp" alt="#anooptube" width="691" height="160" loading="lazy" class="footer-logo logo-light" />
+                <img src="/logo_dark.webp" alt="#anooptube" width="691" height="160" loading="lazy" class="footer-logo logo-dark" />
+            </a>
+            <p class="footer-blurb">Practical programming tutorials on C&#43;&#43;, Python, Flutter, Android, Linux, PostgreSQL, Rust and software design, with free video lessons on YouTube.</p>
+            <ul class="footer-social">
+                <li><a href="https://www.youtube.com/anooptube" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a></li>
+                <li><a href="https://github.com/Anooppandikashala" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a></li>
+                <li><a href="https://www.linkedin.com/in/anooppandikashala/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a></li>
+                <li><a href="https://www.instagram.com/anoop_p_krishnan/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+                <li><a href="https://anooppandikashala.github.io/anoop/" target="_blank" rel="noopener" aria-label="Portfolio"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></a></li>
+                <li><a href="https://www.buymeacoffee.com/anoopp" target="_blank" rel="noopener" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg></a></li>
+            </ul>
+        </div>
+        <nav aria-label="Topics">
+            <h2 class="footer-head">Topics</h2>
+            <ul class="footer-links">
+                
+                <li><a href="/playlists/basics-of-cpp-development/">Basics of CPP Development</a></li>
+                
+                <li><a href="/playlists/python/">Python</a></li>
+                
+                <li><a href="/playlists/linux/">Linux</a></li>
+                
+                <li><a href="/playlists/flutter/">Flutter</a></li>
+                
+                <li><a href="/playlists/modern-cpp-and-systems-programming/">Modern CPP and Systems Programming</a></li>
+                
+                <li><a href="/playlists/android/">Android</a></li>
+                
+                <li><a href="/playlists/postgresql/">PostgreSQL</a></li>
+                
+            </ul>
+        </nav>
+        <nav aria-label="Site">
+            <h2 class="footer-head">Site</h2>
+            <ul class="footer-links">
+                <li><a href="/blog/">All articles</a></li>
+                <li><a href="/tags/">Tags</a></li>
+                <li><a href="/page/about/#projects">Projects</a></li>
+                <li><a href="/page/about/">About</a></li>
+                <li><a href="https://anooptube.in/privacy/">Privacy Policy</a></li>
+                <li><a href="/index.xml">RSS feed</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="footer-bottom">
+        <div class="container mx-auto max-w-6xl px-6 py-5 text-sm">
+            Copyright © 2026 - #anooptube · All rights reserved
+        </div>
+    </div>
+</footer>
+
+<div class="search-ui absolute top-4 left-0 w-full h-full bg-white dark:bg-gray-800 hidden">
+  <div class="container max-w-3xl mx-auto p-12">
+    <div class="relative">
+      <div class="my-4 text-center text-2xl font-bold">Search</div>
+
+      <button class="p-2 absolute right-0 top-0 cursor-pointer close-search bg-transparent border-0" aria-label="Close search">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"
+          stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <label for="search-query" class="sr-only">Search posts</label>
+    <input id="search-query" type="search" class="py-2 px-3 w-full anooptube-corner-rad dark:text-black border dark:border-transparent"
+      placeholder="Enter search query" />
+
+    <div class="search-results text-lg font-medium my-4 hidden">Results</div>
+    <ul class="search-list my-2">
+
+    </ul>
+
+    <div class="no-results text-center my-8 hidden">
+      <div class="text-xl font-semibold mb-2">No results found</div>
+      <p class="font-light text-sm">Try adjusting your search query</p>
+    </div>
+  </div>
+</div>
+
+
+<span class="open-search" style="display:none" aria-hidden="true"></span>
+
+
+
+
+
+<script src="https://anooptube.in/js/scripts.min.js"></script>   
+<script>
+    
+    const darkmode = document.querySelector('.toggle-dark-mode');
+
+    const darkModeIcon = '<svg class="svg-icon" style="width: 1em; height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="M623.709091 46.545455C826.181818 97.745455 977.454545 283.927273 977.454545 505.018182 977.454545 765.672727 768 977.454545 512 977.454545 267.636364 977.454545 67.490909 786.618182 48.872727 542.254545c-2.327273-2.327273-2.327273-4.654545-2.327272-9.30909 0-16.290909 11.636364-27.927273 27.927272-27.927273 13.963636 0 23.272727 9.309091 27.927273 20.945454 51.2 123.345455 172.218182 209.454545 311.854545 209.454546 186.181818 0 337.454545-153.6 337.454546-344.436364 0-121.018182-60.509091-225.745455-153.6-288.581818-9.309091-4.654545-16.290909-16.290909-16.290909-25.6 0-16.290909 13.963636-30.254545 27.927273-30.254545h13.963636z"  /></svg>';
+    const lightModeIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"> <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <circle cx="12" cy="12" r="3" /> <line x1="12" y1="5" x2="12" y2="5.01" /> <line x1="17" y1="7" x2="17" y2="7.01" /> <line x1="19" y1="12" x2="19" y2="12.01" /> <line x1="17" y1="17" x2="17" y2="17.01" /> <line x1="12" y1="19" x2="12" y2="19.01" /> <line x1="7" y1="17" x2="7" y2="7.01" /> <line x1="5" y1="12" x2="5" y2="12.01" /> <line x1="7" y1="7" x2="7" y2="7.01" /> </svg>';
+
+    function syncDarkIcon() {
+        var btn = document.getElementById("anooptube-dark-mode-toggle");
+        var isDark = document.documentElement.classList.contains('dark');
+        btn.innerHTML = isDark ? lightModeIcon : darkModeIcon;
+        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    }
+
+    function toggleDarkMode() {
+        var isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('darkmode', isDark ? 'dark' : 'light'); } catch (e) {}
+        syncDarkIcon();
+    }
+    if (darkmode) {
+        darkmode.addEventListener('click', toggleDarkMode);
+        syncDarkIcon();
+    }
+
+    const highlights = document.querySelectorAll("div.highlight")
+
+    highlights.forEach(div => {
+        const copy = document.createElement("button")
+        copy.innerHTML = 'Copy'
+        copy.addEventListener("click", handleCopyClick)
+
+        const spanCopy = document.createElement("span")
+        spanCopy.innerHTML = 'Copied'
+        spanCopy.setAttribute("class", "custom-tooltip")
+
+        div.append(spanCopy)
+        div.append(copy)
+    });
+
+    const copyToClipboard = str => {
+        const el = document.createElement("textarea")
+        el.value = str
+        el.setAttribute("readonly", "")
+        el.style.position = "absolute"
+        el.style.left = "-9999px"
+        document.body.appendChild(el)
+        const selected =
+            document.getSelection().rangeCount > 0
+            ?
+            document.getSelection().getRangeAt(0)
+            :
+            false
+        el.select()
+        document.execCommand("copy")
+        document.body.removeChild(el)
+        if (selected) {
+            document.getSelection().removeAllRanges()
+            document.getSelection().addRange(selected)
+        }
+    }
+
+    function handleCopyClick(evt) {
+        const { children } = evt.target.parentElement
+        const { innerText } = Array.from(children)[0]
+        copyToClipboard(innerText)
+
+        const parent = evt.target.parentElement
+        var x = parent.getElementsByClassName('custom-tooltip')[0].style.display = 'block'
+        setTimeout(function() {
+            parent.getElementsByClassName('custom-tooltip')[0].style.display = "none";
+        }, 1000);
+    }
+</script>
+
+
+<script>
+    
+    (function () {
+        var bar = document.getElementById('scroll-progress');
+        if (!bar) return;
+        function update() {
+            var scrollTop = window.scrollY || document.documentElement.scrollTop;
+            var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            bar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+        }
+        var ticking = false;
+        window.addEventListener('scroll', function () {
+            if (!ticking) {
+                requestAnimationFrame(function () { update(); ticking = false; });
+                ticking = true;
+            }
+        }, { passive: true });
+        update();
+    })();
+</script>
+
+
+<script>
+    const mobileMenuButton = document.querySelector('.mobile-menu-button')
+    const mobileMenu = document.querySelector('.mobile-menu')
+
+    function toggleMenu() {
+        mobileMenu.classList.toggle('hidden');
+        mobileMenu.classList.toggle('flex');
+    }
+    if (mobileMenu && mobileMenuButton) {
+        mobileMenuButton.addEventListener('click', toggleMenu)
+    }
+</script>
+<button id="back-to-top" aria-label="Back to top">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
+    </button>
+    <script>
+    (function () {
+      var btn = document.getElementById('back-to-top');
+      window.addEventListener('scroll', function () {
+        btn.classList.toggle('back-to-top--visible', window.scrollY > 400);
+      }, { passive: true });
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+    </script>
+</body>
+
+</html>

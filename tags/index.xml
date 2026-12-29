@@ -6,7 +6,79 @@
     <description>Recent content in Tags on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Tue, 29 Dec 2026 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>programming</title>
+      <link>https://anooptube.in/tags/programming/</link>
+      <pubDate>Tue, 29 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/programming/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>release</title>
+      <link>https://anooptube.in/tags/release/</link>
+      <pubDate>Tue, 29 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/release/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>rust</title>
+      <link>https://anooptube.in/tags/rust/</link>
+      <pubDate>Tue, 29 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/rust/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>systems-programming</title>
+      <link>https://anooptube.in/tags/systems-programming/</link>
+      <pubDate>Tue, 29 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/systems-programming/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>tutorial</title>
+      <link>https://anooptube.in/tags/tutorial/</link>
+      <pubDate>Tue, 29 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/tutorial/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>pep</title>
+      <link>https://anooptube.in/tags/pep/</link>
+      <pubDate>Tue, 29 Dec 2026 13:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/pep/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>python</title>
+      <link>https://anooptube.in/tags/python/</link>
+      <pubDate>Tue, 29 Dec 2026 13:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/python/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>python-3-16</title>
+      <link>https://anooptube.in/tags/python-3-16/</link>
+      <pubDate>Tue, 29 Dec 2026 13:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/python-3-16/</guid>
+      <description></description>
+    </item>
+    
     <item>
       <title>ai-agents</title>
       <link>https://anooptube.in/tags/ai-agents/</link>
@@ -67,24 +139,6 @@
       <pubDate>Mon, 28 Dec 2026 17:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/design-patterns/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>programming</title>
-      <link>https://anooptube.in/tags/programming/</link>
-      <pubDate>Mon, 28 Dec 2026 17:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/programming/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>tutorial</title>
-      <link>https://anooptube.in/tags/tutorial/</link>
-      <pubDate>Mon, 28 Dec 2026 17:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/tutorial/</guid>
       <description></description>
     </item>
     
@@ -238,15 +292,6 @@
       <pubDate>Sat, 26 Dec 2026 17:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/data-structures/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>python</title>
-      <link>https://anooptube.in/tags/python/</link>
-      <pubDate>Sat, 26 Dec 2026 17:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/python/</guid>
       <description></description>
     </item>
     
@@ -490,15 +535,6 @@
       <pubDate>Tue, 22 Dec 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/rattle/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>rust</title>
-      <link>https://anooptube.in/tags/rust/</link>
-      <pubDate>Tue, 22 Dec 2026 09:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/rust/</guid>
       <description></description>
     </item>
     
@@ -976,15 +1012,6 @@
       <pubDate>Sat, 28 Nov 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/c/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>systems programming</title>
-      <link>https://anooptube.in/tags/systems-programming/</link>
-      <pubDate>Sat, 28 Nov 2026 09:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/systems-programming/</guid>
       <description></description>
     </item>
     
