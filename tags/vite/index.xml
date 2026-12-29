@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>vite on #anooptube</title>
+    <link>https://anooptube.in/tags/vite/</link>
+    <description>Recent content in vite on #anooptube</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/vite/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Vite CVE-2026-140097: Check and Protect Your Dev Server</title>
+      <link>https://anooptube.in/blog/vite-cve-2026-140097-check-and-fix/</link>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/vite-cve-2026-140097-check-and-fix/</guid>
+      <description>I run vite --host almost every day. It&amp;rsquo;s the quickest way to open my dev build on a phone or show it to someone on the same Wi-Fi. This month that habit turned into one of the most practical attacks I&amp;rsquo;ve seen on developers: a bug in the Vite dev server is being used to steal the login tokens of AI coding tools like Claude Code, Codex and Gemini CLI, along with SSH keys and cloud credentials.</description>
+    </item>
+    
+  </channel>
+</rss>

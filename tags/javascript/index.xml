@@ -6,7 +6,16 @@
     <description>Recent content in javascript on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Thu, 24 Dec 2026 13:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/javascript/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/javascript/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Vite CVE-2026-140097: Check and Protect Your Dev Server</title>
+      <link>https://anooptube.in/blog/vite-cve-2026-140097-check-and-fix/</link>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/vite-cve-2026-140097-check-and-fix/</guid>
+      <description>I run vite --host almost every day. It&amp;rsquo;s the quickest way to open my dev build on a phone or show it to someone on the same Wi-Fi. This month that habit turned into one of the most practical attacks I&amp;rsquo;ve seen on developers: a bug in the Vite dev server is being used to steal the login tokens of AI coding tools like Claude Code, Codex and Gemini CLI, along with SSH keys and cloud credentials.</description>
+    </item>
+    
     <item>
       <title>Bun 1.5 vs tsc, ESLint, Prettier and Vitest: Should You Switch?</title>
       <link>https://anooptube.in/blog/bun-1-5-new-features-vs-nodejs/</link>

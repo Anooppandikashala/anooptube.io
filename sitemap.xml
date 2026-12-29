@@ -2,11 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://anooptube.in/</loc>
-    <lastmod>2026-12-28T17:00:00+05:30</lastmod>
+    <lastmod>2026-12-29T09:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/</loc>
-    <lastmod>2026-12-28T17:00:00+05:30</lastmod>
+    <lastmod>2026-12-29T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/security/</loc>
+    <lastmod>2026-12-29T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/</loc>
+    <lastmod>2026-12-29T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/blog/vite-cve-2026-140097-check-and-fix/</loc>
+    <lastmod>2026-12-29T09:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/tags/cpp/</loc>
@@ -22,10 +34,6 @@
   </url>
   <url>
     <loc>https://anooptube.in/tags/programming/</loc>
-    <lastmod>2026-12-28T17:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/</loc>
     <lastmod>2026-12-28T17:00:00+05:30</lastmod>
   </url>
   <url>
@@ -138,10 +146,6 @@
   </url>
   <url>
     <loc>https://anooptube.in/blog/php2shell-cve-2026-109618-check-and-update/</loc>
-    <lastmod>2026-12-25T13:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/security/</loc>
     <lastmod>2026-12-25T13:00:00+05:30</lastmod>
   </url>
   <url>
