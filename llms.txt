@@ -5,7 +5,7 @@
 ## Key pages
 
 - [Home](https://anooptube.in/): Latest articles and topics
-- [All articles](https://anooptube.in/blog/): 126 tutorials, newest first
+- [All articles](https://anooptube.in/blog/): 127 tutorials, newest first
 - [About the author](https://anooptube.in/page/about/): Background, projects and contact links
 
 ## Basics of CPP Development
@@ -73,6 +73,7 @@
 - [Linux on M1 to M6 Macs: Aurora Silicon vs Asahi Linux](https://anooptube.in/blog/linux-on-apple-silicon-mac-aurora-vs-asahi/): Aurora Silicon's beta brings native Linux to M1-M6 Macs and the MacBook Neo. See what works, what's broken, and whether to pick Aurora or Asahi Linux.
 - [Linux Mint 27 "Adrien": What's New and How to Upgrade Safely](https://anooptube.in/blog/linux-mint-27-whats-new-how-to-upgrade/): Linux Mint 27 brings full Wayland support, new apps and hibernation. See what changed, whether to upgrade now, and the safe steps from Mint 22.3.
 - [Linux 7.4: What's New, and Should You Run 7.4 or 7.3 LTS?](https://anooptube.in/blog/linux-7-4-kernel-whats-new-vs-7-3-lts/): Linux 7.4 brings AMD HDMI 2.1 by default, faster boot and big filesystem and Rust changes. See what's new and whether to run 7.4 or the 7.3 LTS kernel.
+- [BunkerBuster CVE-2026-157642: Check Your Linux Firewall](https://anooptube.in/blog/linux-bunkerbuster-ipv6-firewall-bypass-check/): BunkerBuster lets IPv6 traffic slip past a Linux host firewall. Check your kernel, see which versions are fixed, and close the gap until you can patch.
 
 ## Android
 

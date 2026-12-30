@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>firewall on #anooptube</title>
+    <link>https://anooptube.in/tags/firewall/</link>
+    <description>Recent content in firewall on #anooptube</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 30 Dec 2026 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/firewall/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>BunkerBuster CVE-2026-157642: Check Your Linux Firewall</title>
+      <link>https://anooptube.in/blog/linux-bunkerbuster-ipv6-firewall-bypass-check/</link>
+      <pubDate>Wed, 30 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/linux-bunkerbuster-ipv6-firewall-bypass-check/</guid>
+      <description>If your server has a public IPv6 address, and the only thing keeping SSH or a database private is a rule on that same server, read this one today.
+A bug called BunkerBuster, tracked as CVE-2026-157642, lets someone on the internet reach a port that your Linux host firewall blocks. The rule stays in place. ip6tables -L looks perfect. The packet gets in anyway. It&amp;rsquo;s fixed in kernels 6.6.166, 6.12.123, 6.</description>
+    </item>
+    
+  </channel>
+</rss>

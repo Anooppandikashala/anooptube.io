@@ -6,7 +6,17 @@
     <description>Recent content in Linux on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Wed, 30 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/playlists/linux/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Wed, 30 Dec 2026 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/playlists/linux/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>BunkerBuster CVE-2026-157642: Check Your Linux Firewall</title>
+      <link>https://anooptube.in/blog/linux-bunkerbuster-ipv6-firewall-bypass-check/</link>
+      <pubDate>Wed, 30 Dec 2026 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/linux-bunkerbuster-ipv6-firewall-bypass-check/</guid>
+      <description>If your server has a public IPv6 address, and the only thing keeping SSH or a database private is a rule on that same server, read this one today.
+A bug called BunkerBuster, tracked as CVE-2026-157642, lets someone on the internet reach a port that your Linux host firewall blocks. The rule stays in place. ip6tables -L looks perfect. The packet gets in anyway. It&amp;rsquo;s fixed in kernels 6.6.166, 6.12.123, 6.</description>
+    </item>
+    
     <item>
       <title>Linux 7.4: What&#39;s New, and Should You Run 7.4 or 7.3 LTS?</title>
       <link>https://anooptube.in/blog/linux-7-4-kernel-whats-new-vs-7-3-lts/</link>
