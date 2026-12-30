@@ -6,7 +6,17 @@
     <description>Recent content in sysadmin on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Fri, 25 Dec 2026 13:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/sysadmin/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Wed, 30 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/sysadmin/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Linux 7.4: What&#39;s New, and Should You Run 7.4 or 7.3 LTS?</title>
+      <link>https://anooptube.in/blog/linux-7-4-kernel-whats-new-vs-7-3-lts/</link>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/linux-7-4-kernel-whats-new-vs-7-3-lts/</guid>
+      <description>Linus Torvalds released Linux 7.4 on December 20, 2026, calling it &amp;ldquo;a pretty big final week to cap off a big release.&amp;rdquo; It&amp;rsquo;s the last mainline kernel of the year, and it was a huge one: LWN counted nearly 24,000 changesets from about 3,500 contributors, with more than 1,000 of them contributing for the first time.
+A few days later came the other kernel news of the month: Linux 7.3 was named the 2026 long-term support (LTS) kernel, not 7.</description>
+    </item>
+    
     <item>
       <title>PHP2Shell (CVE-2026-109618): Is Your PHP Server Vulnerable?</title>
       <link>https://anooptube.in/blog/php2shell-cve-2026-109618-check-and-update/</link>

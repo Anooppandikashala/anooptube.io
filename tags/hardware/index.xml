@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>hardware on #anooptube</title>
+    <link>https://anooptube.in/tags/hardware/</link>
+    <description>Recent content in hardware on #anooptube</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 30 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/hardware/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Linux 7.4: What&#39;s New, and Should You Run 7.4 or 7.3 LTS?</title>
+      <link>https://anooptube.in/blog/linux-7-4-kernel-whats-new-vs-7-3-lts/</link>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/linux-7-4-kernel-whats-new-vs-7-3-lts/</guid>
+      <description>Linus Torvalds released Linux 7.4 on December 20, 2026, calling it &amp;ldquo;a pretty big final week to cap off a big release.&amp;rdquo; It&amp;rsquo;s the last mainline kernel of the year, and it was a huge one: LWN counted nearly 24,000 changesets from about 3,500 contributors, with more than 1,000 of them contributing for the first time.
+A few days later came the other kernel news of the month: Linux 7.3 was named the 2026 long-term support (LTS) kernel, not 7.</description>
+    </item>
+    
+  </channel>
+</rss>
