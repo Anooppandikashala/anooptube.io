@@ -6,7 +6,16 @@
     <description>Recent content in android on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Sat, 26 Dec 2026 13:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/android/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Wed, 30 Dec 2026 13:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/android/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Android&#39;s New Time-Based Garbage Collection: What Changes for Your App in Android 18</title>
+      <link>https://anooptube.in/blog/android-art-time-based-garbage-collection/</link>
+      <pubDate>Wed, 30 Dec 2026 13:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/android-art-time-based-garbage-collection/</guid>
+      <description>Garbage collection is one of those things most Android developers never think about, until a trace shows a GC pause right in the middle of a scroll. On December 17, 2026, the Android team published a detailed post about a big change to how the Android Runtime (ART) decides when to collect garbage. It&amp;rsquo;s called time-based garbage collection triggering, it&amp;rsquo;s already on Pixel phones running Android 17, and it&amp;rsquo;s planned to become the default for all apps on Android 18, no matter what SDK they target.</description>
+    </item>
+    
     <item>
       <title>Kotlin 2.5.0: New Features, JDK 17 Build Error and Upgrade Guide</title>
       <link>https://anooptube.in/blog/kotlin-2-5-0-new-features-android-upgrade/</link>
