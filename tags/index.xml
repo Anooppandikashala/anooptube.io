@@ -6,7 +6,52 @@
     <description>Recent content in Tags on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Wed, 30 Dec 2026 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Thu, 31 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>ansible</title>
+      <link>https://anooptube.in/tags/ansible/</link>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/ansible/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>devops</title>
+      <link>https://anooptube.in/tags/devops/</link>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/devops/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>linux</title>
+      <link>https://anooptube.in/tags/linux/</link>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/linux/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>security</title>
+      <link>https://anooptube.in/tags/security/</link>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/security/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>supply-chain</title>
+      <link>https://anooptube.in/tags/supply-chain/</link>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/supply-chain/</guid>
+      <description></description>
+    </item>
+    
     <item>
       <title>firewall</title>
       <link>https://anooptube.in/tags/firewall/</link>
@@ -22,24 +67,6 @@
       <pubDate>Wed, 30 Dec 2026 17:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/ipv6/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>linux</title>
-      <link>https://anooptube.in/tags/linux/</link>
-      <pubDate>Wed, 30 Dec 2026 17:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/linux/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>security</title>
-      <link>https://anooptube.in/tags/security/</link>
-      <pubDate>Wed, 30 Dec 2026 17:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/security/</guid>
       <description></description>
     </item>
     
@@ -476,15 +503,6 @@
     </item>
     
     <item>
-      <title>supply-chain</title>
-      <link>https://anooptube.in/tags/supply-chain/</link>
-      <pubDate>Thu, 24 Dec 2026 17:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/supply-chain/</guid>
-      <description></description>
-    </item>
-    
-    <item>
       <title>bun</title>
       <link>https://anooptube.in/tags/bun/</link>
       <pubDate>Thu, 24 Dec 2026 13:00:00 +0530</pubDate>
@@ -517,15 +535,6 @@
       <pubDate>Thu, 24 Dec 2026 13:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/typescript/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>devops</title>
-      <link>https://anooptube.in/tags/devops/</link>
-      <pubDate>Thu, 24 Dec 2026 09:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/devops/</guid>
       <description></description>
     </item>
     

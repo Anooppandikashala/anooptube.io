@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>ansible on #anooptube</title>
+    <link>https://anooptube.in/tags/ansible/</link>
+    <description>Recent content in ansible on #anooptube</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 31 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/ansible/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Ansible Galaxy Breach: How to Check Your Collections</title>
+      <link>https://anooptube.in/blog/ansible-galaxy-breach-check-collections/</link>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/ansible-galaxy-breach-check-collections/</guid>
+      <description>ansible-galaxy collection install fails with a 503, and you landed here from a search. Short version: Galaxy was switched off on purpose. The Ansible community team confirmed a security incident on December 28, and a security company called Lava says an attacker was running code on Galaxy&amp;rsquo;s production servers on December 7.
+What you should do depends on one thing. Did any machine of yours download a collection between December 7 and now?</description>
+    </item>
+    
+  </channel>
+</rss>

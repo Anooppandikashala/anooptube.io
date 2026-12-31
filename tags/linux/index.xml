@@ -6,7 +6,17 @@
     <description>Recent content in linux on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Wed, 30 Dec 2026 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/linux/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Thu, 31 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/linux/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Ansible Galaxy Breach: How to Check Your Collections</title>
+      <link>https://anooptube.in/blog/ansible-galaxy-breach-check-collections/</link>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/ansible-galaxy-breach-check-collections/</guid>
+      <description>ansible-galaxy collection install fails with a 503, and you landed here from a search. Short version: Galaxy was switched off on purpose. The Ansible community team confirmed a security incident on December 28, and a security company called Lava says an attacker was running code on Galaxy&amp;rsquo;s production servers on December 7.
+What you should do depends on one thing. Did any machine of yours download a collection between December 7 and now?</description>
+    </item>
+    
     <item>
       <title>BunkerBuster CVE-2026-157642: Check Your Linux Firewall</title>
       <link>https://anooptube.in/blog/linux-bunkerbuster-ipv6-firewall-bypass-check/</link>
