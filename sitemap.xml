@@ -2,11 +2,35 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://anooptube.in/</loc>
-    <lastmod>2026-12-31T09:00:00+05:30</lastmod>
+    <lastmod>2026-12-31T13:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/ai-agents/</loc>
+    <lastmod>2026-12-31T13:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/</loc>
-    <lastmod>2026-12-31T09:00:00+05:30</lastmod>
+    <lastmod>2026-12-31T13:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/blog/fastapi-mcp-server-app-mcp-tutorial/</loc>
+    <lastmod>2026-12-31T13:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/playlists/python/</loc>
+    <lastmod>2026-12-31T13:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/python/</loc>
+    <lastmod>2026-12-31T13:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/</loc>
+    <lastmod>2026-12-31T13:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/tutorial/</loc>
+    <lastmod>2026-12-31T13:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/ansible-galaxy-breach-check-collections/</loc>
@@ -26,10 +50,6 @@
   </url>
   <url>
     <loc>https://anooptube.in/tags/security/</loc>
-    <lastmod>2026-12-31T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/</loc>
     <lastmod>2026-12-31T09:00:00+05:30</lastmod>
   </url>
   <url>
@@ -79,18 +99,6 @@
   <url>
     <loc>https://anooptube.in/blog/rust-1-100-never-type-stable-new-features/</loc>
     <lastmod>2026-12-29T17:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/tutorial/</loc>
-    <lastmod>2026-12-29T17:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/playlists/python/</loc>
-    <lastmod>2026-12-29T13:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/python/</loc>
-    <lastmod>2026-12-29T13:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/python-pep-824-none-coalescing-operator/</loc>

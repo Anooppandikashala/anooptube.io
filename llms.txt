@@ -5,7 +5,7 @@
 ## Key pages
 
 - [Home](https://anooptube.in/): Latest articles and topics
-- [All articles](https://anooptube.in/blog/): 128 tutorials, newest first
+- [All articles](https://anooptube.in/blog/): 129 tutorials, newest first
 - [About the author](https://anooptube.in/page/about/): Background, projects and contact links
 
 ## Basics of CPP Development
@@ -57,6 +57,7 @@
 - [PyMilvus 3.0.6 Was Hacked: Check If You're Affected](https://anooptube.in/blog/pymilvus-3-0-6-compromised-check-and-fix/): PyMilvus 3.0.6 on PyPI shipped a credential stealer on Dec 22, 2026. Check your machines, CI and lockfiles in five minutes, then fix it step by step.
 - [Python 3.15 frozendict Tutorial: The Built-In Immutable Dict](https://anooptube.in/blog/python-3-15-frozendict-tutorial/): Python 3.15 adds frozendict as a built-in. Learn to create, update and hash it, use it for safe defaults and cache keys, and avoid one common trap.
 - [Python's ?? Operator: PEP 824 None-Coalescing Explained](https://anooptube.in/blog/python-pep-824-none-coalescing-operator/): PEP 824 adds a ?? None-coalescing operator to Python 3.16. Learn how ?? differs from or, its precedence rules, why ??= was dropped and what to use today.
+- [FastAPI MCP Server Tutorial: app.mcp() in 15 Lines](https://anooptube.in/blog/fastapi-mcp-server-app-mcp-tutorial/): FastAPI 0.169 can serve MCP tools with app.mcp(). Build one, call it, and avoid the auth trap: your global dependencies do not protect your tools.
 
 ## Linux
 

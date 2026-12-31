@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>fastapi on #anooptube</title>
+    <link>https://anooptube.in/tags/fastapi/</link>
+    <description>Recent content in fastapi on #anooptube</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 31 Dec 2026 13:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/fastapi/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>FastAPI MCP Server Tutorial: app.mcp() in 15 Lines</title>
+      <link>https://anooptube.in/blog/fastapi-mcp-server-app-mcp-tutorial/</link>
+      <pubDate>Thu, 31 Dec 2026 13:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/fastapi-mcp-server-app-mcp-tutorial/</guid>
+      <description>FastAPI can now be an MCP server by itself. Since version 0.169.0, released on December 27, you call app.mcp(), put @mcp.tool on a function, and an AI client like Claude or Codex can call it over HTTP at /mcp. No second process and no separate project.
+There is one trap, and it&amp;rsquo;s serious enough that I&amp;rsquo;d like you to know it before you copy any code: authentication you added with FastAPI dependencies does not apply to MCP tools.</description>
+    </item>
+    
+  </channel>
+</rss>
