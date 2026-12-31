@@ -6,7 +6,17 @@
     <description>Recent content in linux on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Thu, 31 Dec 2026 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/linux/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Thu, 31 Dec 2026 15:30:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/linux/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>OpenSSH 10.7: What Breaks Now and What Breaks Next</title>
+      <link>https://anooptube.in/blog/openssh-10-7-what-will-break-next/</link>
+      <pubDate>Thu, 31 Dec 2026 15:30:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/openssh-10-7-what-will-break-next/</guid>
+      <description>OpenSSH 10.7 came out on December 28. Upgrading should be uneventful for most people. The part that deserves your attention is the notice at the top of the release notes about the next release, because it will switch off key exchange methods that a lot of old equipment depends on.
+So here is a checklist with commands. The first half is about 10.7 itself, the second half about getting ready.</description>
+    </item>
+    
     <item>
       <title>Ansible Galaxy Breach: How to Check Your Collections</title>
       <link>https://anooptube.in/blog/ansible-galaxy-breach-check-collections/</link>
