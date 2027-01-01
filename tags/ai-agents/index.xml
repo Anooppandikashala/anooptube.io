@@ -6,7 +6,17 @@
     <description>Recent content in ai-agents on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Thu, 31 Dec 2026 13:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/ai-agents/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 01 Jan 2027 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/ai-agents/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Is Your Local MCP Server Safe? localhost Is Not a Password</title>
+      <link>https://anooptube.in/blog/mcp-server-localhost-dns-rebinding-security/</link>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/mcp-server-localhost-dns-rebinding-security/</guid>
+      <description>Many MCP servers can run shell commands on your machine. That&amp;rsquo;s their job. The question is who is allowed to ask.
+For three npm packages from ByteDance&amp;rsquo;s UI-TARS project, the answer was &amp;ldquo;anybody on your network&amp;rdquo;. The bug is CVE-2026-81735, scored 10 out of 10, and VulnCheck added it to its list of exploited vulnerabilities on December 26. Updating doesn&amp;rsquo;t help, because the fix was merged on GitHub and never published to npm, and the project is now archived.</description>
+    </item>
+    
     <item>
       <title>FastAPI MCP Server Tutorial: app.mcp() in 15 Lines</title>
       <link>https://anooptube.in/blog/fastapi-mcp-server-app-mcp-tutorial/</link>

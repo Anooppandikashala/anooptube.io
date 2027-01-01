@@ -2,11 +2,27 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://anooptube.in/</loc>
-    <lastmod>2026-12-31T15:30:00+05:30</lastmod>
+    <lastmod>2027-01-01T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/ai-agents/</loc>
+    <lastmod>2027-01-01T09:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/</loc>
-    <lastmod>2026-12-31T15:30:00+05:30</lastmod>
+    <lastmod>2027-01-01T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/blog/mcp-server-localhost-dns-rebinding-security/</loc>
+    <lastmod>2027-01-01T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/security/</loc>
+    <lastmod>2027-01-01T09:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/</loc>
+    <lastmod>2027-01-01T09:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/playlists/linux/</loc>
@@ -19,18 +35,6 @@
   <url>
     <loc>https://anooptube.in/blog/openssh-10-7-what-will-break-next/</loc>
     <lastmod>2026-12-31T15:30:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/security/</loc>
-    <lastmod>2026-12-31T15:30:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/</loc>
-    <lastmod>2026-12-31T15:30:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/ai-agents/</loc>
-    <lastmod>2026-12-31T13:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/fastapi-mcp-server-app-mcp-tutorial/</loc>

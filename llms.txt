@@ -5,7 +5,7 @@
 ## Key pages
 
 - [Home](https://anooptube.in/): Latest articles and topics
-- [All articles](https://anooptube.in/blog/): 130 tutorials, newest first
+- [All articles](https://anooptube.in/blog/): 131 tutorials, newest first
 - [About the author](https://anooptube.in/page/about/): Background, projects and contact links
 
 ## Basics of CPP Development
@@ -147,6 +147,7 @@
 
 ## More articles
 
+- [Is Your Local MCP Server Safe? localhost Is Not a Password](https://anooptube.in/blog/mcp-server-localhost-dns-rebinding-security/): A CVSS 10 bug in ByteDance's UI-TARS MCP servers is under attack, and npm still ships it. Audit your own local MCP servers with these four checks.
 - [Vite CVE-2026-140097: Check and Protect Your Dev Server](https://anooptube.in/blog/vite-cve-2026-140097-check-and-fix/): A Vite dev server bug is being used to steal Claude Code, Codex and Gemini CLI logins. Check your Vite version, update, and what to rotate if you were exposed.
 - [Claude Code Hooks Tutorial: 5 Copy-Paste Examples](https://anooptube.in/blog/claude-code-hooks-tutorial-examples/): Learn Claude Code hooks with 5 ready examples: desktop alerts, auto-format, blocking rm -rf, protecting .env files and keeping context after compaction.
 - [Can Your PC Run Qwen4-35B-A3B? RAM, VRAM and Ollama Setup](https://anooptube.in/blog/run-qwen4-35b-a3b-locally-ollama-llama-cpp/): Qwen4-35B-A3B is a 37 GB download in Ollama but can run in 21-25 GB with llama.cpp. See why, pick the right size for your PC and copy the commands.
