@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>cryptography on #anooptube</title>
+    <link>https://anooptube.in/tags/cryptography/</link>
+    <description>Recent content in cryptography on #anooptube</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 01 Jan 2027 13:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/cryptography/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Is SHA-512 Broken? What the New 38-Step Collision Means</title>
+      <link>https://anooptube.in/blog/is-sha-512-broken-38-step-collision/</link>
+      <pubDate>Fri, 01 Jan 2027 13:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/is-sha-512-broken-38-step-collision/</guid>
+      <description>No, SHA-512 is not broken, and you don&amp;rsquo;t have to change anything because of this week&amp;rsquo;s news. Researchers produced real collisions for a version of SHA-512 that stops after 38 steps. The one in your code runs all 80, and nobody has a practical way to attack that.
+But the headline is a good excuse to understand what a &amp;ldquo;38-step collision&amp;rdquo; is. It takes about ten minutes and a few lines of Python, and next time you&amp;rsquo;ll be able to judge such a headline yourself.</description>
+    </item>
+    
+  </channel>
+</rss>

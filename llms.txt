@@ -5,7 +5,7 @@
 ## Key pages
 
 - [Home](https://anooptube.in/): Latest articles and topics
-- [All articles](https://anooptube.in/blog/): 131 tutorials, newest first
+- [All articles](https://anooptube.in/blog/): 133 tutorials, newest first
 - [About the author](https://anooptube.in/page/about/): Background, projects and contact links
 
 ## Basics of CPP Development
@@ -58,6 +58,7 @@
 - [Python 3.15 frozendict Tutorial: The Built-In Immutable Dict](https://anooptube.in/blog/python-3-15-frozendict-tutorial/): Python 3.15 adds frozendict as a built-in. Learn to create, update and hash it, use it for safe defaults and cache keys, and avoid one common trap.
 - [Python's ?? Operator: PEP 824 None-Coalescing Explained](https://anooptube.in/blog/python-pep-824-none-coalescing-operator/): PEP 824 adds a ?? None-coalescing operator to Python 3.16. Learn how ?? differs from or, its precedence rules, why ??= was dropped and what to use today.
 - [FastAPI MCP Server Tutorial: app.mcp() in 15 Lines](https://anooptube.in/blog/fastapi-mcp-server-app-mcp-tutorial/): FastAPI 0.169 can serve MCP tools with app.mcp(). Build one, call it, and avoid the auth trap: your global dependencies do not protect your tools.
+- [Is SHA-512 Broken? What the New 38-Step Collision Means](https://anooptube.in/blog/is-sha-512-broken-38-step-collision/): Researchers found practical collisions for 38 of SHA-512's 80 steps. See what that means for passwords, Git, TLS and Ed25519, with a Python demo.
 
 ## Linux
 
@@ -77,6 +78,7 @@
 - [BunkerBuster CVE-2026-157642: Check Your Linux Firewall](https://anooptube.in/blog/linux-bunkerbuster-ipv6-firewall-bypass-check/): BunkerBuster lets IPv6 traffic slip past a Linux host firewall. Check your kernel, see which versions are fixed, and close the gap until you can patch.
 - [Ansible Galaxy Breach: How to Check Your Collections](https://anooptube.in/blog/ansible-galaxy-breach-check-collections/): Ansible Galaxy is offline after a zero-day breach dated December 7. Find what you installed since then, compare it with Git, and work without Galaxy.
 - [OpenSSH 10.7: What Breaks Now and What Breaks Next](https://anooptube.in/blog/openssh-10-7-what-will-break-next/): OpenSSH 10.7 fixes a record number of bugs and announces the end of SSH compression and old key exchange. Check your servers before the next release.
+- [Dirty Wrap (CVE-2026-145930): Check and Patch Linux kTLS](https://anooptube.in/blog/dirty-wrap-linux-ktls-privilege-escalation/): Dirty Wrap lets a normal Linux user modify files they can only read, and the exploit is public. Check your kernel, block the tls module, then patch.
 
 ## Android
 

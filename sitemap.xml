@@ -2,14 +2,50 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://anooptube.in/</loc>
-    <lastmod>2027-01-01T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/ai-agents/</loc>
-    <lastmod>2027-01-01T09:00:00+05:30</lastmod>
+    <lastmod>2027-01-01T17:00:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/</loc>
+    <lastmod>2027-01-01T17:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/blog/dirty-wrap-linux-ktls-privilege-escalation/</loc>
+    <lastmod>2027-01-01T17:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/playlists/linux/</loc>
+    <lastmod>2027-01-01T17:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/linux/</loc>
+    <lastmod>2027-01-01T17:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/security/</loc>
+    <lastmod>2027-01-01T17:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/</loc>
+    <lastmod>2027-01-01T17:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/blog/is-sha-512-broken-38-step-collision/</loc>
+    <lastmod>2027-01-01T13:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/programming/</loc>
+    <lastmod>2027-01-01T13:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/playlists/python/</loc>
+    <lastmod>2027-01-01T13:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/python/</loc>
+    <lastmod>2027-01-01T13:00:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://anooptube.in/tags/ai-agents/</loc>
     <lastmod>2027-01-01T09:00:00+05:30</lastmod>
   </url>
   <url>
@@ -17,35 +53,11 @@
     <lastmod>2027-01-01T09:00:00+05:30</lastmod>
   </url>
   <url>
-    <loc>https://anooptube.in/tags/security/</loc>
-    <lastmod>2027-01-01T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/</loc>
-    <lastmod>2027-01-01T09:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/playlists/linux/</loc>
-    <lastmod>2026-12-31T15:30:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/linux/</loc>
-    <lastmod>2026-12-31T15:30:00+05:30</lastmod>
-  </url>
-  <url>
     <loc>https://anooptube.in/blog/openssh-10-7-what-will-break-next/</loc>
     <lastmod>2026-12-31T15:30:00+05:30</lastmod>
   </url>
   <url>
     <loc>https://anooptube.in/blog/fastapi-mcp-server-app-mcp-tutorial/</loc>
-    <lastmod>2026-12-31T13:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/playlists/python/</loc>
-    <lastmod>2026-12-31T13:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/python/</loc>
     <lastmod>2026-12-31T13:00:00+05:30</lastmod>
   </url>
   <url>
@@ -94,10 +106,6 @@
   </url>
   <url>
     <loc>https://anooptube.in/playlists/modern-cpp-and-systems-programming/</loc>
-    <lastmod>2026-12-29T17:00:00+05:30</lastmod>
-  </url>
-  <url>
-    <loc>https://anooptube.in/tags/programming/</loc>
     <lastmod>2026-12-29T17:00:00+05:30</lastmod>
   </url>
   <url>

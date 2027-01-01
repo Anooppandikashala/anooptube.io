@@ -6,7 +6,27 @@
     <description>Recent content in security on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Fri, 01 Jan 2027 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/security/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 01 Jan 2027 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/security/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Dirty Wrap (CVE-2026-145930): Check and Patch Linux kTLS</title>
+      <link>https://anooptube.in/blog/dirty-wrap-linux-ktls-privilege-escalation/</link>
+      <pubDate>Fri, 01 Jan 2027 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/dirty-wrap-linux-ktls-privilege-escalation/</guid>
+      <description>On a Linux system with the Dirty Wrap bug, a normal user can change what a read-only file appears to contain. Not the copy on disk, but the copy in memory that every program actually reads. Change a program that runs as root, wait for it to run, and you&amp;rsquo;re root.
+It&amp;rsquo;s tracked as CVE-2026-145930, it was published on December 16, and a working exploit is public. The fix is in kernels 6.</description>
+    </item>
+    
+    <item>
+      <title>Is SHA-512 Broken? What the New 38-Step Collision Means</title>
+      <link>https://anooptube.in/blog/is-sha-512-broken-38-step-collision/</link>
+      <pubDate>Fri, 01 Jan 2027 13:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/is-sha-512-broken-38-step-collision/</guid>
+      <description>No, SHA-512 is not broken, and you don&amp;rsquo;t have to change anything because of this week&amp;rsquo;s news. Researchers produced real collisions for a version of SHA-512 that stops after 38 steps. The one in your code runs all 80, and nobody has a practical way to attack that.
+But the headline is a good excuse to understand what a &amp;ldquo;38-step collision&amp;rdquo; is. It takes about ten minutes and a few lines of Python, and next time you&amp;rsquo;ll be able to judge such a headline yourself.</description>
+    </item>
+    
     <item>
       <title>Is Your Local MCP Server Safe? localhost Is Not a Password</title>
       <link>https://anooptube.in/blog/mcp-server-localhost-dns-rebinding-security/</link>

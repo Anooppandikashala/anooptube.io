@@ -6,7 +6,79 @@
     <description>Recent content in Tags on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Fri, 01 Jan 2027 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 01 Jan 2027 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>containers</title>
+      <link>https://anooptube.in/tags/containers/</link>
+      <pubDate>Fri, 01 Jan 2027 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/containers/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>kernel</title>
+      <link>https://anooptube.in/tags/kernel/</link>
+      <pubDate>Fri, 01 Jan 2027 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/kernel/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>linux</title>
+      <link>https://anooptube.in/tags/linux/</link>
+      <pubDate>Fri, 01 Jan 2027 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/linux/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>security</title>
+      <link>https://anooptube.in/tags/security/</link>
+      <pubDate>Fri, 01 Jan 2027 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/security/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>sysadmin</title>
+      <link>https://anooptube.in/tags/sysadmin/</link>
+      <pubDate>Fri, 01 Jan 2027 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/sysadmin/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>cryptography</title>
+      <link>https://anooptube.in/tags/cryptography/</link>
+      <pubDate>Fri, 01 Jan 2027 13:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/cryptography/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>programming</title>
+      <link>https://anooptube.in/tags/programming/</link>
+      <pubDate>Fri, 01 Jan 2027 13:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/programming/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>python</title>
+      <link>https://anooptube.in/tags/python/</link>
+      <pubDate>Fri, 01 Jan 2027 13:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/python/</guid>
+      <description></description>
+    </item>
+    
     <item>
       <title>ai-agents</title>
       <link>https://anooptube.in/tags/ai-agents/</link>
@@ -35,29 +107,11 @@
     </item>
     
     <item>
-      <title>security</title>
-      <link>https://anooptube.in/tags/security/</link>
-      <pubDate>Fri, 01 Jan 2027 09:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/security/</guid>
-      <description></description>
-    </item>
-    
-    <item>
       <title>supply-chain</title>
       <link>https://anooptube.in/tags/supply-chain/</link>
       <pubDate>Fri, 01 Jan 2027 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/supply-chain/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>linux</title>
-      <link>https://anooptube.in/tags/linux/</link>
-      <pubDate>Thu, 31 Dec 2026 15:30:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/linux/</guid>
       <description></description>
     </item>
     
@@ -94,15 +148,6 @@
       <pubDate>Thu, 31 Dec 2026 13:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/fastapi/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>python</title>
-      <link>https://anooptube.in/tags/python/</link>
-      <pubDate>Thu, 31 Dec 2026 13:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/python/</guid>
       <description></description>
     </item>
     
@@ -148,15 +193,6 @@
       <pubDate>Wed, 30 Dec 2026 17:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/ipv6/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>sysadmin</title>
-      <link>https://anooptube.in/tags/sysadmin/</link>
-      <pubDate>Wed, 30 Dec 2026 17:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/sysadmin/</guid>
       <description></description>
     </item>
     
@@ -229,15 +265,6 @@
       <pubDate>Wed, 30 Dec 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/opensource/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>programming</title>
-      <link>https://anooptube.in/tags/programming/</link>
-      <pubDate>Tue, 29 Dec 2026 17:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/programming/</guid>
       <description></description>
     </item>
     
@@ -1246,15 +1273,6 @@
       <pubDate>Fri, 20 Nov 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/state-management/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>containers</title>
-      <link>https://anooptube.in/tags/containers/</link>
-      <pubDate>Thu, 19 Nov 2026 09:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/containers/</guid>
       <description></description>
     </item>
     

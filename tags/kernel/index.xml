@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>kernel on #anooptube</title>
+    <link>https://anooptube.in/tags/kernel/</link>
+    <description>Recent content in kernel on #anooptube</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 01 Jan 2027 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/kernel/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Dirty Wrap (CVE-2026-145930): Check and Patch Linux kTLS</title>
+      <link>https://anooptube.in/blog/dirty-wrap-linux-ktls-privilege-escalation/</link>
+      <pubDate>Fri, 01 Jan 2027 17:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/dirty-wrap-linux-ktls-privilege-escalation/</guid>
+      <description>On a Linux system with the Dirty Wrap bug, a normal user can change what a read-only file appears to contain. Not the copy on disk, but the copy in memory that every program actually reads. Change a program that runs as root, wait for it to run, and you&amp;rsquo;re root.
+It&amp;rsquo;s tracked as CVE-2026-145930, it was published on December 16, and a working exploit is public. The fix is in kernels 6.</description>
+    </item>
+    
+  </channel>
+</rss>
