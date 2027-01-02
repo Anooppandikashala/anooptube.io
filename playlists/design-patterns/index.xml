@@ -6,7 +6,17 @@
     <description>Recent content in Design Patterns on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Mon, 28 Dec 2026 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/playlists/design-patterns/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sat, 02 Jan 2027 13:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/playlists/design-patterns/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Builder Pattern in C&#43;&#43;: When It Helps and When It Doesn&#39;t</title>
+      <link>https://anooptube.in/blog/cpp-builder-design-pattern/</link>
+      <pubDate>Sat, 02 Jan 2027 13:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/cpp-builder-design-pattern/</guid>
+      <description>Read this line and tell me what true means:
+HttpRequest request(&amp;#34;https://api.example.com/orders&amp;#34;, &amp;#34;POST&amp;#34;, body, 5, 3, true); You can&amp;rsquo;t, and neither can the person who wrote it, three months later. The Builder pattern fixes that by giving every optional value a name and checking the whole object once at the end. In C++20, though, there&amp;rsquo;s a language feature that does the first half for free. So I&amp;rsquo;ll show both, and then where the line is between them.</description>
+    </item>
+    
     <item>
       <title>Factory Design Pattern in C&#43;&#43;: Simple, Factory Method, Registry</title>
       <link>https://anooptube.in/blog/cpp-factory-design-pattern/</link>

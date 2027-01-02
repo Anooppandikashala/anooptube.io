@@ -6,7 +6,18 @@
     <description>Recent content in migration on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Sat, 12 Dec 2026 09:52:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/migration/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sat, 02 Jan 2027 09:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/migration/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Ruby 4.1: New Features, Breaking Changes and Upgrade Steps</title>
+      <link>https://anooptube.in/blog/ruby-4-1-new-features-upgrade/</link>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/blog/ruby-4-1-new-features-upgrade/</guid>
+      <description>Ruby kept its Christmas tradition: 4.1.0 came out on December 25. The headline items are speed and memory. The item most likely to break your app is one line far down in the release notes: Symbol#to_s now returns a frozen string.
+So this post goes backwards compared to most release posts. First what breaks, then what&amp;rsquo;s nice. All the outputs below come from the official ruby:4.1-slim Docker image.
+What will break Symbol#to_s returns a frozen string This has always been legal Ruby:</description>
+    </item>
+    
     <item>
       <title>How to Migrate Flutter from CocoaPods to Swift Package Manager</title>
       <link>https://anooptube.in/blog/flutter-cocoapods-to-swift-package-manager-migration/</link>

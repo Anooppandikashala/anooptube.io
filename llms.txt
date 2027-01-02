@@ -5,7 +5,7 @@
 ## Key pages
 
 - [Home](https://anooptube.in/): Latest articles and topics
-- [All articles](https://anooptube.in/blog/): 133 tutorials, newest first
+- [All articles](https://anooptube.in/blog/): 135 tutorials, newest first
 - [About the author](https://anooptube.in/page/about/): Background, projects and contact links
 
 ## Basics of CPP Development
@@ -119,6 +119,16 @@
 - [C++26 Failed Its Ballot Over Contracts: What Happened](https://anooptube.in/blog/cpp26-contracts-ballot-result-gcc-16-tutorial/): The C++26 draft was rejected in October 2026, but contracts are staying. See what happened, then try pre, post and contract_assert in GCC 16.
 - [Rust 1.100: The Never Type Is Stable, Plus DropGuard](https://anooptube.in/blog/rust-1-100-never-type-stable-new-features/): Rust 1.100 stabilizes the never type after 10 years, plus DropGuard, the core Allocator API and Cargo dependency cooldowns. Examples and upgrade fixes inside.
 
+## Design Patterns
+
+- [Prototype Design Pattern in C++](https://anooptube.in/blog/cpp-prototype-design-pattern/): Learn the Prototype design pattern in C++: create new objects by cloning existing ones, with a complete document-cloning code example.
+- [Adapter Design Pattern in C++](https://anooptube.in/blog/cpp-adapter-design-pattern/): Learn the Adapter design pattern in C++: connect two incompatible interfaces without rewriting them, using a media player example.
+- [Observer Design Pattern in C++](https://anooptube.in/blog/cpp-observer-design-pattern/): Learn the Observer design pattern in C++: how a subject notifies its observers when its state changes, with a complete code example.
+- [Hexagonal Architecture in Python: Ports and Adapters](https://anooptube.in/blog/hexagonal-architecture-ports-adapters/): Learn hexagonal architecture with a small Python program you can run: ports, adapters, a test without a database, and when to skip the pattern.
+- [Strategy Design Pattern in C++: Classic, std::function, Templates](https://anooptube.in/blog/cpp-strategy-design-pattern/): Learn the Strategy design pattern in C++ with examples: classic virtual interface, std::function and lambdas, policy templates with concepts, and std::variant.
+- [Factory Design Pattern in C++: Simple, Factory Method, Registry](https://anooptube.in/blog/cpp-factory-design-pattern/): Learn the Factory pattern in modern C++ with one example built three ways: simple factory, factory method and a registry, plus testing and mistakes.
+- [Builder Pattern in C++: When It Helps and When It Doesn't](https://anooptube.in/blog/cpp-builder-design-pattern/): Builder pattern in modern C++ with a complete HTTP request example, validation in build(), and the C++20 feature that makes many builders unnecessary.
+
 ## PostgreSQL
 
 - [PostgreSQL CRUD App with Python & Neon](https://anooptube.in/blog/postgresql-crud-python-neon/): Build a PostgreSQL CRUD app with Python and Neon: create, read, update and delete rows in a cloud database, with no local install needed.
@@ -128,15 +138,6 @@
 - [PostgreSQL 19 for Developers: REPACK CONCURRENTLY and Upgrades](https://anooptube.in/blog/postgresql-19-new-features-repack-upgrade/): PostgreSQL 19 is out. A hands-on look at REPACK CONCURRENTLY, faster foreign keys, sequence replication, pg_plan_advice and upgrade gotchas.
 - [How to Read PostgreSQL EXPLAIN ANALYZE: Query Plans Explained](https://anooptube.in/blog/postgresql-explain-analyze-how-to-read-query-plans/): Learn to read PostgreSQL EXPLAIN ANALYZE output: cost vs actual time, rows and loops, BUFFERS, scan and join nodes, and how to find slow parts of a query.
 - [PostgreSQL 19 ON CONFLICT DO SELECT: Get-or-Create in One Query](https://anooptube.in/blog/postgresql-19-on-conflict-do-select-get-or-create/): ON CONFLICT DO NOTHING returns no row when it exists. PostgreSQL 19's DO SELECT fixes that. Tested examples, a created flag, locking and gotchas.
-
-## Design Patterns
-
-- [Prototype Design Pattern in C++](https://anooptube.in/blog/cpp-prototype-design-pattern/): Learn the Prototype design pattern in C++: create new objects by cloning existing ones, with a complete document-cloning code example.
-- [Adapter Design Pattern in C++](https://anooptube.in/blog/cpp-adapter-design-pattern/): Learn the Adapter design pattern in C++: connect two incompatible interfaces without rewriting them, using a media player example.
-- [Observer Design Pattern in C++](https://anooptube.in/blog/cpp-observer-design-pattern/): Learn the Observer design pattern in C++: how a subject notifies its observers when its state changes, with a complete code example.
-- [Hexagonal Architecture in Python: Ports and Adapters](https://anooptube.in/blog/hexagonal-architecture-ports-adapters/): Learn hexagonal architecture with a small Python program you can run: ports, adapters, a test without a database, and when to skip the pattern.
-- [Strategy Design Pattern in C++: Classic, std::function, Templates](https://anooptube.in/blog/cpp-strategy-design-pattern/): Learn the Strategy design pattern in C++ with examples: classic virtual interface, std::function and lambdas, policy templates with concepts, and std::variant.
-- [Factory Design Pattern in C++: Simple, Factory Method, Registry](https://anooptube.in/blog/cpp-factory-design-pattern/): Learn the Factory pattern in modern C++ with one example built three ways: simple factory, factory method and a registry, plus testing and mistakes.
 
 ## Game Development
 
@@ -149,6 +150,7 @@
 
 ## More articles
 
+- [Ruby 4.1: New Features, Breaking Changes and Upgrade Steps](https://anooptube.in/blog/ruby-4-1-new-features-upgrade/): Ruby 4.1 uses less memory, makes ZJIT production ready and adds handy methods. It also freezes Symbol#to_s strings. See what will break in your app.
 - [Is Your Local MCP Server Safe? localhost Is Not a Password](https://anooptube.in/blog/mcp-server-localhost-dns-rebinding-security/): A CVSS 10 bug in ByteDance's UI-TARS MCP servers is under attack, and npm still ships it. Audit your own local MCP servers with these four checks.
 - [Vite CVE-2026-140097: Check and Protect Your Dev Server](https://anooptube.in/blog/vite-cve-2026-140097-check-and-fix/): A Vite dev server bug is being used to steal Claude Code, Codex and Gemini CLI logins. Check your Vite version, update, and what to rotate if you were exposed.
 - [Claude Code Hooks Tutorial: 5 Copy-Paste Examples](https://anooptube.in/blog/claude-code-hooks-tutorial-examples/): Learn Claude Code hooks with 5 ready examples: desktop alerts, auto-format, blocking rm -rf, protecting .env files and keeping context after compaction.

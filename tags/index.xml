@@ -6,7 +6,70 @@
     <description>Recent content in Tags on #anooptube</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Fri, 01 Jan 2027 17:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sat, 02 Jan 2027 13:00:00 +0530</lastBuildDate><atom:link href="https://anooptube.in/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>cpp</title>
+      <link>https://anooptube.in/tags/cpp/</link>
+      <pubDate>Sat, 02 Jan 2027 13:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/cpp/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>design-patterns</title>
+      <link>https://anooptube.in/tags/design-patterns/</link>
+      <pubDate>Sat, 02 Jan 2027 13:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/design-patterns/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>programming</title>
+      <link>https://anooptube.in/tags/programming/</link>
+      <pubDate>Sat, 02 Jan 2027 13:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/programming/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>tutorial</title>
+      <link>https://anooptube.in/tags/tutorial/</link>
+      <pubDate>Sat, 02 Jan 2027 13:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/tutorial/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>migration</title>
+      <link>https://anooptube.in/tags/migration/</link>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/migration/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>performance</title>
+      <link>https://anooptube.in/tags/performance/</link>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/performance/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>ruby</title>
+      <link>https://anooptube.in/tags/ruby/</link>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0530</pubDate>
+      
+      <guid>https://anooptube.in/tags/ruby/</guid>
+      <description></description>
+    </item>
+    
     <item>
       <title>containers</title>
       <link>https://anooptube.in/tags/containers/</link>
@@ -58,15 +121,6 @@
       <pubDate>Fri, 01 Jan 2027 13:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/cryptography/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>programming</title>
-      <link>https://anooptube.in/tags/programming/</link>
-      <pubDate>Fri, 01 Jan 2027 13:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/programming/</guid>
       <description></description>
     </item>
     
@@ -152,15 +206,6 @@
     </item>
     
     <item>
-      <title>tutorial</title>
-      <link>https://anooptube.in/tags/tutorial/</link>
-      <pubDate>Thu, 31 Dec 2026 13:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/tutorial/</guid>
-      <description></description>
-    </item>
-    
-    <item>
       <title>ansible</title>
       <link>https://anooptube.in/tags/ansible/</link>
       <pubDate>Thu, 31 Dec 2026 09:00:00 +0530</pubDate>
@@ -229,15 +274,6 @@
       <pubDate>Wed, 30 Dec 2026 13:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/memory/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>performance</title>
-      <link>https://anooptube.in/tags/performance/</link>
-      <pubDate>Wed, 30 Dec 2026 13:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/performance/</guid>
       <description></description>
     </item>
     
@@ -337,24 +373,6 @@
       <pubDate>Tue, 29 Dec 2026 09:00:00 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/vite/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>cpp</title>
-      <link>https://anooptube.in/tags/cpp/</link>
-      <pubDate>Mon, 28 Dec 2026 17:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/cpp/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>design-patterns</title>
-      <link>https://anooptube.in/tags/design-patterns/</link>
-      <pubDate>Mon, 28 Dec 2026 17:00:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/design-patterns/</guid>
       <description></description>
     </item>
     
@@ -895,15 +913,6 @@
       <pubDate>Sat, 12 Dec 2026 09:52:00 +0530</pubDate>
       
       <guid>https://anooptube.in/tags/ios/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>migration</title>
-      <link>https://anooptube.in/tags/migration/</link>
-      <pubDate>Sat, 12 Dec 2026 09:52:00 +0530</pubDate>
-      
-      <guid>https://anooptube.in/tags/migration/</guid>
       <description></description>
     </item>
     
